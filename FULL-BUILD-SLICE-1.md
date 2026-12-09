@@ -61,6 +61,16 @@ Escape returns to the menu. Local 2P requires a shared keyboard.
 
 Final suite and Pages receipts are recorded below after completion.
 
+Final observed receipt from `shots/phone-results.json`: `PASS 390 844`,
+`PASS 844 390`, `PASS 1024 576`; all three have `errors: []`. Each combo
+probe recorded combo 10, synergy 0 after the latch, and ULT simulation duration
+2.661–2.670 seconds. The guard checks and bind-axis regression both pass.
+
+The committed tree is `b6bb28b` before this report-only receipt commit. GitHub
+Pages byte verification passed for that tree: remote HEAD matched and all
+runtime files served from `https://renaldirenaldi.github.io/food-truck-fury-3d/`
+matched local bytes (11,633,838 runtime bytes checked).
+
 Run the browser suite with:
 
 ```bash
