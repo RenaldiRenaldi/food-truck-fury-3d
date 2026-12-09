@@ -24,6 +24,9 @@ const server=http.createServer((req,res)=>{const file=path.resolve('.'+(new URL(
    const state=()=>page.evaluate(()=>window.__og.state);
    const idle=()=>page.waitForFunction(()=>window.__og.state.currentAnimation==='idle'&&window.__og.state.queueLength===0,null,{timeout:60000});
    const cdp=await context.newCDPSession(page);
+   let film=[];cdp.on('Page.screencastFrame',e=>{film.push(e.data);cdp.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{});});
+   async function filmStart(){film=[];await cdp.send('Page.startScreencast',{format:'png',everyNthFrame:1});}
+   async function filmEnd(label){await cdp.send('Page.stopScreencast');const dir=path.join(out,`.capture-${width}-${label}`);fs.mkdirSync(dir,{recursive:true});film.forEach((data,i)=>fs.writeFileSync(path.join(dir,i+'.png'),Buffer.from(data,'base64')));}
    async function capture(file){const shot=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(out,file),Buffer.from(shot.data,'base64'));}
    const keys={left:'a',right:'d',punch:'j',cross:'u',launch:'i',throw:'o',jump:' ',kick:'k',block:'s',dash:'e',ult:'q',frontKick:'l',taunt:'t',victory:'v',hit:'h'};
    async function press(control,hold=false){
@@ -49,9 +52,9 @@ const server=http.createServer((req,res)=>{const file=path.resolve('.'+(new URL(
    }
    assert((await state()).ultReady,'Attacks should fill synergy');
    assert(await page.locator('[data-control=ult]').evaluate(b=>b.classList.contains('ready')),'Ready ULT must glow');
-   await press('ult');await page.waitForFunction(()=>window.__og.state.currentAnimation==='ult'&&window.__og.state.burstVisible);
+   await filmStart();await press('ult');await page.waitForFunction(()=>window.__og.state.currentAnimation==='ult'&&window.__og.state.burstVisible);
    const ultimate=await state();assert(ultimate.impactFeedback.stopSeconds===.14&&ultimate.impactFeedback.cinematic>0&&ultimate.impactFeedback.shake===.16,'ULT must apply longer stop, push-in and strongest shake');await capture(`fight-${width}-ult.png`);
-   await idle();assert((await state()).synergy===0&&(await state()).combo===0&&!(await state()).ultReady,'ULT must reset gates');
+   await idle();await filmEnd('ult');assert((await state()).synergy===0&&(await state()).combo===0&&!(await state()).ultReady,'ULT must reset gates');
    for(const [control,name,gain]of [['punch','punch',12],['cross','cross',14],['launch','launch',22],['throw','throw',0],['jump','jump',0],['kick','roundhouse',16],['dash','dash',0]]){
     const before=await state();await press(control);
     await page.waitForFunction(n=>window.__og.state.currentAnimation===n&&window.__og.state.animationTime/window.__og.state.animationDuration>.3,name);
@@ -60,12 +63,12 @@ const server=http.createServer((req,res)=>{const file=path.resolve('.'+(new URL(
    }
    await press('block',true);await page.waitForFunction(()=>window.__og.state.currentAnimation==='block');if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});else await release('block');await idle();
    // Capture a real impact, send another real press while the stop is visible.
-   let stopPress;
+   await filmStart();let stopPress;
    await page.exposeBinding('impactInput',()=>{stopPress=press('cross');});
    await page.evaluate(()=>window.addEventListener('combat-impact',()=>window.impactInput(),{once:true}));
    const during=await state();await press('punch');await page.waitForFunction(()=>window.__og.state.hitStop>0&&window.__og.state.burstVisible);
    if(stopPress)await stopPress;
-   await capture(`fight-${width}-impact.png`);await idle();
+   await capture(`fight-${width}-impact.png`);await idle();await filmEnd('impact');
    const afterStop=await state();assert(afterStop.inputsDuringStop>0,'A real press must reach the queue during hit-stop');assert(afterStop.stopSamples>0&&afterStop.stopTimeDrift===0,'Animation must remain still during hit-stop');assert(afterStop.events.some(e=>e.type==='complete'&&e.name==='cross'&&e.time>during.events.at(-1).time),'Press during stop must complete');check.hitStop={samples:afterStop.stopSamples,drift:afterStop.stopTimeDrift};
    if(!touch){for(const control of ['frontKick','taunt','victory','hit']){await press(control);await idle();}await page.keyboard.press('r');await page.waitForFunction(()=>window.__og.state.phase==='ko');await idle();}
    await page.screenshot({path:path.join(out,file)});
