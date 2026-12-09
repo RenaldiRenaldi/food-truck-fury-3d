@@ -1,0 +1,112 @@
+# Food-Truck Fury 3D — Full build, Slice 1
+
+Continued from prototype checkpoint `861f728` and the uncommitted Slice 1
+worktree. Scope: six Tier 1 chefs, Vs CPU, Local 2P and one Neon Night Market.
+
+## What is implemented
+
+The title leads to six fighter cards, then a choice of rival. Vs CPU plays a
+natural round to KO or the 60-second timer. Local 2P uses a shared keyboard.
+Health, power and movement speed differ by fighter. Both fighters have health,
+synergy and combo displays. The sound toggle, result menu and rematch are present.
+
+The market adds service trucks, counters, bowls, awnings, signs, string lights,
+pavers and background vendors. Lighting uses a warm key, cool fill/rim,
+environment reflection and real mesh shadows. Chef hats and short apron bibs
+follow each rig. Sam's sword and its outline were removed before import.
+
+| Fighter | Fixed Tier 1 model | ULT sequence | Effect |
+| --- | --- | --- | --- |
+| Taco Titan | `1dt-kitchen-home-cook.glb` | throw, launch, cross, finisher | wok, slam rings, tortilla confetti |
+| Ramen Ronin | `1dt-arcade-champion.glb` | jab, cross, dash, roundhouse, finisher | noodles and red flame ribbons |
+| Kebab Knight | `1dt-film-studio-stunt-performer.glb` | dash, front kick, cross, finisher | skewers and grill embers |
+| Dessert Duchess | `1dt-day-of-the-dead-baker.glb` | jump, jab, launch, finisher | pink/white sugar and ice |
+| Sashimi Sensei | `night-market-cook.glb` | guard, cross, front kick, finisher | water arcs and cold mist |
+| Smokehouse Sam | `1dt-cossack-dancer.glb` | taunt, throw, launch, finisher | smoke rings and BBQ embers |
+
+ULT names are EL GRANDE FEAST, INFERNO RAMEN, SKEWER STORM, SUGAR RUSH,
+OMAKASE and SMOKEHOUSE INFERNO respectively. Their motion sequences, drawn
+effects and synthesized ULT tones differ. All six load 25 mapped bones and 16 clips.
+
+## Fixes made while completing the checkpoint
+
+The ordinary 1.1-second combo timeout now skips a charged or active ULT for
+both players. The gate remains 100 synergy OR ten impacts with gaps no larger
+than 1.1 seconds. Using ULT consumes synergy and combo. Jab remains 0.30 seconds,
+cross 0.34 seconds, normal hit-stop 80 ms, and ordinary attacks use latest press
+wins without a queue.
+
+Screenshot review exposed inverted limbs in the five new chefs despite passing
+rig counts. Their bind axes differ from the prototype's skeleton. The new
+`src/retarget.js` transfers world rotation relative to each skeleton's bind
+pose, then reconstructs local rotations. Sashimi keeps the proven prototype
+retargeting. A regression covers opposite leg axes and reversed skeleton order.
+
+The harness had been narrowed to landscape during prior diagnosis. All three
+required contexts are restored, with a mandatory three-result assertion. The
+combo assertion requires the retained counter as well as ten timestamped
+impacts and zero synergy; no gameplay threshold was relaxed.
+
+## Controls
+
+P1: A/D move, J jab, U cross, I launch, O throw, Space jump, E dash,
+Q ULT, K roundhouse, L front kick, hold S guard. Touch buttons control P1.
+
+P2: Left/Right arrows move; Down arrow or Numpad 0 guards. Numpad 1/2/3
+are jab/cross/roundhouse; 4/5/6/7/9 are launch/throw/jump/dash/ULT.
+Top-row digits 1–7 and 9 provide the same attacks without a numpad.
+Escape returns to the menu. Local 2P requires a shared keyboard.
+
+## Verification and evidence
+
+Final suite and Pages receipts are recorded below after completion.
+
+Run the browser suite with:
+
+```bash
+timeout 1500s env THREE_MIRROR="$PWD/node_modules/three" node tests/phone-check.cjs > suite.log 2>&1
+node tests/retarget-check.mjs
+node tests/combo-reset-check.cjs
+```
+
+`THREE_MIRROR` serves the pinned Three.js 0.160.0 package locally during tests;
+the public game retains its pinned CDN import map. The suite first uses the
+normal menu route for roster, CPU round, P2 movement/damage and two ULTs, then
+uses the explicit `?lab` regression route for the prototype cadence and FX.
+The combo gate probe begins with one CDP key press; nine follow-ups dispatch
+DOM keyboard events at the observed impact frame to avoid compositor delay.
+These follow-ups are synthetic events, not ten independent physical presses.
+
+Fresh screenshots include `shots/slice1-title.png`, `slice1-select.png` and
+`slice1-pose-{taco-ramen,kebab-dessert,sashimi-smoke}.png`. These show the normal
+menu and player camera with two fighters and the arena. Explicit ULT stills
+are game canvas plus effect canvas; they exclude the DOM HUD and have state
+receipts in `shots/slice1-evidence.json`.
+
+An independent read-only reviewer opened all three new stance pairs and both
+ULT stills at full size. The prior inverted-limb blocker is absent in these
+captures; the two ULT effects are visibly distinct. The bind-relative transfer
+was also independently reviewed. This is a still-frame review, not a verdict
+on every animation at speed. Background vendors and some arena details remain
+simple primitive geometry; no claim of AAA visual parity is made.
+
+The explicit ULT capture command wrote both screenshots and a zero-error
+receipt, but exited 143 during shutdown. Its process-level result is incomplete;
+the three-context browser suite is the authoritative pass/fail run.
+
+## Honest limits
+
+- Browser tests use Chromium/ANGLE SwiftShader in a VM. Phone-sized layouts
+  and touch inputs are emulated; no real iPhone/Android hardware pass is claimed.
+- Software rendering is slow; measured FPS here does not establish laptop or
+  phone performance. Capture readback also adds cost.
+- These are stylized low-poly Tier 1 characters, not Tekken-quality realistic
+  people. Cloth is skinned rather than simulated; kicks on long garments are
+  limited, and every frame of every pose has not been independently reviewed.
+- Unique ULT definitions exist for all six; the required visual ULT evidence
+  covers Taco and Ramen. A full visual sweep of all six ULTs remains unverified.
+- Sound triggers are checked, but no human listening verdict or real-time
+  judgment of animation feel is claimed in this session.
+- The AI is a simple approach/attack/guard/dash opponent, not an adaptive
+  Tekken AI. Shop, coins, additional arenas, Arcade, Training and translations
+  are outside Slice 1. No OpenGame deployment or submission was performed.

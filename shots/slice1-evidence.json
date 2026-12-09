@@ -1,0 +1,308 @@
+{
+  "errors": [],
+  "shots": [
+    "slice1-ult-taco.png",
+    "slice1-ult-ramen.png"
+  ],
+  "ultimates": [
+    {
+      "id": "taco",
+      "capture": "game canvas + FX canvas; DOM HUD excluded",
+      "state": {
+        "selection": [
+          "taco",
+          "smoke"
+        ],
+        "ultimateStage": -1,
+        "fireVisible": true,
+        "finisherEffects": [
+          "feast",
+          "letterbox"
+        ],
+        "events": [
+          {
+            "id": 44,
+            "type": "ultimate-stage",
+            "name": "launch",
+            "time": 17.442,
+            "wall": 65232.299999999814
+          },
+          {
+            "id": 45,
+            "type": "impact",
+            "name": "launch",
+            "time": 17.683,
+            "wall": 65506.40000000037
+          },
+          {
+            "id": 46,
+            "type": "complete",
+            "name": "launch",
+            "time": 17.947,
+            "wall": 65823
+          },
+          {
+            "id": 47,
+            "type": "start",
+            "name": "cross",
+            "time": 17.947,
+            "wall": 65823.29999999981
+          },
+          {
+            "id": 48,
+            "type": "ultimate-stage",
+            "name": "cross",
+            "time": 17.947,
+            "wall": 65823.29999999981
+          },
+          {
+            "id": 49,
+            "type": "impact",
+            "name": "cross",
+            "time": 18.204,
+            "wall": 66106.29999999981
+          },
+          {
+            "id": 50,
+            "type": "complete",
+            "name": "cross",
+            "time": 18.452,
+            "wall": 66415.70000000019
+          },
+          {
+            "id": 51,
+            "type": "start",
+            "name": "ult",
+            "time": 18.452,
+            "wall": 66415.90000000037
+          },
+          {
+            "id": 52,
+            "type": "ultimate-stage",
+            "name": "ult",
+            "time": 18.452,
+            "wall": 66415.90000000037
+          },
+          {
+            "id": 53,
+            "type": "impact",
+            "name": "ult",
+            "time": 19.142,
+            "wall": 67106.40000000037
+          },
+          {
+            "id": 54,
+            "type": "complete",
+            "name": "ult",
+            "time": 19.408,
+            "wall": 67705.90000000037
+          },
+          {
+            "id": 55,
+            "type": "ultimate-complete",
+            "name": "inferno",
+            "time": 19.408,
+            "wall": 67705.90000000037
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": 38,
+          "type": "ultimate-start",
+          "name": "EL GRANDE FEAST",
+          "time": 16.736,
+          "wall": 64438.60000000056
+        },
+        {
+          "id": 40,
+          "type": "ultimate-stage",
+          "name": "throw",
+          "time": 16.736,
+          "wall": 64633.700000000186
+        },
+        {
+          "id": 44,
+          "type": "ultimate-stage",
+          "name": "launch",
+          "time": 17.442,
+          "wall": 65232.299999999814
+        },
+        {
+          "id": 48,
+          "type": "ultimate-stage",
+          "name": "cross",
+          "time": 17.947,
+          "wall": 65823.29999999981
+        },
+        {
+          "id": 52,
+          "type": "ultimate-stage",
+          "name": "ult",
+          "time": 18.452,
+          "wall": 66415.90000000037
+        },
+        {
+          "id": 55,
+          "type": "ultimate-complete",
+          "name": "inferno",
+          "time": 19.408,
+          "wall": 67705.90000000037
+        }
+      ]
+    },
+    {
+      "id": "ramen",
+      "capture": "game canvas + FX canvas; DOM HUD excluded",
+      "state": {
+        "selection": [
+          "ramen",
+          "smoke"
+        ],
+        "ultimateStage": 4,
+        "fireVisible": true,
+        "finisherEffects": [
+          "noodles",
+          "letterbox"
+        ],
+        "events": [
+          {
+            "id": 100,
+            "type": "impact",
+            "name": "cross",
+            "time": 79.775,
+            "wall": 129422.60000000056
+          },
+          {
+            "id": 101,
+            "type": "complete",
+            "name": "cross",
+            "time": 79.95,
+            "wall": 129708
+          },
+          {
+            "id": 102,
+            "type": "start",
+            "name": "dash",
+            "time": 79.95,
+            "wall": 129708.29999999981
+          },
+          {
+            "id": 103,
+            "type": "ultimate-stage",
+            "name": "dash",
+            "time": 79.95,
+            "wall": 129708.29999999981
+          },
+          {
+            "id": 104,
+            "type": "complete",
+            "name": "dash",
+            "time": 80.301,
+            "wall": 130031.5
+          },
+          {
+            "id": 105,
+            "type": "start",
+            "name": "roundhouse",
+            "time": 80.301,
+            "wall": 130031.70000000019
+          },
+          {
+            "id": 106,
+            "type": "ultimate-stage",
+            "name": "roundhouse",
+            "time": 80.301,
+            "wall": 130031.70000000019
+          },
+          {
+            "id": 107,
+            "type": "impact",
+            "name": "roundhouse",
+            "time": 80.646,
+            "wall": 130406.20000000019
+          },
+          {
+            "id": 108,
+            "type": "complete",
+            "name": "roundhouse",
+            "time": 80.959,
+            "wall": 130805.70000000019
+          },
+          {
+            "id": 109,
+            "type": "start",
+            "name": "ult",
+            "time": 80.959,
+            "wall": 130806
+          },
+          {
+            "id": 110,
+            "type": "ultimate-stage",
+            "name": "ult",
+            "time": 80.959,
+            "wall": 130806.10000000056
+          },
+          {
+            "id": 111,
+            "type": "impact",
+            "name": "ult",
+            "time": 81.645,
+            "wall": 131508.10000000056
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": 93,
+          "type": "ultimate-start",
+          "name": "INFERNO RAMEN",
+          "time": 79.249,
+          "wall": 128809.10000000056
+        },
+        {
+          "id": 95,
+          "type": "ultimate-stage",
+          "name": "punch",
+          "time": 79.249,
+          "wall": 128936.20000000019
+        },
+        {
+          "id": 99,
+          "type": "ultimate-stage",
+          "name": "cross",
+          "time": 79.599,
+          "wall": 129246.79999999981
+        },
+        {
+          "id": 103,
+          "type": "ultimate-stage",
+          "name": "dash",
+          "time": 79.95,
+          "wall": 129708.29999999981
+        },
+        {
+          "id": 106,
+          "type": "ultimate-stage",
+          "name": "roundhouse",
+          "time": 80.301,
+          "wall": 130031.70000000019
+        },
+        {
+          "id": 110,
+          "type": "ultimate-stage",
+          "name": "ult",
+          "time": 80.959,
+          "wall": 130806.10000000056
+        },
+        {
+          "id": 113,
+          "type": "ultimate-complete",
+          "name": "inferno",
+          "time": 81.909,
+          "wall": 162706
+        }
+      ]
+    }
+  ]
+}

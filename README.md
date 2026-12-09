@@ -1,26 +1,41 @@
-# Food-Truck Fury — 3D prototype
+# Food-Truck Fury 3D — Slice 1
 
-One Night Market Cook, one simple market arena, sixteen retargeted Mixamo mocap clips, and recorded CC0 audio. This is an animation-pipeline test for review, not the full fighting game.
+A browser fighting game with six chef fighters, Vs CPU and Local 2P modes, and the Neon Night Market arena. Fighter models use the consistent Tier 1 Mixamo-native set. Combat keeps the prototype's 0.30-second jab, 0.34-second cross, latest-press-wins input, 80 ms normal hit-stop, and ULT gate at 100 synergy or a ten-hit combo.
 
 **Play:** https://renaldirenaldi.github.io/food-truck-fury-3d/
 
-Serve this directory as static files, for example `python3 -m http.server 8000`. No build step. Three.js 0.160.0 and its loaders are fetched through the pinned CDN import map. All model, animation, and audio files use relative local URLs.
+Serve the repository as static files with `python3 -m http.server 8000`. Three.js 0.160.0 and its loaders use the pinned CDN import map. Models, animation clips, and audio use local relative URLs.
 
-| Control | Action |
-| --- | --- |
-| A / D or left / right arrows | Walk |
-| J | Jab |
-| U / I / O | Cross / launch / throw |
-| Space / E / Q | Jump / dash / ULT (requires full synergy or combo 10) |
-| K | Roundhouse kick |
-| L | Front snap kick |
-| Hold S | Guard; a simulated guard impact confirms the block sound |
-| T | Taunt |
-| R | Knockout demonstration, hold fallen pose, reset to idle |
-| V | Victory |
-| H | Hit reaction demonstration |
-| Sound button | Mute / unmute |
+## Fighters
 
-Ordinary attack presses restart instantly without a queue. ULT runs a four-clip Inferno combination with fire, steam, golden light and embers; input locks only during that cinematic. Audio unlocks with the first control press. Touch buttons provide movement and all nine actions: JAB, CROSS, LAUNCH, THROW, JUMP, KICK (roundhouse), BLOCK, DASH, ULT. The second health bar and timer are demonstration UI; there is one character and no opponent, match logic or hit detection.
+| Fighter | Role | ULT |
+| --- | --- | --- |
+| Taco Titan | Grappler | EL GRANDE FEAST |
+| Ramen Ronin | Rushdown | INFERNO RAMEN |
+| Kebab Knight | Grill duelist | SKEWER STORM |
+| Dessert Duchess | Frost patissier | SUGAR RUSH |
+| Sashimi Sensei | Precision master | OMAKASE |
+| Smokehouse Sam | Heavy pitmaster | SMOKEHOUSE INFERNO |
 
-See [PROTOTYPE-3D.md](PROTOTYPE-3D.md) for the verification record and limitations, and [ASSETS.md](ASSETS.md) for asset provenance. The existing 2D game is separate and unchanged.
+Each fighter has a distinct ULT movement sequence and effect treatment. Select one fighter for P1, then choose the CPU rival or P2. Rounds end on knockout or when the 60-second timer expires.
+
+## Controls
+
+| Player | Keys | Action |
+| --- | --- | --- |
+| P1 | A / D | Move |
+| P1 | J / U | Jab / cross |
+| P1 | I / O | Launch / throw |
+| P1 | Space / E / Q | Jump / dash / ULT |
+| P1 | K / L | Roundhouse / front kick |
+| P1 | Hold S | Guard |
+| P2 | Left / Right arrows | Move |
+| P2 | Down arrow or hold Numpad 0 | Guard |
+| P2 | Numpad 1 / 2 / 3 | Jab / cross / roundhouse |
+| P2 | Numpad 4 / 5 / 6 / 7 / 9 | Launch / throw / jump / dash / ULT |
+
+Top-row digits 1–7 and 9 also work for P2 actions when no numpad is available. P2 movement and guard remain on the arrow keys. Touch controls operate P1. The SOUND button turns the audio on or off.
+
+## Evidence and limits
+
+The Slice 1 verification, model casting, screenshots, and known limitations are recorded in [FULL-BUILD-SLICE-1.md](FULL-BUILD-SLICE-1.md). Asset sources and usage notes are in [ASSETS.md](ASSETS.md). The separate 2D game is unchanged.
