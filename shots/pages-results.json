@@ -1,0 +1,203 @@
+{
+  "state": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "idle",
+    "animationTime": 4.479,
+    "position": {
+      "x": 0,
+      "z": 0
+    },
+    "playerHealth": 100,
+    "rivalHealth": 100,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt"
+    ],
+    "boneCount": 25,
+    "renderFps": 2.7,
+    "audio": "off",
+    "animationDurations": {
+      "idle": 3.267,
+      "walk": 1,
+      "punch": 1,
+      "roundhouse": 2.467,
+      "frontKick": 1.567,
+      "block": 2.733,
+      "hit": 0.4,
+      "ko": 4.367,
+      "victory": 4.467,
+      "taunt": 1.6
+    },
+    "animationDuration": 3.2666666507720947,
+    "renderFrames": 62,
+    "triangles": 2278
+  },
+  "errors": [],
+  "resources": [
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/style.css",
+      "decodedBodySize": 3924,
+      "encodedBodySize": 1508,
+      "transferSize": 1808
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/src/main.js",
+      "decodedBodySize": 21661,
+      "encodedBodySize": 7166,
+      "transferSize": 7466
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "decodedBodySize": 1272972,
+      "encodedBodySize": 200866,
+      "transferSize": 201166
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js",
+      "decodedBodySize": 108522,
+      "encodedBodySize": 19520,
+      "transferSize": 19820
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/SkeletonUtils.js",
+      "decodedBodySize": 8007,
+      "encodedBodySize": 1848,
+      "transferSize": 2148
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/FBXLoader.js",
+      "decodedBodySize": 101466,
+      "encodedBodySize": 20286,
+      "transferSize": 20586
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js",
+      "decodedBodySize": 31906,
+      "encodedBodySize": 6001,
+      "transferSize": 6301
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/fflate.module.js",
+      "decodedBodySize": 83291,
+      "encodedBodySize": 17470,
+      "transferSize": 17770
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/curves/NURBSCurve.js",
+      "decodedBodySize": 1878,
+      "encodedBodySize": 684,
+      "transferSize": 984
+    },
+    {
+      "name": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/curves/NURBSUtils.js",
+      "decodedBodySize": 7861,
+      "encodedBodySize": 1924,
+      "transferSize": 2224
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/audio/fight_looped.ogg",
+      "decodedBodySize": 217082,
+      "encodedBodySize": 217082,
+      "transferSize": 217382
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/audio/sfx/punch.ogg",
+      "decodedBodySize": 6001,
+      "encodedBodySize": 6001,
+      "transferSize": 6301
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/audio/sfx/kick.ogg",
+      "decodedBodySize": 6128,
+      "encodedBodySize": 6128,
+      "transferSize": 6428
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/audio/sfx/shield-block.ogg",
+      "decodedBodySize": 6329,
+      "encodedBodySize": 6329,
+      "transferSize": 6629
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/audio/sfx/body-fall.ogg",
+      "decodedBodySize": 11273,
+      "encodedBodySize": 11273,
+      "transferSize": 11573
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/night-market-cook.glb",
+      "decodedBodySize": 368028,
+      "encodedBodySize": 48744,
+      "transferSize": 49044
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Fighting_Idle.fbx",
+      "decodedBodySize": 529712,
+      "encodedBodySize": 529712,
+      "transferSize": 530012
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Walking.fbx",
+      "decodedBodySize": 366208,
+      "encodedBodySize": 366208,
+      "transferSize": 366508
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Punching.fbx",
+      "decodedBodySize": 345008,
+      "encodedBodySize": 345008,
+      "transferSize": 345308
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Roundhouse_Kick.fbx",
+      "decodedBodySize": 545920,
+      "encodedBodySize": 545920,
+      "transferSize": 546220
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Kicking.fbx",
+      "decodedBodySize": 392016,
+      "encodedBodySize": 392016,
+      "transferSize": 392316
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Standing_Block_Idle.fbx",
+      "decodedBodySize": 534320,
+      "encodedBodySize": 534320,
+      "transferSize": 534620
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Hit_Reaction.fbx",
+      "decodedBodySize": 385280,
+      "encodedBodySize": 385280,
+      "transferSize": 385580
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Dying.fbx",
+      "decodedBodySize": 563104,
+      "encodedBodySize": 563104,
+      "transferSize": 563404
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Victory.fbx",
+      "decodedBodySize": 548800,
+      "encodedBodySize": 548800,
+      "transferSize": 549100
+    },
+    {
+      "name": "https://renaldirenaldi.github.io/food-truck-fury-3d/assets/models/animations/Taunt.fbx",
+      "decodedBodySize": 392960,
+      "encodedBodySize": 392960,
+      "transferSize": 393260
+    }
+  ]
+}

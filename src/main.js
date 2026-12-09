@@ -3,6 +3,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
+const coarsePointer = matchMedia('(pointer: coarse)');
+function detectTouch() {
+  const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || coarsePointer.matches;
+  document.body.classList.toggle('touch', touch);
+}
+detectTouch();
+coarsePointer.addEventListener('change', detectTouch);
 const canvas = document.querySelector('#game');
 const statusLabel = document.querySelector('#status');
 const playerHealth = document.querySelector('#player-health');
@@ -204,7 +211,14 @@ function handleKeyUp(event) {
 }
 window.addEventListener('keydown', handleKeyDown);
 window.addEventListener('keyup', handleKeyUp);
-window.addEventListener('blur', () => { walkDirection = 0; if (guardHeld) doGuard(false); if (readOnlyState.currentAnimation === 'walk') playAnimation('idle', true); });
+function releaseControls() {
+  walkDirection = 0;
+  if (guardHeld) doGuard(false);
+  if (readOnlyState.currentAnimation === 'walk') playAnimation('idle', true);
+}
+window.addEventListener('blur', releaseControls);
+window.addEventListener('touchcancel', releaseControls);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseControls(); });
 
 document.querySelectorAll('[data-control]').forEach(button => {
   const keyFor = { left: 'a', right: 'd', punch: 'j', kick: 'k', block: 's' }[button.dataset.control];
@@ -222,7 +236,7 @@ function resize() {
   if (!bounds.width || !bounds.height) return;
   renderer.setSize(bounds.width, bounds.height, false);
   camera.aspect = bounds.width / bounds.height;
-  camera.fov = bounds.width < 700 ? 43 : 39; camera.updateProjectionMatrix();
+  camera.fov = bounds.height > bounds.width ? 43 : 39; camera.updateProjectionMatrix();
 }
 new ResizeObserver(resize).observe(document.querySelector('#stage'));
 resize();
@@ -337,10 +351,11 @@ function animate() {
   if (mixer) {
     if (koHold > 0) { koHold -= delta; if (koHold <= 0) { currentHealth = 100; playerHealth.style.width = '100%'; readOnlyState.phase = 'play'; playAnimation('idle', true); announce('STANCE RESET'); } }
     mixer.update(delta); animationTime += delta;
+    for (const clip of Object.values(clips)) { const old = mixer.existingAction(clip); if (old && old !== activeAction && old.getEffectiveWeight() < .001) old.stop(); }
     if (activeAction && !guardHeld && readOnlyState.phase === 'play' && activeAction.loop === THREE.LoopOnce && activeAction.time >= activeAction.getClip().duration - .025) {
       playAnimation(walkDirection ? 'walk' : 'idle', true);
     }
-    readOnlyState.animationTime = Number(animationTime.toFixed(3));
+    readOnlyState.animationTime = Number((activeAction ? activeAction.time : 0).toFixed(3));
     readOnlyState.animationDuration = activeAction ? activeAction.getClip().duration : 0;
     readOnlyState.renderFrames = renderer.info.render.frame;
     readOnlyState.triangles = renderer.info.render.triangles;
@@ -358,9 +373,9 @@ function animate() {
     }
     readOnlyState.playerHealth = currentHealth; readOnlyState.rivalHealth = enemyHealth;
     tempVector.set(actorRoot.position.x * .17, 1.04, 0);
-    tempVector.x = actorRoot.position.x * (canvas.clientWidth < 700 ? 1 : .65);
+    tempVector.x = actorRoot.position.x * (canvas.clientHeight > canvas.clientWidth ? 1 : .65);
     camera.position.x += (tempVector.x - camera.position.x) * (1 - Math.exp(-delta * 2.1));
-    camera.position.y += ((canvas.clientWidth < 700 ? 2.25 : 2.15) - camera.position.y) * (1 - Math.exp(-delta * 2));
+    camera.position.y += ((canvas.clientHeight > canvas.clientWidth ? 2.25 : 2.15) - camera.position.y) * (1 - Math.exp(-delta * 2));
     const targetDistance = THREE.MathUtils.clamp(5.25 + Math.abs(actorRoot.position.x) * .34, 5.25, 6.1);
     camera.position.z += (targetDistance - camera.position.z) * (1 - Math.exp(-delta * 1.75));
     camera.lookAt(tempVector.x, .94, -1.25);

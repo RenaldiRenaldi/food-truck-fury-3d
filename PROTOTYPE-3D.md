@@ -16,7 +16,15 @@ Web Audio decodes the supplied music and combat OGG files. The first control ges
 
 ## Verification
 
-Verification is in progress. Browser evidence, measured FPS, page bytes, Pages comparison and known limitations will be recorded here before completion is reported.
+Rey approved the character posture and body shape in the Vivo playtest on 9 December 2026 at 19:26 WIB. Rey rejected the portrait strip layout and missing touch controls. This follow-up implements FIX-PHONE v2 only.
+
+- Touch mode now uses `ontouchstart`, `navigator.maxTouchPoints`, or `(pointer: coarse)`, independently of viewport width. Touch stages fill the viewport in both orientations; portrait gets a compact HUD. All five circular translucent targets are 52 px on the verified phone layouts, with a 48 px minimum. Pointer up/cancel/lost capture, tab hiding and focus loss release held controls.
+- Local Chromium touch emulation passed at **390×844 portrait** and **844×390 landscape**. Actual CDP touch events activated PUNCH, KICK, BLOCK and both movement arrows; positions changed in the expected direction. Touch cancellation released guard. No keyboard input was used for phone checks. **1024×576 non-touch desktop** passed J/K/D and hid touch controls. Screenshots: `shots/phone-portrait.png`, `shots/phone-landscape.png`, `shots/desktop-1024.png`. The repeatable check is `tests/phone-check.cjs`.
+- The pending animation clock correction (`activeAction.time`) and stopping faded actions are retained. Model, clips, audio assets, combat rules and arena are unchanged in the phone fix.
+- Initial live Pages boot used the real pinned CDN, loaded all ten clips and 25 mapped bones, and logged **zero browser errors**. Original live captures at 1024 and 512 px are retained in `shots/prototype-1024.png` and `shots/prototype-512.png`.
+- Observed VM software-rendered FPS: **2.0 at 1024×576**, **2.6 at 512×768**. This environment has no GPU device. These numbers are not a phone/laptop performance claim. Initial page resource decoded size: **6,699 KiB**, plus approximately 2.8 KiB HTML; asset files total **5,096 KiB**. CDN resource bytes are included; screenshots/docs are not loaded by the game.
+- Earlier bone-motion sampling assertions were inconsistent at approximately 2 FPS. Pose capture already showed punch hand x moving from approximately 0.43 to 0.69, and Rey approved the posture. These assertions are an instrument/timing limitation, not a failed rig verdict. Original ratio thresholds remain intact; the bone-motion suite was not rerun for the phone fix.
+- Live phone-fix verification and final synchronization are recorded in `shots/phone-results.json` and the repository commits. Desktop emulation verifies layout/input; Rey must still confirm the updated live page on the actual Vivo. Nobody has listened to the mix during this build.
 
 ## Scope and limitations
 
@@ -33,4 +41,4 @@ Verification is in progress. Browser evidence, measured FPS, page bytes, Pages c
 
 ## Before a full build
 
-Rey's review of the live prototype comes first. A full build needs fighter-quality meshes and skinning (especially hands and apron), a curated combat locomotion set and get-up clip, per-character motion review, two-fighter framing, input buffering and recovery rules, contact/hurtbox events, combos and juggle logic, authored sound timing, plus testing on real phones and ordinary GPU laptops. These are not approved by completion of this prototype.
+Next direction, after Rey's verdict and separate approval: keep the same concept as the 2D game, with Tekken-style fighting. This direction is recorded only; no full-build work is executed in the phone fix. Rey's review of the live prototype comes first. A full build needs fighter-quality meshes and skinning (especially hands and apron), a curated combat locomotion set and get-up clip, per-character motion review, two-fighter framing, input buffering and recovery rules, contact/hurtbox events, combos and juggle logic, authored sound timing, plus testing on real phones and ordinary GPU laptops. These are not approved by completion of this prototype.

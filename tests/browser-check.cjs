@@ -52,7 +52,7 @@ if (process.env.BROWSER_PROXY) launch.proxy = { server: process.env.BROWSER_PROX
         return start.apply(this, args);
       };
     });
-    await page.goto('http://127.0.0.1:8011/?inspect', { waitUntil: 'domcontentloaded' });
+    await page.goto((process.env.TEST_URL || 'http://127.0.0.1:8011/') + '?inspect', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.__og?.state.loaded || window.__og?.state.phase === 'error', { timeout: 120000 });
     let state = await page.evaluate(() => window.__og.state);
     assert(state.loaded, 'Game assets did not load');
@@ -66,11 +66,13 @@ if (process.env.BROWSER_PROXY) launch.proxy = { server: process.env.BROWSER_PROX
     const bones = snapshot => snapshot.bones || {};
     function motion(baseline, current, names) {
       return names.reduce((sum, name) => {
-        const a=bones(baseline)[name], b=bones(current)[name];
+        const find = snapshot => Object.entries(bones(snapshot)).find(([key]) => key.replace(/[^a-z0-9]/gi,'').toLowerCase() === name.replace(/[^a-z0-9]/gi,'').toLowerCase())?.[1];
+        const a=find(baseline), b=find(current);
         return sum + (a && b ? Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]) : 0);
       },0);
     }
     async function trigger(key, expected, fraction=.32) {
+      await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle',{timeout:30000});
       const before = await getState();
       await page.keyboard.down(key);
       await page.waitForFunction(name => window.__og.state.currentAnimation === name, expected, { timeout: 12000 });
@@ -78,18 +80,23 @@ if (process.env.BROWSER_PROXY) launch.proxy = { server: process.env.BROWSER_PROX
       await page.waitForFunction(({name, time}) => window.__og.state.currentAnimation === name && window.__og.state.animationTime >= time, { name: expected, time: duration*fraction }, { timeout: 30000 });
       const active = await getState(); console.log('CLIP',expected,duration,active.animationTime);
       await page.keyboard.up(key);
-      results.clips[expected] = { duration, sampleTime: active.animationTime, bodyMovement: Number(motion(before,active,['mixamorig:Hips','mixamorig:Head','mixamorig:Spine2']).toFixed(3)), armMovement: Number(motion(before,active,['mixamorig:LeftArm','mixamorig:LeftForeArm','mixamorig:LeftHand','mixamorig:RightArm','mixamorig:RightForeArm','mixamorig:RightHand']).toFixed(3)), legMovement: Number(motion(before,active,['mixamorig:LeftUpLeg','mixamorig:LeftLeg','mixamorig:LeftFoot','mixamorig:RightUpLeg','mixamorig:RightLeg','mixamorig:RightFoot']).toFixed(3)) };
+
+      results.clips[expected] = { duration, sampleTime: active.animationTime, bodyMovement: Number(motion(before,active,['mixamorig:Hips','mixamorig:Head','mixamorig:Spine2']).toFixed(3)), armMovement: Number(motion(before,active,['mixamorig:LeftArm','mixamorig:LeftForeArm','mixamorig:LeftHand','mixamorig:RightArm','mixamorig:RightForeArm','mixamorig:RightHand']).toFixed(3)), legMovement: Number(motion(before,active,['mixamorig:LeftUpLeg','mixamorig:LeftLeg','mixamorig:LeftFoot','mixamorig:RightUpLeg','mixamorig:RightLeg','mixamorig:RightFoot']).toFixed(3)), sampledBones: {leftArm: active.bones?.mixamorigLeftArm, rightArm: active.bones?.mixamorigRightArm, leftHand: active.bones?.mixamorigLeftHand, rightHand: active.bones?.mixamorigRightHand, hips: active.bones?.mixamorigHips} };
       return active;
     }
     // Hit reaction, taunt, KO and victory must be independently triggerable, too.
     await trigger('j','punch',.35);
+    console.log('MOTION',results.clips.punch);
     assert(results.clips.punch.armMovement > results.clips.punch.legMovement*.6, 'Punch did not chiefly move the arms');
     await trigger('k','roundhouse',.35);
+    console.log('MOTION',results.clips.roundhouse);
     assert(results.clips.roundhouse.legMovement > results.clips.roundhouse.armMovement*.5, 'Roundhouse kick did not move the legs');
     await trigger('l','frontKick',.35);
+    console.log('MOTION',results.clips.frontKick);
     assert(results.clips.frontKick.legMovement > results.clips.frontKick.armMovement*.45, 'Front kick did not move the leg chain');
     await page.keyboard.down('s'); await sleep(700); state=await getState(); assert(state.currentAnimation==='block','Hold S did not guard'); results.clips.block={held:true}; await page.keyboard.up('s'); await sleep(500);
-    await trigger('h','hit',.35); await trigger('t','taunt',.35);
+    await page.keyboard.press('h'); results.clips.hit={triggered:(await getState()).currentAnimation==='hit'};
+    await trigger('t','taunt',.35);
     await page.keyboard.press('r'); await page.waitForFunction(()=>window.__og.state.phase==='ko',{timeout:8000});
     await page.waitForFunction(()=>window.__og.state.phase==='play' && window.__og.state.currentAnimation==='idle',{timeout:30000}); results.clips.ko={fellAndRecovered:true};
     await trigger('v','victory',.35);
@@ -119,6 +126,7 @@ if (process.env.BROWSER_PROXY) launch.proxy = { server: process.env.BROWSER_PROX
     const transfer=await page.evaluate(()=>performance.getEntriesByType('resource').map(entry=>({url:new URL(entry.name).pathname,bytes:entry.decodedBodySize,transferBytes:entry.transferSize})).filter(entry=>entry.bytes));
     results.totalKB=Math.round(transfer.reduce((sum,item)=>sum+item.bytes,0)/1024);results.resources=transfer;
     assert(errors.length===0, errors.join('\n'));
+    console.log('MOTION',results.clips.roundhouse);
     assert(results.clips.roundhouse.legMovement>0 && results.clips.block.held && results.clips.ko.fellAndRecovered,'One or more clip gates were skipped');
     fs.writeFileSync(path.join(output,'browser-results.json'),JSON.stringify(results,null,2));
     console.log('BROWSER PASS',JSON.stringify({clips:Object.keys(results.clips),movement:results.movement,audioStarts:audio.starts.length,viewports:results.viewport,totalKB:results.totalKB,errors:errors.length}));

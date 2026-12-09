@@ -1,0 +1,172 @@
+{
+  "url": "http://127.0.0.1:8012/",
+  "checks": [
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "controls": [
+        {
+          "control": "punch",
+          "animation": "punch",
+          "target": {
+            "x": 208,
+            "y": 754,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        },
+        {
+          "control": "kick",
+          "animation": "roundhouse",
+          "target": {
+            "x": 267,
+            "y": 754,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        },
+        {
+          "control": "block",
+          "animation": "block",
+          "target": {
+            "x": 326,
+            "y": 754,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        },
+        {
+          "control": "left",
+          "animation": "walk",
+          "target": {
+            "x": 12,
+            "y": 754,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        },
+        {
+          "control": "right",
+          "animation": "walk",
+          "target": {
+            "x": 71,
+            "y": 754,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        }
+      ],
+      "cancelReleased": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "controls": [
+        {
+          "control": "punch",
+          "animation": "punch",
+          "target": {
+            "x": 652,
+            "y": 322,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        },
+        {
+          "control": "kick",
+          "animation": "roundhouse",
+          "target": {
+            "x": 713,
+            "y": 322,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        },
+        {
+          "control": "block",
+          "animation": "block",
+          "target": {
+            "x": 774,
+            "y": 322,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        },
+        {
+          "control": "left",
+          "animation": "walk",
+          "target": {
+            "x": 18,
+            "y": 322,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        },
+        {
+          "control": "right",
+          "animation": "walk",
+          "target": {
+            "x": 79,
+            "y": 322,
+            "width": 52,
+            "height": 52
+          },
+          "passed": true
+        }
+      ],
+      "cancelReleased": true
+    },
+    {
+      "width": 1024,
+      "height": 576,
+      "touch": false,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 576
+      },
+      "controls": [
+        {
+          "key": "j",
+          "animation": "punch",
+          "passed": true
+        },
+        {
+          "key": "k",
+          "animation": "roundhouse",
+          "passed": true
+        },
+        {
+          "key": "d",
+          "animation": "walk",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
