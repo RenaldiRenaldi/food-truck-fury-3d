@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101410"><meta name="description" content="A Three.js motion-capture prototype for Food-Truck Fury.">
+  <title>Food-Truck Fury — 3D Prototype</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="Food-Truck Fury 3D prototype arena">
+    <div id="hud" aria-label="Fight HUD">
+      <div class="fighter fighter-left"><div class="fighter-name"><span>01 / STREET COOK</span><span>PLAYER</span></div><div class="bar"><i id="player-health"></i></div></div>
+      <div class="round"><strong id="timer">60</strong><span>PROTOTYPE</span></div>
+      <div class="fighter fighter-right"><div class="fighter-name"><span>NIGHT MARKET</span><span>DEMO METER</span></div><div class="bar"><i id="rival-health"></i></div></div>
+    </div>
+    <div class="corner-label"><i></i> ONE FIGHTER · ONE ARENA · MOCAP TEST</div>
+    <div id="status" role="status">LOADING ARENA…</div>
+    <button id="sound" aria-label="Turn sound on">SOUND OFF</button>
+    <div id="controls-hint">A / D MOVE <b>·</b> J PUNCH <b>·</b> K ROUNDHOUSE <b>·</b> L FRONT KICK <b>·</b> HOLD S BLOCK <b>·</b> T TAUNT <b>·</b> R KNOCKOUT <b>·</b> V VICTORY <b>·</b> H HIT REACTION</div>
+    <div id="touch-controls" aria-label="Touch controls">
+      <div class="move-group"><button data-control="left" aria-label="Move left">◀</button><button data-control="right" aria-label="Move right">▶</button></div>
+      <div class="attack-group"><button data-control="punch">PUNCH</button><button data-control="kick">KICK</button><button data-control="block">BLOCK</button></div>
+    </div>
+    <canvas id="game" aria-label="3D food market fighting arena"></canvas>
+  </main>
+</body>
+</html>
