@@ -15,17 +15,17 @@ const server=http.createServer((req,res)=>{const file=path.resolve('.'+(new URL(
  fs.mkdirSync(out,{recursive:true});
  try{
   for(const [width,height,touch,file]of [[390,844,true,'phone-portrait.png'],[844,390,true,'phone-landscape.png'],[1024,576,false,'desktop-1024.png'],[1024,576,true,'touch-wide-1024.png']]){
-   const context=await browser.newContext({viewport:{width,height},hasTouch:touch,deviceScaleFactor:1});
-   const page=await context.newPage();
+   const context=await browser.newContext({viewport:{width,height},hasTouch:touch,deviceScaleFactor:1,ignoreHTTPSErrors:process.env.ALLOW_PROXY_CERT==='1'});
+   const page=await context.newPage(); page.setDefaultTimeout(60000);
    if(process.env.THREE_MIRROR)await page.route('https://cdn.jsdelivr.net/npm/three@0.160.0/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(process.env.THREE_MIRROR,new URL(r.request().url()).pathname.split('/three@0.160.0/')[1]))}));
-   page.on('pageerror',e=>results.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')results.errors.push(m.text())});page.on('requestfailed',r=>results.errors.push(r.url()+': '+r.failure().errorText));
+   page.on('pageerror',e=>results.errors.push(e.message));page.on('console',m=>{if(m.type()==='error'){results.errors.push(m.text());console.error('BROWSER',m.text())}});page.on('requestfailed',r=>results.errors.push(r.url()+': '+r.failure().errorText));
    await page.goto(base,{waitUntil:'domcontentloaded',timeout:90000});
-   await page.waitForFunction(()=>window.__og?.state.loaded||window.__og?.state.phase==='error',{timeout:120000});
+   await page.waitForFunction(()=>window.__og?.state.loaded||window.__og?.state.phase==='error',null,{timeout:120000});
    assert(await page.evaluate(()=>window.__og.state.loaded),'Assets did not load');
    const stage=await page.locator('#stage').boundingBox();
    if(touch)assert(Math.abs(stage.height-height)<2 && Math.abs(stage.width-width)<2,'Touch stage must fill viewport');
    const check={width,height,touch,stage,controls:[]};
-   const idle=()=>page.waitForFunction(()=>window.__og.state.currentAnimation==='idle',{timeout:60000});
+   const idle=()=>page.waitForFunction(()=>window.__og.state.currentAnimation==='idle',null,{timeout:60000});
    if(touch){
     assert(await page.evaluate(()=>document.body.classList.contains('touch')),'Touch capability was not detected');
     const cdp=await context.newCDPSession(page);
