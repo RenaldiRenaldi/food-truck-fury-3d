@@ -164,7 +164,7 @@ const attackSpec = {
  frontKick: {sound:'kick', damage:9, gain:14, at:.45, limb:'RightFoot'},
  launch: {sound:'punch', damage:7, gain:22, at:.48, limb:'LeftHand', heavy:true},
  throw: {sound:'fall', damage:0, gain:0, at:.62, limb:'RightHand', heavy:true},
- ult: {sound:'kick', damage:12, gain:0, at:.72, limb:'RightFoot', heavy:true}
+ ult: {sound:'kick', damage:12, gain:0, at:.72, limb:'LeftFoot', heavy:true}
 };
 let ultQueued=false;
 let queue=[], running=null, impacted=false, synergy=0, combo=0, lastImpact=-Infinity, ready=false;
