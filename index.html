@@ -17,13 +17,14 @@
       <div class="round"><strong id="timer">60</strong><span>PROTOTYPE</span></div>
       <div class="fighter fighter-right"><div class="fighter-name"><span>NIGHT MARKET</span><span>DEMO METER</span></div><div class="bar"><i id="rival-health"></i></div></div>
     </div>
+    <div id="combat-hud"><span>SINERGI</span><div class="synergy-track"><i id="synergy"></i></div><b id="combo">COMBO x0</b><b id="ult-ready">ULT LOCKED</b></div><div id="impact-flash"></div>
     <div class="corner-label"><i></i> ONE FIGHTER · ONE ARENA · MOCAP TEST</div>
     <div id="status" role="status">LOADING ARENA…</div>
     <button id="sound" aria-label="Turn sound on">SOUND OFF</button>
-    <div id="controls-hint">A / D MOVE <b>·</b> J PUNCH <b>·</b> K ROUNDHOUSE <b>·</b> L FRONT KICK <b>·</b> HOLD S BLOCK <b>·</b> T TAUNT <b>·</b> R KNOCKOUT <b>·</b> V VICTORY <b>·</b> H HIT REACTION</div>
+    <div id="controls-hint">A / D MOVE <b>·</b> J JAB · U CROSS · I LAUNCH · O THROW · SPACE JUMP · E DASH · Q ULT <b>·</b> K ROUNDHOUSE <b>·</b> L FRONT KICK <b>·</b> HOLD S BLOCK <b>·</b> T TAUNT <b>·</b> R KNOCKOUT <b>·</b> V VICTORY <b>·</b> H HIT REACTION</div>
     <div id="touch-controls" aria-label="Touch controls">
       <div class="move-group"><button data-control="left" aria-label="Move left">◀</button><button data-control="right" aria-label="Move right">▶</button></div>
-      <div class="attack-group"><button data-control="punch">PUNCH</button><button data-control="kick">KICK</button><button data-control="block">BLOCK</button></div>
+      <div class="attack-group"><button data-control="punch">JAB</button><button data-control="cross">CROSS</button><button data-control="launch">LAUNCH</button><button data-control="throw">THROW</button><button data-control="jump">JUMP</button><button data-control="kick" aria-label="KICK roundhouse">KICK<small>ROUND</small></button><button data-control="block">BLOCK</button><button data-control="dash">DASH</button><button data-control="ult" disabled>ULT</button></div>
     </div>
     <canvas id="game" aria-label="3D food market fighting arena"></canvas>
   </main>

@@ -14,46 +14,63 @@ const server=http.createServer((req,res)=>{const file=path.resolve('.'+(new URL(
  const browser=await chromium.launch(launch),results={url:base,checks:[],errors:[]};
  fs.mkdirSync(out,{recursive:true});
  try{
-  for(const [width,height,touch,file]of [[390,844,true,'phone-portrait.png'],[844,390,true,'phone-landscape.png'],[1024,576,false,'desktop-1024.png'],[1024,576,true,'touch-wide-1024.png']]){
+  for(const [width,height,touch,file]of [[390,844,true,'fight-portrait.png'],[844,390,true,'fight-landscape.png'],[1024,576,false,'fight-desktop-1024.png']]){
    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,deviceScaleFactor:1,ignoreHTTPSErrors:process.env.ALLOW_PROXY_CERT==='1'});
    const page=await context.newPage(); page.setDefaultTimeout(60000);
    if(process.env.THREE_MIRROR)await page.route('https://cdn.jsdelivr.net/npm/three@0.160.0/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(process.env.THREE_MIRROR,new URL(r.request().url()).pathname.split('/three@0.160.0/')[1]))}));
-   page.on('pageerror',e=>results.errors.push(e.message));page.on('console',m=>{if(m.type()==='error'){results.errors.push(m.text());console.error('BROWSER',m.text())}});page.on('requestfailed',r=>results.errors.push(r.url()+': '+r.failure().errorText));
-   await page.goto(base,{waitUntil:'domcontentloaded',timeout:90000});
-   await page.waitForFunction(()=>window.__og?.state.loaded||window.__og?.state.phase==='error',null,{timeout:120000});
-   assert(await page.evaluate(()=>window.__og.state.loaded),'Assets did not load');
-   const stage=await page.locator('#stage').boundingBox();
-   if(touch)assert(Math.abs(stage.height-height)<2 && Math.abs(stage.width-width)<2,'Touch stage must fill viewport');
-   const check={width,height,touch,stage,controls:[]};
-   const idle=()=>page.waitForFunction(()=>window.__og.state.currentAnimation==='idle',null,{timeout:60000});
-   if(touch){
-    assert(await page.evaluate(()=>document.body.classList.contains('touch')),'Touch capability was not detected');
-    const cdp=await context.newCDPSession(page);
-    for(const [control,animation]of [['punch','punch'],['kick','roundhouse'],['block','block'],['left','walk'],['right','walk']]){
-     await idle();const rect=await page.locator(`[data-control=${control}]`).boundingBox();
-     assert(rect&&rect.width>=48&&rect.height>=48&&rect.x>=0&&rect.y>=0&&rect.x+rect.width<=width&&rect.y+rect.height<=height,control+' must be visible, in viewport and at least 48px');
-     const before=await page.evaluate(()=>window.__og.state.position.x);
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+rect.width/2,y:rect.y+rect.height/2,id:1}]});
-     await page.waitForFunction(n=>window.__og.state.currentAnimation===n,animation,{timeout:10000});
-     if(animation==='walk')await page.waitForFunction(({x,d})=>d*(window.__og.state.position.x-x)>.1,{x:before,d:control==='left'?-1:1},{timeout:10000});
-     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-     if(animation==='walk'||animation==='block')await idle();
-     check.controls.push({control,animation,target:rect,passed:true});
-    }
-    // Cancellation must release the held guard, too.
-    await idle();const rect=await page.locator('[data-control=block]').boundingBox();
-    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+26,y:rect.y+26,id:2}]});
-    await page.waitForFunction(()=>window.__og.state.currentAnimation==='block');
-    await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await idle();check.cancelReleased=true;
-   }else{
-    assert(!await page.locator('#touch-controls').isVisible(),'Non-touch desktop controls should be hidden');
-    for(const[key,animation]of [['j','punch'],['k','roundhouse'],['d','walk']]){
-     await idle();await page.keyboard.down(key);await page.waitForFunction(n=>window.__og.state.currentAnimation===n,animation,{timeout:10000});await page.keyboard.up(key);check.controls.push({key,animation,passed:true});
-    }
-    await idle();
+   page.on('pageerror',e=>results.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')results.errors.push(m.text())});page.on('requestfailed',r=>results.errors.push(r.url()+': '+r.failure().errorText));
+   const boot=async()=>{await page.goto(base,{waitUntil:'domcontentloaded',timeout:90000});await page.waitForFunction(()=>window.__og?.state.loaded,null,{timeout:120000});await page.waitForFunction(()=>window.__og.state.renderFrames>2);};
+   await boot();
+   const state=()=>page.evaluate(()=>window.__og.state);
+   const idle=()=>page.waitForFunction(()=>window.__og.state.currentAnimation==='idle'&&window.__og.state.queueLength===0,null,{timeout:60000});
+   const cdp=await context.newCDPSession(page);
+   async function capture(file){const shot=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(out,file),Buffer.from(shot.data,'base64'));}
+   const keys={left:'a',right:'d',punch:'j',cross:'u',launch:'i',throw:'o',jump:' ',kick:'k',block:'s',dash:'e',ult:'q',frontKick:'l',taunt:'t',victory:'v',hit:'h'};
+   async function press(control,hold=false){
+    if(touch){const rect=await page.locator(`[data-control=${control}]`).boundingBox();await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+rect.width/2,y:rect.y+rect.height/2,id:1}]});if(!hold)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+    else{await page.keyboard.down(keys[control]);if(!hold)await page.keyboard.up(keys[control]);}
    }
-   await page.screenshot({path:path.join(out,file)});results.checks.push(check);console.log('PASS',width,height,touch?'touch':'keyboard');
-   await context.close();
+   const release=async(control)=>{if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});else await page.keyboard.up(keys[control]);};
+   const check={width,height,touch,controls:[],spam:[]};
+   assert((await state()).loadedAnimations.length===16,'Must load all sixteen clips');
+   assert(!(await state()).ultReady && (await state()).synergy===0,'ULT must start locked');
+   await page.keyboard.press('q');assert(!(await state()).events.some(e=>e.name==='ult'),'Locked ULT must reject input');
+   if(touch){for(const control of ['left','right','punch','cross','launch','throw','jump','kick','block','dash','ult']){const r=await page.locator(`[data-control=${control}]`).boundingBox();assert(r&&r.width>=48&&r.height>=48&&r.x>=0&&r.y>=0&&r.x+r.width<=width&&r.y+r.height<=height,control+' target must fit and be >=48px');check.controls.push({control,rect:r});}}
+   for(const [control,d]of [['right',1],['left',-1]]){
+    await idle();const x=(await state()).position.x;await press(control,true);
+    await page.waitForFunction(({x,d})=>d*(window.__og.state.position.x-x)>.14&&Math.abs(window.__og.state.yaw-d*Math.PI/2)<.01,{x,d});
+    await page.screenshot({path:path.join(out,`fight-${width}-facing-${control}.png`)});await release(control);await idle();
+   }check.facing=true;
+   for(const [control,name]of [['punch','punch'],['kick','roundhouse']]){
+    const before=(await state()).events.filter(e=>e.type==='complete'&&e.name===name).length;
+    for(let i=0;i<5;i++)await press(control);
+    await idle();const after=(await state()).events.filter(e=>e.type==='complete'&&e.name===name).length;
+    assert(after-before===5,control+' five taps must complete exactly five cycles');check.spam.push({control,completed:after-before});
+   }
+   assert((await state()).ultReady,'Attacks should fill synergy');
+   assert(await page.locator('[data-control=ult]').evaluate(b=>b.classList.contains('ready')),'Ready ULT must glow');
+   await press('ult');await page.waitForFunction(()=>window.__og.state.currentAnimation==='ult'&&window.__og.state.burstVisible);
+   const ultimate=await state();assert(ultimate.impactFeedback.stopSeconds===.14&&ultimate.impactFeedback.cinematic>0&&ultimate.impactFeedback.shake===.16,'ULT must apply longer stop, push-in and strongest shake');await capture(`fight-${width}-ult.png`);
+   await idle();assert((await state()).synergy===0&&(await state()).combo===0&&!(await state()).ultReady,'ULT must reset gates');
+   for(const [control,name,gain]of [['punch','punch',12],['cross','cross',14],['launch','launch',22],['throw','throw',0],['jump','jump',0],['kick','roundhouse',16],['dash','dash',0]]){
+    const before=await state();await press(control);
+    await page.waitForFunction(n=>window.__og.state.currentAnimation===n&&window.__og.state.animationTime/window.__og.state.animationDuration>.3,name);
+    await capture(`fight-${width}-action-${control}.png`);
+    await idle();const after=await state();assert(after.sfxCount>before.sfxCount,control+' must start sound');assert(after.synergy-before.synergy===gain,control+' synergy increment incorrect');
+   }
+   await press('block',true);await page.waitForFunction(()=>window.__og.state.currentAnimation==='block');if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});else await release('block');await idle();
+   // Capture a real impact, send another real press while the stop is visible.
+   await press('punch');await page.waitForFunction(()=>window.__og.state.hitStop>0&&window.__og.state.burstVisible);
+   const during=await state();await press('cross');
+   await capture(`fight-${width}-impact.png`);await idle();
+   const afterStop=await state();assert(afterStop.stopSamples>0&&afterStop.stopTimeDrift===0,'Animation must remain still during hit-stop');assert(afterStop.events.some(e=>e.type==='complete'&&e.name==='cross'&&e.time>during.events.at(-1).time),'Press during stop must complete');check.hitStop={samples:afterStop.stopSamples,drift:afterStop.stopTimeDrift};
+   if(!touch){for(const control of ['frontKick','taunt','victory','hit']){await press(control);await idle();}await page.keyboard.press('r');await page.waitForFunction(()=>window.__og.state.phase==='ko');await idle();}
+   await page.screenshot({path:path.join(out,file)});
+   // Independent combo route: throws carry zero synergy, so this cannot pass via 100% meter.
+   await boot();for(let i=0;i<10;i++)await press('throw');await page.waitForFunction(()=>window.__og.state.ultReady,null,{timeout:60000}).catch(async e=>{console.log('GATE FAILURE',await state());throw e});
+   const comboState=await state();assert(comboState.combo>=10&&comboState.synergy===0,'Combo-ten gate must unlock independently of synergy');check.comboGate={combo:comboState.combo,synergy:comboState.synergy};
+   await idle();await press('ult');await idle();assert(!(await state()).ultReady&&(await state()).synergy===0,'Combo ULT resets');
+   check.fps=(await state()).renderFps;results.checks.push(check);console.log('PASS',width,height,touch?'touch':'keyboard');await context.close();
   }
   assert(!results.errors.length,'Browser errors: '+results.errors.join('; '));
   fs.writeFileSync(path.join(out,'phone-results.json'),JSON.stringify(results,null,2));

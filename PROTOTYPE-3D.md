@@ -4,7 +4,7 @@ Built for Rey's review before approval of a full 3D build. One character and one
 
 ## Implementation
 
-Static HTML, CSS and ES modules, with Three.js 0.160.0 pinned in a CDN import map. The GLB, all ten FBX files and the five OGG files are local relative assets. GLTFLoader loads the supplied character; FBXLoader loads the supplied Mixamo clips; SkeletonUtils.retargetClip converts every clip at 30 FPS.
+Static HTML, CSS and ES modules, with Three.js 0.160.0 pinned in a CDN import map. The GLB, all sixteen FBX files and six OGG files are local relative assets. GLTFLoader loads the supplied character; FBXLoader loads the supplied Mixamo clips; SkeletonUtils.retargetClip converts every clip at 30 FPS.
 
 The GLB has ten skins sharing a 25-bone hierarchy. The FBX clips have bones but no skin. The source FBX group is assigned its skeleton so the animation mixer sees the real hierarchy. Name matching accommodates the loaders sanitizing `mixamorig:Hips` to `mixamorigHips`.
 
@@ -30,11 +30,11 @@ Rey approved the character posture and body shape in the Vivo playtest on 9 Dece
 
 - This is one character with demo health UI, not a combat system: no enemy, collision/hurtboxes, damage exchange, launcher or juggle logic.
 - The supplied cook is a low-poly stylized character. Real mocap improves anatomical motion but does not turn the mesh into a realistic AoF3 fighter.
-- The walking clip is ordinary forward locomotion, not a bespoke guarded fighter shuffle; moving left uses the same authored cycle. Feet can skate and abrupt input changes are only crossfaded.
+- The walking clip is ordinary forward locomotion, not a bespoke guarded fighter shuffle; moving left turns the body smoothly to face left and uses the same authored forward cycle. Feet can skate and abrupt input changes are only crossfaded.
 - The supplied rig has no finger chains. Hands remain the mesh's authored shape. The rigid apron can intersect the thighs during high kicks; there is no cloth solver or contact IK.
 - No get-up clip was supplied. R resets from the fallen pose to fighting idle; it does not perform a mocap stand-up.
 - With one fighter, camera zoom uses distance from the arena center as a stand-in for opponent separation. Full AoF3 framing needs two fighters and shared distance bounds.
-- Block sounds are a test impact; attack sounds play with the action input. There are no authored hit-frame events or actual contact sounds yet.
+- Block sounds are a simulated test impact. Attack sounds and starbursts now use per-clip normalized impact cues, not collision with an opponent. These cues need human motion review; actual contact/hurtboxes remain future work.
 - Lighting uses simple practical fills and a cheap contact ellipse, not an art-finished market scene. No advanced post-processing.
 - Desktop touch emulation can verify layout and button events. Real Android/iOS performance, memory and audio output still need a device test.
 - Automated audio checks prove decoding, source start and a nonzero digital signal. No person has listened during this build. Motion is checked from sampled frames, not watched at speed by a human.
@@ -42,3 +42,21 @@ Rey approved the character posture and body shape in the Vivo playtest on 9 Dece
 ## Before a full build
 
 Next direction, after Rey's verdict and separate approval: keep the same concept as the 2D game, with Tekken-style fighting. This direction is recorded only; no full-build work is executed in the phone fix. Rey's review of the live prototype comes first. A full build needs fighter-quality meshes and skinning (especially hands and apron), a curated combat locomotion set and get-up clip, per-character motion review, two-fighter framing, input buffering and recovery rules, contact/hurtbox events, combos and juggle logic, authored sound timing, plus testing on real phones and ordinary GPU laptops. These are not approved by completion of this prototype.
+
+## FIX-FIGHT — 9 December 2026
+
+Only the requested facing, input, buttons, impact effects and ULT changes are included. All sixteen supplied FBX clips are retargeted onto the existing cook. New keyboard mappings: **U CROSS, I LAUNCH, O THROW, Space JUMP, E DASH, Q ULT**. Existing A/D/arrows, J/K/L, S, T/R/V/H remain. KICK is explicitly the roundhouse; L retains front kick.
+
+Facing interpolates to ±π/2 in 130 ms. Movement remains 1.15 units/sec, bounded at ±2.1. A single FIFO owns one-shot attacks and completion, so each tap completes a full cycle; restarting an action stops it before reset. The queue also retains presses throughout the last 150 ms and hit-stop. It deliberately retains earlier rapid taps too, so a five-tap burst produces five attacks. Excessive tapping can therefore create a backlog; this is a prototype tradeoff. Cadences are 0.72 s jab, 0.85 s cross/launch, 0.95 s roundhouse, 0.8 s front kick, 1 s throw, 1.15 s jump, 0.65 s dodge and 1.35 s ULT; mocap playback is rescaled to these durations.
+
+THROW uses the supplied aggressor only, trimmed to source frames 35–100 (2.133 s) and played in one second. There is no victim or actual throw interaction. DASH is the supplied in-place sidestep and JUMP uses captured hip motion; neither adds a new movement mechanic. Armada remains the supplied spinning martial-arts kick for ULT; no replacement animation was invented.
+
+Impact cues attach yellow/white starbursts to the animated fist/foot, with 80 ms hit-stop, heavy shake and layered ULT audio. ULT adds a 0.95-unit camera push-in, a larger 18-ray burst, warm screen glint, strongest shake and 140 ms stop. Simulation uses 1/120-second slices, input/UI use browser events, and burst fade uses presentation time; the impact is rendered before subsequent simulation advances. The VM's slow software renderer cannot display every frame of a 240 ms burst. No bone-motion measurement suite is rerun.
+
+SINERGI gains JAB +12, CROSS +14, roundhouse +16, front kick +14, LAUNCH +22 at the impact cue. The original demo-meter damage values remain. ULT unlocks at 100 synergy **or** ten impacts with gaps ≤1.1 simulation seconds, latches ready, and resets synergy/combo/readiness on use. THROW contributes zero synergy and is used to verify the independent combo route. No opponent exists, so opponent-blocked +5 has no trigger in this prototype.
+
+Full-build direction remains deferred: same concept as the 2D game with Tekken-style fighting, subject to Rey's separate approval. This patch adds no fighter, arena, shop or mode and performs no OpenGame deployment/submission.
+
+New clips retain vertical hip travel but remove horizontal root displacement so spins, cross and throw remain in the one-lane camera framing. This prevents the authored multi-metre aggressor/Armada travel taking the fighter out of view. Their body rotation and limb tracks are retained. Revisit travel per move only when actual opponent/contact gameplay is built.
+
+Local FIX-FIGHT verification passed 390×844 touch portrait, 844×390 touch landscape and 1024×576 keyboard desktop with zero page/console/request errors. Each context completed exactly five JAB and five KICK cycles, returned to idle, passed both facing directions, all new actions/SFX, guard release, 16 loaded clips, exact synergy gains, locked/ready/reset ULT and the independent combo-ten route at zero synergy. Read-only instrumentation recorded repeated paused animation samples with **zero animation-time drift** and the queued follow-up completed. Screenshots include both facings, normal impact and ULT at each size. Software-renderer FPS remains an instrument limitation, not a device performance claim.

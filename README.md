@@ -1,6 +1,6 @@
 # Food-Truck Fury — 3D prototype
 
-One Night Market Cook, one simple market arena, ten retargeted Mixamo mocap clips, and recorded CC0 audio. This is an animation-pipeline test for review, not the full fighting game.
+One Night Market Cook, one simple market arena, sixteen retargeted Mixamo mocap clips, and recorded CC0 audio. This is an animation-pipeline test for review, not the full fighting game.
 
 **Play:** https://renaldirenaldi.github.io/food-truck-fury-3d/
 
@@ -9,7 +9,9 @@ Serve this directory as static files, for example `python3 -m http.server 8000`.
 | Control | Action |
 | --- | --- |
 | A / D or left / right arrows | Walk |
-| J | Punch |
+| J | Jab |
+| U / I / O | Cross / launch / throw |
+| Space / E / Q | Jump / dash / ULT (requires full synergy or combo 10) |
 | K | Roundhouse kick |
 | L | Front snap kick |
 | Hold S | Guard; a simulated guard impact confirms the block sound |
@@ -19,6 +21,6 @@ Serve this directory as static files, for example `python3 -m http.server 8000`.
 | H | Hit reaction demonstration |
 | Sound button | Mute / unmute |
 
-Audio unlocks with the first control press. Touch buttons provide movement, punch, roundhouse and hold-to-block. The second health bar and timer are demonstration UI; there is one character and no opponent, match logic or hit detection.
+Audio unlocks with the first control press. Touch buttons provide movement and all nine actions: JAB, CROSS, LAUNCH, THROW, JUMP, KICK (roundhouse), BLOCK, DASH, ULT. The second health bar and timer are demonstration UI; there is one character and no opponent, match logic or hit detection.
 
 See [PROTOTYPE-3D.md](PROTOTYPE-3D.md) for the verification record and limitations, and [ASSETS.md](ASSETS.md) for asset provenance. The existing 2D game is separate and unchanged.

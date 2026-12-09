@@ -81,7 +81,7 @@ const fbxLoader = new FBXLoader();
 const actionFiles = {
   idle: 'Fighting_Idle', walk: 'Walking', punch: 'Punching', roundhouse: 'Roundhouse_Kick',
   frontKick: 'Kicking', block: 'Standing_Block_Idle', hit: 'Hit_Reaction',
-  ko: 'Dying', victory: 'Victory', taunt: 'Taunt'
+  ko: 'Dying', victory: 'Victory', taunt: 'Taunt', cross: 'Back_Hand_Cross', launch: 'Uppercut', jump: 'Jumping', dash: 'Dodging_Right', ult: 'Armada', throw: 'Shoulder_Throw_Aggressor'
 };
 const readOnlyState = {
   loaded: false, phase: 'loading', currentAnimation: 'loading', animationTime: 0,
@@ -96,7 +96,7 @@ let animationTime = 0, stateTimer = 60, statusTimeout, guardTimeout, fpsFrames =
 let koHold = 0;
 const tempVector = new THREE.Vector3();
 const inspectRig = new URLSearchParams(location.search).has('inspect');
-const sfxFiles = { punch: 'punch.ogg', kick: 'kick.ogg', block: 'shield-block.ogg', fall: 'body-fall.ogg' };
+const sfxFiles = { punch: 'punch.ogg', kick: 'kick.ogg', block: 'shield-block.ogg', fall: 'body-fall.ogg', whoosh: 'sword-swing.ogg' };
 
 function announce(text, ms = 800) {
   statusLabel.textContent = text.toUpperCase(); statusLabel.classList.add('show'); clearTimeout(statusTimeout);
@@ -112,10 +112,10 @@ async function decodeAudio(url) {
 }
 async function prepareAudio() {
   audioContext = new AudioContext();
-  const [loop, punch, kick, block, fall] = await Promise.all([
+  const [loop, punch, kick, block, fall, whoosh] = await Promise.all([
     decodeAudio('assets/audio/fight_looped.ogg'), ...Object.values(sfxFiles).map(file => decodeAudio(`assets/audio/sfx/${file}`))
   ]);
-  musicBuffer = loop; sounds = { punch, kick, block, fall };
+  musicBuffer = loop; sounds = { punch, kick, block, fall, whoosh };
 }
 function turnSoundOn() {
   audioReady(); audioUnlocked = true; soundEnabled = true;
@@ -129,6 +129,7 @@ function turnSoundOn() {
 function unlockAudio() { if (!audioUnlocked && soundPreference && readOnlyState.loaded) turnSoundOn(); }
 function playSound(name) {
   if (!soundEnabled || !sounds[name] || !audioContext) return;
+  readOnlyState.sfxCount = (readOnlyState.sfxCount || 0) + 1; readOnlyState.lastSfx = name;
   const source = audioContext.createBufferSource(); source.buffer = sounds[name];
   const gain = audioContext.createGain(); gain.gain.value = .82;
   source.connect(gain).connect(audioContext.destination); source.start();
@@ -149,47 +150,90 @@ soundButton.addEventListener('click', () => {
 function playAnimation(name, loop = false) {
   const next = clips[name]; if (!next || !mixer) return;
   const nextAction = mixer.clipAction(next);
+  if (nextAction === activeAction) nextAction.stop();
   nextAction.reset().setEffectiveWeight(1).setEffectiveTimeScale(1); nextAction.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1);
   nextAction.clampWhenFinished = !loop; nextAction.enabled = true;
   if (activeAction && activeAction !== nextAction) nextAction.crossFadeFrom(activeAction, .16, false);
   nextAction.play(); activeAction = nextAction; readOnlyState.currentAnimation = name; animationTime = 0;
 }
-function action(name, sfx, damage = 0) {
-  if (!readOnlyState.loaded || readOnlyState.phase === 'ko') return;
-  if (guardHeld) guardHeld = false;
-  readOnlyState.phase = 'play';
-  playAnimation(name);
-  if (sfx) playSound(sfx);
-  if (damage) {
-    enemyHealth = Math.max(0, enemyHealth - damage); rivalHealth.style.width = `${enemyHealth}%`;
-    announce(enemyHealth === 0 ? 'DEMO METER EMPTY' : `${name === 'punch' ? 'PUNCH' : 'KICK'} · MOTION TEST`, 650);
-  }
-
+// One queue owns all one-shot transitions. Input never competes with mixer callbacks.
+const attackSpec = {
+ punch: {sound:'punch', damage:7, gain:12, at:.42, limb:'RightHand'},
+ cross: {sound:'punch', damage:7, gain:14, at:.5, limb:'LeftHand'},
+ roundhouse: {sound:'kick', damage:12, gain:16, at:.52, limb:'RightFoot', heavy:true},
+ frontKick: {sound:'kick', damage:9, gain:14, at:.45, limb:'RightFoot'},
+ launch: {sound:'punch', damage:7, gain:22, at:.48, limb:'LeftHand', heavy:true},
+ throw: {sound:'fall', damage:0, gain:0, at:.62, limb:'RightHand', heavy:true},
+ ult: {sound:'kick', damage:12, gain:0, at:.72, limb:'RightFoot', heavy:true}
+};
+let ultQueued=false;
+let queue=[], running=null, impacted=false, synergy=0, combo=0, lastImpact=-Infinity, ready=false;
+let gameTime=0, stopRemaining=0, shake=0, cinematic=0, facing=1, turnFrom=Math.PI/2, turnElapsed=.15;
+const events=[];
+function record(type,name) { events.push({type,name,time:+gameTime.toFixed(3)}); if(events.length>160) events.shift(); }
+function recordStop(step) { const time=activeAction?.time; readOnlyState.stopSamples=(readOnlyState.stopSamples||0)+1; readOnlyState.stopTimeDrift=Math.max(readOnlyState.stopTimeDrift||0,Math.abs(time-readOnlyState.stoppedAnimationTime)); readOnlyState.stoppedSeconds=(readOnlyState.stoppedSeconds||0)+step; readOnlyState.stoppedAnimationTime=activeAction?.time; }
+function updateMeter() {
+ ready=ready || synergy>=100 || combo>=10;
+ document.querySelector('#synergy').style.width=synergy+'%';
+ document.querySelector('#combo').textContent='COMBO x'+combo;
+ const button=document.querySelector('[data-control=ult]');
+ button.disabled=!ready; button.classList.toggle('ready',ready);
+ document.querySelector('#ult-ready').textContent=ready?'ULT READY':'ULT LOCKED';
+ Object.assign(readOnlyState,{synergy,combo,ultReady:ready,queueLength:queue.length,events:events.map(e=>({...e})),facing,yaw:actorRoot?.rotation.y,hitStop:stopRemaining,cinematic,shake,cameraDistance:camera.position.z});
+}
+function action(name) {
+ if (!readOnlyState.loaded || readOnlyState.phase==='ko' || (name==='ult'&&(!ready||ultQueued))) return;
+ if(name==='ult')ultQueued=true;
+ queue.push(name); record('input',name);
+ if(!running) startNext();
+}
+function startNext() {
+ if(!queue.length) { running=null; playAnimation(guardHeld?'block':walkDirection?'walk':'idle',true); return; }
+ running=queue.shift(); impacted=false; guardHeld=false;
+ if(running==='ult') { ultQueued=false;synergy=0;combo=0;ready=false;cinematic=1;announce('ULT · ARMADA',1200); }
+ playAnimation(running);
+ // Full clean cycles; bounded recovery gives rapid taps a responsive, readable cadence.
+ const cadence={punch:.72,cross:.85,roundhouse:.95,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65,ult:1.35};
+ if(cadence[running]) activeAction.setEffectiveTimeScale(activeAction.getClip().duration/cadence[running]);
+ playSound('whoosh');record('start',running);updateMeter();
+}
+function impact() {
+ const spec=attackSpec[running]; if(!spec)return;
+ playSound(spec.sound);
+ if(running==='ult'){ playSound('punch');playSound('fall'); }
+ enemyHealth=Math.max(0,enemyHealth-spec.damage);rivalHealth.style.width=enemyHealth+'%';
+ if(running!=='ult') { combo=gameTime-lastImpact<=1.1?combo+1:1; lastImpact=gameTime;synergy=Math.min(100,synergy+spec.gain); }
+ readOnlyState.stoppedAnimationTime=activeAction.time; stopRemaining=running==='ult'?.14:.08; shake=running==='ult'?.16:spec.heavy?.065:0;
+ const bone=actorRoot.getObjectByName('mixamorig'+spec.limb);
+ actorRoot.updateMatrixWorld(true);
+ readOnlyState.impactFeedback={name:running,stopSeconds:stopRemaining,shake,cinematic};
+ const point=bone?bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(actorRoot.position.x+facing*.7,1.2,0);
+ spawnBurst(point,running==='ult');record('impact',running);updateMeter();
 }
 function doGuard(on) {
   if (!readOnlyState.loaded || readOnlyState.phase === 'ko') return;
   guardHeld = on;
-  if (on) {
-    readOnlyState.phase = 'play'; playAnimation('block', true);
+  if (on && !running) {
+    readOnlyState.phase = 'play'; playAnimation('block', true);playSound('block');
     if (!guardTimeout) guardTimeout = setTimeout(() => {
       guardTimeout = null;
       if (guardHeld) { playSound('block'); announce('BLOCK CONFIRMED'); }
     }, 570);
   } else {
     clearTimeout(guardTimeout); guardTimeout = null;
-    if (readOnlyState.phase === 'play' && walkDirection === 0) playAnimation('idle', true);
+    if (!running && readOnlyState.phase === 'play' && walkDirection === 0) playAnimation('idle', true);
   }
 }
 function beginKo() {
   if (!readOnlyState.loaded) return;
-  clearTimeout(guardTimeout); guardTimeout = null; guardHeld = false; walkDirection = 0;
+  queue=[];running=null;ultQueued=false; clearTimeout(guardTimeout); guardTimeout = null; guardHeld = false; walkDirection = 0;
   readOnlyState.phase = 'ko'; currentHealth = 0; playerHealth.style.width = '0%';
   playAnimation('ko'); announce('KNOCKOUT', 1600); koHold = 0;
 }
 function handleKeyDown(event) {
   const key = event.key.toLowerCase();
   if (['arrowleft', 'arrowright', ' '].includes(key)) event.preventDefault();
-  if (event.repeat && ['j','k','l','t','r','v'].includes(key)) return;
+  if (event.repeat && !['a','d','arrowleft','arrowright','s'].includes(key)) return;
   unlockAudio(); if (soundEnabled) audioReady();
   switch (key) {
     case 'a': case 'arrowleft': walkDirection = -1; break;
@@ -198,6 +242,12 @@ function handleKeyDown(event) {
     case 'j': action('punch', 'punch', 7); break;
     case 'k': action('roundhouse', 'kick', 12); break;
     case 'l': action('frontKick', 'kick', 9); break;
+    case 'u': action('cross'); break;
+    case 'i': action('launch'); break;
+    case 'o': action('throw'); break;
+    case ' ': action('jump'); break;
+    case 'e': action('dash'); break;
+    case 'q': action('ult'); break;
     case 'h': action('hit', 'punch'); announce('HIT REACTION DEMO'); break;
     case 't': action('taunt', null); break;
     case 'r': beginKo(); break;
@@ -221,7 +271,7 @@ window.addEventListener('touchcancel', releaseControls);
 document.addEventListener('visibilitychange', () => { if (document.hidden) releaseControls(); });
 
 document.querySelectorAll('[data-control]').forEach(button => {
-  const keyFor = { left: 'a', right: 'd', punch: 'j', kick: 'k', block: 's' }[button.dataset.control];
+  const keyFor = { left: 'a', right: 'd', punch: 'j', kick: 'k', block: 's', cross:'u', launch:'i', throw:'o', jump:' ', dash:'e', ult:'q' }[button.dataset.control];
   button.addEventListener('pointerdown', event => {
     event.preventDefault(); button.setPointerCapture(event.pointerId);
     const down = new KeyboardEvent('keydown', { key: keyFor, bubbles: true, cancelable: true }); window.dispatchEvent(down);
@@ -278,7 +328,8 @@ async function loadEverything() {
     mixer.addEventListener('finished', ({action: finished}) => {
       if (finished !== activeAction) return;
       if (readOnlyState.phase === 'ko') { koHold = .9; playSound('fall'); return; }
-      playAnimation(guardHeld ? 'block' : walkDirection ? 'walk' : 'idle', true);
+      // Completion is consumed after mixer.update, never from inside its callback.
+      readOnlyState.clipFinished=true;
     });
     const sourceBones = new Map();
     for (const [, loaded] of loadedFbx) {
@@ -318,17 +369,21 @@ async function loadEverything() {
         const scale = bindHipHeight / (Math.abs(first[1]) || sourceRestHeight || 100);
         for (let i = 0; i < hipTrack.times.length; i++) {
           const value = sample.evaluate(hipTrack.times[i]);
-          const inPlace = ['walk', 'idle', 'block'].includes(key);
+          const inPlace = ['walk', 'idle', 'block', 'cross', 'launch', 'jump', 'dash', 'ult', 'throw'].includes(key);
           hipTrack.values[i * 3] = inPlace ? 0 : (value[0] - first[0]) * scale;
           hipTrack.values[i * 3 + 1] = bindHipHeight + (value[1] - first[1]) * scale;
           hipTrack.values[i * 3 + 2] = inPlace ? 0 : (value[2] - first[2]) * scale;
         }
       }
+      if(key==='throw') {
+        const trimmed=THREE.AnimationUtils.subclip(clip,key,35,100,30);
+        clip.tracks=trimmed.tracks;clip.duration=trimmed.duration;
+      }
       clip.name = key; clips[key] = clip; readOnlyState.loadedAnimations.push(key); readOnlyState.animationDurations[key] = Number(clip.duration.toFixed(3));
     }
     const missingBones = mainSkin.skeleton.bones.filter(bone => !nameMap[bone.name]).map(bone => bone.name);
     if (missingBones.length) console.warn('Unmapped (non-critical) skeleton bones:', missingBones);
-    if (Object.keys(clips).length !== 10) throw new Error(`Expected 10 clips; loaded ${Object.keys(clips).length}.`);
+    if (Object.keys(clips).length !== 16) throw new Error(`Expected 16 clips; loaded ${Object.keys(clips).length}.`);
     await audioPrepared;
     actorRoot.rotation.y = Math.PI / 2;
     readOnlyState.loaded = true; readOnlyState.phase = 'play'; playAnimation('idle', true);
@@ -343,26 +398,64 @@ async function loadEverything() {
 }
 loadEverything();
 
+const bursts=[];
+function spawnBurst(point,ult) {
+ const group=new THREE.Group();group.position.copy(point);group.position.z+=.12;
+ const rays=ult?18:12;
+ for(let i=0;i<rays;i++) {
+  const angle=i*Math.PI*2/rays;
+  const length=(i%2?.19:.34)*(ult?2:1);
+  const ray=new THREE.Mesh(new THREE.ConeGeometry(.035*(ult?1.8:1),length,3),new THREE.MeshBasicMaterial({color:i%2?0xffffff:0xffca36,transparent:true,depthTest:false}));
+  ray.rotation.z=angle;ray.position.set(-Math.sin(angle)*length*.65,Math.cos(angle)*length*.65,0);group.add(ray);
+ }
+ const core=new THREE.Mesh(new THREE.CircleGeometry(ult?.16:.075,16),new THREE.MeshBasicMaterial({color:0xfff7d7,transparent:true,depthTest:false}));group.add(core);
+ group.renderOrder=10;scene.add(group);bursts.push({group,age:0,ult,fresh:true});
+ document.querySelector('#impact-flash').style.opacity=ult?'.65':'.08';
+ readOnlyState.burst={ult,point:point.toArray()};
+}
+function updateBursts(dt) {
+ for(let i=bursts.length-1;i>=0;i--) {
+  const b=bursts[i];if(b.fresh)b.fresh=false;else b.age+=dt;b.group.quaternion.copy(camera.quaternion);
+  b.group.scale.setScalar(1+b.age*2);
+  for(const m of b.group.children)m.material.opacity=Math.max(0,1-b.age/.24);
+  if(b.age>.24){scene.remove(b.group);for(const m of b.group.children){m.geometry.dispose();m.material.dispose();}bursts.splice(i,1);}
+ }
+ const flash=document.querySelector('#impact-flash');if(!bursts.some(b=>b.age===0))flash.style.opacity=Math.max(0,Number(flash.style.opacity)-dt*3);
+ readOnlyState.burstVisible=bursts.length>0;
+}
 const fpsWindow = [];
 function animate() {
   requestAnimationFrame(animate);
   const rawDelta = clock.getDelta();
-  const delta = document.hidden ? 0 : Math.min(rawDelta, .1);
+  const delta = document.hidden ? 0 : Math.min(rawDelta, .5);
   if (mixer) {
     if (koHold > 0) { koHold -= delta; if (koHold <= 0) { currentHealth = 100; playerHealth.style.width = '100%'; readOnlyState.phase = 'play'; playAnimation('idle', true); announce('STANCE RESET'); } }
-    mixer.update(delta); animationTime += delta;
-    for (const clip of Object.values(clips)) { const old = mixer.existingAction(clip); if (old && old !== activeAction && old.getEffectiveWeight() < .001) old.stop(); }
-    if (activeAction && !guardHeld && readOnlyState.phase === 'play' && activeAction.loop === THREE.LoopOnce && activeAction.time >= activeAction.getClip().duration - .025) {
-      playAnimation(walkDirection ? 'walk' : 'idle', true);
+    let simDelta=0;
+    for(let remaining=delta;remaining>0;) {
+      const step=Math.min(1/120,remaining);remaining-=step;
+      if(stopRemaining>0) {
+        recordStop(step);stopRemaining=Math.max(0,stopRemaining-step);continue;
+      }
+      simDelta+=step;gameTime+=step;
+      readOnlyState.clipFinished=false;
+      mixer.update(step);animationTime+=step;
+      if(running && !impacted && attackSpec[running] && activeAction.time/activeAction.getClip().duration>=attackSpec[running].at) {impacted=true;impact();break;}
+      if(running && readOnlyState.clipFinished) {record('complete',running);running=null;startNext();}
     }
+    for (const clip of Object.values(clips)) { const old = mixer.existingAction(clip); if (old && old !== activeAction && old.getEffectiveWeight() < .001) old.stop(); }
+    if(combo && gameTime-lastImpact>1.1) combo=0;
+    updateMeter();
     readOnlyState.animationTime = Number((activeAction ? activeAction.time : 0).toFixed(3));
     readOnlyState.animationDuration = activeAction ? activeAction.getClip().duration : 0;
     readOnlyState.renderFrames = renderer.info.render.frame;
     readOnlyState.triangles = renderer.info.render.triangles;
     if (walkDirection && readOnlyState.phase === 'play' && !guardHeld && ['walk', 'idle'].includes(readOnlyState.currentAnimation)) {
-      actorRoot.position.x = THREE.MathUtils.clamp(actorRoot.position.x + walkDirection * delta * 1.15, -2.1, 2.1);
+      actorRoot.position.x = THREE.MathUtils.clamp(actorRoot.position.x + walkDirection * simDelta * 1.15, -2.1, 2.1);
       if (readOnlyState.currentAnimation !== 'walk') playAnimation('walk', true);
     }
+    if(walkDirection && facing!==walkDirection){facing=walkDirection;turnFrom=actorRoot.rotation.y;turnElapsed=0;}
+    turnElapsed=Math.min(.13,turnElapsed+simDelta);
+    actorRoot.rotation.y=THREE.MathUtils.lerp(turnFrom,facing*Math.PI/2,turnElapsed/.13);
     contactShadow.position.x = actorRoot.position.x;
     readOnlyState.position = { x: Number(actorRoot.position.x.toFixed(3)), z: Number(actorRoot.position.z.toFixed(3)) };
     if (inspectRig) {
@@ -376,8 +469,12 @@ function animate() {
     tempVector.x = actorRoot.position.x * (canvas.clientHeight > canvas.clientWidth ? 1 : .65);
     camera.position.x += (tempVector.x - camera.position.x) * (1 - Math.exp(-delta * 2.1));
     camera.position.y += ((canvas.clientHeight > canvas.clientWidth ? 2.25 : 2.15) - camera.position.y) * (1 - Math.exp(-delta * 2));
-    const targetDistance = THREE.MathUtils.clamp(5.25 + Math.abs(actorRoot.position.x) * .34, 5.25, 6.1);
+    const targetDistance = THREE.MathUtils.clamp(5.25 + Math.abs(actorRoot.position.x) * .34, 5.25, 6.1) - cinematic*.95;
     camera.position.z += (targetDistance - camera.position.z) * (1 - Math.exp(-delta * 1.75));
+    cinematic=Math.max(0,cinematic-rawDelta*.65);
+
+    shake=Math.max(0,shake-rawDelta*.22);
+    camera.position.x+=Math.sin(gameTime*131)*shake;camera.position.y+=Math.cos(gameTime*107)*shake*.5;
     camera.lookAt(tempVector.x, .94, -1.25);
   }
   fpsFrames++; fpsElapsed += rawDelta;
@@ -387,6 +484,7 @@ function animate() {
     fpsFrames = 0; fpsElapsed = 0;
   }
   if (readOnlyState.loaded) stateTimer = stateTimer <= 0 ? 60 : Math.max(0, stateTimer - delta); timerLabel.textContent = String(Math.ceil(stateTimer)).padStart(2, '0');
+  updateBursts(rawDelta);
   renderer.render(scene, camera);
 }
 animate();
