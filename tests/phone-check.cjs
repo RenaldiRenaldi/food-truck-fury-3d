@@ -43,8 +43,33 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    check.spam.push({control,completedAfterLast:completed.length,idleMs:after.idleAt-last.wall});
    console.log('SPAM',width,control,check.spam.at(-1));
   }
+  // Pipeline real CDP touches on host deadlines; do not wait for compositor round trips.
+  // Use touch even on desktop via CDP emulation, then restore its non-touch layout.
+  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  if(!touch)await boot();
+  for(const control of ['punch','cross']){
+   await idle();const before=(await state()).events.at(-1)?.id||0;
+   const rect=touchRects[control],jobs=[],sentAt=Date.now();
+   for(let i=0;i<10;i++){
+    const delay=sentAt+i*160-Date.now();if(delay>0)await new Promise(r=>setTimeout(r,delay));
+    {jobs.push(cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+rect.width/2,y:rect.y+rect.height/2,id:1}]}));jobs.push(cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}));}
+
+   }
+   await Promise.all(jobs);await idle();const after=await state(),inputs=after.events.filter(e=>e.id>before&&e.type==='input'&&e.name===control),starts=after.events.filter(e=>e.id>before&&e.type==='start'&&e.name===control);
+   assert(inputs.length===10&&starts.length===10,control+' ten taps must produce exactly ten punch-starts');
+   const span=inputs.at(-1).wall-inputs[0].wall,recovery=after.idleAt-inputs.at(-1).wall;
+   assert(span<=2000,control+' ten taps must arrive within 2 seconds');assert(recovery<=1000,control+' idle within 1 second');assert(after.queueLength===0,'No spam queue');
+   check.spam.push({control,taps:10,starts:starts.length,spanMs:span,idleMs:recovery,input:'CDP touch'});
+   console.log('TEN-TAP',width,check.spam.at(-1));
+  }
+  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:touch,maxTouchPoints:1});
+  if(!touch)await boot();
   // Both different and identical attacks must cancel immediately, with a frame-zero restart.
   await press('kick');await press('punch');let snap=await state();assert(snap.instantStart.name==='punch'&&snap.instantStart.time===0&&snap.instantStart.weight===1&&snap.instantStart.playingActions===1,'Latest press must replace kick immediately');await idle();
+  frames=[];await cdp.send('Page.startScreencast',{format:'png',everyNthFrame:1});
+  const evidenceJobs=[];for(let i=0;i<10;i++){evidenceJobs.push(press('punch'));await new Promise(r=>setTimeout(r,160));}await Promise.all(evidenceJobs);await idle();
+  await cdp.send('Page.stopScreencast');
+  const spamDir=path.join(out,`.capture-${width}-spam`);fs.mkdirSync(spamDir,{recursive:true});frames.forEach((data,i)=>fs.writeFileSync(path.join(spamDir,i+'.png'),Buffer.from(data,'base64')));frames=[];
   await page.evaluate(()=>{window.addEventListener('combat-impact',()=>{requestAnimationFrame(()=>window.evidenceFrame('wind'));},{once:true});});
   await cdp.send('Page.startScreencast',{format:'png',everyNthFrame:1});
   await press('punch');await idle();await cdp.send('Page.stopScreencast');await Promise.all(pendingShots);pendingShots=[];
@@ -66,6 +91,8 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   assert(end.time-start.time>=2.5&&end.time-start.time<=3.5,'ULT duration 2.5–3.5 simulation seconds');
   assert(!afterUlt.events.some(e=>e.type==='input'&&e.name==='punch'&&e.id>start.id&&e.id<end.id),'ULT locks other input');
   assert(afterUlt.synergy===0&&afterUlt.combo===0&&!afterUlt.ultReady,'ULT resets gate');
+  assert(afterUlt.finisherSlow.scale===.35&&afterUlt.finisherSlow.seconds===.25&&afterUlt.simulationScale===1,'Finisher slow motion expires');
+  await press('punch');await idle();assert((await state()).instantStart.name==='punch','Input works after cinematic');
   assert(afterUlt.impactFeedback.stopSeconds===.14,'Finisher heavy stop retained');
   const dir=path.join(out,`.capture-${width}-inferno`);fs.mkdirSync(dir,{recursive:true});frames.forEach((data,i)=>fs.writeFileSync(path.join(dir,i+'.png'),Buffer.from(data,'base64')));
   check.ultimate={stages:stages.map(e=>e.name),seconds:end.time-start.time};

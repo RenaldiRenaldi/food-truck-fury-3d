@@ -171,6 +171,7 @@ const attackSpec = {
 let ultimateStage=-1;
 const ultimateSequence=[{name:"launch",seconds:.5},{name:"cross",seconds:.55},{name:"roundhouse",seconds:.65},{name:"ult",seconds:.95}];
 let running=null, impacted=false, synergy=0, combo=0, lastImpact=-Infinity, ready=false;
+let slowRemaining=0;
 let gameTime=0, stopRemaining=0, shake=0, cinematic=0, facing=1, turnFrom=Math.PI/2, turnElapsed=.15;
 const events=[];
 let eventSerial=0;
@@ -199,7 +200,7 @@ function action(name) {
 function startAction(name,instant=false,seconds) {
  running=name;impacted=false;guardHeld=false;
  playAnimation(name,false,instant);
- const cadence={punch:.72,cross:.85,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65};
+ const cadence={punch:.30,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65};
  const duration=seconds||cadence[name];
  if(duration)activeAction.setEffectiveTimeScale(activeAction.getClip().duration/duration);
  playSound('whoosh');record('start',name);updateMeter();
@@ -223,7 +224,7 @@ function impact() {
  const spec=attackSpec[running]; if(!spec)return;
  playSound(spec.sound);
  const finisher=ultimateStage===ultimateSequence.length-1;
- if(finisher){playSound('punch');playSound('fall');cinematic=1;announce('ULTIMATE · NIGHT MARKET INFERNO',1300);}
+ if(finisher){slowRemaining=.25;readOnlyState.finisherSlow={scale:.35,seconds:.25};playSound('punch');playSound('fall');cinematic=1;announce('ULTIMATE · NIGHT MARKET INFERNO',1300);}
  enemyHealth=Math.max(0,enemyHealth-(ultimateStage>=0&&!finisher?0:spec.damage));rivalHealth.style.width=enemyHealth+'%';
  if(ultimateStage<0) { combo=gameTime-lastImpact<=1.1?combo+1:1; lastImpact=gameTime;synergy=Math.min(100,synergy+spec.gain); }
  readOnlyState.stoppedAnimationTime=activeAction.time; stopRemaining=finisher?.14:.08; shake=finisher?.16:spec.heavy?.065:0;
@@ -429,8 +430,8 @@ fxCanvas.setAttribute('aria-hidden','true');document.querySelector('#stage').app
 const fx=fxCanvas.getContext('2d'),bursts=[],embers=[];
 function spawnBurst(point,fire) {
  bursts.push({point:point.clone(),limb:attackSpec[running]?.limb,age:0,fire,fresh:true});
- if(fire)document.querySelector('#impact-flash').style.opacity='.55';
- readOnlyState.burst={ult:fire,kind:fire?'inferno':'wind',point:point.toArray(),opacity:fire?1:.32,width:fire?1.1:.36,lifetime:fire?.7:.16};
+ if(fire)document.querySelector('#impact-flash').style.opacity='.8';
+ readOnlyState.burst={ult:fire,kind:fire?'inferno':'wind',point:point.toArray(),opacity:fire?1:.32,width:fire?1.1:.36,lifetime:fire?1.1:.16};
 }
 function screenPoint(point) {
  const v=point.clone().project(camera);return {x:(v.x+1)*fxCanvas.width/2,y:(1-v.y)*fxCanvas.height/2};
@@ -443,12 +444,12 @@ function updateBursts(dt) {
  // A short orange trail follows the spinning foot, not a stationary screen decoration.
  if(ultimateStage===3) {
   actorRoot.updateMatrixWorld(true);const foot=actorRoot.getObjectByName('mixamorigLeftFoot');
-  if(foot){embers.push({point:foot.getWorldPosition(new THREE.Vector3()),age:0});if(embers.length>20)embers.shift();}
+  if(foot)for(let j=0;j<6;j++){const point=foot.getWorldPosition(new THREE.Vector3());point.x+=Math.sin(j*2.4)*.12;point.y+=j*.035;embers.push({point,age:0});if(embers.length>96)embers.shift();}
  }
- for(let i=embers.length-1;i>=0;i--){const e=embers[i];e.age+=dt;if(e.age>.35){embers.splice(i,1);continue;}const p=screenPoint(e.point);fx.fillStyle=`rgba(255,${130+Math.floor(e.age*200)},36,${.65*(1-e.age/.35)})`;fx.beginPath();fx.arc(p.x,p.y-e.age*unit*.4,unit*.035,0,Math.PI*2);fx.fill();}
+ for(let i=embers.length-1;i>=0;i--){const e=embers[i];e.age+=dt;if(e.age>.8){embers.splice(i,1);continue;}const p=screenPoint(e.point);fx.fillStyle=`rgba(255,${130+Math.floor(e.age*200)},36,${.65*(1-e.age/.8)})`;fx.beginPath();fx.arc(p.x,p.y-e.age*unit*.4,unit*.055,0,Math.PI*2);fx.fill();}
  for(let i=bursts.length-1;i>=0;i--) {
   const b=bursts[i];if(b.fresh)b.fresh=false;else b.age+=dt;
-  const life=b.fire?.7:.16;if(b.age>life){bursts.splice(i,1);continue;}
+  const life=b.fire?1.1:.16;if(b.age>life){bursts.splice(i,1);continue;}
   if(!b.fire&&b.limb){actorRoot.updateMatrixWorld(true);actorRoot.getObjectByName('mixamorig'+b.limb)?.getWorldPosition(b.point);}
   const p=screenPoint(b.point),q=1-b.age/life;
   fx.save();fx.translate(p.x,p.y);
@@ -459,24 +460,30 @@ function updateBursts(dt) {
   } else {
    // Adapted visual construction from drawUltimateFX: layered glow and curved flame tongues.
    fx.globalCompositeOperation='screen';
-   const radius=unit*.83,glow=fx.createRadialGradient(0,-unit*.12,0,0,-unit*.12,radius);
+   const radius=Math.max(unit*1.45,w*.6),glow=fx.createRadialGradient(0,-unit*.12,0,0,-unit*.12,radius);
    glow.addColorStop(0,`rgba(255,246,176,${.8*q})`);glow.addColorStop(.3,`rgba(255,164,38,${.7*q})`);glow.addColorStop(.7,`rgba(255,59,12,${.35*q})`);glow.addColorStop(1,'#ff321000');fx.fillStyle=glow;fx.fillRect(-radius,-radius*1.3,radius*2,radius*2);
    // Gold shafts, steam puffs and rising embers are distinct from the fire tongues.
-   for(let j=0;j<5;j++){fx.fillStyle=`rgba(255,216,103,${.09*q})`;fx.beginPath();fx.moveTo((j-2)*unit*.2,-h);fx.lineTo((j-2)*unit*.2+unit*.15,-h);fx.lineTo(unit*.12,unit*.2);fx.lineTo(-unit*.12,unit*.2);fx.fill();}
-   for(let j=0;j<12;j++) {
-    const x=(j/11-.5)*unit*.9,base=unit*(.14+Math.sin(j*1.7)*.08),fh=unit*(.38+.28*(.5+.5*Math.sin(j*2.3+b.age*15))),fw=unit*.055;
+   for(let j=0;j<16;j++){const a=j*Math.PI/8;fx.fillStyle=`rgba(255,221,123,${.18*q})`;fx.beginPath();fx.moveTo(0,0);fx.arc(0,0,Math.hypot(w,h)*1.5,a,a+.065);fx.closePath();fx.fill();}
+   // Ground-anchored expanding elliptical shockwave, independent of the airborne foot.
+   const ground=screenPoint(new THREE.Vector3(actorRoot.position.x,.03,0));
+   const ring=unit*(.65+b.age*3.2);
+   fx.strokeStyle=`rgba(255,222,137,${q})`;fx.shadowColor='#ffad32';fx.shadowBlur=18;fx.lineWidth=5*q+2;
+   fx.beginPath();fx.ellipse(ground.x-p.x,ground.y-p.y,ring,ring*.24,0,0,Math.PI*2);fx.stroke();fx.shadowBlur=0;
+   for(let j=0;j<26;j++) {
+    const x=(j/25-.5)*unit*1.9,base=unit*(.14+Math.sin(j*1.7)*.08),fh=unit*(.85+.65*(.5+.5*Math.sin(j*2.3+b.age*15))),fw=unit*.085;
     fx.fillStyle=`rgba(255,${j%2?90:164},28,${.8*q})`;fx.beginPath();fx.moveTo(x-fw,base);fx.bezierCurveTo(x-fw*2,base-fh*.4,x+fw,base-fh*.7,x-fw*.3,base-fh);fx.bezierCurveTo(x+fw*2,base-fh*.55,x+fw,base-fh*.2,x+fw,base);fx.fill();
     fx.fillStyle=`rgba(255,241,170,${.9*q})`;fx.beginPath();fx.moveTo(x-fw*.4,base);fx.quadraticCurveTo(x-fw,base-fh*.4,x,base-fh*.7);fx.quadraticCurveTo(x+fw,base-fh*.25,x+fw*.4,base);fx.fill();
    }
    fx.globalCompositeOperation='source-over';
    for(let j=0;j<6;j++){fx.fillStyle=`rgba(236,241,234,${.18*q})`;fx.beginPath();fx.ellipse(Math.sin(j*2+b.age*3)*unit*.45,-unit*(.35+j*.08+b.age*.5),unit*(.12+j*.015),unit*.09,0,0,Math.PI*2);fx.fill();}
-   for(let j=0;j<24;j++){const angle=j*2.4;const x=Math.sin(angle)*unit*(.2+b.age*.6),y=-unit*(.1+(j%7)*.065+b.age*.8);fx.fillStyle=`rgba(255,${140+j%3*40},55,${q})`;fx.fillRect(x,y,2,unit*.028);}
+   for(let j=0;j<72;j++){const angle=j*2.4;const x=Math.sin(angle)*unit*(.2+b.age*.6),y=-unit*(.1+(j%7)*.065+b.age*.8);fx.fillStyle=`rgba(255,${140+j%3*40},55,${q})`;fx.fillRect(x,y,3,unit*.05);}
   }
   fx.restore();
  }
+ if(ultimateStage>=0||bursts.some(b=>b.fire)){fx.fillStyle='#050504';fx.fillRect(0,0,w,h*.065);fx.fillRect(0,h*.935,w,h*.065);}
  const flash=document.querySelector('#impact-flash');if(!bursts.some(b=>b.fire&&b.age===0))flash.style.opacity=Math.max(0,Number(flash.style.opacity)-dt*2);
  readOnlyState.burstVisible=bursts.length>0;readOnlyState.fireVisible=bursts.some(b=>b.fire);
- readOnlyState.finisherEffects=readOnlyState.fireVisible?['fire','steam','gold-rays','embers']:[];
+ readOnlyState.finisherEffects=readOnlyState.fireVisible?['fire','steam','gold-rays','embers','shockwave','letterbox']:[];
 }
 // The simulation runs on elapsed wall time independently of expensive software rendering.
 // Input and recovery cannot accrue a renderer-dependent backlog.
@@ -486,10 +493,13 @@ function updateSimulation(delta) {
     let simDelta=0;
     let remaining=delta;
     for(;remaining>0;) {
-      const step=Math.min(1/120,remaining);remaining-=step;
+      const wallStep=Math.min(1/120,remaining);remaining-=wallStep;
+      const step=wallStep*(slowRemaining>0?.35:1);
+      readOnlyState.simulationScale=slowRemaining>0?.35:1;
       if(stopRemaining>0) {
-        recordStop(step);stopRemaining=Math.max(0,stopRemaining-step);continue;
+        recordStop(step);stopRemaining=Math.max(0,stopRemaining-wallStep);continue;
       }
+      slowRemaining=Math.max(0,slowRemaining-wallStep);
       simDelta+=step;gameTime+=step;
       readOnlyState.clipFinished=false;
       mixer.update(step);animationTime+=step;
