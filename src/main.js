@@ -210,6 +210,7 @@ function impact() {
  readOnlyState.impactFeedback={name:running,stopSeconds:stopRemaining,shake,cinematic};
  const point=bone?bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(actorRoot.position.x+facing*.7,1.2,0);
  spawnBurst(point,running==='ult');record('impact',running);updateMeter();
+ window.dispatchEvent(new CustomEvent('combat-impact',{detail:{name:running}}));
 }
 function doGuard(on) {
   if (!readOnlyState.loaded || readOnlyState.phase === 'ko') return;

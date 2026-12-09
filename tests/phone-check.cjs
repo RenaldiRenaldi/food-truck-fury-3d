@@ -60,8 +60,11 @@ const server=http.createServer((req,res)=>{const file=path.resolve('.'+(new URL(
    }
    await press('block',true);await page.waitForFunction(()=>window.__og.state.currentAnimation==='block');if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});else await release('block');await idle();
    // Capture a real impact, send another real press while the stop is visible.
-   await press('punch');await page.waitForFunction(()=>window.__og.state.hitStop>0&&window.__og.state.burstVisible);
-   const during=await state();await press('cross');
+   let stopPress;
+   await page.exposeBinding('impactInput',()=>{stopPress=press('cross');});
+   await page.evaluate(()=>window.addEventListener('combat-impact',()=>window.impactInput(),{once:true}));
+   const during=await state();await press('punch');await page.waitForFunction(()=>window.__og.state.hitStop>0&&window.__og.state.burstVisible);
+   if(stopPress)await stopPress;
    await capture(`fight-${width}-impact.png`);await idle();
    const afterStop=await state();assert(afterStop.inputsDuringStop>0,'A real press must reach the queue during hit-stop');assert(afterStop.stopSamples>0&&afterStop.stopTimeDrift===0,'Animation must remain still during hit-stop');assert(afterStop.events.some(e=>e.type==='complete'&&e.name==='cross'&&e.time>during.events.at(-1).time),'Press during stop must complete');check.hitStop={samples:afterStop.stopSamples,drift:afterStop.stopTimeDrift};
    if(!touch){for(const control of ['frontKick','taunt','victory','hit']){await press(control);await idle();}await page.keyboard.press('r');await page.waitForFunction(()=>window.__og.state.phase==='ko');await idle();}
