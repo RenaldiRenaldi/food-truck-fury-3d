@@ -184,6 +184,7 @@ function updateMeter() {
 function action(name) {
  if (!readOnlyState.loaded || readOnlyState.phase==='ko' || (name==='ult'&&(!ready||ultQueued))) return;
  if(name==='ult')ultQueued=true;
+ if(stopRemaining>0)readOnlyState.inputsDuringStop=(readOnlyState.inputsDuringStop||0)+1;
  queue.push(name); record('input',name);
  if(!running) startNext();
 }

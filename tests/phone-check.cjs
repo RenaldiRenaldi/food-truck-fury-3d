@@ -63,7 +63,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve('.'+(new URL(
    await press('punch');await page.waitForFunction(()=>window.__og.state.hitStop>0&&window.__og.state.burstVisible);
    const during=await state();await press('cross');
    await capture(`fight-${width}-impact.png`);await idle();
-   const afterStop=await state();assert(afterStop.stopSamples>0&&afterStop.stopTimeDrift===0,'Animation must remain still during hit-stop');assert(afterStop.events.some(e=>e.type==='complete'&&e.name==='cross'&&e.time>during.events.at(-1).time),'Press during stop must complete');check.hitStop={samples:afterStop.stopSamples,drift:afterStop.stopTimeDrift};
+   const afterStop=await state();assert(afterStop.inputsDuringStop>0,'A real press must reach the queue during hit-stop');assert(afterStop.stopSamples>0&&afterStop.stopTimeDrift===0,'Animation must remain still during hit-stop');assert(afterStop.events.some(e=>e.type==='complete'&&e.name==='cross'&&e.time>during.events.at(-1).time),'Press during stop must complete');check.hitStop={samples:afterStop.stopSamples,drift:afterStop.stopTimeDrift};
    if(!touch){for(const control of ['frontKick','taunt','victory','hit']){await press(control);await idle();}await page.keyboard.press('r');await page.waitForFunction(()=>window.__og.state.phase==='ko');await idle();}
    await page.screenshot({path:path.join(out,file)});
    // Independent combo route: throws carry zero synergy, so this cannot pass via 100% meter.
