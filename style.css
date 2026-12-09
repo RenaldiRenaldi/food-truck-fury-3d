@@ -31,3 +31,8 @@ body.touch #status{top:32%}
 body.touch .attack-group{display:grid;grid-template-columns:repeat(5,52px);gap:6px;max-width:none}#touch-controls button small{display:block;font-size:6px}#touch-controls button:disabled{opacity:.3}#touch-controls button.ready{border:2px solid #ffe29a;color:#fff0b9;box-shadow:0 0 18px #ffc83d88;animation:ult-pulse .8s infinite alternate}@keyframes ult-pulse{to{background:#b47b2880;box-shadow:0 0 25px #ffd26bb0}}body.touch .move-group{padding-bottom:0}body.touch #touch-controls{align-items:flex-end}#controls-hint{line-height:1.8;max-width:900px}
 @media(orientation:portrait){#combat-hud{top:17%;left:4%;right:4%;font-size:8px;gap:6px}.synergy-track{width:72px}body.touch .attack-group{grid-template-columns:repeat(3,52px);gap:7px}body.touch #touch-controls{bottom:max(20px,env(safe-area-inset-bottom))}body.touch .move-group{gap:7px;padding-bottom:12px}}
 @media(orientation:landscape) and (max-height:500px){#combat-hud{top:30%;left:4%;font-size:8px;gap:6px}.synergy-track{width:70px}body.touch .attack-group{grid-template-columns:repeat(5,48px);gap:5px}body.touch #touch-controls button{width:48px;height:48px}body.touch #touch-controls{bottom:12px}}
+
+/* Transient combat effects share the 3D camera projection; input passes through. */
+#combat-fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#status{max-width:94%;text-align:center;white-space:normal}
+#status.inferno{top:24%;width:100%;max-width:100%;padding:12px 8px;background:linear-gradient(90deg,transparent,#31120cce,transparent);color:#ffe2a0;font-size:clamp(11px,2vw,21px);letter-spacing:.1em;text-shadow:0 0 14px #ff641e}

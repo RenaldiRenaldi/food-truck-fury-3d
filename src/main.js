@@ -99,6 +99,7 @@ const inspectRig = new URLSearchParams(location.search).has('inspect');
 const sfxFiles = { punch: 'punch.ogg', kick: 'kick.ogg', block: 'shield-block.ogg', fall: 'body-fall.ogg', whoosh: 'sword-swing.ogg' };
 
 function announce(text, ms = 800) {
+  statusLabel.classList.toggle('inferno',text.includes('NIGHT MARKET INFERNO'));
   statusLabel.textContent = text.toUpperCase(); statusLabel.classList.add('show'); clearTimeout(statusTimeout);
   statusTimeout = setTimeout(() => statusLabel.classList.remove('show'), ms);
 }
@@ -147,16 +148,17 @@ soundButton.addEventListener('click', () => {
   } else { soundPreference = true; turnSoundOn(); }
 });
 
-function playAnimation(name, loop = false) {
+function playAnimation(name, loop = false, instant = false) {
   const next = clips[name]; if (!next || !mixer) return;
   const nextAction = mixer.clipAction(next);
-  if (nextAction === activeAction) nextAction.stop();
+  if (instant) mixer.stopAllAction();
+  else if (nextAction === activeAction) nextAction.stop();
   nextAction.reset().setEffectiveWeight(1).setEffectiveTimeScale(1); nextAction.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1);
   nextAction.clampWhenFinished = !loop; nextAction.enabled = true;
-  if (activeAction && activeAction !== nextAction) nextAction.crossFadeFrom(activeAction, .16, false);
-  nextAction.play(); activeAction = nextAction; readOnlyState.currentAnimation = name; animationTime = 0;
+  if (!instant && activeAction && activeAction !== nextAction) nextAction.crossFadeFrom(activeAction, .16, false);
+  nextAction.play(); activeAction = nextAction; readOnlyState.currentAnimation = name; animationTime = 0;readOnlyState.animationTime=0;
 }
-// One queue owns all one-shot transitions. Input never competes with mixer callbacks.
+// Latest press wins; only the explicitly requested ULT cinematic has automatic stages.
 const attackSpec = {
  punch: {sound:'punch', damage:7, gain:12, at:.42, limb:'RightHand'},
  cross: {sound:'punch', damage:7, gain:14, at:.5, limb:'LeftHand'},
@@ -166,11 +168,13 @@ const attackSpec = {
  throw: {sound:'fall', damage:0, gain:0, at:.62, limb:'RightHand', heavy:true},
  ult: {sound:'kick', damage:12, gain:0, at:.72, limb:'LeftFoot', heavy:true}
 };
-let ultQueued=false;
-let queue=[], running=null, impacted=false, synergy=0, combo=0, lastImpact=-Infinity, ready=false;
+let ultimateStage=-1;
+const ultimateSequence=[{name:"launch",seconds:.5},{name:"cross",seconds:.55},{name:"roundhouse",seconds:.65},{name:"ult",seconds:.95}];
+let running=null, impacted=false, synergy=0, combo=0, lastImpact=-Infinity, ready=false;
 let gameTime=0, stopRemaining=0, shake=0, cinematic=0, facing=1, turnFrom=Math.PI/2, turnElapsed=.15;
 const events=[];
-function record(type,name) { events.push({type,name,time:+gameTime.toFixed(3)}); if(events.length>160) events.shift(); }
+let eventSerial=0;
+function record(type,name) { events.push({id:++eventSerial,type,name,time:+gameTime.toFixed(3),wall:performance.now()}); if(events.length>160) events.shift(); }
 function recordStop(step) { const time=activeAction?.time; readOnlyState.stopSamples=(readOnlyState.stopSamples||0)+1; readOnlyState.stopTimeDrift=Math.max(readOnlyState.stopTimeDrift||0,Math.abs(time-readOnlyState.stoppedAnimationTime)); readOnlyState.stoppedSeconds=(readOnlyState.stoppedSeconds||0)+step; readOnlyState.stoppedAnimationTime=activeAction?.time; }
 function updateMeter() {
  ready=ready || synergy>=100 || combo>=10;
@@ -179,43 +183,62 @@ function updateMeter() {
  const button=document.querySelector('[data-control=ult]');
  button.disabled=!ready; button.classList.toggle('ready',ready);
  document.querySelector('#ult-ready').textContent=ready?'ULT READY':'ULT LOCKED';
- Object.assign(readOnlyState,{synergy,combo,ultReady:ready,queueLength:queue.length,events:events.map(e=>({...e})),facing,yaw:actorRoot?.rotation.y,hitStop:stopRemaining,cinematic,shake,cameraDistance:camera.position.z});
+ Object.assign(readOnlyState,{synergy,combo,ultReady:ready,queueLength:0,ultimateStage,ultimateActive:ultimateStage>=0,gameTime,events:events.map(e=>({...e})),facing,yaw:actorRoot?.rotation.y,hitStop:stopRemaining,cinematic,shake,cameraDistance:camera.position.z});
 }
 function action(name) {
- if (!readOnlyState.loaded || readOnlyState.phase==='ko' || (name==='ult'&&(!ready||ultQueued))) return;
- if(name==='ult')ultQueued=true;
- if(stopRemaining>0)readOnlyState.inputsDuringStop=(readOnlyState.inputsDuringStop||0)+1;
- queue.push(name); record('input',name);
- if(!running) startNext();
+ advanceSimulation();
+ if (!readOnlyState.loaded || readOnlyState.phase==='ko' || ultimateStage>=0 || (name==='ult'&&!ready)) return;
+ record('input',name);
+ if(running)record('cancel',running);
+ stopRemaining=0;
+ if(name==='ult') {
+  synergy=0;combo=0;ready=false;walkDirection=0;guardHeld=false;ultimateStage=0;
+  record('ultimate-start','inferno');startUltimateStage();
+ } else startAction(name,true);
 }
-function startNext() {
- if(!queue.length) { running=null; playAnimation(guardHeld?'block':walkDirection?'walk':'idle',true); return; }
- running=queue.shift(); impacted=false; guardHeld=false;
- if(running==='ult') { ultQueued=false;synergy=0;combo=0;ready=false;cinematic=1;announce('ULT · ARMADA',1200); }
- playAnimation(running);
- // Full clean cycles; bounded recovery gives rapid taps a responsive, readable cadence.
- const cadence={punch:.72,cross:.85,roundhouse:.95,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65,ult:1.35};
- if(cadence[running]) activeAction.setEffectiveTimeScale(activeAction.getClip().duration/cadence[running]);
- playSound('whoosh');record('start',running);updateMeter();
+function startAction(name,instant=false,seconds) {
+ running=name;impacted=false;guardHeld=false;
+ playAnimation(name,false,instant);
+ const cadence={punch:.72,cross:.85,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65};
+ const duration=seconds||cadence[name];
+ if(duration)activeAction.setEffectiveTimeScale(activeAction.getClip().duration/duration);
+ playSound('whoosh');record('start',name);updateMeter();
+ // Apply frame zero in this input event, rather than waiting for an old fade to finish.
+ if(instant){mixer.update(0);readOnlyState.instantStart={name,time:activeAction.time,wall:performance.now(),weight:activeAction.getEffectiveWeight(),playingActions:Object.values(clips).filter(c=>mixer.existingAction(c)?.isRunning()).length};}
+}
+function startUltimateStage() {
+ const stage=ultimateSequence[ultimateStage];
+ cinematic=1;startAction(stage.name,false,stage.seconds);record('ultimate-stage',stage.name);
+}
+function completeAction() {
+ record('complete',running);
+ if(ultimateStage>=0) {
+  if(++ultimateStage<ultimateSequence.length){startUltimateStage();return;}
+  ultimateStage=-1;record('ultimate-complete','inferno');
+ }
+ running=null;readOnlyState.idleAt=performance.now();playAnimation(guardHeld?'block':walkDirection?'walk':'idle',true);
+ updateMeter();
 }
 function impact() {
  const spec=attackSpec[running]; if(!spec)return;
  playSound(spec.sound);
- if(running==='ult'){ playSound('punch');playSound('fall'); }
- enemyHealth=Math.max(0,enemyHealth-spec.damage);rivalHealth.style.width=enemyHealth+'%';
- if(running!=='ult') { combo=gameTime-lastImpact<=1.1?combo+1:1; lastImpact=gameTime;synergy=Math.min(100,synergy+spec.gain); }
- readOnlyState.stoppedAnimationTime=activeAction.time; stopRemaining=running==='ult'?.14:.08; shake=running==='ult'?.16:spec.heavy?.065:0;
+ const finisher=ultimateStage===ultimateSequence.length-1;
+ if(finisher){playSound('punch');playSound('fall');cinematic=1;announce('ULTIMATE · NIGHT MARKET INFERNO',1300);}
+ enemyHealth=Math.max(0,enemyHealth-(ultimateStage>=0&&!finisher?0:spec.damage));rivalHealth.style.width=enemyHealth+'%';
+ if(ultimateStage<0) { combo=gameTime-lastImpact<=1.1?combo+1:1; lastImpact=gameTime;synergy=Math.min(100,synergy+spec.gain); }
+ readOnlyState.stoppedAnimationTime=activeAction.time; stopRemaining=finisher?.14:.08; shake=finisher?.16:spec.heavy?.065:0;
  const bone=actorRoot.getObjectByName('mixamorig'+spec.limb);
  actorRoot.updateMatrixWorld(true);
  readOnlyState.impactFeedback={name:running,stopSeconds:stopRemaining,shake,cinematic};
  const point=bone?bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(actorRoot.position.x+facing*.7,1.2,0);
- spawnBurst(point,running==='ult');record('impact',running);updateMeter();
+ spawnBurst(point,finisher);record('impact',running);updateMeter();
  window.dispatchEvent(new CustomEvent('combat-impact',{detail:{name:running}}));
 }
 function doGuard(on) {
-  if (!readOnlyState.loaded || readOnlyState.phase === 'ko') return;
+  if (!readOnlyState.loaded || readOnlyState.phase === 'ko' || ultimateStage>=0) return;
   guardHeld = on;
-  if (on && !running) {
+  if (on) {
+    if(running){record('cancel',running);running=null;stopRemaining=0;}
     readOnlyState.phase = 'play'; playAnimation('block', true);playSound('block');
     if (!guardTimeout) guardTimeout = setTimeout(() => {
       guardTimeout = null;
@@ -227,8 +250,8 @@ function doGuard(on) {
   }
 }
 function beginKo() {
-  if (!readOnlyState.loaded) return;
-  queue=[];running=null;ultQueued=false; clearTimeout(guardTimeout); guardTimeout = null; guardHeld = false; walkDirection = 0;
+  if (!readOnlyState.loaded || ultimateStage>=0) return;
+  running=null; clearTimeout(guardTimeout); guardTimeout = null; guardHeld = false; walkDirection = 0;
   readOnlyState.phase = 'ko'; currentHealth = 0; playerHealth.style.width = '0%';
   playAnimation('ko'); announce('KNOCKOUT', 1600); koHold = 0;
 }
@@ -237,6 +260,7 @@ function handleKeyDown(event) {
   if (['arrowleft', 'arrowright', ' '].includes(key)) event.preventDefault();
   if (event.repeat && !['a','d','arrowleft','arrowright','s'].includes(key)) return;
   unlockAudio(); if (soundEnabled) audioReady();
+  if(ultimateStage>=0)return;
   switch (key) {
     case 'a': case 'arrowleft': walkDirection = -1; break;
     case 'd': case 'arrowright': walkDirection = 1; break;
@@ -400,40 +424,68 @@ async function loadEverything() {
 }
 loadEverything();
 
-const bursts=[];
-function spawnBurst(point,ult) {
- const group=new THREE.Group();group.position.copy(point);group.position.z+=.12;
- const rays=ult?18:12;
- for(let i=0;i<rays;i++) {
-  const angle=i*Math.PI*2/rays;
-  const length=(i%2?.19:.34)*(ult?2:1);
-  const ray=new THREE.Mesh(new THREE.ConeGeometry(.035*(ult?1.8:1),length,3),new THREE.MeshBasicMaterial({color:i%2?0xffffff:0xffca36,transparent:true,depthTest:false}));
-  ray.rotation.z=angle;ray.position.set(-Math.sin(angle)*length*.65,Math.cos(angle)*length*.65,0);group.add(ray);
- }
- const core=new THREE.Mesh(new THREE.CircleGeometry(ult?.16:.075,16),new THREE.MeshBasicMaterial({color:0xfff7d7,transparent:true,depthTest:false}));group.add(core);
- group.renderOrder=10;scene.add(group);bursts.push({group,age:0,ult,fresh:true});
- document.querySelector('#impact-flash').style.opacity=ult?'.65':'.08';
- readOnlyState.burst={ult,point:point.toArray()};
+const fxCanvas=document.createElement('canvas');fxCanvas.id='combat-fx';
+fxCanvas.setAttribute('aria-hidden','true');document.querySelector('#stage').append(fxCanvas);
+const fx=fxCanvas.getContext('2d'),bursts=[],embers=[];
+function spawnBurst(point,fire) {
+ bursts.push({point:point.clone(),limb:attackSpec[running]?.limb,age:0,fire,fresh:true});
+ if(fire)document.querySelector('#impact-flash').style.opacity='.55';
+ readOnlyState.burst={ult:fire,kind:fire?'inferno':'wind',point:point.toArray(),opacity:fire?1:.32,width:fire?1.1:.36,lifetime:fire?.7:.16};
+}
+function screenPoint(point) {
+ const v=point.clone().project(camera);return {x:(v.x+1)*fxCanvas.width/2,y:(1-v.y)*fxCanvas.height/2};
 }
 function updateBursts(dt) {
- for(let i=bursts.length-1;i>=0;i--) {
-  const b=bursts[i];if(b.fresh)b.fresh=false;else b.age+=dt;b.group.quaternion.copy(camera.quaternion);
-  b.group.scale.setScalar(1+b.age*2);
-  for(const m of b.group.children)m.material.opacity=Math.max(0,1-b.age/.24);
-  if(b.age>.24){scene.remove(b.group);for(const m of b.group.children){m.geometry.dispose();m.material.dispose();}bursts.splice(i,1);}
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(fxCanvas.width!==w||fxCanvas.height!==h){fxCanvas.width=w;fxCanvas.height=h;}
+ fx.clearRect(0,0,w,h);
+ const unit=h/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.z);
+ // A short orange trail follows the spinning foot, not a stationary screen decoration.
+ if(ultimateStage===3) {
+  actorRoot.updateMatrixWorld(true);const foot=actorRoot.getObjectByName('mixamorigLeftFoot');
+  if(foot){embers.push({point:foot.getWorldPosition(new THREE.Vector3()),age:0});if(embers.length>20)embers.shift();}
  }
- const flash=document.querySelector('#impact-flash');if(!bursts.some(b=>b.age===0))flash.style.opacity=Math.max(0,Number(flash.style.opacity)-dt*3);
- readOnlyState.burstVisible=bursts.length>0;
+ for(let i=embers.length-1;i>=0;i--){const e=embers[i];e.age+=dt;if(e.age>.35){embers.splice(i,1);continue;}const p=screenPoint(e.point);fx.fillStyle=`rgba(255,${130+Math.floor(e.age*200)},36,${.65*(1-e.age/.35)})`;fx.beginPath();fx.arc(p.x,p.y-e.age*unit*.4,unit*.035,0,Math.PI*2);fx.fill();}
+ for(let i=bursts.length-1;i>=0;i--) {
+  const b=bursts[i];if(b.fresh)b.fresh=false;else b.age+=dt;
+  const life=b.fire?.7:.16;if(b.age>life){bursts.splice(i,1);continue;}
+  if(!b.fire&&b.limb){actorRoot.updateMatrixWorld(true);actorRoot.getObjectByName('mixamorig'+b.limb)?.getWorldPosition(b.point);}
+  const p=screenPoint(b.point),q=1-b.age/life;
+  fx.save();fx.translate(p.x,p.y);
+  if(!b.fire) {
+   // Two narrow, low-opacity curves, <=.36 world units wide vs a 1.78m cook.
+   fx.strokeStyle=`rgba(225,235,235,${.32*q})`;fx.lineWidth=1.3;
+   for(let j=0;j<2;j++){fx.beginPath();fx.ellipse(0,j*unit*.025,unit*.18,unit*.065,-facing*.5,Math.PI*.15,Math.PI*1.15);fx.stroke();}
+  } else {
+   // Adapted visual construction from drawUltimateFX: layered glow and curved flame tongues.
+   fx.globalCompositeOperation='screen';
+   const radius=unit*.83,glow=fx.createRadialGradient(0,-unit*.12,0,0,-unit*.12,radius);
+   glow.addColorStop(0,`rgba(255,246,176,${.8*q})`);glow.addColorStop(.3,`rgba(255,164,38,${.7*q})`);glow.addColorStop(.7,`rgba(255,59,12,${.35*q})`);glow.addColorStop(1,'#ff321000');fx.fillStyle=glow;fx.fillRect(-radius,-radius*1.3,radius*2,radius*2);
+   // Gold shafts, steam puffs and rising embers are distinct from the fire tongues.
+   for(let j=0;j<5;j++){fx.fillStyle=`rgba(255,216,103,${.09*q})`;fx.beginPath();fx.moveTo((j-2)*unit*.2,-h);fx.lineTo((j-2)*unit*.2+unit*.15,-h);fx.lineTo(unit*.12,unit*.2);fx.lineTo(-unit*.12,unit*.2);fx.fill();}
+   for(let j=0;j<12;j++) {
+    const x=(j/11-.5)*unit*.9,base=unit*(.14+Math.sin(j*1.7)*.08),fh=unit*(.38+.28*(.5+.5*Math.sin(j*2.3+b.age*15))),fw=unit*.055;
+    fx.fillStyle=`rgba(255,${j%2?90:164},28,${.8*q})`;fx.beginPath();fx.moveTo(x-fw,base);fx.bezierCurveTo(x-fw*2,base-fh*.4,x+fw,base-fh*.7,x-fw*.3,base-fh);fx.bezierCurveTo(x+fw*2,base-fh*.55,x+fw,base-fh*.2,x+fw,base);fx.fill();
+    fx.fillStyle=`rgba(255,241,170,${.9*q})`;fx.beginPath();fx.moveTo(x-fw*.4,base);fx.quadraticCurveTo(x-fw,base-fh*.4,x,base-fh*.7);fx.quadraticCurveTo(x+fw,base-fh*.25,x+fw*.4,base);fx.fill();
+   }
+   fx.globalCompositeOperation='source-over';
+   for(let j=0;j<6;j++){fx.fillStyle=`rgba(236,241,234,${.18*q})`;fx.beginPath();fx.ellipse(Math.sin(j*2+b.age*3)*unit*.45,-unit*(.35+j*.08+b.age*.5),unit*(.12+j*.015),unit*.09,0,0,Math.PI*2);fx.fill();}
+   for(let j=0;j<24;j++){const angle=j*2.4;const x=Math.sin(angle)*unit*(.2+b.age*.6),y=-unit*(.1+(j%7)*.065+b.age*.8);fx.fillStyle=`rgba(255,${140+j%3*40},55,${q})`;fx.fillRect(x,y,2,unit*.028);}
+  }
+  fx.restore();
+ }
+ const flash=document.querySelector('#impact-flash');if(!bursts.some(b=>b.fire&&b.age===0))flash.style.opacity=Math.max(0,Number(flash.style.opacity)-dt*2);
+ readOnlyState.burstVisible=bursts.length>0;readOnlyState.fireVisible=bursts.some(b=>b.fire);
+ readOnlyState.finisherEffects=readOnlyState.fireVisible?['fire','steam','gold-rays','embers']:[];
 }
-const fpsWindow = [];
-function animate() {
-  requestAnimationFrame(animate);
-  const rawDelta = clock.getDelta();
-  const delta = document.hidden ? 0 : Math.min(rawDelta, .5);
-  if (mixer) {
+// The simulation runs on elapsed wall time independently of expensive software rendering.
+// Input and recovery cannot accrue a renderer-dependent backlog.
+function updateSimulation(delta) {
+ if(!mixer || document.hidden)return;
     if (koHold > 0) { koHold -= delta; if (koHold <= 0) { currentHealth = 100; playerHealth.style.width = '100%'; readOnlyState.phase = 'play'; playAnimation('idle', true); announce('STANCE RESET'); } }
     let simDelta=0;
-    for(let remaining=delta;remaining>0;) {
+    let remaining=delta;
+    for(;remaining>0;) {
       const step=Math.min(1/120,remaining);remaining-=step;
       if(stopRemaining>0) {
         recordStop(step);stopRemaining=Math.max(0,stopRemaining-step);continue;
@@ -441,8 +493,8 @@ function animate() {
       simDelta+=step;gameTime+=step;
       readOnlyState.clipFinished=false;
       mixer.update(step);animationTime+=step;
-      if(running && !impacted && attackSpec[running] && activeAction.time/activeAction.getClip().duration>=attackSpec[running].at) {impacted=true;impact();break;}
-      if(running && readOnlyState.clipFinished) {record('complete',running);running=null;startNext();}
+      if(running && !impacted && attackSpec[running] && activeAction.time/activeAction.getClip().duration>=attackSpec[running].at) {impacted=true;impact();}
+      if(running && readOnlyState.clipFinished) {completeAction();}
     }
     for (const clip of Object.values(clips)) { const old = mixer.existingAction(clip); if (old && old !== activeAction && old.getEffectiveWeight() < .001) old.stop(); }
     if(combo && gameTime-lastImpact>1.1) combo=0;
@@ -467,6 +519,22 @@ function animate() {
       readOnlyState.bones = poses;
     }
     readOnlyState.playerHealth = currentHealth; readOnlyState.rivalHealth = enemyHealth;
+}
+let simulationWall=performance.now();
+function advanceSimulation() {
+ const now=performance.now(),dt=(now-simulationWall)/1000;
+ simulationWall=now;
+ updateSimulation(dt);
+}
+// Keep elapsed time even when a slow render delays a timer. Flush the old action
+// before an input restart so pre-press time is never applied to the new clip.
+setInterval(advanceSimulation,1000/120);
+const fpsWindow = [];
+function animate() {
+  requestAnimationFrame(animate);
+  const rawDelta = clock.getDelta();
+  const delta = document.hidden ? 0 : Math.min(rawDelta, .5);
+  if (mixer) {
     tempVector.set(actorRoot.position.x * .17, 1.04, 0);
     tempVector.x = actorRoot.position.x * (canvas.clientHeight > canvas.clientWidth ? 1 : .65);
     camera.position.x += (tempVector.x - camera.position.x) * (1 - Math.exp(-delta * 2.1));
@@ -486,7 +554,7 @@ function animate() {
     fpsFrames = 0; fpsElapsed = 0;
   }
   if (readOnlyState.loaded) stateTimer = stateTimer <= 0 ? 60 : Math.max(0, stateTimer - delta); timerLabel.textContent = String(Math.ceil(stateTimer)).padStart(2, '0');
-  updateBursts(rawDelta);
   renderer.render(scene, camera);
+  updateBursts(rawDelta);
 }
 animate();
