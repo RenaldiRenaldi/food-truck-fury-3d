@@ -267,3 +267,36 @@ none, errors none, 38,930,305 runtime bytes. Live preview HTTP 200, live
 `src/main.js` contains "LOADING FIGHTERS", live `src/roster.js` lists all
 six Tier 2 fighters. Local HEAD, remote main and Pages all agree on
 `fc1b99c`. The Tekken visual overhaul is complete and live.
+
+
+## Tekken deep fix — finish-4 commit and Pages receipt
+
+Verified 2026-12-10 15:56 UTC. All supplied changes and evidence were committed and
+pushed as `c5b0d89e5d39ebde10d37dc6141a7e033a614ac9`. This finish session changed no code and did not rerun the gameplay suite.
+
+Existing fresh suite receipt: `shots/deep-fix/finish3-suite/phone-results.json`,
+**3/3 PASS**, errors `[]`. Every punch/cross burst delivered ten starts from
+ten taps, below the unchanged 2000ms limit. ULT durations remain within
+2.5–3.5 seconds.
+
+| Viewport | Punch ten-tap span | Cross ten-tap span | ULT duration |
+| --- | ---: | ---: | ---: |
+| 390×844 | 1471.1ms | 1486.5ms | 2.667s |
+| 844×390 | 1484.9ms | 1437.4ms | 2.672s |
+| 1024×576 | 1299.0ms | 1411.2ms | 2.655s |
+
+The finish-3 task records builder review of select/fight/KO/YOU WIN screenshots
+at all three sizes, including Kebab. That review was not repeated here.
+
+`python3 tests/verify-pages.py` **exited 0** after the GitHub Pages build and
+deployment completed (Actions run `48585398845`). All **93 files matched**,
+with **38,949,291 runtime bytes**, no mismatches or verification errors.
+The verifier confirmed local HEAD and remote main both equal
+`c5b0d89e5d39ebde10d37dc6141a7e033a614ac9`. The first attempt found the previous
+`index.html` while deployment was queued; the post-deployment attempt passed.
+Full per-file byte counts and SHA-256 receipt from the successful run:
+`/tmp/food-truck-finish4-pages.json` (outside the repository).
+
+This receipt is a documentation-only follow-up to the verified runtime commit.
+No OpenGame deployment or submission was performed; Tier 1 fallback models
+remain present.
