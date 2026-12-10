@@ -146,3 +146,33 @@ every-frame animation and human listening approval are not claimed. No Slice 2,
 OpenGame deployment or jam submission was performed. Pages byte verification
 is performed after pushing this release; its receipt is kept outside the commit
 so it can identify the exact verified HEAD.
+
+## Tier 2 loading gate finished — 2026-12-10
+
+Loading-gate release `4556d931975bf8cd01e0ced8e8122a346c2131fa` preserves
+the supplied implementation: both mode buttons stay disabled until fighters
+are ready, progress runs from 0/6 to 6/6, and an early selection screen shows
+a loading placeholder that fills with six cards without returning to title.
+
+This fresh finish-only session read and validated the existing authoritative
+receipt `shots/loading-gate/suite-fresh/phone-results.json`: all three contexts
+(390x844, 844x390, 1024x576) completed with errors: []. Combo gates retained
+combo 10 with synergy 0; ULT simulation durations were 2.667, 2.667 and 2.662
+seconds. The unchanged suite was not rerun because the receipt and screenshots
+agreed. All three `slice1-*-select.png` screenshots were personally opened;
+each visibly contains all six fighter cards and portraits.
+
+The slow-load receipt `shots/loading-gate/reproduction-results.json` also
+passes all three viewports with zero errors. Its three loading screens, three
+ready screens and the 390px defensive placeholder were personally opened and
+reviewed before commit or push. The recorded disabled controls, progress and
+in-place six-card selection agree with those images. These are existing
+Chromium/SwiftShader evidence checks, not new physical-phone tests.
+
+After pushing the loading-gate release, GitHub Pages deployment succeeded and
+`python3 tests/verify-pages.py` exited 0: every checked file matched local
+bytes and remote main matched the release HEAD. The receipt is retained at
+`/tmp/food-truck-loading-gate-pages-4556d93.json` outside the commit. This
+report update is a documentation-only follow-up; final HEAD is checked again
+after pushing it. No loading-gate implementation edits were needed in this
+finish session. Tier 1 fallback models remain present.
