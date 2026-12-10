@@ -371,3 +371,16 @@ before input timing. Arrival/recovery thresholds were not changed. Earlier
 failures remain committed as diagnosis evidence. No old session was resumed,
 no OpenGame deployment or submission was performed, and Tier 1 fallback models
 remain present. The Pages receipt follows after pushing this acceptance tree.
+
+
+### Pages byte receipt — commit-only tail
+
+After pushing acceptance commit `2d26f2375a14207fc7b90e328a106ef97f4e99c6`,
+`python3 tests/verify-pages.py` **exited 0**: **93 files matched**, **38,955,852
+runtime bytes**, with local HEAD equal to remote `main`. Full file sizes and
+SHA-256 values are committed in `shots/fresh-browser-finish/pages-2d26f23.json`.
+GitHub Pages build/deployment run `48635290172` completed successfully. The
+first verifier attempt encountered the previous `src/main.js` during deployment;
+the subsequent complete attempt passed every file. This documentation/evidence
+follow-up changes no runtime bytes and is pushed separately; its final HEAD and
+remote equality are checked after push. No gameplay suite was rerun.
