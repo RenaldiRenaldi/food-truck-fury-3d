@@ -1,0 +1,125 @@
+{
+  "state": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "idle",
+    "animationTime": 2.785,
+    "fightersReady": 6,
+    "position": {
+      "x": -1.05,
+      "z": 0
+    },
+    "playerHealth": 110,
+    "rivalHealth": 95,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 28.7,
+    "audio": "on",
+    "animationDurations": {},
+    "burstVisible": false,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "fight",
+    "synergy": 0,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 0.5776999999997207,
+    "events": [],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 8.089015122166954,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "timerSeconds": 59.432100000000034,
+    "simulationScale": 1,
+    "clipFinished": false,
+    "spacing": 2.1,
+    "spacingRange": {
+      "min": 2.1,
+      "max": 2.1
+    },
+    "audioContextState": "running",
+    "guard": false,
+    "animationDuration": 3.2666666507720947,
+    "renderFrames": 116,
+    "triangles": 21077,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": 1.05,
+      "z": 0,
+      "guard": false,
+      "animation": "idle",
+      "time": 2.7846999999997197,
+      "hp": 95,
+      "synergy": 0,
+      "combo": 0,
+      "ultReady": false
+    },
+    "mode": "cpu"
+  },
+  "errors": []
+}

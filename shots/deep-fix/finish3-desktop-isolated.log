@@ -1,0 +1,18 @@
+BEGIN 1024 576 2026-12-10T15:18:52.325Z
+CAPTURE fight-1024-facing-right.png 2026-12-10T15:19:10.548Z
+CAPTURE fight-1024-facing-left.png 2026-12-10T15:19:37.547Z
+SPAM 1024 punch { control: 'punch', completedAfterLast: 1, idleMs: 391.29999999981374 }
+SPAM 1024 kick { control: 'kick', completedAfterLast: 1, idleMs: 990.3000000002794 }
+BURST TIMING {
+  width: 1024,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1488,
+  acknowledgedMs: 4203,
+  spanMs: 4104.9000000003725,
+  idleMs: 395.89999999990687
+}
+Error: punch ten taps must arrive within 2 seconds
+    at assert (/home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:4:42)
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:137:4

@@ -50,16 +50,16 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   const rosterState=await state();assert(rosterState.roster.length===6&&rosterState.roster.every(r=>r.clips===16&&r.bones===25&&r.chef),'Every chef loads its own 25-bone rig and 16 clips');
   await capture(`slice1-${width}-select.png`);
   await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
-  await page.waitForFunction(()=>window.__og.state.opponent?.time>0&&window.__og.state.animationTime>0);
+  await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.opponent?.time>0&&window.__og.state.animationTime>0);
   await capture(`slice1-${width}-fight.png`);
   await page.waitForFunction(()=>window.__og.state.result,null,{timeout:90000});
   assert(['KO','TIME'].includes((await state()).result.reason),'CPU round must finish naturally');
   await page.locator('#result-panel [data-menu]').click();await page.locator('[data-mode=local]').click();
   await page.locator('[data-fighter=dessert]').click();await page.locator('[data-fighter=smoke]').click();
-  await page.waitForFunction(()=>window.__og.state.opponent?.name==='Smokehouse Sam');
+  await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.opponent?.name==='Smokehouse Sam');
   let p2x=(await state()).opponent.x;await page.keyboard.down('ArrowRight');
   await page.waitForFunction(x=>window.__og.state.opponent.x>x+.14,p2x);await page.keyboard.up('ArrowRight');
-  await page.keyboard.down('ArrowLeft');await page.waitForFunction(()=>window.__og.state.opponent.x<.55);await page.keyboard.up('ArrowLeft');
+  await page.keyboard.down('ArrowLeft');await page.waitForFunction(()=>Math.abs(window.__og.state.opponent.x-window.__og.state.position.x)<1.3);await page.keyboard.up('ArrowLeft');
   const hpBefore=(await state()).playerHealth;await page.keyboard.press('Digit1');
   await page.waitForFunction(hp=>window.__og.state.playerHealth<hp,hpBefore);
   await capture(`slice1-${width}-local.png`);
@@ -72,8 +72,8 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   for(const [fighter,opponentId] of [['taco','ramen'],['ramen','smoke']]){
    await page.keyboard.press('Escape');await page.locator('[data-mode=local]').click();
    await page.locator(`[data-fighter=${fighter}]`).click();await page.locator(`[data-fighter=${opponentId}]`).click();
-   await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle',null,{timeout:30000});
-   for(let i=0;i<9;i++){await page.keyboard.press('j');await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle',null,{timeout:30000});}
+   await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.currentAnimation==='idle',null,{timeout:30000});
+   for(let i=0;i<9;i++){await page.keyboard.press('j');await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.currentAnimation==='idle',null,{timeout:30000});}
    assert((await state()).ultReady,'Real attacks charge '+fighter+' ULT');
    const from=(await state()).events.at(-1).id;
    await cdp.send('Page.startScreencast',{format:'png',everyNthFrame:1});

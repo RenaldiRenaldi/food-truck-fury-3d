@@ -1,0 +1,1108 @@
+{
+  "state": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "punch",
+    "animationTime": 0.439,
+    "fightersReady": 6,
+    "position": {
+      "x": -1.638,
+      "z": 0
+    },
+    "playerHealth": 31.340000000000025,
+    "rivalHealth": 0,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 0.6,
+    "audio": "on",
+    "animationDurations": {},
+    "burstVisible": false,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "finish",
+    "synergy": 100,
+    "combo": 19,
+    "ultReady": true,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 49.42043333333212,
+    "events": [
+      {
+        "id": 1,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 1.586,
+        "wall": 69712.59999999963
+      },
+      {
+        "id": 2,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 3.577,
+        "wall": 71713.09999999963
+      },
+      {
+        "id": 3,
+        "type": "reaction",
+        "name": "face",
+        "time": 6.505,
+        "wall": 74620.09999999963
+      },
+      {
+        "id": 4,
+        "type": "complete",
+        "name": "hit",
+        "time": 6.913,
+        "wall": 75112.29999999981
+      },
+      {
+        "id": 5,
+        "type": "reaction",
+        "name": "launcher",
+        "time": 7.584,
+        "wall": 75813.19999999925
+      },
+      {
+        "id": 6,
+        "type": "complete",
+        "name": "hit",
+        "time": 7.984,
+        "wall": 76311.69999999925
+      },
+      {
+        "id": 7,
+        "type": "reaction",
+        "name": "face",
+        "time": 8.617,
+        "wall": 76919.29999999981
+      },
+      {
+        "id": 8,
+        "type": "complete",
+        "name": "hit",
+        "time": 9.018,
+        "wall": 77411.89999999944
+      },
+      {
+        "id": 9,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 9.097,
+        "wall": 77513.59999999963
+      },
+      {
+        "id": 10,
+        "type": "reaction",
+        "name": "launcher",
+        "time": 11.522,
+        "wall": 79913
+      },
+      {
+        "id": 11,
+        "type": "complete",
+        "name": "hit",
+        "time": 11.922,
+        "wall": 80411.89999999944
+      },
+      {
+        "id": 12,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 12.161,
+        "wall": 80618.59999999963
+      },
+      {
+        "id": 13,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 14.176,
+        "wall": 82633.5
+      },
+      {
+        "id": 14,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 16.014,
+        "wall": 84514.39999999944
+      },
+      {
+        "id": 15,
+        "type": "reaction",
+        "name": "launcher",
+        "time": 18.53,
+        "wall": 87015.69999999925
+      },
+      {
+        "id": 16,
+        "type": "complete",
+        "name": "hit",
+        "time": 18.936,
+        "wall": 87511.69999999925
+      },
+      {
+        "id": 17,
+        "type": "reaction",
+        "name": "face",
+        "time": 19.144,
+        "wall": 87714.79999999981
+      },
+      {
+        "id": 18,
+        "type": "complete",
+        "name": "hit",
+        "time": 19.552,
+        "wall": 88213.89999999944
+      },
+      {
+        "id": 19,
+        "type": "reaction",
+        "name": "face",
+        "time": 20.082,
+        "wall": 88712.69999999925
+      },
+      {
+        "id": 20,
+        "type": "reaction",
+        "name": "face",
+        "time": 20.464,
+        "wall": 89212.79999999981
+      },
+      {
+        "id": 21,
+        "type": "complete",
+        "name": "hit",
+        "time": 20.872,
+        "wall": 89711.59999999963
+      },
+      {
+        "id": 22,
+        "type": "reaction",
+        "name": "face",
+        "time": 21.335,
+        "wall": 90130.69999999925
+      },
+      {
+        "id": 23,
+        "type": "complete",
+        "name": "hit",
+        "time": 21.741,
+        "wall": 90617.19999999925
+      },
+      {
+        "id": 24,
+        "type": "reaction",
+        "name": "face",
+        "time": 22.335,
+        "wall": 91212.89999999944
+      },
+      {
+        "id": 25,
+        "type": "complete",
+        "name": "hit",
+        "time": 22.735,
+        "wall": 91811.59999999963
+      },
+      {
+        "id": 26,
+        "type": "reaction",
+        "name": "face",
+        "time": 24.144,
+        "wall": 93212.5
+      },
+      {
+        "id": 27,
+        "type": "complete",
+        "name": "hit",
+        "time": 24.545,
+        "wall": 93650.69999999925
+      },
+      {
+        "id": 28,
+        "type": "reaction",
+        "name": "face",
+        "time": 24.698,
+        "wall": 93813.29999999981
+      },
+      {
+        "id": 29,
+        "type": "complete",
+        "name": "hit",
+        "time": 25.099,
+        "wall": 94311.89999999944
+      },
+      {
+        "id": 30,
+        "type": "reaction",
+        "name": "launcher",
+        "time": 26.082,
+        "wall": 95312.29999999981
+      },
+      {
+        "id": 31,
+        "type": "complete",
+        "name": "hit",
+        "time": 26.482,
+        "wall": 95811.5
+      },
+      {
+        "id": 32,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 27.724,
+        "wall": 97011.89999999944
+      },
+      {
+        "id": 33,
+        "type": "reaction",
+        "name": "face",
+        "time": 29.722,
+        "wall": 99012.39999999944
+      },
+      {
+        "id": 34,
+        "type": "complete",
+        "name": "hit",
+        "time": 30.13,
+        "wall": 99511.59999999963
+      },
+      {
+        "id": 35,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 30.539,
+        "wall": 99914.5
+      },
+      {
+        "id": 36,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 33.714,
+        "wall": 103112
+      },
+      {
+        "id": 37,
+        "type": "reaction",
+        "name": "launcher",
+        "time": 36.769,
+        "wall": 106131.5
+      },
+      {
+        "id": 38,
+        "type": "complete",
+        "name": "hit",
+        "time": 37.169,
+        "wall": 106611.69999999925
+      },
+      {
+        "id": 39,
+        "type": "reaction",
+        "name": "face",
+        "time": 37.687,
+        "wall": 107129.89999999944
+      },
+      {
+        "id": 40,
+        "type": "complete",
+        "name": "hit",
+        "time": 38.087,
+        "wall": 107614.09999999963
+      },
+      {
+        "id": 41,
+        "type": "reaction",
+        "name": "face",
+        "time": 38.359,
+        "wall": 107914.69999999925
+      },
+      {
+        "id": 42,
+        "type": "complete",
+        "name": "hit",
+        "time": 38.759,
+        "wall": 108411.79999999981
+      },
+      {
+        "id": 43,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 39.071,
+        "wall": 108714.19999999925
+      },
+      {
+        "id": 44,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 41.23,
+        "wall": 110842
+      },
+      {
+        "id": 45,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 42.993,
+        "wall": 112612.09999999963
+      },
+      {
+        "id": 46,
+        "type": "cpu",
+        "name": "backdash",
+        "time": 45.048,
+        "wall": 114660.09999999963
+      },
+      {
+        "id": 47,
+        "type": "input",
+        "name": "punch",
+        "time": 45.213,
+        "wall": 114825.09999999963
+      },
+      {
+        "id": 48,
+        "type": "start",
+        "name": "punch",
+        "time": 45.213,
+        "wall": 114829.29999999981
+      },
+      {
+        "id": 49,
+        "type": "impact",
+        "name": "punch",
+        "time": 45.342,
+        "wall": 115017.39999999944
+      },
+      {
+        "id": 50,
+        "type": "input",
+        "name": "punch",
+        "time": 45.432,
+        "wall": 115131.79999999981
+      },
+      {
+        "id": 51,
+        "type": "cancel",
+        "name": "punch",
+        "time": 45.432,
+        "wall": 115131.79999999981
+      },
+      {
+        "id": 52,
+        "type": "start",
+        "name": "punch",
+        "time": 45.432,
+        "wall": 115131.89999999944
+      },
+      {
+        "id": 53,
+        "type": "impact",
+        "name": "punch",
+        "time": 45.558,
+        "wall": 115312
+      },
+      {
+        "id": 54,
+        "type": "input",
+        "name": "punch",
+        "time": 45.646,
+        "wall": 115433.89999999944
+      },
+      {
+        "id": 55,
+        "type": "cancel",
+        "name": "punch",
+        "time": 45.646,
+        "wall": 115433.89999999944
+      },
+      {
+        "id": 56,
+        "type": "start",
+        "name": "punch",
+        "time": 45.646,
+        "wall": 115434.19999999925
+      },
+      {
+        "id": 57,
+        "type": "impact",
+        "name": "punch",
+        "time": 45.775,
+        "wall": 115612.39999999944
+      },
+      {
+        "id": 58,
+        "type": "input",
+        "name": "punch",
+        "time": 45.94,
+        "wall": 115814.89999999944
+      },
+      {
+        "id": 59,
+        "type": "cancel",
+        "name": "punch",
+        "time": 45.94,
+        "wall": 115814.89999999944
+      },
+      {
+        "id": 60,
+        "type": "start",
+        "name": "punch",
+        "time": 45.94,
+        "wall": 115815.09999999963
+      },
+      {
+        "id": 61,
+        "type": "impact",
+        "name": "punch",
+        "time": 46.074,
+        "wall": 115951.19999999925
+      },
+      {
+        "id": 62,
+        "type": "input",
+        "name": "punch",
+        "time": 46.172,
+        "wall": 116131.69999999925
+      },
+      {
+        "id": 63,
+        "type": "cancel",
+        "name": "punch",
+        "time": 46.172,
+        "wall": 116131.69999999925
+      },
+      {
+        "id": 64,
+        "type": "start",
+        "name": "punch",
+        "time": 46.172,
+        "wall": 116131.79999999981
+      },
+      {
+        "id": 65,
+        "type": "impact",
+        "name": "punch",
+        "time": 46.298,
+        "wall": 116312.19999999925
+      },
+      {
+        "id": 66,
+        "type": "input",
+        "name": "punch",
+        "time": 46.385,
+        "wall": 116431.79999999981
+      },
+      {
+        "id": 67,
+        "type": "cancel",
+        "name": "punch",
+        "time": 46.385,
+        "wall": 116431.79999999981
+      },
+      {
+        "id": 68,
+        "type": "start",
+        "name": "punch",
+        "time": 46.385,
+        "wall": 116432
+      },
+      {
+        "id": 69,
+        "type": "impact",
+        "name": "punch",
+        "time": 46.515,
+        "wall": 116615.29999999981
+      },
+      {
+        "id": 70,
+        "type": "input",
+        "name": "punch",
+        "time": 46.601,
+        "wall": 116735.5
+      },
+      {
+        "id": 71,
+        "type": "cancel",
+        "name": "punch",
+        "time": 46.601,
+        "wall": 116735.5
+      },
+      {
+        "id": 72,
+        "type": "start",
+        "name": "punch",
+        "time": 46.601,
+        "wall": 116735.79999999981
+      },
+      {
+        "id": 73,
+        "type": "impact",
+        "name": "punch",
+        "time": 46.731,
+        "wall": 116922.5
+      },
+      {
+        "id": 74,
+        "type": "input",
+        "name": "punch",
+        "time": 46.818,
+        "wall": 117034.19999999925
+      },
+      {
+        "id": 75,
+        "type": "cancel",
+        "name": "punch",
+        "time": 46.818,
+        "wall": 117034.19999999925
+      },
+      {
+        "id": 76,
+        "type": "start",
+        "name": "punch",
+        "time": 46.818,
+        "wall": 117034.29999999981
+      },
+      {
+        "id": 77,
+        "type": "cpu",
+        "name": "whiff-punish",
+        "time": 46.826,
+        "wall": 117112
+      },
+      {
+        "id": 78,
+        "type": "reaction",
+        "name": "face",
+        "time": 46.945,
+        "wall": 117218.09999999963
+      },
+      {
+        "id": 79,
+        "type": "impact",
+        "name": "punch",
+        "time": 46.945,
+        "wall": 117218.39999999944
+      },
+      {
+        "id": 80,
+        "type": "input",
+        "name": "punch",
+        "time": 47.047,
+        "wall": 117351.09999999963
+      },
+      {
+        "id": 81,
+        "type": "cancel",
+        "name": "punch",
+        "time": 47.047,
+        "wall": 117351.09999999963
+      },
+      {
+        "id": 82,
+        "type": "start",
+        "name": "punch",
+        "time": 47.047,
+        "wall": 117351.29999999981
+      },
+      {
+        "id": 83,
+        "type": "reaction",
+        "name": "face",
+        "time": 47.179,
+        "wall": 117515.69999999925
+      },
+      {
+        "id": 84,
+        "type": "impact",
+        "name": "punch",
+        "time": 47.179,
+        "wall": 117516.19999999925
+      },
+      {
+        "id": 85,
+        "type": "input",
+        "name": "punch",
+        "time": 47.25,
+        "wall": 117642
+      },
+      {
+        "id": 86,
+        "type": "cancel",
+        "name": "punch",
+        "time": 47.25,
+        "wall": 117642
+      },
+      {
+        "id": 87,
+        "type": "start",
+        "name": "punch",
+        "time": 47.25,
+        "wall": 117642.29999999981
+      },
+      {
+        "id": 88,
+        "type": "reaction",
+        "name": "face",
+        "time": 47.378,
+        "wall": 117812.39999999944
+      },
+      {
+        "id": 89,
+        "type": "impact",
+        "name": "punch",
+        "time": 47.378,
+        "wall": 117812.69999999925
+      },
+      {
+        "id": 90,
+        "type": "input",
+        "name": "punch",
+        "time": 47.456,
+        "wall": 117931
+      },
+      {
+        "id": 91,
+        "type": "cancel",
+        "name": "punch",
+        "time": 47.456,
+        "wall": 117931
+      },
+      {
+        "id": 92,
+        "type": "start",
+        "name": "punch",
+        "time": 47.456,
+        "wall": 117931.09999999963
+      },
+      {
+        "id": 93,
+        "type": "reaction",
+        "name": "face",
+        "time": 47.583,
+        "wall": 118058.29999999981
+      },
+      {
+        "id": 94,
+        "type": "impact",
+        "name": "punch",
+        "time": 47.583,
+        "wall": 118058.5
+      },
+      {
+        "id": 95,
+        "type": "input",
+        "name": "punch",
+        "time": 47.671,
+        "wall": 118233
+      },
+      {
+        "id": 96,
+        "type": "cancel",
+        "name": "punch",
+        "time": 47.671,
+        "wall": 118233
+      },
+      {
+        "id": 97,
+        "type": "start",
+        "name": "punch",
+        "time": 47.671,
+        "wall": 118233.09999999963
+      },
+      {
+        "id": 98,
+        "type": "reaction",
+        "name": "face",
+        "time": 47.799,
+        "wall": 118361.89999999944
+      },
+      {
+        "id": 99,
+        "type": "impact",
+        "name": "punch",
+        "time": 47.799,
+        "wall": 118362.19999999925
+      },
+      {
+        "id": 100,
+        "type": "input",
+        "name": "punch",
+        "time": 47.892,
+        "wall": 118534.69999999925
+      },
+      {
+        "id": 101,
+        "type": "cancel",
+        "name": "punch",
+        "time": 47.892,
+        "wall": 118534.69999999925
+      },
+      {
+        "id": 102,
+        "type": "start",
+        "name": "punch",
+        "time": 47.892,
+        "wall": 118534.89999999944
+      },
+      {
+        "id": 103,
+        "type": "reaction",
+        "name": "face",
+        "time": 48.024,
+        "wall": 118713.69999999925
+      },
+      {
+        "id": 104,
+        "type": "impact",
+        "name": "punch",
+        "time": 48.024,
+        "wall": 118714
+      },
+      {
+        "id": 105,
+        "type": "input",
+        "name": "punch",
+        "time": 48.097,
+        "wall": 118826.39999999944
+      },
+      {
+        "id": 106,
+        "type": "cancel",
+        "name": "punch",
+        "time": 48.097,
+        "wall": 118826.39999999944
+      },
+      {
+        "id": 107,
+        "type": "start",
+        "name": "punch",
+        "time": 48.097,
+        "wall": 118826.59999999963
+      },
+      {
+        "id": 108,
+        "type": "reaction",
+        "name": "face",
+        "time": 48.224,
+        "wall": 119014.69999999925
+      },
+      {
+        "id": 109,
+        "type": "impact",
+        "name": "punch",
+        "time": 48.224,
+        "wall": 119014.89999999944
+      },
+      {
+        "id": 110,
+        "type": "input",
+        "name": "punch",
+        "time": 48.335,
+        "wall": 119145.89999999944
+      },
+      {
+        "id": 111,
+        "type": "cancel",
+        "name": "punch",
+        "time": 48.335,
+        "wall": 119145.89999999944
+      },
+      {
+        "id": 112,
+        "type": "start",
+        "name": "punch",
+        "time": 48.335,
+        "wall": 119146
+      },
+      {
+        "id": 113,
+        "type": "reaction",
+        "name": "face",
+        "time": 48.463,
+        "wall": 119315.39999999944
+      },
+      {
+        "id": 114,
+        "type": "impact",
+        "name": "punch",
+        "time": 48.463,
+        "wall": 119315.89999999944
+      },
+      {
+        "id": 115,
+        "type": "input",
+        "name": "punch",
+        "time": 48.551,
+        "wall": 119511.29999999981
+      },
+      {
+        "id": 116,
+        "type": "cancel",
+        "name": "punch",
+        "time": 48.551,
+        "wall": 119511.29999999981
+      },
+      {
+        "id": 117,
+        "type": "start",
+        "name": "punch",
+        "time": 48.551,
+        "wall": 119511.69999999925
+      },
+      {
+        "id": 118,
+        "type": "reaction",
+        "name": "face",
+        "time": 48.684,
+        "wall": 119624.79999999981
+      },
+      {
+        "id": 119,
+        "type": "impact",
+        "name": "punch",
+        "time": 48.684,
+        "wall": 119625.19999999925
+      },
+      {
+        "id": 120,
+        "type": "complete",
+        "name": "punch",
+        "time": 48.852,
+        "wall": 119834.5
+      },
+      {
+        "id": 121,
+        "type": "input",
+        "name": "punch",
+        "time": 48.86,
+        "wall": 119842.5
+      },
+      {
+        "id": 122,
+        "type": "start",
+        "name": "punch",
+        "time": 48.86,
+        "wall": 119842.69999999925
+      },
+      {
+        "id": 123,
+        "type": "reaction",
+        "name": "face",
+        "time": 48.988,
+        "wall": 120012.29999999981
+      },
+      {
+        "id": 124,
+        "type": "impact",
+        "name": "punch",
+        "time": 48.988,
+        "wall": 120012.59999999963
+      },
+      {
+        "id": 125,
+        "type": "input",
+        "name": "punch",
+        "time": 49.072,
+        "wall": 120141.29999999981
+      },
+      {
+        "id": 126,
+        "type": "cancel",
+        "name": "punch",
+        "time": 49.072,
+        "wall": 120141.29999999981
+      },
+      {
+        "id": 127,
+        "type": "start",
+        "name": "punch",
+        "time": 49.072,
+        "wall": 120141.5
+      },
+      {
+        "id": 128,
+        "type": "reaction",
+        "name": "face",
+        "time": 49.198,
+        "wall": 120315.09999999963
+      },
+      {
+        "id": 129,
+        "type": "impact",
+        "name": "punch",
+        "time": 49.198,
+        "wall": 120315.39999999944
+      },
+      {
+        "id": 130,
+        "type": "input",
+        "name": "punch",
+        "time": 49.289,
+        "wall": 120439
+      },
+      {
+        "id": 131,
+        "type": "cancel",
+        "name": "punch",
+        "time": 49.289,
+        "wall": 120439
+      },
+      {
+        "id": 132,
+        "type": "start",
+        "name": "punch",
+        "time": 49.289,
+        "wall": 120439.19999999925
+      },
+      {
+        "id": 133,
+        "type": "impact",
+        "name": "punch",
+        "time": 49.42,
+        "wall": 120619.09999999963
+      }
+    ],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0.038799999999813733,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 4.250683819283464,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "timerSeconds": 7.568399999998911,
+    "simulationScale": 1,
+    "clipFinished": true,
+    "spacing": 1.1353122133344185,
+    "spacingRange": {
+      "min": 1.0799999999999998,
+      "max": 3.021782186666024
+    },
+    "audioContextState": "running",
+    "guard": false,
+    "animationDuration": 1,
+    "renderFrames": 129,
+    "triangles": 21251,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": -0.5025295999997687,
+      "z": 0,
+      "guard": false,
+      "animation": "ko",
+      "time": 0,
+      "hp": 0,
+      "synergy": 100,
+      "combo": 0,
+      "ultReady": true
+    },
+    "mode": "cpu",
+    "sfxCounts": {
+      "whoosh": 51,
+      "kick": 5,
+      "punch": 31,
+      "fall": 2
+    },
+    "sfxCount": 89,
+    "lastSfx": "fall",
+    "lastHit": {
+      "by": 1,
+      "blocked": false,
+      "damage": 8.4
+    },
+    "stoppedAnimationTime": 0.43866666666542503,
+    "reaction": {
+      "kind": "face",
+      "attack": "punch",
+      "wall": 120315.09999999963
+    },
+    "comboOwner": 1,
+    "comboHits": 12,
+    "comboDamage": 100.80000000000003,
+    "stopSamples": 422,
+    "stopTimeDrift": 3.240099999999623,
+    "stoppedSeconds": 3.077366666666848,
+    "idleAt": 119834.5,
+    "instantStart": {
+      "name": "punch",
+      "time": 0,
+      "wall": 120439.19999999925,
+      "weight": 1,
+      "playingActions": 1
+    },
+    "impactFeedback": {
+      "name": "punch",
+      "stopSeconds": 0.08,
+      "shake": 0,
+      "cinematic": 0
+    },
+    "burst": {
+      "ult": false,
+      "kind": "wind",
+      "point": [
+        -1.0784478623855625,
+        1.1281220099812763,
+        0.17471170018023918
+      ],
+      "opacity": 0.32,
+      "width": 0.36,
+      "lifetime": 0.16
+    }
+  },
+  "errors": []
+}

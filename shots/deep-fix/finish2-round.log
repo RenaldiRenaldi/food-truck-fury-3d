@@ -1,0 +1,14 @@
+CAPTURE 1024 select
+CAPTURE 1024 backdash
+CAPTURE 1024 closed
+CAPTURE 1024 ko
+CAPTURE 1024 sidestep-recovered
+AssertionError [ERR_ASSERTION]: sidestep moves in depth
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/deep-fix-play.cjs:24:462 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

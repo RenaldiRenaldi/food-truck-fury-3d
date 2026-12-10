@@ -1,0 +1,124 @@
+BEGIN 390 844 2026-12-10T12:01:34.197Z
+CAPTURE slice1-390-select.png 2026-12-10T12:02:08.105Z
+CAPTURE slice1-390-fight.png 2026-12-10T12:02:14.762Z
+CAPTURE slice1-390-local.png 2026-12-10T12:03:31.873Z
+SLICE1 390 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-390-facing-right.png 2026-12-10T12:04:58.064Z
+CAPTURE fight-390-facing-left.png 2026-12-10T12:05:14.789Z
+SPAM 390 punch { control: 'punch', completedAfterLast: 1, idleMs: 393.79999999981374 }
+SPAM 390 kick { control: 'kick', completedAfterLast: 1, idleMs: 986.5 }
+BURST TIMING {
+  width: 390,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1499,
+  acknowledgedMs: 1514,
+  spanMs: 1495.0999999996275,
+  idleMs: 395.80000000074506
+}
+TEN-TAP 390 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1495.0999999996275,
+  idleMs: 395.80000000074506,
+  dispatchedMs: 1499,
+  acknowledgedMs: 1514,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 390,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1491,
+  acknowledgedMs: 1497,
+  spanMs: 1484.0999999996275,
+  idleMs: 429.5
+}
+TEN-TAP 390 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1484.0999999996275,
+  idleMs: 429.5,
+  dispatchedMs: 1491,
+  acknowledgedMs: 1497,
+  input: 'CDP touch'
+}
+CAPTURE fight-portrait.png 2026-12-10T12:07:15.067Z
+PASS 390 844 elapsedSeconds 401
+BEGIN 844 390 2026-12-10T12:08:28.266Z
+CAPTURE slice1-844-select.png 2026-12-10T12:09:05.965Z
+CAPTURE slice1-844-fight.png 2026-12-10T12:09:12.468Z
+CAPTURE slice1-844-local.png 2026-12-10T12:10:33.168Z
+SLICE1 844 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-844-facing-right.png 2026-12-10T12:12:20.900Z
+CAPTURE fight-844-facing-left.png 2026-12-10T12:12:44.067Z
+SPAM 844 punch { control: 'punch', completedAfterLast: 1, idleMs: 392.20000000018626 }
+SPAM 844 kick { control: 'kick', completedAfterLast: 1, idleMs: 989.3999999994412 }
+BURST TIMING {
+  width: 844,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1481,
+  acknowledgedMs: 1490,
+  spanMs: 1486,
+  idleMs: 393.3999999994412
+}
+TEN-TAP 844 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1486,
+  idleMs: 393.3999999994412,
+  dispatchedMs: 1481,
+  acknowledgedMs: 1490,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 844,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1440,
+  acknowledgedMs: 1494,
+  spanMs: 1435.2999999998137,
+  idleMs: 448.40000000037253
+}
+TEN-TAP 844 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1435.2999999998137,
+  idleMs: 448.40000000037253,
+  dispatchedMs: 1440,
+  acknowledgedMs: 1494,
+  input: 'CDP touch'
+}
+CAPTURE fight-landscape.png 2026-12-10T12:14:34.681Z
+PASS 844 390 elapsedSeconds 411
+BEGIN 1024 576 2026-12-10T12:15:35.662Z
+CAPTURE slice1-1024-select.png 2026-12-10T12:16:31.478Z
+CAPTURE slice1-1024-fight.png 2026-12-10T12:16:41.491Z
+CAPTURE slice1-1024-local.png 2026-12-10T12:18:11.975Z
+SLICE1 1024 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-1024-facing-right.png 2026-12-10T12:20:34.595Z
+CAPTURE fight-1024-facing-left.png 2026-12-10T12:21:18.769Z
+SPAM 1024 punch { control: 'punch', completedAfterLast: 1, idleMs: 391.70000000018626 }
+SPAM 1024 kick { control: 'kick', completedAfterLast: 1, idleMs: 989.1000000005588 }
+BURST TIMING {
+  width: 1024,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1441,
+  acknowledgedMs: 4229,
+  spanMs: 4165.299999999814,
+  idleMs: 380.8999999994412
+}
+Error: punch ten taps must arrive within 2 seconds
+    at assert (/home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:4:42)
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:137:4

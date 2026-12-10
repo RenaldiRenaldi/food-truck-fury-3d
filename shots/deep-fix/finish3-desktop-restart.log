@@ -1,0 +1,22 @@
+BEGIN 1024 576 2026-12-10T14:41:03.342Z
+CAPTURE slice1-1024-select.png 2026-12-10T14:42:03.461Z
+CAPTURE slice1-1024-fight.png 2026-12-10T14:42:14.269Z
+CAPTURE slice1-1024-local.png 2026-12-10T14:43:46.577Z
+SLICE1 1024 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-1024-facing-right.png 2026-12-10T14:46:25.661Z
+CAPTURE fight-1024-facing-left.png 2026-12-10T14:47:11.746Z
+SPAM 1024 punch { control: 'punch', completedAfterLast: 1, idleMs: 396.4000000000233 }
+SPAM 1024 kick { control: 'kick', completedAfterLast: 1, idleMs: 983.5999999999767 }
+BURST TIMING {
+  width: 1024,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1489,
+  acknowledgedMs: 3609,
+  spanMs: 3598.0999999999767,
+  idleMs: 389.80000000004657
+}
+Error: punch ten taps must arrive within 2 seconds
+    at assert (/home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:4:42)
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:137:4

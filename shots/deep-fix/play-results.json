@@ -1,0 +1,332 @@
+[
+  {
+    "width": 1024,
+    "height": 576,
+    "touch": false,
+    "opened": 4.648875466664549,
+    "closed": 1.08,
+    "sidestepZ": 0.55,
+    "timer": {
+      "before": {
+        "wall": 80371.10000000056,
+        "timer": 49.299999999999265
+      },
+      "after": {
+        "wall": 85770,
+        "timer": 43.8839999999989
+      },
+      "ratio": 1.0031673118599949
+    },
+    "round": {
+      "winner": "Taco Titan WINS",
+      "reason": "KO",
+      "seconds": 22.16820000000159
+    },
+    "attacks": 28,
+    "koCaptured": false,
+    "samples": [
+      {
+        "wall": 1796896711553,
+        "gap": 1.569859733333336,
+        "hp": 95,
+        "guard": false,
+        "cpu": "walk"
+      },
+      {
+        "wall": 1796896712253,
+        "gap": 1.08,
+        "hp": 86.6,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896712968,
+        "gap": 1.08,
+        "hp": 85.088,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896713660,
+        "gap": 1.08,
+        "hp": 83.576,
+        "guard": false,
+        "cpu": "punch"
+      },
+      {
+        "wall": 1796896714348,
+        "gap": 1.08,
+        "hp": 75.17599999999999,
+        "guard": false,
+        "cpu": "idle"
+      },
+      {
+        "wall": 1796896715056,
+        "gap": 1.08,
+        "hp": 66.77599999999998,
+        "guard": false,
+        "cpu": "hit"
+      },
+      {
+        "wall": 1796896715661,
+        "gap": 1.08,
+        "hp": 66.77599999999998,
+        "guard": false,
+        "cpu": "idle"
+      },
+      {
+        "wall": 1796896716351,
+        "gap": 1.1693,
+        "hp": 58.37599999999998,
+        "guard": false,
+        "cpu": "dash"
+      },
+      {
+        "wall": 1796896716958,
+        "gap": 2.8106466666652525,
+        "hp": 58.37599999999998,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896717651,
+        "gap": 1.7649429866643758,
+        "hp": 58.37599999999998,
+        "guard": false,
+        "cpu": "walk"
+      },
+      {
+        "wall": 1796896718350,
+        "gap": 1.08,
+        "hp": 58.37599999999998,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896719055,
+        "gap": 1.08,
+        "hp": 56.86399999999998,
+        "guard": false,
+        "cpu": "throw"
+      },
+      {
+        "wall": 1796896719752,
+        "gap": 1.08,
+        "hp": 48.463999999999984,
+        "guard": false,
+        "cpu": "idle"
+      },
+      {
+        "wall": 1796896720458,
+        "gap": 2.81786666666667,
+        "hp": 46.951999999999984,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896721180,
+        "gap": 1.975921066668001,
+        "hp": 46.951999999999984,
+        "guard": false,
+        "cpu": "walk"
+      },
+      {
+        "wall": 1796896721848,
+        "gap": 1.1379639466675422,
+        "hp": 38.551999999999985,
+        "guard": false,
+        "cpu": "idle"
+      },
+      {
+        "wall": 1796896722459,
+        "gap": 1.08,
+        "hp": 30.151999999999987,
+        "guard": false,
+        "cpu": "hit"
+      },
+      {
+        "wall": 1796896723157,
+        "gap": 1.2018533333347492,
+        "hp": 21.75199999999999,
+        "guard": false,
+        "cpu": "dash"
+      },
+      {
+        "wall": 1796896723854,
+        "gap": 2.8121666666666703,
+        "hp": 21.75199999999999,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896724566,
+        "gap": 1.677240160000895,
+        "hp": 21.75199999999999,
+        "guard": false,
+        "cpu": "walk"
+      },
+      {
+        "wall": 1796896725251,
+        "gap": 1.08,
+        "hp": 13.351999999999988,
+        "guard": false,
+        "cpu": "hit"
+      },
+      {
+        "wall": 1796896725865,
+        "gap": 1.0800000000000003,
+        "hp": 11.839999999999987,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896726565,
+        "gap": 1.0800000000000003,
+        "hp": 10.327999999999987,
+        "guard": false,
+        "cpu": "cross"
+      },
+      {
+        "wall": 1796896727340,
+        "gap": 1.0800000000000003,
+        "hp": 1.9279999999999866,
+        "guard": false,
+        "cpu": "hit"
+      },
+      {
+        "wall": 1796896728042,
+        "gap": 2.814446666665255,
+        "hp": 1.9279999999999866,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896728663,
+        "gap": 2.442950559997909,
+        "hp": 1.9279999999999866,
+        "guard": false,
+        "cpu": "walk"
+      },
+      {
+        "wall": 1796896729370,
+        "gap": 1.1305469333316727,
+        "hp": 1.9279999999999866,
+        "guard": false,
+        "cpu": "idle"
+      },
+      {
+        "wall": 1796896730068,
+        "gap": 1.08,
+        "hp": 0.4159999999999866,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896730843,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896731457,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896732266,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896732868,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896733563,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896734276,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896734859,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896735561,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896736274,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896736966,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896737658,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896738363,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896739061,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      },
+      {
+        "wall": 1796896739772,
+        "gap": 1.08,
+        "hp": 0,
+        "guard": false,
+        "cpu": "block"
+      }
+    ],
+    "errors": [],
+    "sfx": {
+      "whoosh": 71,
+      "block": 9,
+      "punch": 43,
+      "fall": 6,
+      "kick": 5
+    }
+  }
+]

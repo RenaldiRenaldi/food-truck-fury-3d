@@ -1,0 +1,13 @@
+{
+  "baseHead": "650565abaafe4a3c08a6ed50ea923355a6a8998d",
+  "files": {
+    "index.html": "1dd723d8a2aadd6c5b869890ed133067e5311256c83924a0f74c504143766a44",
+    "style.css": "2fbdd57643144f152165d9e571c9f5c581513890b98318132a130198b6d89fd4",
+    "src/main.js": "21feb9504874279cc0cc5afee6a6562d3ee5244ee5b0d127d071772a74c8dc69",
+    "src/roster.js": "37fdcbc53d118ce05d8c683b72b9fe13046f9885ef65f9cb84ce9988bc5af1af",
+    "src/market.js": "5f9de25bc3f8a7a7ae733fd2acb84e627e28cd6a079e3db1186885e386376827",
+    "src/wardrobe.js": "7b49724f3986af111bc3dc1723fe478e663e8bab57e6ec4a89f30b2e06eefd93",
+    "src/retarget.js": "e554164a39b7d01b34d32442599e753321ea4d985dbf05ec2d1c4ad94bdb4dc9",
+    "tests/phone-check.cjs": "07bc221403de383d444be04c2c25b3d8ae1f65d8b2b0d26fab53e06a09508f7c"
+  }
+}

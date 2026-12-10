@@ -1,0 +1,213 @@
+{
+  "loaded": true,
+  "phase": "play",
+  "currentAnimation": "idle",
+  "animationTime": 1.704,
+  "fightersReady": 6,
+  "position": {
+    "x": -1.05,
+    "z": 0
+  },
+  "playerHealth": 86.6,
+  "rivalHealth": 110,
+  "loadedAnimations": [
+    "idle",
+    "walk",
+    "punch",
+    "roundhouse",
+    "frontKick",
+    "block",
+    "hit",
+    "ko",
+    "victory",
+    "taunt",
+    "cross",
+    "launch",
+    "jump",
+    "dash",
+    "ult",
+    "throw"
+  ],
+  "boneCount": 25,
+  "renderFps": 0.7,
+  "audio": "on",
+  "animationDurations": {},
+  "burstVisible": false,
+  "fireVisible": false,
+  "finisherEffects": [],
+  "roster": [
+    {
+      "id": "taco",
+      "bones": 25,
+      "clips": 16,
+      "chef": true
+    },
+    {
+      "id": "ramen",
+      "bones": 25,
+      "clips": 16,
+      "chef": true
+    },
+    {
+      "id": "kebab",
+      "bones": 25,
+      "clips": 16,
+      "chef": true
+    },
+    {
+      "id": "dessert",
+      "bones": 25,
+      "clips": 16,
+      "chef": true
+    },
+    {
+      "id": "sashimi",
+      "bones": 25,
+      "clips": 16,
+      "chef": true
+    },
+    {
+      "id": "smoke",
+      "bones": 25,
+      "clips": 16,
+      "chef": true
+    }
+  ],
+  "menuRendered": true,
+  "screen": "fight",
+  "synergy": 0,
+  "combo": 0,
+  "ultReady": false,
+  "queueLength": 0,
+  "ultimateStage": -1,
+  "ultimateActive": false,
+  "gameTime": 22.349466666666395,
+  "events": [
+    {
+      "id": 1,
+      "type": "cpu",
+      "name": "backdash",
+      "time": 1.753,
+      "wall": 39512.200000000186
+    },
+    {
+      "id": 2,
+      "type": "cpu",
+      "name": "backdash",
+      "time": 6.982,
+      "wall": 44712.5
+    },
+    {
+      "id": 3,
+      "type": "reaction",
+      "name": "launcher",
+      "time": 10.282,
+      "wall": 48016.700000000186
+    },
+    {
+      "id": 4,
+      "type": "complete",
+      "name": "hit",
+      "time": 10.682,
+      "wall": 48512.200000000186
+    },
+    {
+      "id": 5,
+      "type": "cpu",
+      "name": "backdash",
+      "time": 10.865,
+      "wall": 48713.700000000186
+    },
+    {
+      "id": 6,
+      "type": "reaction",
+      "name": "face",
+      "time": 13.712,
+      "wall": 51530.30000000028
+    },
+    {
+      "id": 7,
+      "type": "complete",
+      "name": "hit",
+      "time": 14.112,
+      "wall": 52013.30000000028
+    },
+    {
+      "id": 8,
+      "type": "cpu",
+      "name": "backdash",
+      "time": 14.511,
+      "wall": 52411.80000000028
+    },
+    {
+      "id": 9,
+      "type": "cpu",
+      "name": "backdash",
+      "time": 17.65,
+      "wall": 55549.60000000009
+    },
+    {
+      "id": 10,
+      "type": "cpu",
+      "name": "backdash",
+      "time": 22.191,
+      "wall": 60112.10000000009
+    }
+  ],
+  "facing": 1,
+  "yaw": 1.5707963267948966,
+  "hitStop": 0,
+  "cinematic": 0,
+  "shake": 0,
+  "cameraDistance": 7.806426415435864,
+  "selection": [
+    "ramen",
+    "taco"
+  ],
+  "simulationScale": 1,
+  "clipFinished": false,
+  "spacing": 1.8461860266675165,
+  "timerSeconds": 37.48819999999874,
+  "guard": false,
+  "animationDuration": 3.2666666507720947,
+  "renderFrames": 129,
+  "triangles": 21077,
+  "opponent": {
+    "name": "Taco Titan",
+    "x": 0.7961860266675165,
+    "z": 0,
+    "guard": true,
+    "animation": "dash",
+    "time": 0.493629621223167,
+    "hp": 110,
+    "synergy": 36,
+    "combo": 0,
+    "ultReady": false
+  },
+  "mode": "cpu",
+  "sfxCounts": {
+    "whoosh": 9,
+    "fall": 1,
+    "punch": 2
+  },
+  "sfxCount": 12,
+  "lastSfx": "whoosh",
+  "lastHit": {
+    "by": 2,
+    "blocked": false,
+    "damage": 4.2
+  },
+  "stoppedAnimationTime": 0,
+  "reaction": {
+    "kind": "face",
+    "attack": "cross",
+    "wall": 51530.30000000028
+  },
+  "comboOwner": 2,
+  "comboHits": 1,
+  "comboDamage": 4.2,
+  "stopSamples": 23,
+  "stopTimeDrift": 3.0296666666666607,
+  "stoppedSeconds": 0.17033333333333334,
+  "idleAt": 52013.30000000028
+}

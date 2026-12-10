@@ -1,0 +1,7 @@
+CAPTURE 390 select
+CAPTURE 390 ko
+page.waitForFunction: Timeout 90000ms exceeded.
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/deep-fix-play.cjs:24:230 {
+  log: [],
+  name: 'TimeoutError'
+}

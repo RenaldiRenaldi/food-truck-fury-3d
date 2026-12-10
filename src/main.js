@@ -119,11 +119,13 @@ const sfxFiles = { punch: 'punch.ogg', kick: 'kick.ogg', block: 'shield-block.og
 
 function announce(text, ms = 800) {
   statusLabel.classList.toggle('inferno',text.includes('NIGHT MARKET INFERNO'));
+  statusLabel.classList.toggle('ko-call',text==='K.O.');
+  statusLabel.classList.toggle('round-call',/^(ROUND|FIGHT|K\.O\.|TIME UP)/.test(text));
   statusLabel.textContent = text.toUpperCase(); statusLabel.classList.add('show'); clearTimeout(statusTimeout);
   statusDeadline=performance.now()+ms;
   statusTimeout = setTimeout(hideAnnouncement, ms);
 }
-function hideAnnouncement(){statusLabel.classList.remove('show');statusLabel.textContent='';statusDeadline=0;}
+function hideAnnouncement(){if(screen==='finish')return;statusLabel.classList.remove('show');statusLabel.textContent='';statusDeadline=0;}
 function audioReady() {
   if (!audioContext) audioContext = new AudioContext();
   if (audioContext.state === 'suspended') audioContext.resume();
@@ -151,8 +153,10 @@ function turnSoundOn() {
 function unlockAudio() { if (!audioUnlocked && soundPreference && readOnlyState.loaded) turnSoundOn(); }
 function playSound(name) {
   if (!soundEnabled || !sounds[name] || !audioContext) return;
+  readOnlyState.sfxCounts={...readOnlyState.sfxCounts,[name]:(readOnlyState.sfxCounts?.[name]||0)+1};
   readOnlyState.sfxCount = (readOnlyState.sfxCount || 0) + 1; readOnlyState.lastSfx = name;
   const source = audioContext.createBufferSource(); source.buffer = sounds[name];
+  source.onended=()=>{source.disconnect();gain.disconnect();};
   const gain = audioContext.createGain(); gain.gain.value = .82;
   source.connect(gain).connect(audioContext.destination); source.start();
 }
@@ -192,9 +196,11 @@ const attackSpec = {
 };
 let ultimateStage=-1;
 let ultimateSequence=[{name:"launch",seconds:.5},{name:"cross",seconds:.55},{name:"roundhouse",seconds:.65},{name:"ult",seconds:.95}];
-let dashDirection=1;
+let dashDirection=1, dashMode="forward", stepDirection=1, dashGuard=false;
+const arenaLimit=4.2, contactDistance=1.08;
 let running=null, impacted=false, synergy=0, combo=0, lastImpact=-Infinity, ready=false;
-let slowRemaining=0;
+let slowRemaining=0, comboDamage=0, readoutUntil=0;
+const reactions=[];
 let gameTime=0, stopRemaining=0, shake=0, cinematic=0, facing=1, turnFrom=Math.PI/2, turnElapsed=.15;
 const events=[];
 let eventSerial=0;
@@ -221,8 +227,14 @@ function action(name) {
  } else startAction(name,true);
 }
 function startAction(name,instant=false,seconds) {
- if(name==='dash')dashDirection=walkDirection||facing;
- running=name;impacted=false;guardHeld=false;
+ if(name==='dash'){
+  dashDirection=walkDirection||facing;
+  dashMode=guardHeld?'sidestep':dashDirection===-facing?'backdash':'forward';
+  if(dashMode==='sidestep')stepDirection=actorRoot.position.z>0?-1:1;
+  record('movement',dashMode);readOnlyState.dashMode=dashMode;
+ }
+ if(name!=='dash')guardHeld=false;
+ running=name;impacted=false;dashGuard=name==='dash'&&dashMode!=='forward';
  playAnimation(name,false,instant);
  const cadence={punch:.30,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65};
  const duration=seconds||cadence[name];
@@ -237,23 +249,30 @@ function startUltimateStage() {
 }
 function completeAction() {
  record('complete',running);
+ if(running==='dash')readOnlyState.lastMovement={mode:dashMode,x:actorRoot.position.x,z:actorRoot.position.z,spacing:opponent?Math.abs(actorRoot.position.x-opponent.root.position.x):0,guard:dashGuard};
  if(ultimateStage>=0) {
   if(++ultimateStage<ultimateSequence.length){startUltimateStage();return;}
   ultimateStage=-1;record('ultimate-complete','inferno');
  }
- running=null;readOnlyState.idleAt=performance.now();playAnimation(guardHeld?'block':walkDirection?'walk':'idle',true);
+ running=null;dashGuard=false;readOnlyState.idleAt=performance.now();playAnimation(guardHeld?'block':walkDirection?'walk':'idle',true,true);
  updateMeter();
 }
 function impact() {
  const spec=attackSpec[running]; if(!spec)return;
+ let playerConnected=false;
  playSound(spec.sound);
  const finisher=ultimateStage===ultimateSequence.length-1;
  if(finisher){slowRemaining=.25;readOnlyState.finisherSlow={scale:.35,seconds:.25};playSound('punch');playSound('fall');cinematic=1;announce('ULTIMATE · '+(lab?'NIGHT MARKET INFERNO':selected[0].ult),1300);}
  if(lab){enemyHealth=Math.max(0,enemyHealth-(ultimateStage>=0&&!finisher?0:spec.damage));rivalHealth.style.width=enemyHealth+'%';}
- else if(opponent && Math.abs(actorRoot.position.x-opponent.root.position.x)<(finisher?2.5:running==='throw'?1.1:1.45)) {
-  const blocked=opponent.guard&&running!=='throw';const damage=(finisher?32:running==='throw'?14:spec.damage)*selected[0].power*(blocked?.18:1);
-  enemyHealth=Math.max(0,enemyHealth-damage);opponent.synergy=Math.min(100,opponent.synergy+5);
-  if(blocked)playSound('block');else if(opponent.stage<0){opponent.play(enemyHealth<=0?'ko':'hit',false);opponent.recovery=.25;}
+ else if(opponent && Math.abs(actorRoot.position.z-opponent.root.position.z)<.42 && Math.abs(actorRoot.position.x-opponent.root.position.x)<(finisher?2.5:running==='throw'?1.1:1.45)) {
+  const blocked=(opponent.guard||opponent.dashGuard)&&running!=='throw'&&!(running==='frontKick'&&opponent.name==='dash');const damage=(finisher?32:running==='throw'?14:spec.damage)*selected[0].power*(blocked?.18:1);
+  enemyHealth=Math.max(0,enemyHealth-damage);playerConnected=true;opponent.synergy=Math.min(100,opponent.synergy+5);
+  if(blocked)playSound('block');else if(opponent.stage<0){
+   const counter=opponent.attacking&&attackSpec[opponent.name];
+   opponent.attacking=false;opponent.move=0;opponent.play(enemyHealth<=0?'ko':'hit',false,.4);opponent.recovery=.42;
+   if(enemyHealth>0)react(opponent.root,running,counter);
+   showCombo(damage,counter,1);
+  }
   rivalHealth.style.width=100*enemyHealth/selected[1].hp+'%';readOnlyState.lastHit={by:1,blocked,damage};
  }
  if(ultimateStage<0) { combo=gameTime-lastImpact<=1.1?combo+1:1; lastImpact=gameTime;synergy=Math.min(100,synergy+spec.gain); }
@@ -262,7 +281,7 @@ function impact() {
  actorRoot.updateMatrixWorld(true);
  readOnlyState.impactFeedback={name:running,stopSeconds:stopRemaining,shake,cinematic};
  const point=bone?bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(actorRoot.position.x+facing*.7,1.2,0);
- spawnBurst(point,finisher);record('impact',running);updateMeter();
+ spawnBurst(point,finisher);if(playerConnected)bursts.at(-1).contact=true;record('impact',running);updateMeter();
  window.dispatchEvent(new CustomEvent('combat-impact',{detail:{name:running}}));
 }
 function doGuard(on) {
@@ -351,6 +370,7 @@ new ResizeObserver(resize).observe(document.querySelector('#stage'));
 resize();
 
 const rigs=[];
+let introRemaining=0, winnerRoot=null, finishFrames=0;
 let screen='loading',mode='cpu',picking=0,selected=[roster[0],roster[1]],opponent,aiClock=0,roundEnded=false,finishRemaining=0;
 function skeletonKey(name){
  // Rocketbox uses Bip01 while Mixamo clips use mixamorig.  Both describe the
@@ -405,7 +425,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
         const scale=hipTarget.getWorldPosition(new THREE.Vector3()).y/((sourceRestHeight||Math.abs(first[1])||100)*parentScale);
         for (let i = 0; i < hipTrack.times.length; i++) {
           const value = sample.evaluate(hipTrack.times[i]);
-          const inPlace = ['walk', 'idle', 'block', 'cross', 'launch', 'jump', 'dash', 'ult', 'throw'].includes(key);
+          const inPlace = ['punch', 'walk', 'idle', 'block', 'cross', 'launch', 'jump', 'dash', 'ult', 'throw'].includes(key);
           hipTrack.values[i * 3] = inPlace ? 0 : (value[0] - first[0]) * scale;
           hipTrack.values[i * 3 + 1] = bindHipHeight + (value[1] - sourceRestHeight) * scale;
           hipTrack.values[i * 3 + 2] = inPlace ? 0 : (value[2] - first[2]) * scale;
@@ -470,9 +490,42 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  }
  // Combat steps and defensive dodges retain the standing fighter's guard.
  for(const track of [...clips.walk.tracks,...clips.dash.tracks]){
-  if(!/(Shoulder|Clavicle|Arm|Forearm|Hand|Finger).*quaternion/i.test(track.name))continue;
+  if(!/(Shoulder|Clavicle|Arm|Forearm|Hand|Finger|Spine).*quaternion/i.test(track.name))continue;
   const guard=clips.idle.tracks.find(t=>t.name===track.name);if(!guard)continue;
   const sample=guard.createInterpolant();for(let i=0;i<track.times.length;i++)track.values.set(sample.evaluate(track.times[i]%clips.idle.duration),i*4);
+ }
+ for(const track of clips.dash.tracks){
+  if(!/(Leg|Foot|Toe).*quaternion/.test(track.name))continue;
+  const gait=clips.walk.tracks.find(t=>t.name===track.name);if(!gait)continue;
+  const sample=gait.createInterpolant();for(let i=0;i<track.times.length;i++)track.values.set(sample.evaluate(track.times[i]/clips.dash.duration*clips.walk.duration),i*4);
+ }
+ // Return every strike to its own rig's raised guard; preserve the contact pose.
+ for(const name of ['punch','cross','launch','roundhouse','frontKick','throw']){
+  const clip=clips[name],at=attackSpec[name].at;
+  for(const track of clip.tracks){
+   if(!track.name.endsWith('quaternion'))continue;
+   const guard=clips.idle.tracks.find(t=>t.name===track.name);if(!guard)continue;
+   const sample=guard.createInterpolant();
+   const arm=/(Arm|ForeArm|Hand|Finger|Shoulder)/i.test(track.name);
+   const opposite=name==='punch'?/Left/.test(track.name):['cross','launch'].includes(name)?/Right/.test(track.name):false;
+   for(let i=0;i<track.times.length;i++){
+    const phase=track.times[i]/clip.duration;
+    const blend=opposite&&arm?.96:THREE.MathUtils.smoothstep(phase,Math.max(at+.14,.7),.98);
+    if(blend)new THREE.Quaternion().fromArray(track.values,i*4).slerp(new THREE.Quaternion().fromArray(sample.evaluate(0)),blend).toArray(track.values,i*4);
+   }
+  }
+ }
+ // Shoulder/hip torque peaks at contact, returning to the exact guard endpoint.
+ for(const name of ['punch','cross','launch']){
+  const clip=clips[name],at=attackSpec[name].at;
+  for(const track of clip.tracks){
+   if(!/(Spine|Hips).*quaternion/.test(track.name))continue;
+   for(let i=0;i<track.times.length;i++){
+    const t=track.times[i]/clip.duration;
+    const turn=(name==='punch'?-1:1)*Math.sin(Math.min(1,t/(at+.3))*Math.PI)*(/Hips/.test(track.name)?.18:.22);
+    new THREE.Quaternion().fromArray(track.values,i*4).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),turn)).toArray(track.values,i*4);
+   }
+  }
  }
  // Exaggerate the captured spinal recoil, retaining its timing and direction.
  for(const track of clips.hit.tracks){
@@ -483,6 +536,14 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  if(Object.keys(clips).length!==16)throw new Error('Missing clips: '+fighter.name);
  actorRoot.updateMatrixWorld(true);dressChef(actorRoot,mainSkin,fighter);
  const mixer=new THREE.AnimationMixer(mainSkin);
+ mixer.clipAction(clips.idle).play();mixer.update(.25);actorRoot.updateMatrixWorld(true);
+ for(const mesh of skins)mesh.computeBoundingBox();
+ const posed=new THREE.Box3().setFromObject(actorRoot),posedHeight=posed.max.y-posed.min.y;
+ actorRoot.scale.multiplyScalar(1.88/posedHeight);actorRoot.updateMatrixWorld(true);
+ for(const mesh of skins)mesh.computeBoundingBox();
+ const floorY=-new THREE.Box3().setFromObject(actorRoot).min.y;
+ actorRoot.position.y+=floorY;actorRoot.userData.floorY=actorRoot.position.y;
+ mixer.stopAllAction();
  const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:25,fighter,retargetMap:nameMap};
  actorRoot.visible=false;return rig;
 }
@@ -505,7 +566,7 @@ async function loadEverything(){
    await new Promise(requestAnimationFrame);
   }
   await audioPrepared;
-  document.querySelector('.corner-label').innerHTML='<i></i> NEON NIGHT MARKET';
+  document.querySelector('.corner-label').hidden=true;
   readOnlyState.loaded=true;readOnlyState.loadedAnimations=Object.keys(actionFiles);readOnlyState.boneCount=25;
   readOnlyState.roster=rigs.map(r=>({id:r.fighter.id,bones:r.bones,clips:Object.keys(r.clips).length,chef:r.root.userData.chef}));
   modeButtons.forEach(button=>{button.disabled=false;});loadingGate.hidden=true;
@@ -558,6 +619,7 @@ function updateBursts(dt) {
   if(!b.fire) {
    // Two narrow, low-opacity curves, <=.36 world units wide vs a 1.78m cook.
    fx.strokeStyle=`rgba(225,235,235,${.32*q})`;fx.lineWidth=1.3;
+   if(b.contact){fx.strokeStyle=b.fighter.color;fx.lineWidth=2;for(let j=0;j<5;j++){const a=j*2.4;fx.beginPath();fx.moveTo(Math.cos(a)*unit*.025,Math.sin(a)*unit*.025);fx.lineTo(Math.cos(a)*unit*.065,Math.sin(a)*unit*.065);fx.stroke();}fx.strokeStyle=`rgba(225,235,235,${.32*q})`;}
    for(let j=0;j<2;j++){fx.beginPath();fx.ellipse(0,j*unit*.025,unit*.18,unit*.065,-facing*.5,Math.PI*.15,Math.PI*1.15);fx.stroke();}
   } else if(!lab){drawUltimateFX(fx,b,unit,q,w,h,p);} else {
    // Adapted visual construction from drawUltimateFX: layered glow and curved flame tongues.
@@ -591,7 +653,8 @@ function updateBursts(dt) {
 // Input and recovery cannot accrue a renderer-dependent backlog.
 function updateSimulation(delta) {
  if(!mixer || document.hidden)return;
- if(!lab&&screen==='finish'){mixer.update(delta);opponent.mixer.update(delta);finishRemaining-=delta;if(finishRemaining<=0)endRound();return;}
+ if(!lab&&screen==='intro'){introRemaining-=delta;mixer.update(delta);opponent.mixer.update(delta);if(introRemaining<=0){screen='fight';readOnlyState.screen=screen;announce('FIGHT!',1000);simulationWall=performance.now();}return;}
+ if(!lab&&screen==='finish'){mixer.update(delta);opponent.mixer.update(delta);if(finishRemaining>2.5){const loser=currentHealth<=0?actorRoot:opponent.root;if(currentHealth<=0||enemyHealth<=0)loser.position.x+=Math.sign(loser.position.x-(loser===actorRoot?opponent.root.position.x:actorRoot.position.x))*delta*.8;}finishRemaining-=delta;if(finishRemaining<=0&&finishFrames>=3)endRound();return;}
  if(!lab&&screen!=='fight'){mixer.update(Math.min(delta,.05));if(screen==='result'&&opponent)opponent.mixer.update(Math.min(delta,.05));return;}
  if(!lab&&roundEnded)return;
     if (koHold > 0) { koHold -= delta; if (koHold <= 0) { currentHealth = 100; playerHealth.style.width = '100%'; readOnlyState.phase = 'play'; playAnimation('idle', true); announce('STANCE RESET'); } }
@@ -607,12 +670,13 @@ function updateSimulation(delta) {
       slowRemaining=Math.max(0,slowRemaining-wallStep);
       simDelta+=step;gameTime+=step;
       readOnlyState.clipFinished=false;
-      mixer.update(step);animationTime+=step;if(!lab)updateOpponent(step);
+      mixer.update(step);animationTime+=step;if(!lab)updateOpponent(step);updateReactions(step);
       if(running && !impacted && attackSpec[running] && activeAction.time/activeAction.getClip().duration>=attackSpec[running].at) {impacted=true;impact();}
       if(running && readOnlyState.clipFinished) {completeAction();}
     }
     for (const clip of Object.values(clips)) { const old = mixer.existingAction(clip); if (old && old !== activeAction && old.getEffectiveWeight() < .001) old.stop(); }
     // A charged ULT stays latched until use, including on slow renderers.
+    if(performance.now()>readoutUntil)document.querySelector('#combat-readout').textContent='';
     if(combo && !ready && ultimateStage<0 && gameTime-lastImpact>1.1) combo=0;
     updateMeter();
     readOnlyState.animationTime = Number((activeAction ? activeAction.time : 0).toFixed(3));
@@ -620,7 +684,7 @@ function updateSimulation(delta) {
     readOnlyState.renderFrames = renderer.info.render.frame;
     readOnlyState.triangles = renderer.info.render.triangles;
     if (walkDirection && readOnlyState.phase === 'play' && !guardHeld && ['walk', 'idle'].includes(readOnlyState.currentAnimation)) {
-      actorRoot.position.x = THREE.MathUtils.clamp(actorRoot.position.x + walkDirection * simDelta * (lab?1.38:selected[0].speed*1.28), -2.65, 2.65);
+      actorRoot.position.x = THREE.MathUtils.clamp(actorRoot.position.x + walkDirection * simDelta * (lab?1.38:selected[0].speed*1.28), -arenaLimit, arenaLimit);
       if (readOnlyState.currentAnimation !== 'walk') playAnimation('walk', true);
       activeAction.setEffectiveTimeScale(walkDirection===-facing?-1:1);
     }
@@ -635,14 +699,23 @@ function updateSimulation(delta) {
       actorRoot.updateMatrixWorld(true);
       actorRoot.traverse(bone => { if (bone.isBone) poses[bone.name] = bone.getWorldPosition(new THREE.Vector3()).toArray(); });
       readOnlyState.bones = poses;
+      const measures=[];
+      for(const root of [actorRoot,...(!lab&&opponent?[opponent.root]:[])]){
+       root.updateMatrixWorld(true);const points=[];root.traverse(o=>{if(o.isBone)points.push(o.getWorldPosition(new THREE.Vector3()));});
+       const head=findBone(root,'Head'),headP=head?.getWorldPosition(new THREE.Vector3());
+       const projected=points.map(p=>p.clone().project(camera).y),top=Math.max(...projected),bottom=Math.min(...projected);
+       measures.push({name:root===actorRoot?selected[0].id:selected[1].id,boneHeightPixels:(top-bottom)*canvas.clientHeight/2,headY:headP?.y,root:root.position.toArray()});
+      }readOnlyState.measurements=measures;
+
     }
     if(!lab){
-     const dx=opponent.root.position.x-actorRoot.position.x;if(Math.abs(dx)<.7){const shift=(.7-Math.abs(dx))*.5*(Math.sign(dx)||1);actorRoot.position.x-=shift;opponent.root.position.x+=shift;}
+     const dx=opponent.root.position.x-actorRoot.position.x;if(Math.abs(dx)<contactDistance){const shift=(contactDistance-Math.abs(dx))*.5*(Math.sign(dx)||1);actorRoot.position.x-=shift;opponent.root.position.x+=shift;}
+     actorRoot.position.x=THREE.MathUtils.clamp(actorRoot.position.x,-arenaLimit,arenaLimit);opponent.root.position.x=THREE.MathUtils.clamp(opponent.root.position.x,-arenaLimit,arenaLimit);
      stateTimer=Math.max(0,stateTimer-delta);timerLabel.textContent=String(Math.ceil(stateTimer)).padStart(2,'0');
-     readOnlyState.opponent={name:selected[1].name,x:opponent.root.position.x,animation:opponent.name,time:opponent.active.time,hp:enemyHealth,synergy:opponent.synergy,combo:opponent.combo,ultReady:opponent.synergy>=100||opponent.combo>=10};
+     readOnlyState.opponent={name:selected[1].name,x:opponent.root.position.x,z:opponent.root.position.z,guard:opponent.guard,animation:opponent.name,time:opponent.active.time,hp:enemyHealth,synergy:opponent.synergy,combo:opponent.combo,ultReady:opponent.synergy>=100||opponent.combo>=10};
      readOnlyState.mode=mode;readOnlyState.screen=screen;
      document.querySelector('#p2-meter').textContent=`${Math.round(opponent.synergy)}% · COMBO x${opponent.combo} · ${opponent.synergy>=100||opponent.combo>=10?'ULT READY':'ULT LOCKED'}`;
-     if((currentHealth<=0||enemyHealth<=0||stateTimer<=0)&&ultimateStage<0&&opponent.stage<0){screen='finish';readOnlyState.screen=screen;finishRemaining=1.35;releaseControls();if(currentHealth<=0)playAnimation('ko');if(enemyHealth<=0)opponent.play('ko');}
+     if((currentHealth<=0||enemyHealth<=0||stateTimer<=0)&&ultimateStage<0&&opponent.stage<0){screen='finish';readOnlyState.screen=screen;finishFrames=0;finishRemaining=4.2;releaseControls();announce(stateTimer<=0?'TIME UP':'K.O.',4100);record('round','ko');const loser=currentHealth<=0?actorRoot:opponent.root;for(let j=0;j<12;j++){const point=new THREE.Vector3(loser.position.x+Math.sin(j*2.4)*.38,.08+Math.abs(Math.cos(j))*.35,loser.position.z+Math.cos(j*2.4)*.2);bursts.push({point,age:0,fresh:true,contact:true,owner:loser,fighter:loser===actorRoot?selected[0]:selected[1]});}playSound('punch');playSound('fall');if(currentHealth<=0)playAnimation('ko');if(enemyHealth<=0)opponent.play('ko');}
     }
     readOnlyState.playerHealth = currentHealth; readOnlyState.rivalHealth = enemyHealth;
 }
@@ -669,13 +742,21 @@ function animate() {
     if(!lab&&opponent)tempVector.x=(actorRoot.position.x+opponent.root.position.x)/2;
     const separation=!lab&&opponent?Math.abs(actorRoot.position.x-opponent.root.position.x):0;
     const portrait=canvas.clientHeight>canvas.clientWidth;
-    const targetDistance = (lab?THREE.MathUtils.clamp(5.25+Math.abs(actorRoot.position.x)*.34,5.25,6.1):portrait?Math.max(6.7,(separation+1.5)/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect)):Math.max(4.9,4.3+separation*.48))-cinematic*.35;
+    const targetDistance = (lab?THREE.MathUtils.clamp(5.25+Math.abs(actorRoot.position.x)*.34,5.25,6.1):portrait?Math.max(6.7,(separation+1.5)/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect)):Math.max(4.25,3.6+separation*.3))-cinematic*.35;
     camera.position.z += (targetDistance - camera.position.z) * (1 - Math.exp(-delta * 1.75));
     cinematic=Math.max(0,cinematic-rawDelta*.65);
 
     shake=Math.max(0,shake-rawDelta*.22);
     camera.position.x+=Math.sin(gameTime*131)*shake;camera.position.y+=Math.cos(gameTime*107)*shake*.5;
-    camera.lookAt(tempVector.x, .94, -1.25);
+    if(!lab&&screen==='intro'){
+     const focus=introRemaining>1.1?actorRoot:opponent.root;
+     camera.position.lerp(new THREE.Vector3(focus.position.x,1.5,3.4),1-Math.exp(-delta*5));
+     camera.lookAt(focus.position.x,1.05,0);
+    }else if(!lab&&screen==='result'&&winnerRoot){
+     const portrait=canvas.clientHeight>canvas.clientWidth;
+     camera.position.set(winnerRoot.position.x+(portrait?0:.7),1.55,portrait?3.6:2.9);
+     camera.lookAt(winnerRoot.position.x+(portrait?0:.7),1.02,0);
+    }else camera.lookAt(tempVector.x, .94, -1.25);
     frameMarketSign(camera);
   }
   fpsFrames++; fpsElapsed += rawDelta;
@@ -686,11 +767,41 @@ function animate() {
   }
   if (lab&&readOnlyState.loaded){stateTimer=stateTimer<=0?60:Math.max(0,stateTimer-delta);timerLabel.textContent=String(Math.ceil(stateTimer)).padStart(2,'0');}
   labRenderAge+=rawDelta;
-  if((lab&&labRenderAge>=.12)||(!lab&&(screen==='fight'||screen==='finish'||screen==='result'||!readOnlyState.menuRendered))){renderer.render(scene,camera);labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
+  if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
   updateBursts(rawDelta);
 }
 animate();
 
+function showCombo(damage,counter,by){
+ const continuing=readOnlyState.comboOwner===by&&performance.now()<readoutUntil;
+ comboDamage=(continuing?comboDamage:0)+damage;
+ const hits=continuing?(readOnlyState.comboHits||0)+1:1;
+ readOnlyState.comboOwner=by;readOnlyState.comboHits=hits;readOnlyState.comboDamage=comboDamage;
+ readoutUntil=performance.now()+1100;
+ document.querySelector('#combat-readout').textContent=(counter?'COUNTER\n':'')+hits+' Hit Combo / '+Math.round(comboDamage)+' Damage';
+}
+function react(root,attack,counter){
+ const kind=attack==='launch'?'launcher':counter?'counter':'face';
+ const old=reactions.find(r=>r.root===root);if(old)reactions.splice(reactions.indexOf(old),1);
+ const hip=findBone(root,'Hips');
+ const spine=findBone(root,'Spine2')||findBone(root,'Spine'),head=findBone(root,'Head');
+ reactions.push({root,hip,spine,head,baseSpine:spine?.quaternion.clone(),baseHead:head?.quaternion.clone(),kind,age:0,seconds:kind==='launcher'?.75:.4});
+ readOnlyState.reaction={kind,attack,wall:performance.now()};record('reaction',kind);
+}
+function updateReactions(dt){
+ for(let i=reactions.length-1;i>=0;i--){const r=reactions[i];r.age+=dt;
+  const t=Math.min(1,r.age/r.seconds),wave=Math.sin(t*Math.PI);
+  // Root yaw is always the opponent-facing yaw; local pitch bends along that axis.
+  const side=r.root===actorRoot?facing:Math.sign(actorRoot.position.x-r.root.position.x)||-1;
+  if(r.kind==='launcher'){
+   r.root.position.y=(r.root.userData.floorY||0)+wave*1.05;r.root.rotation.x=-wave*Math.PI*.52;
+  }else{
+   if(r.spine&&r.baseSpine)r.spine.quaternion.copy(r.baseSpine).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),wave*(r.kind==='counter'?.78:-.4)));
+   if(r.kind==='face'&&r.head&&r.baseHead)r.head.quaternion.copy(r.baseHead).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-.4*wave));
+  }
+  if(t===1){r.root.position.y=r.root.userData.floorY||0;r.root.rotation.x=0;reactions.splice(i,1);}
+ }
+}
 function findBone(root,name){let found;root.traverse(o=>{if(o.isBone&&skeletonKey(o.name)===skeletonKey(name))found=o;});return found;}
 function sequenceFor(f){return f.sequence.map((name,i)=>({name,seconds:f.seconds[i]}));}
 function ultimateTone(f){
@@ -703,16 +814,21 @@ function ultimateTone(f){
  }
 }
 class Rival {
- constructor(rig){Object.assign(this,{root:rig.root,mixer:rig.mixer,clips:rig.clips,move:0,guard:false,synergy:0,combo:0,lastImpact:-99,stage:-1,elapsed:0,duration:0,impacted:false,recovery:0,actions:0});this.root.visible=true;this.root.position.x=.9;this.root.rotation.y=-Math.PI/2;this.play('idle',true);}
+ constructor(rig){Object.assign(this,{root:rig.root,mixer:rig.mixer,clips:rig.clips,move:0,guard:false,synergy:0,combo:0,lastImpact:-99,stage:-1,elapsed:0,duration:0,impacted:false,recovery:0,actions:0});this.root.visible=true;this.root.position.set(1.05,this.root.userData.floorY||0,0);this.root.rotation.x=0;this.root.rotation.z=0;this.root.rotation.y=-Math.PI/2;this.play('idle',true);}
  play(name,loop=false,seconds){this.mixer.stopAllAction();this.name=name;this.active=this.mixer.clipAction(this.clips[name]);this.active.reset().setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);this.active.clampWhenFinished=!loop;this.active.setEffectiveTimeScale(seconds?this.clips[name].duration/seconds:name==='ko'?this.clips[name].duration/1.25:1).play();this.mixer.update(0);}
  action(name){
   if(screen!=='fight'||roundEnded||this.stage>=0)return;
-  this.guard=false;
+  if(name!=='dash')this.guard=false;
   if(name==='ult'){
    if(this.synergy<100&&this.combo<10)return;this.synergy=0;this.combo=0;this.stage=0;ultimateTone(selected[1]);this.startStage();
-  }else this.start(name);
+  }else {
+   const toward=Math.sign(actorRoot.position.x-this.root.position.x)||-1;
+   const direction=this.move||toward, sidestep=name==='dash'&&this.guard;
+   this.start(name);
+   if(name==='dash'){this.dashDirection=direction;this.stepMode=sidestep;this.stepDirection=this.root.position.z>0?-1:1;this.dashGuard=sidestep||direction===-toward;this.guard=this.dashGuard;}
+  }
  }
- start(name,seconds){this.elapsed=0;this.impacted=false;this.duration=seconds||({punch:.3,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65}[name]||.4);this.play(name,false,this.duration);this.attacking=true;this.actions++;playSound('whoosh');}
+ start(name,seconds){this.stepMode=false;this.dashGuard=false;this.dashDirection=0;this.elapsed=0;this.impacted=false;this.duration=seconds||({punch:.3,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65}[name]||.4);this.play(name,false,this.duration);this.attacking=true;this.actions++;playSound('whoosh');}
  startStage(){const q=sequenceFor(selected[1])[this.stage];this.start(q.name,q.seconds);}
  tick(dt){
   this.mixer.update(dt);this.root.rotation.y=(actorRoot.position.x>this.root.position.x?1:-1)*Math.PI/2;
@@ -720,13 +836,14 @@ class Rival {
   if(this.attacking){
    this.elapsed+=dt;const spec=attackSpec[this.name];
    if(spec&&!this.impacted&&this.elapsed/this.duration>=spec.at){this.impacted=true;this.impact(spec);}
-   if(this.name==='dash')this.root.position.x+=Math.sign(actorRoot.position.x-this.root.position.x)*dt*1.65;
+   if(this.name==='dash'&&this.stepMode)this.root.position.z=THREE.MathUtils.clamp(this.root.position.z+this.stepDirection*dt*1.8,-.55,.55);
+   else if(this.name==='dash')this.root.position.x=THREE.MathUtils.clamp(this.root.position.x+(this.dashDirection||Math.sign(actorRoot.position.x-this.root.position.x))*dt*3.8,-arenaLimit,arenaLimit);
    if(this.elapsed>=this.duration){
     if(this.stage>=0&&++this.stage<selected[1].sequence.length)this.startStage();
-    else{this.stage=-1;this.attacking=false;this.play(this.guard?'block':'idle',true);}
+    else{this.stage=-1;this.attacking=false;this.dashGuard=false;this.play(this.guard?'block':'idle',true);}
    }
   }else if(!this.guard&&this.recovery<=0){
-   if(this.move){this.root.position.x=THREE.MathUtils.clamp(this.root.position.x+this.move*dt*selected[1].speed*1.28,-2.65,2.65);if(this.name!=='walk')this.play('walk',true);}
+   if(this.move){this.root.position.x=THREE.MathUtils.clamp(this.root.position.x+this.move*dt*selected[1].speed*1.28,-arenaLimit,arenaLimit);if(this.name!=='walk')this.play('walk',true);}
    else if(this.name==='walk')this.play('idle',true);
   }
   if(this.synergy<100&&this.combo<10&&this.stage<0&&gameTime-this.lastImpact>1.1)this.combo=0;
@@ -737,27 +854,51 @@ class Rival {
   this.root.updateMatrixWorld(true);const point=findBone(this.root,spec.limb)?.getWorldPosition(new THREE.Vector3())||new THREE.Vector3(this.root.position.x,1,0);
   bursts.push({point,age:0,fresh:true,fire:final,owner:this.root,fighter:selected[1]});
   if(final){announce('ULTIMATE · '+selected[1].ult,1400);cinematic=1;}
-  if(Math.abs(actorRoot.position.x-this.root.position.x)<(final?2.5:this.name==='throw'?1.1:1.45)){
-   const blocked=guardHeld&&this.name!=='throw';const damage=(final?32:this.name==='throw'?14:spec.damage)*selected[1].power*(mode==='cpu'?.5:1)*(blocked?.18:1);
+  if(Math.abs(actorRoot.position.z-this.root.position.z)<.42&&Math.abs(actorRoot.position.x-this.root.position.x)<(final?2.5:this.name==='throw'?1.1:1.45)){
+   const blocked=((guardHeld&&!attackSpec[running])||dashGuard)&&this.name!=='throw'&&!(this.name==='frontKick'&&running==='dash');const damage=(final?32:this.name==='throw'?14:spec.damage)*selected[1].power*(mode==='cpu'?.5:1)*(blocked?.18:1);
    currentHealth=Math.max(0,currentHealth-damage);playerHealth.style.width=100*currentHealth/selected[0].hp+'%';
    readOnlyState.lastHit={by:2,blocked,damage};stopRemaining=final?.14:.08;readOnlyState.stoppedAnimationTime=activeAction.time;
-   if(blocked)playSound('block');else if(ultimateStage<0){running=currentHealth<=0?null:'hit';impacted=true;playAnimation(currentHealth<=0?'ko':'hit');koHold=0;}
+   if(blocked)playSound('block');else if(ultimateStage<0){
+    const counter=!!attackSpec[running];
+    if(currentHealth>0)react(actorRoot,this.name,counter);
+    showCombo(damage,counter,2);running=currentHealth<=0?null:'hit';impacted=true;playAnimation(currentHealth<=0?'ko':'hit');
+    if(currentHealth>0)activeAction.setEffectiveTimeScale(clips.hit.duration/.4);koHold=0;
+   }
   }
  }
 }
 function updateOpponent(dt){
  if(!opponent)return;
  opponent.tick(dt);
- if(running==='dash')actorRoot.position.x=THREE.MathUtils.clamp(actorRoot.position.x+dashDirection*dt*2.0,-2.65,2.65);
+ const contactGap=opponent.root.position.x-actorRoot.position.x;
+ if(Math.abs(contactGap)<contactDistance){const push=(contactDistance-Math.abs(contactGap))*.5*(Math.sign(contactGap)||facing);actorRoot.position.x-=push;opponent.root.position.x+=push;}
+ if(running==='dash'){
+  if(dashMode==='sidestep')actorRoot.position.z=THREE.MathUtils.clamp(actorRoot.position.z+stepDirection*dt*1.8,-.55,.55);
+  else actorRoot.position.x=THREE.MathUtils.clamp(actorRoot.position.x+dashDirection*dt*(dashMode==='backdash'?3.8:2),-arenaLimit,arenaLimit);
+ }
+ if(running!=='dash')actorRoot.position.z=THREE.MathUtils.damp(actorRoot.position.z,0,3,dt);
+ if(opponent.name!=='dash'||!opponent.attacking)opponent.root.position.z=THREE.MathUtils.damp(opponent.root.position.z,0,3,dt);
+ readOnlyState.spacing=Math.abs(actorRoot.position.x-opponent.root.position.x);
+ readOnlyState.spacingRange={min:Math.min(readOnlyState.spacingRange?.min??Infinity,readOnlyState.spacing),max:Math.max(readOnlyState.spacingRange?.max??0,readOnlyState.spacing)};
+ readOnlyState.timerSeconds=stateTimer;readOnlyState.audioContextState=audioContext?.state;readOnlyState.guard=guardHeld||dashGuard;
+
  if(mode==='cpu'){
-  aiClock-=dt;if(aiClock<=0){
-   aiClock=1.1+Math.random()*.6;const dx=actorRoot.position.x-opponent.root.position.x;
-   opponent.guard=false;
-   if(Math.abs(dx)>1.1){opponent.move=Math.sign(dx);if(Math.random()<.15)opponent.action('dash');}
-   else{opponent.move=0;const roll=Math.random();
-    if(roll<.26){opponent.guard=true;if(!opponent.attacking)opponent.play('block',true);}
-    else if(roll<.8&&!opponent.attacking&&opponent.recovery<=0)opponent.action(['punch','cross','roundhouse','throw'][Math.floor(Math.random()*4)]);
+  aiClock-=dt;
+  const dx=actorRoot.position.x-opponent.root.position.x, gap=Math.abs(dx);
+  // Stop approach at striking distance; never walk through an opponent's body.
+  if(gap<1.25)opponent.move=0;
+  if(!opponent.attacking)opponent.root.position.z+=Math.sign(actorRoot.position.z-opponent.root.position.z)*Math.min(dt*.8,Math.abs(actorRoot.position.z-opponent.root.position.z));
+  if(aiClock<=0&&!opponent.attacking&&opponent.recovery<=0){
+   aiClock=.7+Math.random()*.45;opponent.guard=false;
+   if(gap>1.4){
+    opponent.move=Math.sign(dx);
+    if(running&&attackSpec[running]&&gap<2.25){opponent.move=0;opponent.start('dash',.35);opponent.dashDirection=Math.sign(dx);record('cpu','whiff-punish');}
+   }else{
+    opponent.move=0;const roll=Math.random();
+    if(roll<.36&&Math.abs(opponent.root.position.x)<3.2){opponent.start('dash',.45);opponent.dashDirection=-Math.sign(dx);opponent.guard=true;record('cpu','backdash');}
+    else if(roll<.53){opponent.guard=true;opponent.play('block',true);}
     else if(opponent.synergy>=100||opponent.combo>=10)opponent.action('ult');
+    else opponent.action(['punch','cross','roundhouse','launch','throw'][Math.floor(Math.random()*5)]);
    }
   }
  }
@@ -775,7 +916,7 @@ function showTitle(){
  readOnlyState.menuRendered=false;
  releaseControls();screen='title';readOnlyState.screen=screen;readOnlyState.phase='menu';
  document.querySelector('#menu').hidden=false;document.querySelector('#title-panel').hidden=false;document.querySelector('#select-panel').hidden=true;document.querySelector('#result-panel').hidden=true;
- document.body.classList.add('in-menu');clearTimeout(statusTimeout);hideAnnouncement();
+ document.body.classList.add('in-menu');document.querySelector('.corner-label').hidden=false;clearTimeout(statusTimeout);hideAnnouncement();
  document.querySelectorAll('.fighter-card').forEach(card=>{card.disabled=false;card.setAttribute('aria-disabled','false');});
 }
 function showSelect(nextMode){hideAnnouncement();readOnlyState.menuRendered=false;mode=nextMode;picking=0;screen='select';readOnlyState.screen=screen;readOnlyState.phase=readOnlyState.loaded?'menu':'loading';document.body.classList.add('in-menu');document.querySelector('#title-panel').hidden=true;document.querySelector('#select-panel').hidden=false;document.querySelector('#result-panel').hidden=true;document.querySelector('#pick-label').textContent='PLAYER 1 · CHOOSE YOUR CHEF';if(readOnlyState.loaded)makeCards();else showLoadingPlaceholder();}
@@ -783,6 +924,7 @@ function showLoadingPlaceholder(){
  const grid=document.querySelector('#fighter-cards');grid.replaceChildren();
  const placeholder=document.createElement('p');placeholder.dataset.loadingPlaceholder='';placeholder.className='loading-placeholder';placeholder.setAttribute('role','status');placeholder.textContent=`LOADING FIGHTERS… ${readOnlyState.fightersReady||0}/${roster.length}`;grid.append(placeholder);
 }
+const portraitCache=new Map();
 function makeCards(){
  const grid=document.querySelector('#fighter-cards');
  grid.replaceChildren();
@@ -798,13 +940,14 @@ function makeCards(){
     b.blur();
    }else startMatch();
   });
+  if(portraitCache.has(f.id)){b.querySelector('img').src=portraitCache.get(f.id);continue;}
   // Real rig portrait with the same costume, materials, and retargeted stance as combat.
-  const portraitScene=new THREE.Scene();portraitScene.background=new THREE.Color('#252438');
-  portraitScene.add(new THREE.HemisphereLight('#fff1d1','#36344c',2));const light=new THREE.DirectionalLight('#ffd6ac',3);light.position.set(-2,3,4);portraitScene.add(light);
-  const clone=SkeletonUtils.clone(rigs[i].root);clone.visible=true;clone.rotation.y=-.2;portraitScene.add(clone);
+  const portraitScene=new THREE.Scene();portraitScene.background=new THREE.Color('#484458');
+  portraitScene.add(new THREE.HemisphereLight('#fff1d1','#9692ab',1.8));const light=new THREE.DirectionalLight('#fff3df',2.6);light.position.set(-2,3,4);portraitScene.add(light);
+  const clone=SkeletonUtils.clone(rigs[i].root);clone.visible=true;clone.position.set(0,0,0);clone.rotation.set(0,-.65,0);portraitScene.add(clone);
   let skin;clone.traverse(o=>{if(o.isSkinnedMesh&&!skin)skin=o;});const mix=new THREE.AnimationMixer(skin);mix.clipAction(rigs[i].clips.idle).play();mix.update(.25);
-  const cam=new THREE.PerspectiveCamera(32,1, .1,20);cam.position.set(0,1.55,2.1);cam.lookAt(0,1.25,0);
-  const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(220,220,false);renderer.render(portraitScene,cam);b.querySelector('img').src=canvas.toDataURL('image/png');renderer.shadowMap.enabled=shadows;
+  const cam=new THREE.PerspectiveCamera(32,1, .1,20);cam.position.set(0,1.38,3.05);cam.lookAt(0,1.13,0);
+  const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(220,220,false);renderer.render(portraitScene,cam);b.querySelector('img').src=canvas.toDataURL('image/png');portraitCache.set(f.id,b.querySelector('img').src);mix.stopAllAction();mix.uncacheRoot(skin);portraitScene.clear();renderer.shadowMap.enabled=shadows;
  }
  resize();renderer.render(scene,camera);
 }
@@ -814,28 +957,31 @@ function startMatch(){
  let enemyRig=rigs[roster.indexOf(selected[1])];
  if(selected[0]===selected[1]){const root=SkeletonUtils.clone(enemyRig.root);scene.add(root);let skin;root.traverse(o=>{if(o.isSkinnedMesh&&!skin)skin=o;});enemyRig={...enemyRig,root,mixer:new THREE.AnimationMixer(skin)};}
  if(opponent&&!rigs.some(r=>r.root===opponent.root))scene.remove(opponent.root);
- usePlayer(rigs[roster.indexOf(selected[0])]);actorRoot.position.x=-.9;facing=1;turnFrom=Math.PI/2;turnElapsed=.15;
+ usePlayer(rigs[roster.indexOf(selected[0])]);actorRoot.position.set(-1.05,actorRoot.userData.floorY||0,0);actorRoot.rotation.x=0;actorRoot.rotation.z=0;facing=1;turnFrom=Math.PI/2;turnElapsed=.15;
  opponent=new Rival(enemyRig);ultimateSequence=sequenceFor(selected[0]);
- delete readOnlyState.result;currentHealth=selected[0].hp;enemyHealth=selected[1].hp;stateTimer=60;roundEnded=false;aiClock=.8;
- synergy=0;combo=0;ready=false;ultimateStage=-1;running=null;stopRemaining=0;slowRemaining=0;guardHeld=false;walkDirection=0;koHold=0;
- bursts.length=0;embers.length=0;playAnimation('idle',true,true);screen='fight';readOnlyState.phase='play';readOnlyState.screen=screen;readOnlyState.selection=selected.map(f=>f.id);
+ delete readOnlyState.result;delete readOnlyState.spacingRange;currentHealth=selected[0].hp;enemyHealth=selected[1].hp;stateTimer=60;roundEnded=false;aiClock=.8;
+ synergy=0;combo=0;comboDamage=0;readoutUntil=0;document.querySelector('#combat-readout').textContent='';ready=false;ultimateStage=-1;running=null;stopRemaining=0;slowRemaining=0;guardHeld=false;dashGuard=false;walkDirection=0;koHold=0;
+ reactions.length=0;bursts.length=0;embers.length=0;playAnimation('idle',true,true);winnerRoot=null;introRemaining=2.2;screen='intro';readOnlyState.phase='play';readOnlyState.screen=screen;readOnlyState.selection=selected.map(f=>f.id);
  document.querySelector('#menu').hidden=true;document.body.classList.remove('in-menu');
  document.querySelector('.fighter-left .fighter-name').innerHTML=`<span>${selected[0].name}</span><span>PLAYER 1</span>`;
  document.querySelector('.fighter-right .fighter-name').innerHTML=`<span>${selected[1].name}</span><span>${mode==='cpu'?'CPU':'PLAYER 2'}</span>`;
  playerHealth.style.width=rivalHealth.style.width='100%';playerHealth.style.background=selected[0].color;rivalHealth.style.background=selected[1].color;
  document.querySelector('.round span').textContent=mode==='cpu'?'VS CPU':'LOCAL 2P';
- document.querySelector('.corner-label').innerHTML='<i></i> NEON NIGHT MARKET';
+ document.querySelector('.corner-label').hidden=true;
  document.querySelector('#local-note').hidden=mode!=='local';
- camera.position.set(0,2.15,canvas.clientHeight>canvas.clientWidth?7.5:5);updateMeter();announce('FIGHT!',1100);unlockAudio();
+ simulationWall=performance.now();readOnlyState.timerSeconds=60;camera.position.set(0,2.15,canvas.clientHeight>canvas.clientWidth?7.5:5);updateMeter();announce('ROUND 1',2200);unlockAudio();
 }
 function endRound(){
- roundEnded=true;screen='result';readOnlyState.screen=screen;readOnlyState.phase='result';releaseControls();
+ roundEnded=true;screen='result';hideAnnouncement();readOnlyState.screen=screen;readOnlyState.phase='result';releaseControls();
  const p=currentHealth/selected[0].hp,e=enemyHealth/selected[1].hp;
  const winner=p===e?'DRAW':p>e?selected[0].name+' WINS':selected[1].name+' WINS';
  readOnlyState.result={winner,reason:currentHealth<=0||enemyHealth<=0?'KO':'TIME',seconds:60-stateTimer};
  if(p>e){playAnimation('victory');if(enemyHealth>0)opponent.play('ko');}else if(e>p){if(currentHealth>0)playAnimation('ko');opponent.play('victory');}
  document.querySelector('#menu').hidden=false;document.querySelector('#title-panel').hidden=true;document.querySelector('#select-panel').hidden=true;document.querySelector('#result-panel').hidden=false;
- document.querySelector('#result-title').textContent=winner;document.querySelector('#result-reason').textContent=readOnlyState.result.reason+' · NEON NIGHT MARKET';playSound('fall');
+ winnerRoot=p>=e?actorRoot:opponent.root;
+ winnerRoot.rotation.y=0;
+ document.querySelector('#result-title').textContent=p===e?'DRAW':p>e?'YOU WIN':'YOU LOSE';
+ document.querySelector('#result-panel').dataset.winner=winner;document.querySelector('#result-reason').textContent=readOnlyState.result.reason+' · '+winner;playSound('fall');
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{unlockAudio();showSelect(b.dataset.mode);}));
 document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',showTitle));

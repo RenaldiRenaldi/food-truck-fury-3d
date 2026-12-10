@@ -1,0 +1,47 @@
+BEGIN 1024 576 2026-12-10T15:37:46.466Z
+CAPTURE fight-1024-facing-right.png 2026-12-10T15:37:59.665Z
+CAPTURE fight-1024-facing-left.png 2026-12-10T15:38:19.075Z
+SPAM 1024 punch { control: 'punch', completedAfterLast: 1, idleMs: 386.89999999990687 }
+SPAM 1024 kick { control: 'kick', completedAfterLast: 1, idleMs: 991.3999999999069 }
+BURST TIMING {
+  width: 1024,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1479,
+  acknowledgedMs: 1487,
+  spanMs: 1299,
+  idleMs: 392.20000000018626
+}
+TEN-TAP 1024 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1299,
+  idleMs: 392.20000000018626,
+  dispatchedMs: 1479,
+  acknowledgedMs: 1487,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 1024,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1443,
+  acknowledgedMs: 1455,
+  spanMs: 1411.1999999997206,
+  idleMs: 482.60000000009313
+}
+TEN-TAP 1024 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1411.1999999997206,
+  idleMs: 482.60000000009313,
+  dispatchedMs: 1443,
+  acknowledgedMs: 1455,
+  input: 'CDP touch'
+}
+CAPTURE fight-desktop.png 2026-12-10T15:41:20.952Z
+PASS 1024 576 elapsedSeconds 290
