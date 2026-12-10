@@ -1,0 +1,17 @@
+CAPTURE 390 select
+CAPTURE 390 backdash
+CAPTURE 390 closed
+CAPTURE 390 sidestep-recovered
+TIMER 390 0.9932782620783402
+CAPTURE 390 fight
+CAPTURE 390 ko
+CAPTURE 390 you-win
+AssertionError [ERR_ASSERTION]: 'YOU LOSE' == 'YOU WIN'
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/deep-fix-play.cjs:52:276 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'YOU LOSE',
+  expected: 'YOU WIN',
+  operator: '==',
+  diff: 'simple'
+}

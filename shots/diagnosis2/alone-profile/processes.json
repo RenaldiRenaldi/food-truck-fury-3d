@@ -1,0 +1,930 @@
+[
+  {
+    "elapsedMs": 76,
+    "load": "0.81 2.32 2.74 8/612 58191",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 80552,
+        "cpu": 0.9,
+        "role": "browser",
+        "cpuInterval": null
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 25700,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": null
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 25720,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": null
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 304560,
+        "cpu": 113,
+        "role": "gpu",
+        "cpuInterval": null
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 69112,
+        "cpu": 0.4,
+        "role": "other",
+        "cpuInterval": null
+      },
+      {
+        "pid": 57542,
+        "ppid": 57492,
+        "rssKB": 243316,
+        "cpu": 10.4,
+        "role": "renderer",
+        "cpuInterval": null
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 37708,
+        "cpu": 0.1,
+        "role": "other",
+        "cpuInterval": null
+      }
+    ]
+  },
+  {
+    "elapsedMs": 30092,
+    "load": "0.71 2.14 2.67 8/615 58398",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 79960,
+        "cpu": 0.8,
+        "role": "browser",
+        "cpuInterval": 0.49975012493753124
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 25700,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 25716,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 328580,
+        "cpu": 116,
+        "role": "gpu",
+        "cpuInterval": 122.03491471215352
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 68980,
+        "cpu": 0.3,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57542,
+        "ppid": 57492,
+        "rssKB": 248508,
+        "cpu": 8.2,
+        "role": "renderer",
+        "cpuInterval": 3.8312899786780386
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 38028,
+        "cpu": 0.2,
+        "role": "other",
+        "cpuInterval": 0.599680170575693
+      }
+    ]
+  },
+  {
+    "elapsedMs": 60099,
+    "load": "0.51 1.95 2.59 8/602 58612",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 80596,
+        "cpu": 0.6,
+        "role": "browser",
+        "cpuInterval": 0.06666000066660001
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 25700,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 25716,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 334276,
+        "cpu": 120,
+        "role": "gpu",
+        "cpuInterval": 133.41109815030828
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 68980,
+        "cpu": 0.2,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57542,
+        "ppid": 57492,
+        "rssKB": 249852,
+        "cpu": 6.8,
+        "role": "renderer",
+        "cpuInterval": 2.599393474855867
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 38028,
+        "cpu": 0.3,
+        "role": "other",
+        "cpuInterval": 0.4998833605492052
+      }
+    ]
+  },
+  {
+    "elapsedMs": 90077,
+    "load": "3.84 2.59 2.78 8/615 58823",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 77876,
+        "cpu": 0.5,
+        "role": "browser",
+        "cpuInterval": 0.10005669879598439
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 23700,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 23620,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 340068,
+        "cpu": 122,
+        "role": "gpu",
+        "cpuInterval": 132.18812541694464
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 66596,
+        "cpu": 0.1,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57542,
+        "ppid": 57492,
+        "rssKB": 250228,
+        "cpu": 5.9,
+        "role": "renderer",
+        "cpuInterval": 2.335045700180132
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 35688,
+        "cpu": 0.3,
+        "role": "other",
+        "cpuInterval": 0.4670091400360264
+      }
+    ]
+  },
+  {
+    "elapsedMs": 120082,
+    "load": "4.74 2.93 2.89 13/611 59116",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 75808,
+        "cpu": 0.4,
+        "role": "browser",
+        "cpuInterval": 0.03332777870354941
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 22820,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 22784,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 345440,
+        "cpu": 122,
+        "role": "gpu",
+        "cpuInterval": 122.47958673554407
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 65372,
+        "cpu": 0.1,
+        "role": "other",
+        "cpuInterval": 0.03332777870354941
+      },
+      {
+        "pid": 57542,
+        "ppid": 57492,
+        "rssKB": 238116,
+        "cpu": 5.4,
+        "role": "renderer",
+        "cpuInterval": 2.532911181469755
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 34604,
+        "cpu": 0.3,
+        "role": "other",
+        "cpuInterval": 0.56657223796034
+      }
+    ]
+  },
+  {
+    "elapsedMs": 150112,
+    "load": "5.37 3.26 3.00 10/622 59311",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 75928,
+        "cpu": 0.4,
+        "role": "browser",
+        "cpuInterval": 0.5661571252539381
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 22820,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 22784,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 358776,
+        "cpu": 124,
+        "role": "gpu",
+        "cpuInterval": 133.28004795683884
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 65372,
+        "cpu": 0.1,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57542,
+        "ppid": 57492,
+        "rssKB": 238008,
+        "cpu": 5,
+        "role": "renderer",
+        "cpuInterval": 2.7974822659606353
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 34596,
+        "cpu": 0.4,
+        "role": "other",
+        "cpuInterval": 0.4995004995004995
+      }
+    ]
+  },
+  {
+    "elapsedMs": 180090,
+    "load": "5.42 3.47 3.08 9/606 59538",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 74696,
+        "cpu": 0.4,
+        "role": "browser",
+        "cpuInterval": 0.1667722891164404
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 22732,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 22696,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 362896,
+        "cpu": 124,
+        "role": "gpu",
+        "cpuInterval": 127.28061105366733
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 64936,
+        "cpu": 0.1,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57542,
+        "ppid": 57492,
+        "rssKB": 237408,
+        "cpu": 4.7,
+        "role": "renderer",
+        "cpuInterval": 2.334812047630166
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 33652,
+        "cpu": 0.4,
+        "role": "other",
+        "cpuInterval": 0.5003669357528855
+      }
+    ]
+  },
+  {
+    "elapsedMs": 210203,
+    "load": "6.64 3.94 3.25 19/686 59827",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 55328,
+        "cpu": 0.4,
+        "role": "browser",
+        "cpuInterval": 0.2324577425032378
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 16120,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 16204,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 345964,
+        "cpu": 124,
+        "role": "gpu",
+        "cpuInterval": 120.14744462524492
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 32776,
+        "cpu": 0.1,
+        "role": "other",
+        "cpuInterval": 0.03320824892903397
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 25248,
+        "cpu": 0.4,
+        "role": "other",
+        "cpuInterval": 0.39849898714840765
+      },
+      {
+        "pid": 59684,
+        "ppid": 57472,
+        "rssKB": 101660,
+        "cpu": 4.3,
+        "role": "browser",
+        "cpuInterval": null
+      },
+      {
+        "pid": 59699,
+        "ppid": 59684,
+        "rssKB": 43692,
+        "cpu": 0.1,
+        "role": "other",
+        "cpuInterval": null
+      },
+      {
+        "pid": 59700,
+        "ppid": 59684,
+        "rssKB": 43504,
+        "cpu": 0.2,
+        "role": "other",
+        "cpuInterval": null
+      },
+      {
+        "pid": 59718,
+        "ppid": 59699,
+        "rssKB": 132100,
+        "cpu": 27.6,
+        "role": "gpu",
+        "cpuInterval": null
+      },
+      {
+        "pid": 59720,
+        "ppid": 59684,
+        "rssKB": 80388,
+        "cpu": 1.3,
+        "role": "other",
+        "cpuInterval": null
+      },
+      {
+        "pid": 59755,
+        "ppid": 59700,
+        "rssKB": 138528,
+        "cpu": 8.6,
+        "role": "renderer",
+        "cpuInterval": null
+      },
+      {
+        "pid": 59782,
+        "ppid": 59684,
+        "rssKB": 58088,
+        "cpu": 1.4,
+        "role": "other",
+        "cpuInterval": null
+      }
+    ]
+  },
+  {
+    "elapsedMs": 240172,
+    "load": "9.19 4.79 3.55 19/685 60036",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 53708,
+        "cpu": 0.3,
+        "role": "browser",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 16120,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 16200,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 391080,
+        "cpu": 117,
+        "role": "gpu",
+        "cpuInterval": 59.09439754412893
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 32332,
+        "cpu": 0.1,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 25016,
+        "cpu": 0.3,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59684,
+        "ppid": 57472,
+        "rssKB": 94672,
+        "cpu": 1,
+        "role": "browser",
+        "cpuInterval": 0.20020688044312457
+      },
+      {
+        "pid": 59699,
+        "ppid": 59684,
+        "rssKB": 40484,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59700,
+        "ppid": 59684,
+        "rssKB": 40284,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59718,
+        "ppid": 59699,
+        "rssKB": 229256,
+        "cpu": 56.7,
+        "role": "gpu",
+        "cpuInterval": 63.23200640662017
+      },
+      {
+        "pid": 59720,
+        "ppid": 59684,
+        "rssKB": 80536,
+        "cpu": 0.4,
+        "role": "other",
+        "cpuInterval": 0.20020688044312457
+      },
+      {
+        "pid": 59755,
+        "ppid": 59700,
+        "rssKB": 158436,
+        "cpu": 9.8,
+        "role": "renderer",
+        "cpuInterval": 10.010344022156229
+      },
+      {
+        "pid": 59782,
+        "ppid": 59684,
+        "rssKB": 57708,
+        "cpu": 0.4,
+        "role": "other",
+        "cpuInterval": 0.33367813407187424
+      }
+    ]
+  },
+  {
+    "elapsedMs": 270098,
+    "load": "8.26 5.02 3.67 7/678 60269",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 54456,
+        "cpu": 0.3,
+        "role": "browser",
+        "cpuInterval": 0.10024727661565194
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 16024,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 16312,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 114792,
+        "cpu": 109,
+        "role": "gpu",
+        "cpuInterval": 25.497076023391813
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 30712,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 24648,
+        "cpu": 0.3,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59684,
+        "ppid": 57472,
+        "rssKB": 90240,
+        "cpu": 0.7,
+        "role": "browser",
+        "cpuInterval": 0.4344193817878028
+      },
+      {
+        "pid": 59699,
+        "ppid": 59684,
+        "rssKB": 39408,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59700,
+        "ppid": 59684,
+        "rssKB": 39256,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59718,
+        "ppid": 59699,
+        "rssKB": 243440,
+        "cpu": 76.6,
+        "role": "gpu",
+        "cpuInterval": 100.9490075519615
+      },
+      {
+        "pid": 59720,
+        "ppid": 59684,
+        "rssKB": 75596,
+        "cpu": 0.2,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59755,
+        "ppid": 59700,
+        "rssKB": 148524,
+        "cpu": 6.4,
+        "role": "renderer",
+        "cpuInterval": 2.3056873621599947
+      },
+      {
+        "pid": 59782,
+        "ppid": 59684,
+        "rssKB": 55588,
+        "cpu": 0.4,
+        "role": "other",
+        "cpuInterval": 0.5346521419501437
+      }
+    ]
+  },
+  {
+    "elapsedMs": 300108,
+    "load": "6.97 5.02 3.71 5/675 60601",
+    "processes": [
+      {
+        "pid": 57489,
+        "ppid": 57472,
+        "rssKB": 50204,
+        "cpu": 0.3,
+        "role": "browser",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57491,
+        "ppid": 57489,
+        "rssKB": 15848,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57492,
+        "ppid": 57489,
+        "rssKB": 16184,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57512,
+        "ppid": 57491,
+        "rssKB": 113700,
+        "cpu": 100,
+        "role": "gpu",
+        "cpuInterval": 0.03332111559094998
+      },
+      {
+        "pid": 57515,
+        "ppid": 57489,
+        "rssKB": 30060,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 57562,
+        "ppid": 57489,
+        "rssKB": 24144,
+        "cpu": 0.3,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59684,
+        "ppid": 57472,
+        "rssKB": 72368,
+        "cpu": 0.6,
+        "role": "browser",
+        "cpuInterval": 0.5331378494551997
+      },
+      {
+        "pid": 59699,
+        "ppid": 59684,
+        "rssKB": 25968,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59700,
+        "ppid": 59684,
+        "rssKB": 25820,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59718,
+        "ppid": 59699,
+        "rssKB": 234380,
+        "cpu": 91.8,
+        "role": "gpu",
+        "cpuInterval": 125.59146951016328
+      },
+      {
+        "pid": 59720,
+        "ppid": 59684,
+        "rssKB": 59800,
+        "cpu": 0.1,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59755,
+        "ppid": 59700,
+        "rssKB": 144808,
+        "cpu": 5,
+        "role": "renderer",
+        "cpuInterval": 2.0659780073308895
+      },
+      {
+        "pid": 59782,
+        "ppid": 59684,
+        "rssKB": 39432,
+        "cpu": 0.4,
+        "role": "other",
+        "cpuInterval": 0.49983338887037654
+      }
+    ]
+  },
+  {
+    "elapsedMs": 330107,
+    "load": "5.28 4.79 3.68 5/605 60802",
+    "processes": [
+      {
+        "pid": 59684,
+        "ppid": 57472,
+        "rssKB": 63312,
+        "cpu": 0.7,
+        "role": "browser",
+        "cpuInterval": 0.8000266675555852
+      },
+      {
+        "pid": 59699,
+        "ppid": 59684,
+        "rssKB": 18524,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59700,
+        "ppid": 59684,
+        "rssKB": 18588,
+        "cpu": 0,
+        "role": "other",
+        "cpuInterval": 0
+      },
+      {
+        "pid": 59718,
+        "ppid": 59699,
+        "rssKB": 227020,
+        "cpu": 97.7,
+        "role": "gpu",
+        "cpuInterval": 116.90389679655989
+      },
+      {
+        "pid": 59720,
+        "ppid": 59684,
+        "rssKB": 38716,
+        "cpu": 0.2,
+        "role": "other",
+        "cpuInterval": 0.4000133337777926
+      },
+      {
+        "pid": 59782,
+        "ppid": 59684,
+        "rssKB": 29768,
+        "cpu": 0.4,
+        "role": "other",
+        "cpuInterval": 0.33334444481482717
+      }
+    ]
+  }
+]

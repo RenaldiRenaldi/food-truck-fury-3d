@@ -1,0 +1,20 @@
+{
+  "before": {
+    "wall": 173970.7000000002,
+    "date": 1796920460651,
+    "timer": 58.98529999999979,
+    "screen": "fight",
+    "hidden": false
+  },
+  "after": {
+    "wall": 194768.7000000002,
+    "date": 1796920481449,
+    "timer": 38.199299999998736,
+    "screen": "fight",
+    "hidden": false
+  },
+  "hostSeconds": 20.85893722,
+  "wallSeconds": 20.798,
+  "timerSeconds": 20.786000000001053,
+  "ratio": 0.9994230214444204
+}

@@ -1,0 +1,346 @@
+{
+  "before": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "idle",
+    "animationTime": 0,
+    "fightersReady": 6,
+    "position": {
+      "x": 0.264,
+      "z": 0
+    },
+    "playerHealth": 110,
+    "rivalHealth": 95,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 1.9,
+    "audio": "on",
+    "animationDurations": {},
+    "burstVisible": false,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "fight",
+    "synergy": 0,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 35.03239999999946,
+    "events": [
+      {
+        "id": 1,
+        "type": "input",
+        "name": "dash",
+        "time": 0.087,
+        "wall": 41147.60000000056
+      },
+      {
+        "id": 2,
+        "type": "movement",
+        "name": "backdash",
+        "time": 0.087,
+        "wall": 41147.799999999814
+      },
+      {
+        "id": 3,
+        "type": "start",
+        "name": "dash",
+        "time": 0.087,
+        "wall": 41149.60000000056
+      },
+      {
+        "id": 4,
+        "type": "complete",
+        "name": "dash",
+        "time": 0.745,
+        "wall": 41831.90000000037
+      }
+    ],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 8.030026742726806,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "timerSeconds": 24.983199999998813,
+    "simulationScale": 1,
+    "clipFinished": false,
+    "spacing": 1.08,
+    "spacingRange": {
+      "min": 1.08,
+      "max": 4.684616213334534
+    },
+    "audioContextState": "running",
+    "guard": false,
+    "animationDuration": 1,
+    "renderFrames": 135,
+    "triangles": 21161,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": 1.334811253332842,
+      "z": 0,
+      "guard": false,
+      "animation": "idle",
+      "time": 1.3043668415070955,
+      "hp": 95,
+      "synergy": 0,
+      "combo": 0,
+      "ultReady": false
+    },
+    "mode": "local",
+    "dashMode": "backdash",
+    "sfxCounts": {
+      "whoosh": 1
+    },
+    "sfxCount": 1,
+    "lastSfx": "whoosh",
+    "instantStart": {
+      "name": "dash",
+      "time": 0,
+      "wall": 41149.799999999814,
+      "weight": 1,
+      "playingActions": 1
+    },
+    "lastMovement": {
+      "mode": "backdash",
+      "x": -3.6346162133345343,
+      "z": 0,
+      "spacing": 4.684616213334534,
+      "guard": true
+    },
+    "idleAt": 41831.90000000037
+  },
+  "after": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "idle",
+    "animationTime": 2.216,
+    "fightersReady": 6,
+    "position": {
+      "x": 0.255,
+      "z": 0
+    },
+    "playerHealth": 110,
+    "rivalHealth": 95,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 0.9,
+    "audio": "on",
+    "animationDurations": {},
+    "burstVisible": false,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "fight",
+    "synergy": 0,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 50.31479999999951,
+    "events": [
+      {
+        "id": 1,
+        "type": "input",
+        "name": "dash",
+        "time": 0.087,
+        "wall": 41147.60000000056
+      },
+      {
+        "id": 2,
+        "type": "movement",
+        "name": "backdash",
+        "time": 0.087,
+        "wall": 41147.799999999814
+      },
+      {
+        "id": 3,
+        "type": "start",
+        "name": "dash",
+        "time": 0.087,
+        "wall": 41149.60000000056
+      },
+      {
+        "id": 4,
+        "type": "complete",
+        "name": "dash",
+        "time": 0.745,
+        "wall": 41831.90000000037
+      }
+    ],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 7.087125653390436,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "timerSeconds": 9.696299999998729,
+    "simulationScale": 1,
+    "clipFinished": false,
+    "spacing": 1.08,
+    "spacingRange": {
+      "min": 1.08,
+      "max": 4.684616213334534
+    },
+    "audioContextState": "running",
+    "guard": false,
+    "animationDuration": 3.2666666507720947,
+    "renderFrames": 152,
+    "triangles": 21161,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": 1.334811253332842,
+      "z": 0,
+      "guard": false,
+      "animation": "idle",
+      "time": 0.2534335876460428,
+      "hp": 95,
+      "synergy": 0,
+      "combo": 0,
+      "ultReady": false
+    },
+    "mode": "local",
+    "dashMode": "backdash",
+    "sfxCounts": {
+      "whoosh": 1
+    },
+    "sfxCount": 1,
+    "lastSfx": "whoosh",
+    "instantStart": {
+      "name": "dash",
+      "time": 0,
+      "wall": 41149.799999999814,
+      "weight": 1,
+      "playingActions": 1
+    },
+    "lastMovement": {
+      "mode": "backdash",
+      "x": -3.6346162133345343,
+      "z": 0,
+      "spacing": 4.684616213334534,
+      "guard": true
+    },
+    "idleAt": 41831.90000000037
+  }
+}

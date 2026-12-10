@@ -1,0 +1,96 @@
+bare 0 {
+  dispatchedMs: 1483,
+  acknowledgedMs: 1497,
+  taps: 10,
+  spanMs: 1480.2999999998137,
+  idleMs: 394,
+  fps: 5.4
+}
+bare 1 {
+  dispatchedMs: 1489,
+  acknowledgedMs: 1496,
+  taps: 10,
+  spanMs: 1490.3999999994412,
+  idleMs: 405.80000000074506,
+  fps: 3.3
+}
+bare 2 {
+  dispatchedMs: 1495,
+  acknowledgedMs: 1500,
+  taps: 10,
+  spanMs: 1493.2000000001863,
+  idleMs: 396.5,
+  fps: 3.1
+}
+bare 3 {
+  dispatchedMs: 1466,
+  acknowledgedMs: 1476,
+  taps: 10,
+  spanMs: 1470.7000000001863,
+  idleMs: 389,
+  fps: 2.3
+}
+reload 0 {
+  dispatchedMs: 1454,
+  acknowledgedMs: 1466,
+  taps: 10,
+  spanMs: 1394,
+  idleMs: 393.29999999981374,
+  fps: 9.6
+}
+reload 1 {
+  dispatchedMs: 1492,
+  acknowledgedMs: 1501,
+  taps: 10,
+  spanMs: 1493.5,
+  idleMs: 395.20000000018626,
+  fps: 14.1
+}
+reload 2 {
+  dispatchedMs: 1476,
+  acknowledgedMs: 1492,
+  taps: 10,
+  spanMs: 1480.7999999998137,
+  idleMs: 390.80000000074506,
+  fps: 13.4
+}
+reload 3 {
+  dispatchedMs: 1441,
+  acknowledgedMs: 1445,
+  taps: 10,
+  spanMs: 1440.6000000005588,
+  idleMs: 449.79999999981374,
+  fps: 13
+}
+captures-reload 0 {
+  dispatchedMs: 1441,
+  acknowledgedMs: 1487,
+  taps: 10,
+  spanMs: 1473.7999999998137,
+  idleMs: 396.29999999981374,
+  fps: 11.6
+}
+captures-reload 1 {
+  dispatchedMs: 1487,
+  acknowledgedMs: 1499,
+  taps: 10,
+  spanMs: 1492.7000000001863,
+  idleMs: 392.79999999981374,
+  fps: 12.5
+}
+captures-reload 2 {
+  dispatchedMs: 1465,
+  acknowledgedMs: 1494,
+  taps: 10,
+  spanMs: 1407.8999999994412,
+  idleMs: 388,
+  fps: 10.8
+}
+captures-reload 3 {
+  dispatchedMs: 1496,
+  acknowledgedMs: 1502,
+  taps: 10,
+  spanMs: 1495.2999999998137,
+  idleMs: 396,
+  fps: 9.8
+}

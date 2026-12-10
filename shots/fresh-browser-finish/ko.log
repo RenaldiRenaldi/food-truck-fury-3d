@@ -1,0 +1,38 @@
+TIMER 390 0.9997623668264477
+KO PASS 390 {
+  text: 'K.O.',
+  classes: 'round-call ko-call show',
+  fontPx: 70.2,
+  playerHP: 110,
+  rivalHP: 0,
+  screen: 'finish',
+  wall: 69428.29999999981
+} {
+  winner: 'Taco Titan WINS',
+  reason: 'KO',
+  seconds: 15.265800000000091
+}
+TIMER 844 0.9922039513707008
+KO PASS 844 {
+  text: 'K.O.',
+  classes: 'round-call ko-call show',
+  fontPx: 151.92,
+  playerHP: 110,
+  rivalHP: 0,
+  screen: 'finish',
+  wall: 78265.30000000028
+} {
+  winner: 'Taco Titan WINS',
+  reason: 'KO',
+  seconds: 15.690600000000607
+}
+TIMER 1024 0.9953712893621477
+KO PASS 1024 {
+  text: 'K.O.',
+  classes: 'round-call ko-call show',
+  fontPx: 184.32,
+  playerHP: 110,
+  rivalHP: 0,
+  screen: 'finish',
+  wall: 100402.3999999999
+} { winner: 'Taco Titan WINS', reason: 'KO', seconds: 12.38830000000074 }

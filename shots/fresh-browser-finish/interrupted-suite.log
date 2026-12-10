@@ -1,0 +1,8 @@
+BEGIN 390 844 2026-12-10T18:52:53.037Z
+CAPTURE slice1-390-select.png 2026-12-10T18:53:26.130Z
+CAPTURE slice1-390-fight.png 2026-12-10T18:53:34.189Z
+CAPTURE slice1-390-local.png 2026-12-10T18:54:51.201Z
+SLICE1 390 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-390-facing-right.png 2026-12-10T18:56:16.372Z
+CAPTURE fight-390-facing-left.png 2026-12-10T18:56:37.673Z
+SPAM 390 punch { control: 'punch', completedAfterLast: 1, idleMs: 389.9000000000233 }

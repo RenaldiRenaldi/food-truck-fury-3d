@@ -20,7 +20,9 @@ export function upgradeMarket(scene,box) {
  const sign=(text,x,y,z,color,w=2.5)=>{
   const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');
   g.fillStyle='#131725';g.fillRect(0,0,1024,256);g.strokeStyle=color;g.lineWidth=12;g.strokeRect(15,15,994,226);
-  g.fillStyle=color;g.shadowColor=color;g.shadowBlur=18;g.font='900 76px sans-serif';g.textAlign='center';g.fillText(text,512,153);
+  // One crisp glyph layer: a blurred copy behind small neon lettering reads
+  // like overlapping text after the canvas is minified on a phone.
+  g.fillStyle=color;g.font='900 76px sans-serif';g.textAlign='center';g.fillText(text,512,153);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);scene.add(m);return m;
  };

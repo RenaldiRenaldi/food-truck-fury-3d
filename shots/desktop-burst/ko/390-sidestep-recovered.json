@@ -1,0 +1,404 @@
+{
+  "before": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "idle",
+    "animationTime": 1.6,
+    "fightersReady": 6,
+    "position": {
+      "x": -1.05,
+      "z": 0.004
+    },
+    "playerHealth": 110,
+    "rivalHealth": 95,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 1.6,
+    "audio": "on",
+    "animationDurations": {},
+    "burstVisible": false,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "fight",
+    "synergy": 0,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 44.76069999999909,
+    "events": [
+      {
+        "id": 1,
+        "type": "input",
+        "name": "dash",
+        "time": 0.406,
+        "wall": 38920.700000000186
+      },
+      {
+        "id": 2,
+        "type": "movement",
+        "name": "backdash",
+        "time": 0.406,
+        "wall": 38920.89999999991
+      },
+      {
+        "id": 3,
+        "type": "start",
+        "name": "dash",
+        "time": 0.406,
+        "wall": 38921.39999999991
+      },
+      {
+        "id": 4,
+        "type": "complete",
+        "name": "dash",
+        "time": 1.056,
+        "wall": 39571
+      },
+      {
+        "id": 5,
+        "type": "input",
+        "name": "dash",
+        "time": 42.58,
+        "wall": 88389.29999999981
+      },
+      {
+        "id": 6,
+        "type": "movement",
+        "name": "sidestep",
+        "time": 42.58,
+        "wall": 88389.29999999981
+      },
+      {
+        "id": 7,
+        "type": "start",
+        "name": "dash",
+        "time": 42.58,
+        "wall": 88389.5
+      },
+      {
+        "id": 8,
+        "type": "cancel",
+        "name": "dash",
+        "time": 43.088,
+        "wall": 88905.79999999981
+      }
+    ],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 9.703509797038395,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "timerSeconds": 55.605199999999876,
+    "simulationScale": 1,
+    "clipFinished": false,
+    "spacing": 2.1,
+    "audioContextState": "running",
+    "guard": true,
+    "animationDuration": 3.2666666507720947,
+    "renderFrames": 163,
+    "triangles": 21149,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": 1.05,
+      "z": 0,
+      "guard": false,
+      "animation": "idle",
+      "time": 0.07056669845571169,
+      "hp": 95,
+      "synergy": 0,
+      "combo": 0,
+      "ultReady": false
+    },
+    "mode": "local",
+    "dashMode": "sidestep",
+    "sfxCounts": {
+      "whoosh": 2,
+      "block": 2
+    },
+    "sfxCount": 4,
+    "lastSfx": "block",
+    "instantStart": {
+      "name": "dash",
+      "time": 0,
+      "wall": 88392.6000000001,
+      "weight": 1,
+      "playingActions": 1
+    },
+    "lastMovement": {
+      "mode": "backdash",
+      "x": -3.52882111999987,
+      "z": 0,
+      "spacing": 4.57882111999987,
+      "guard": true
+    },
+    "idleAt": 39571.10000000009,
+    "spacingRange": {
+      "min": 2.1,
+      "max": 2.1
+    }
+  },
+  "after": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "idle",
+    "animationTime": 2.133,
+    "fightersReady": 6,
+    "position": {
+      "x": -1.05,
+      "z": 0
+    },
+    "playerHealth": 110,
+    "rivalHealth": 95,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 1.4,
+    "audio": "on",
+    "animationDurations": {},
+    "burstVisible": false,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "fight",
+    "synergy": 0,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 58.36059999999957,
+    "events": [
+      {
+        "id": 1,
+        "type": "input",
+        "name": "dash",
+        "time": 0.406,
+        "wall": 38920.700000000186
+      },
+      {
+        "id": 2,
+        "type": "movement",
+        "name": "backdash",
+        "time": 0.406,
+        "wall": 38920.89999999991
+      },
+      {
+        "id": 3,
+        "type": "start",
+        "name": "dash",
+        "time": 0.406,
+        "wall": 38921.39999999991
+      },
+      {
+        "id": 4,
+        "type": "complete",
+        "name": "dash",
+        "time": 1.056,
+        "wall": 39571
+      },
+      {
+        "id": 5,
+        "type": "input",
+        "name": "dash",
+        "time": 42.58,
+        "wall": 88389.29999999981
+      },
+      {
+        "id": 6,
+        "type": "movement",
+        "name": "sidestep",
+        "time": 42.58,
+        "wall": 88389.29999999981
+      },
+      {
+        "id": 7,
+        "type": "start",
+        "name": "dash",
+        "time": 42.58,
+        "wall": 88389.5
+      },
+      {
+        "id": 8,
+        "type": "cancel",
+        "name": "dash",
+        "time": 43.088,
+        "wall": 88905.79999999981
+      }
+    ],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 9.889009652698334,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "timerSeconds": 42.00549999999871,
+    "simulationScale": 1,
+    "clipFinished": false,
+    "spacing": 2.1,
+    "audioContextState": "running",
+    "guard": true,
+    "animationDuration": 3.2666666507720947,
+    "renderFrames": 181,
+    "triangles": 21149,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": 1.05,
+      "z": 0,
+      "guard": false,
+      "animation": "idle",
+      "time": 0.6038000953672223,
+      "hp": 95,
+      "synergy": 0,
+      "combo": 0,
+      "ultReady": false
+    },
+    "mode": "local",
+    "dashMode": "sidestep",
+    "sfxCounts": {
+      "whoosh": 2,
+      "block": 2
+    },
+    "sfxCount": 4,
+    "lastSfx": "block",
+    "instantStart": {
+      "name": "dash",
+      "time": 0,
+      "wall": 88392.6000000001,
+      "weight": 1,
+      "playingActions": 1
+    },
+    "lastMovement": {
+      "mode": "backdash",
+      "x": -3.52882111999987,
+      "z": 0,
+      "spacing": 4.57882111999987,
+      "guard": true
+    },
+    "idleAt": 39571.10000000009,
+    "spacingRange": {
+      "min": 2.1,
+      "max": 2.1
+    }
+  }
+}

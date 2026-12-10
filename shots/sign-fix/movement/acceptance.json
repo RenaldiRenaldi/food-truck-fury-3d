@@ -1,0 +1,13 @@
+{
+  "knownBadRejected": [
+    "taco/dash: deep squat",
+    "taco/punch: torso exceeds 30 degrees",
+    "taco/punch: contact arm below 150 degrees",
+    "taco/cross: torso exceeds 30 degrees",
+    "taco/cross: contact arm below 150 degrees",
+    "taco/launch: torso exceeds 30 degrees"
+  ],
+  "rigs": 6,
+  "clipSamples": 1488,
+  "faults": []
+}

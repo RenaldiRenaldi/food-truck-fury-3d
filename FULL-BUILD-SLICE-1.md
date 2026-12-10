@@ -300,3 +300,74 @@ Full per-file byte counts and SHA-256 receipt from the successful run:
 This receipt is a documentation-only follow-up to the verified runtime commit.
 No OpenGame deployment or submission was performed; Tier 1 fallback models
 remain present.
+
+
+## Tekken deep fix — fresh-browser finish (base 08e2230)
+
+This finish starts from the supplied dirty tree; the prior diagnosis session was
+not resumed. The existing sign, captured combat pose and reaction corrections
+are retained. No additional game-runtime change was made by this finisher.
+
+**HARNESS CHANGE:** `tests/phone-check.cjs` now launches fresh Chromium per
+viewport (390/844/1024) and closes the public-route browser before the cadence
+phase. `tests/deep-fix-play.cjs` uses fresh Chromium per viewport too; the
+focused `tests/ko-timer-check.cjs` already does so. This mitigates degradation
+of a long-used Chromium/SwiftShader GPU instance, not a game-code slowdown.
+The supplied diagnosis shows fresh desktop punch/cross spans of
+1507.2/1474.7ms (`shots/diagnosis2/fresh-desktop.log`), versus 2924ms in the
+long-used desktop-only harness, and 3508.8/3703.3/5016.8ms in earlier complete
+harness attempts. Instrumented render stall: 5088.4ms versus maximum simulation
+cost 77.7ms. Viewport order was not the cause. All arrival (2000ms), recovery
+(1000ms), ULT and timer gates remain unchanged. Earlier failed and incomplete
+receipts remain evidence; they are not relabelled as passes.
+
+Fresh acceptance evidence is in `shots/fresh-browser-finish/`. Scope is desktop
+Chromium/SwiftShader with emulated phone sizes, not real-phone performance.
+The dedicated timer phase measures over ten seconds after the intro has ended
+and the timer is already decreasing, without screenshots or combat. The older
+0.604 ratio after a round restart is not valid timer evidence.
+
+Fresh offline checks: bind-axis retargeting PASS; six-rig pose acceptance PASS
+(with six known-bad baseline faults rejected); repeated-hit recovery PASS
+(0.78-radian baseline drift to zero, launcher retained). Suite, KO and Pages
+receipts are recorded below after completion. No OpenGame deployment or
+submission; Tier 1 fallback assets remain present.
+
+The first fresh-per-viewport complete attempt still failed desktop delivery:
+3987.5ms, ten taps/ten starts, recovery 397.8ms. Its original receipts are in
+`shots/fresh-browser-finish/failed-suite/` and `failed-suite.log` (exit 1).
+No orphan browser remained afterward. The fresh desktop cadence process also
+now waits for eight actual game renders after asset readiness before timing
+input: asset-loaded did not establish GPU/shader readiness. This is an
+additional disclosed harness warm-up, not a game fix or a timing-gate change.
+The full suite is rerun from 390, not assembled from partial passes.
+
+
+### Commit-only acceptance review — 2026-12-11
+
+This finisher personally read both authoritative raw receipts and their exit-0
+markers, without rerunning the suite or KO check and without changing code.
+`shots/fresh-browser-finish/suite/phone-results.json` records **3/3 PASS**, errors
+`[]`; every punch/cross burst has ten taps and ten starts below 2000ms, with
+recovery below the unchanged 1000ms gate.
+
+| Viewport | Punch span | Cross span | ULT duration | Timer/wall ratio | KO round duration |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 390×844 | 1395.3ms | 1481.1ms | 2.661s | 0.99976 | 15.2658s |
+| 844×390 | 1498.7ms | 1493.3ms | 2.669s | 0.99220 | 15.6906s |
+| 1024×576 | 1489.4ms | 1482.7ms | 2.657s | 0.99537 | 12.3883s |
+
+`shots/fresh-browser-finish/ko/results.json` records errors `[]` at all three
+sizes, rival HP zero, `Taco Titan WINS` by `KO`, and `K.O.` with the visible
+`ko-call show` classes and respective font sizes 70.2/151.92/184.32px. All six
+`ko/{390,844,1024}-{ko,you-win}.png` images were personally opened. The YOU WIN
+panels visibly confirm the KO winner; KO stills show the defeat sequence but
+do not visibly retain the transient K.O. banner. Giant-banner styling is
+therefore supported by the recorded DOM measurements, not those stills.
+
+The disclosed harness mitigation remains fresh Chromium per viewport, a fresh
+desktop cadence browser after capture, and eight observed desktop game renders
+before input timing. Arrival/recovery thresholds were not changed. Earlier
+failures remain committed as diagnosis evidence. No old session was resumed,
+no OpenGame deployment or submission was performed, and Tier 1 fallback models
+remain present. The Pages receipt follows after pushing this acceptance tree.

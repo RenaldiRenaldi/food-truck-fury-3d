@@ -186,8 +186,8 @@ function playAnimation(name, loop = false, instant = false) {
 }
 // Latest press wins; only the explicitly requested ULT cinematic has automatic stages.
 const attackSpec = {
- punch: {sound:'punch', damage:7, gain:12, at:.42, limb:'RightHand'},
- cross: {sound:'punch', damage:7, gain:14, at:.5, limb:'LeftHand'},
+ punch: {sound:'punch', damage:7, gain:12, at:.42, limb:'LeftHand'},
+ cross: {sound:'punch', damage:7, gain:14, at:.5, limb:'RightHand'},
  roundhouse: {sound:'kick', damage:12, gain:16, at:.52, limb:'RightFoot', heavy:true},
  frontKick: {sound:'kick', damage:9, gain:14, at:.45, limb:'RightFoot'},
  launch: {sound:'punch', damage:7, gain:22, at:.48, limb:'LeftHand', heavy:true},
@@ -438,6 +438,20 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
       clip.name = key; clips[key] = clip;
     }
 
+ // Align the captured extension with the existing impact clock. The cross
+ // take includes a long recovery after its single strike; do not hit in that tail.
+ for(const [name,peak] of [['punch',.55],['cross',.3]]){
+  const clip=clips[name],at=attackSpec[name].at;
+  for(const track of clip.tracks){
+   const sample=track.clone().createInterpolant(),size=track.getValueSize();
+   for(let i=0;i<track.times.length;i++){
+    const phase=track.times[i]/clip.duration;
+    const from=phase<=at?phase/at*peak:peak+(phase-at)/(1-at)*(1-peak);
+    track.values.set(sample.evaluate(from*clip.duration),i*size);
+   }
+  }
+ }
+
  // Raise the captured low lead fist to chin level. Rotate the upper-arm chain
  // as a unit, retaining the captured elbow bend and the fist's world orientation.
  // Bake this small pose correction once; the original breathing/weight shift stays.
@@ -507,26 +521,103 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    const guard=clips.idle.tracks.find(t=>t.name===track.name);if(!guard)continue;
    const sample=guard.createInterpolant();
    const arm=/(Arm|ForeArm|Hand|Finger|Shoulder)/i.test(track.name);
-   const opposite=name==='punch'?/Left/.test(track.name):['cross','launch'].includes(name)?/Right/.test(track.name):false;
+   const opposite=['punch','launch'].includes(name)?/Right/.test(track.name):name==='cross'?/Left/.test(track.name):false;
    for(let i=0;i<track.times.length;i++){
     const phase=track.times[i]/clip.duration;
-    const blend=opposite&&arm?.96:THREE.MathUtils.smoothstep(phase,Math.max(at+.14,.7),.98);
+    const recovery=THREE.MathUtils.smoothstep(phase,Math.max(at+.1,.62),.92);
+    const preparation=name==='launch'&&arm?1-THREE.MathUtils.smoothstep(phase,0,.28):0;
+    const blend=opposite&&arm?.96:Math.max(recovery,preparation);
     if(blend)new THREE.Quaternion().fromArray(track.values,i*4).slerp(new THREE.Quaternion().fromArray(sample.evaluate(0)),blend).toArray(track.values,i*4);
    }
   }
  }
- // Shoulder/hip torque peaks at contact, returning to the exact guard endpoint.
+ // The dodge pelvis belongs to a deep duck, whereas its legs have already been
+ // replaced with a walking step. Keep the complete captured walking lower body.
+ for(const track of clips.dash.tracks){
+  if(!/Hips/.test(track.name))continue;
+  const gait=clips.walk.tracks.find(t=>t.name===track.name);if(!gait)continue;
+  const sample=gait.createInterpolant(),size=track.getValueSize();
+  for(let i=0;i<track.times.length;i++)track.values.set(sample.evaluate(track.times[i]/clips.dash.duration*clips.walk.duration),i*size);
+ }
+ // Plant strikes on the standing guard's legs instead of the source take's
+ // sitting pelvis. Keep captured upper-body motion, torque and breathing.
  for(const name of ['punch','cross','launch']){
-  const clip=clips[name],at=attackSpec[name].at;
+  const clip=clips[name];
   for(const track of clip.tracks){
-   if(!/(Spine|Hips).*quaternion/.test(track.name))continue;
+   if(!/(Hips|UpLeg|Leg|Foot|Toe)/.test(track.name))continue;
+   const guard=clips.idle.tracks.find(t=>t.name===track.name);if(!guard)continue;
+   const value=guard.createInterpolant().evaluate(0),size=track.getValueSize();
    for(let i=0;i<track.times.length;i++){
-    const t=track.times[i]/clip.duration;
-    const turn=(name==='punch'?-1:1)*Math.sin(Math.min(1,t/(at+.3))*Math.PI)*(/Hips/.test(track.name)?.18:.22);
-    new THREE.Quaternion().fromArray(track.values,i*4).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),turn)).toArray(track.values,i*4);
+    track.values.set(value,i*size);
+    if(/Hips.*quaternion/.test(track.name)){
+     const phase=track.times[i]/clip.duration,at=attackSpec[name].at;
+     const wave=phase<at?THREE.MathUtils.smoothstep(phase,0,at):1-THREE.MathUtils.smoothstep(phase,at,.86);
+     const axis=new THREE.Vector3(0,1,0).applyQuaternion(hipTarget.parent.getWorldQuaternion(new THREE.Quaternion()).invert());
+     new THREE.Quaternion().fromArray(track.values,i*4).premultiply(new THREE.Quaternion().setFromAxisAngle(axis,(name==='punch'?-1:1)*.28*wave)).toArray(track.values,i*4);
+    }
    }
   }
  }
+ // Bake a bounded torso correction on each rig. A strike may lean, but its
+ // head-to-hips axis stays within 20 degrees; hit/launcher/KO clips are untouched.
+ const spine=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)==='spine');
+ for(const name of ['punch','cross','launch']){
+  const clip=clips[name],track=clip.tracks.find(t=>t.name===`.bones[${spine.name}].quaternion`),values=[];
+  const poseMixer=new THREE.AnimationMixer(mainSkin);const poseAction=poseMixer.clipAction(clip);poseAction.setLoop(THREE.LoopOnce,1);poseAction.clampWhenFinished=true;poseAction.play();
+  for(const t of track.times){
+   poseMixer.setTime(t);actorRoot.updateMatrixWorld(true);
+   for(let correctionPass=0;correctionPass<3;correctionPass++){
+   const axis=head.getWorldPosition(new THREE.Vector3()).sub(hipTarget.getWorldPosition(new THREE.Vector3())).normalize();
+   const angle=axis.angleTo(new THREE.Vector3(0,1,0)),limit=THREE.MathUtils.degToRad(20);
+   if(angle>limit){
+    const goal=axis.clone().setY(0).normalize().multiplyScalar(Math.sin(limit));goal.y=Math.cos(limit);
+    const correction=new THREE.Quaternion().setFromUnitVectors(axis,goal);
+    const world=spine.getWorldQuaternion(new THREE.Quaternion()).premultiply(correction);
+    spine.quaternion.copy(spine.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+   }
+   actorRoot.updateMatrixWorld(true);
+   }
+   values.push(...spine.quaternion.toArray());
+  }
+  poseMixer.stopAllAction();poseMixer.uncacheRoot(mainSkin);track.values.set(values);
+ }
+ for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}
+ // Finish the captured jab/cross extension at contact without replacing the
+ // shoulder's recorded path. Retain wrist orientation and the returning guard.
+ for(const [name,side,strength]of [['punch','left',.72],['cross','right',.35]]){
+  const clip=clips[name],at=attackSpec[name].at;
+  const arm=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'arm');
+  const elbow=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'forearm');
+  const hand=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'hand');
+  const elbowTrack=clip.tracks.find(t=>t.name===`.bones[${elbow.name}].quaternion`),handTrack=clip.tracks.find(t=>t.name===`.bones[${hand.name}].quaternion`);
+  const armTrack=clip.tracks.find(t=>t.name===`.bones[${arm.name}].quaternion`);
+  const av=[],ev=[],hv=[],poseMixer=new THREE.AnimationMixer(mainSkin);const poseAction=poseMixer.clipAction(clip);poseAction.setLoop(THREE.LoopOnce,1);poseAction.clampWhenFinished=true;poseAction.play();
+  for(const t of elbowTrack.times){
+   poseMixer.setTime(t);actorRoot.updateMatrixWorld(true);
+   const phase=t/clip.duration;
+   const weight=strength*(phase<at?THREE.MathUtils.smoothstep(phase,at-.14,at):1-THREE.MathUtils.smoothstep(phase,at,at+.18));
+   const wrist=hand.getWorldQuaternion(new THREE.Quaternion());
+   if(name==='cross'){
+    const shoulder=arm.getWorldPosition(new THREE.Vector3()),fist=hand.getWorldPosition(new THREE.Vector3());
+    const target=new THREE.Vector3(0,head.getWorldPosition(new THREE.Vector3()).y-.08,shoulder.z+fist.distanceTo(shoulder));
+    const aim=new THREE.Quaternion().setFromUnitVectors(fist.sub(shoulder).normalize(),target.sub(shoulder).normalize());
+    const envelope=phase<at?THREE.MathUtils.smoothstep(phase,at-.22,at):1-THREE.MathUtils.smoothstep(phase,at,at+.2);
+    aim.slerp(new THREE.Quaternion(),1-envelope);
+    const aimed=arm.getWorldQuaternion(new THREE.Quaternion()).premultiply(aim);
+    arm.quaternion.copy(arm.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(aimed));actorRoot.updateMatrixWorld(true);
+   }
+   av.push(...arm.quaternion.toArray());
+   const shoulder=arm.getWorldPosition(new THREE.Vector3()),joint=elbow.getWorldPosition(new THREE.Vector3()),fist=hand.getWorldPosition(new THREE.Vector3());
+   const correction=new THREE.Quaternion().setFromUnitVectors(fist.sub(joint).normalize(),joint.clone().sub(shoulder).normalize());
+   correction.slerp(new THREE.Quaternion(),1-weight);
+   const world=elbow.getWorldQuaternion(new THREE.Quaternion()).premultiply(correction);
+   elbow.quaternion.copy(elbow.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));actorRoot.updateMatrixWorld(true);
+   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(wrist));
+   ev.push(...elbow.quaternion.toArray());hv.push(...hand.quaternion.toArray());
+  }
+  poseMixer.stopAllAction();poseMixer.uncacheRoot(mainSkin);armTrack.values.set(av);elbowTrack.values.set(ev);handTrack.values.set(hv);
+ }
+ for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}
  // Exaggerate the captured spinal recoil, retaining its timing and direction.
  for(const track of clips.hit.tracks){
   if(!/Spine[12]?.*quaternion/.test(track.name))continue;
@@ -785,7 +876,7 @@ function react(root,attack,counter){
  const old=reactions.find(r=>r.root===root);if(old)reactions.splice(reactions.indexOf(old),1);
  const hip=findBone(root,'Hips');
  const spine=findBone(root,'Spine2')||findBone(root,'Spine'),head=findBone(root,'Head');
- reactions.push({root,hip,spine,head,baseSpine:spine?.quaternion.clone(),baseHead:head?.quaternion.clone(),kind,age:0,seconds:kind==='launcher'?.75:.4});
+ reactions.push({root,hip,spine,head,kind,age:0,seconds:kind==='launcher'?.75:.4});
  readOnlyState.reaction={kind,attack,wall:performance.now()};record('reaction',kind);
 }
 function updateReactions(dt){
@@ -796,8 +887,10 @@ function updateReactions(dt){
   if(r.kind==='launcher'){
    r.root.position.y=(r.root.userData.floorY||0)+wave*1.05;r.root.rotation.x=-wave*Math.PI*.52;
   }else{
-   if(r.spine&&r.baseSpine)r.spine.quaternion.copy(r.baseSpine).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),wave*(r.kind==='counter'?.78:-.4)));
-   if(r.kind==='face'&&r.head&&r.baseHead)r.head.quaternion.copy(r.baseHead).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-.4*wave));
+   // The mixer has just sampled the current hit clip. Add this reaction to
+   // that pose, never to a snapshot that may already contain the previous hit.
+   if(r.spine)r.spine.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),wave*(r.kind==='counter'?.78:-.4)));
+   if(r.kind==='face'&&r.head)r.head.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-.4*wave));
   }
   if(t===1){r.root.position.y=r.root.userData.floorY||0;r.root.rotation.x=0;reactions.splice(i,1);}
  }

@@ -1,0 +1,5 @@
+# Raw authored-frame PNGs remain local; every-frame sheets and recordings are retained.
+frames/
+superseded/
+acceptance/
+*.log

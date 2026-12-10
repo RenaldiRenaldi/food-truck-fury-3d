@@ -1,0 +1,17 @@
+CAPTURE 390 select
+CAPTURE 390 backdash
+CAPTURE 390 closed
+CAPTURE 390 sidestep-recovered
+TIMER 390 1.0004001637033457
+CAPTURE 390 fight
+CAPTURE 390 ko
+CAPTURE 390 you-win
+AssertionError [ERR_ASSERTION]: 'TIME UP' == 'K.O.'
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/deep-fix-play.cjs:53:160 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'TIME UP',
+  expected: 'K.O.',
+  operator: '==',
+  diff: 'simple'
+}

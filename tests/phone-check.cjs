@@ -10,10 +10,11 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
  const launch={headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']};
  if(process.env.CHROME_PATH)launch.executablePath=process.env.CHROME_PATH;
  if(process.env.BROWSER_PROXY)launch.proxy={server:process.env.BROWSER_PROXY};
- const browser=await chromium.launch(launch),legacyBrowsers=new Set(),results={url:base,rule:'latest-press-wins; no queue',checks:[],errors:[]};fs.mkdirSync(out,{recursive:true});
+ let browser=null;const legacyBrowsers=new Set(),results={url:base,rule:'latest-press-wins; no queue',harness:{viewportBrowser:'fresh Chromium per viewport; public browser closed before cadence',viewportOrder:[390,844,1024],desktopWarmup:'eight observed game renders before burst',desktopCadenceBrowser:process.env.TEST_FRESH_DESKTOP_LAB==='0'?'reuse after reload':'fresh after capture phase',thresholds:{arrivalMs:2000,recoveryMs:1000}},checks:[],errors:[]};fs.mkdirSync(out,{recursive:true});
  const viewports=[[390,844,true,'fight-portrait.png'],[844,390,true,'fight-landscape.png'],[1024,576,false,'fight-desktop.png']];
  const requested=(process.env.TEST_VIEWPORTS||'').split(',').filter(Boolean).map(Number);
  const cases=requested.length?viewports.filter(([width])=>requested.includes(width)):viewports;
+ results.harness.viewportOrder=cases.map(v=>v[0]);
  // A resumed run may retain prior viewport receipts.  Selected viewports are
  // replaced; completed viewports outside this run remain evidence.
  if(process.env.TEST_KEEP_EXISTING==='1'&&fs.existsSync(path.join(out,'phone-results.json'))){
@@ -23,6 +24,12 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
  for(const [width,height,touch,file]of cases){
   const legacyOnly=String(width)===process.env.TEST_LEGACY_ONLY;
   const started=Date.now();console.log('BEGIN',width,height,new Date().toISOString());
+  // HARNESS mitigation, not a game fix: long-used Chromium/SwiftShader GPU
+  // instances degrade after capture/load work. fresh-desktop.log: 1507.2/1474.7ms
+  // versus finish-suite.log: 3508.8–5016.8ms; render stall 5088.4ms, sim max 77.7ms.
+  // Launch per viewport and release the public GPU process before cadence;
+  // input/recovery thresholds and game clocks are unchanged.
+  browser=await chromium.launch(launch);
   const context=await browser.newContext({viewport:{width,height},hasTouch:touch,deviceScaleFactor:1,ignoreHTTPSErrors:process.env.ALLOW_PROXY_CERT==='1'});
   let page=await context.newPage();page.setDefaultTimeout(60000);
   let legacyBrowser=null,legacyContext=null;
@@ -91,6 +98,8 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   // tear down its context, so a replacement page in that context is not reliable.
   await context.close();
   }else await context.close();
+  await browser.close();browser=null;
+  const openLegacy=async()=>{
   legacyBrowser=await chromium.launch(launch);legacyBrowsers.add(legacyBrowser);
   legacyContext=await legacyBrowser.newContext({viewport:{width,height},hasTouch:touch,deviceScaleFactor:1,ignoreHTTPSErrors:process.env.ALLOW_PROXY_CERT==='1'});
   page=await legacyContext.newPage();page.setDefaultTimeout(60000);
@@ -99,6 +108,8 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   cdp=await legacyContext.newCDPSession(page);
   cdp.on('Page.screencastFrame',e=>{frames.push(e.data);cdp.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{});});
   await page.exposeBinding('evidenceFrame',(_,label)=>{const job=cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true}).then(r=>fs.writeFileSync(path.join(out,`fight-${width}-${label}.png`),Buffer.from(r.data,'base64')));pendingShots.push(job);});
+  };
+  await openLegacy();
   await boot();const check={width,height,touch,spam:[],controls:[],publicRoute:legacyOnly?{status:'PASS',reused:true,proof:'prior phone-check run completed roster, CPU, P2 and two ULTs'}:undefined};
   assert((await state()).loadedAnimations.length===16,'All 16 clips must load');assert(!(await state()).ultReady,'ULT locked at boot');await page.keyboard.press('q');assert(!(await state()).ultimateActive,'Locked ULT rejects input');
   if(touch)for(const control of ['left','right','punch','cross','launch','throw','jump','kick','block','dash','ult']){const r=await page.locator(`[data-control=${control}]`).boundingBox();assert(r&&r.width>=48&&r.height>=48&&r.x>=0&&r.y>=0&&r.x+r.width<=width&&r.y+r.height<=height,control+' target must fit >=48px');check.controls.push({control,rect:r});}
@@ -117,7 +128,22 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   // Pipeline real CDP touches on host deadlines; do not wait for compositor round trips.
   // Use touch even on desktop via CDP emulation, then restore its non-touch layout.
   await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
-  if(!touch)await boot();
+  if(!touch){
+   if(process.env.TEST_FRESH_DESKTOP_LAB!=='0'){
+    // SwiftShader lifecycle isolation, explicitly recorded in the receipt.
+    // End the captured WebGL process before timing native pointer delivery.
+    // Set TEST_FRESH_DESKTOP_LAB=0 only to reproduce the original lifecycle.
+    await legacyContext.close();await legacyBrowser.close();legacyBrowsers.delete(legacyBrowser);
+    await openLegacy();await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+   }
+   await boot();
+   // A fresh GPU process must finish its initial shader/render work before
+   // timing input. loaded means assets ready, not that SwiftShader has drawn.
+   // Observe eight actual game renders; no screenshot, clock/state writes,
+   // input retries or relaxed delivery/recovery gates are used.
+   const readyFrame=(await state()).renderFrames;
+   await page.waitForFunction(n=>window.__og.state.renderFrames>=n+8,readyFrame,{timeout:60000});
+  }
   for(const control of ['punch','cross']){
    await idle();const before=(await state()).events.at(-1)?.id||0;
    const rect=touchRects[control],jobs=[],sentAt=Date.now();
@@ -212,5 +238,5 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
  const expectedChecks=process.env.TEST_KEEP_EXISTING==='1'?3:cases.length;
  assert(results.checks.length===expectedChecks,'All requested viewport contexts must finish');
  assert(!results.errors.length,'Browser errors: '+results.errors.join('; '));
- }finally{await browser.close();await Promise.allSettled([...legacyBrowsers].map(b=>b.close()));server.close();}
+ }finally{if(browser)await browser.close();await Promise.allSettled([...legacyBrowsers].map(b=>b.close()));server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

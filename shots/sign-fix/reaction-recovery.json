@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "drift": 0.7799999999999991,
+    "recovered": 0.7799999999999998,
+    "launcher": {
+      "height": 1.07,
+      "pitch": -1.6336281798666925
+    },
+    "landedY": 0.02,
+    "landedPitch": 0
+  },
+  "final": {
+    "drift": 0,
+    "recovered": 0,
+    "launcher": {
+      "height": 1.07,
+      "pitch": -1.6336281798666925
+    },
+    "landedY": 0.02,
+    "landedPitch": 0
+  }
+}

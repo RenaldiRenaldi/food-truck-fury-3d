@@ -1,0 +1,18 @@
+{
+  "base": "08e223087920fe2411243ba53274c2f9295faeb6",
+  "sources": {
+    "src/main.js": "82d3277335e586ecfabcec32b48e5dc719b9d19a6f73e7f4a9790d00f3f36f69",
+    "src/market.js": "b3fb44855ff56afef3732a2c2c281f5915802c879e3adb1e601b2100b545ca1f",
+    "tests/phone-check.cjs": "4dba37bd6aaa9d0b411ce6ac679b4574fb59d4e96cb75849b71933a2bfcfeed7",
+    "tests/deep-fix-play.cjs": "763ea7d986e8cb962a646ca53f35834fc4bcbb022aede1b4d83ff387b7aeab6d",
+    "tests/ko-timer-check.cjs": "381956a40b4139af2e5a52ba780fec12f0e4bd55675fcbad62b18dba70f56f3b"
+  },
+  "harness": "fresh Chromium per viewport; close public browser before cadence",
+  "thresholdsChanged": false,
+  "scope": "desktop Chromium/SwiftShader; phone viewports emulated",
+  "interruptedAttempt": {
+    "log": "interrupted-suite.log",
+    "exit": 143,
+    "reason": "foreground process terminated externally; no assertion failure logged; not a pass"
+  }
+}

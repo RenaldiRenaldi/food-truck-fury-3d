@@ -1,0 +1,95 @@
+{
+  "elapsedMs": 452591,
+  "rounds": [
+    {
+      "elapsedMs": 37425,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 28.69960000000214
+      }
+    },
+    {
+      "elapsedMs": 77930,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 28.899700000001552
+      }
+    },
+    {
+      "elapsedMs": 114909,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 23.679900000001425
+      }
+    },
+    {
+      "elapsedMs": 145925,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 19.192000000000917
+      }
+    },
+    {
+      "elapsedMs": 184409,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 25.519700000001222
+      }
+    },
+    {
+      "elapsedMs": 223317,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 29.5001000000008
+      }
+    },
+    {
+      "elapsedMs": 255892,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 21.98380000000183
+      }
+    },
+    {
+      "elapsedMs": 292017,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 23.385800000000906
+      }
+    },
+    {
+      "elapsedMs": 335324,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 25.09980000000087
+      }
+    },
+    {
+      "elapsedMs": 368314,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 23.19460000000163
+      }
+    },
+    {
+      "elapsedMs": 419617,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 37.558200000001406
+      }
+    }
+  ],
+  "attacks": 296,
+  "errors": []
+}

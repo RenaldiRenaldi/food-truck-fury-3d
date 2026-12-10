@@ -1,0 +1,443 @@
+{
+  "alone": {
+    "exit": "1",
+    "receipt": null,
+    "bursts": {
+      "burst-1024-punch.json": {
+        "width": 1024,
+        "control": "punch",
+        "taps": 10,
+        "starts": 10,
+        "dispatchedMs": 1488,
+        "acknowledgedMs": 3008,
+        "spanMs": 2924,
+        "idleMs": 381.3999999994412
+      }
+    }
+  },
+  "alone-profile": {
+    "exit": "1",
+    "receipt": null,
+    "bursts": {
+      "burst-1024-punch.json": {
+        "width": 1024,
+        "control": "punch",
+        "taps": 10,
+        "starts": 10,
+        "dispatchedMs": 1439,
+        "acknowledgedMs": 5595,
+        "spanMs": 5397.899999999441,
+        "idleMs": 414.30000000074506
+      }
+    }
+  },
+  "fresh-desktop": {
+    "exit": null,
+    "receipt": null,
+    "bursts": {}
+  },
+  "suite": {
+    "exit": null,
+    "receipt": null,
+    "bursts": {}
+  },
+  "soak": {
+    "result": null,
+    "activeMinutes": [
+      {
+        "elapsedMs": 121208,
+        "screen": "fight",
+        "sim": {
+          "n": 3634,
+          "median": 0.09999999962747097,
+          "p95": 0.7999999998137355,
+          "max": 82.40000000037253,
+          "mean": 0.309190973994949
+        },
+        "render": {
+          "n": 29,
+          "median": 2.7999999998137355,
+          "p95": 57.89999999944121,
+          "max": 67.3999999994412,
+          "mean": 8.379310344891815
+        },
+        "interval": {
+          "n": 29,
+          "median": 1890.8999999994412,
+          "p95": 4111.200000000186,
+          "max": 5317.300000000745,
+          "mean": 2094.713793103455
+        },
+        "resources": {
+          "memory": {
+            "geometries": 74,
+            "textures": 46
+          },
+          "calls": 46,
+          "triangles": 21253,
+          "actions": 8,
+          "bindings": 64,
+          "events": 160,
+          "bursts": 8,
+          "reactions": 1
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 6080,
+          "jsEventListeners": 166
+        },
+        "heapUsedBytes": 24050240,
+        "heapTotalBytes": 89620480
+      },
+      {
+        "elapsedMs": 181051,
+        "screen": "fight",
+        "sim": {
+          "n": 3674,
+          "median": 0.09999999962747097,
+          "p95": 0.7000000001862645,
+          "max": 236.29999999981374,
+          "mean": 0.3126837233439895
+        },
+        "render": {
+          "n": 31,
+          "median": 3.2999999998137355,
+          "p95": 65.3999999994412,
+          "max": 73.79999999981374,
+          "mean": 10.141935483732771
+        },
+        "interval": {
+          "n": 31,
+          "median": 1799.2999999998137,
+          "p95": 4018.899999999441,
+          "max": 4398.700000000186,
+          "mean": 1857.467741935484
+        },
+        "resources": {
+          "memory": {
+            "geometries": 74,
+            "textures": 46
+          },
+          "calls": 45,
+          "triangles": 21251,
+          "actions": 8,
+          "bindings": 64,
+          "events": 160,
+          "bursts": 0,
+          "reactions": 1
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 14743,
+          "jsEventListeners": 276
+        },
+        "heapUsedBytes": 35804116,
+        "heapTotalBytes": 89620480
+      },
+      {
+        "elapsedMs": 241138,
+        "screen": "finish",
+        "sim": {
+          "n": 3671,
+          "median": 0.10000000055879354,
+          "p95": 0.7999999998137355,
+          "max": 207.5,
+          "mean": 0.3057205120042713
+        },
+        "render": {
+          "n": 31,
+          "median": 2.400000000372529,
+          "p95": 60.89999999944121,
+          "max": 68.20000000018626,
+          "mean": 6.848387096888356
+        },
+        "interval": {
+          "n": 31,
+          "median": 1897.7000000001863,
+          "p95": 3586.2999999998137,
+          "max": 5622.799999999814,
+          "mean": 2006.1806451612783
+        },
+        "resources": {
+          "memory": {
+            "geometries": 74,
+            "textures": 46
+          },
+          "calls": 40,
+          "triangles": 21165,
+          "actions": 8,
+          "bindings": 64,
+          "events": 160,
+          "bursts": 0,
+          "reactions": 0
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 9548,
+          "jsEventListeners": 209
+        },
+        "heapUsedBytes": 15393320,
+        "heapTotalBytes": 20676608
+      },
+      {
+        "elapsedMs": 301048,
+        "screen": "fight",
+        "sim": {
+          "n": 3562,
+          "median": 0.10000000055879354,
+          "p95": 0.7000000001862645,
+          "max": 204.8999999994412,
+          "mean": 0.314907355293117
+        },
+        "render": {
+          "n": 32,
+          "median": 3.099999999627471,
+          "p95": 22.200000000186265,
+          "max": 51.299999999813735,
+          "mean": 5.771874999947613
+        },
+        "interval": {
+          "n": 32,
+          "median": 1828,
+          "p95": 4024.7000000001863,
+          "max": 4107.899999999441,
+          "mean": 1837.4250000000175
+        },
+        "resources": {
+          "memory": {
+            "geometries": 74,
+            "textures": 46
+          },
+          "calls": 46,
+          "triangles": 21253,
+          "actions": 8,
+          "bindings": 64,
+          "events": 160,
+          "bursts": 7,
+          "reactions": 0
+        },
+        "dom": {
+          "documents": 1,
+          "nodes": 1990,
+          "jsEventListeners": 117
+        },
+        "heapUsedBytes": 14296520,
+        "heapTotalBytes": 18055168
+      }
+    ],
+    "firstActive": {
+      "elapsedMs": 121208,
+      "screen": "fight",
+      "sim": {
+        "n": 3634,
+        "median": 0.09999999962747097,
+        "p95": 0.7999999998137355,
+        "max": 82.40000000037253,
+        "mean": 0.309190973994949
+      },
+      "render": {
+        "n": 29,
+        "median": 2.7999999998137355,
+        "p95": 57.89999999944121,
+        "max": 67.3999999994412,
+        "mean": 8.379310344891815
+      },
+      "interval": {
+        "n": 29,
+        "median": 1890.8999999994412,
+        "p95": 4111.200000000186,
+        "max": 5317.300000000745,
+        "mean": 2094.713793103455
+      },
+      "resources": {
+        "memory": {
+          "geometries": 74,
+          "textures": 46
+        },
+        "calls": 46,
+        "triangles": 21253,
+        "actions": 8,
+        "bindings": 64,
+        "events": 160,
+        "bursts": 8,
+        "reactions": 1
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 6080,
+        "jsEventListeners": 166
+      },
+      "heapUsedBytes": 24050240,
+      "heapTotalBytes": 89620480
+    },
+    "lastActive": {
+      "elapsedMs": 301048,
+      "screen": "fight",
+      "sim": {
+        "n": 3562,
+        "median": 0.10000000055879354,
+        "p95": 0.7000000001862645,
+        "max": 204.8999999994412,
+        "mean": 0.314907355293117
+      },
+      "render": {
+        "n": 32,
+        "median": 3.099999999627471,
+        "p95": 22.200000000186265,
+        "max": 51.299999999813735,
+        "mean": 5.771874999947613
+      },
+      "interval": {
+        "n": 32,
+        "median": 1828,
+        "p95": 4024.7000000001863,
+        "max": 4107.899999999441,
+        "mean": 1837.4250000000175
+      },
+      "resources": {
+        "memory": {
+          "geometries": 74,
+          "textures": 46
+        },
+        "calls": 46,
+        "triangles": 21253,
+        "actions": 8,
+        "bindings": 64,
+        "events": 160,
+        "bursts": 7,
+        "reactions": 0
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 1990,
+        "jsEventListeners": 117
+      },
+      "heapUsedBytes": 14296520,
+      "heapTotalBytes": 18055168
+    }
+  },
+  "lifecycle": [
+    {
+      "condition": "bare",
+      "errors": [],
+      "bursts": [
+        {
+          "dispatchedMs": 1483,
+          "acknowledgedMs": 1497,
+          "taps": 10,
+          "spanMs": 1480.2999999998137,
+          "idleMs": 394,
+          "fps": 5.4
+        },
+        {
+          "dispatchedMs": 1489,
+          "acknowledgedMs": 1496,
+          "taps": 10,
+          "spanMs": 1490.3999999994412,
+          "idleMs": 405.80000000074506,
+          "fps": 3.3
+        },
+        {
+          "dispatchedMs": 1495,
+          "acknowledgedMs": 1500,
+          "taps": 10,
+          "spanMs": 1493.2000000001863,
+          "idleMs": 396.5,
+          "fps": 3.1
+        },
+        {
+          "dispatchedMs": 1466,
+          "acknowledgedMs": 1476,
+          "taps": 10,
+          "spanMs": 1470.7000000001863,
+          "idleMs": 389,
+          "fps": 2.3
+        }
+      ]
+    },
+    {
+      "condition": "reload",
+      "errors": [],
+      "bursts": [
+        {
+          "dispatchedMs": 1454,
+          "acknowledgedMs": 1466,
+          "taps": 10,
+          "spanMs": 1394,
+          "idleMs": 393.29999999981374,
+          "fps": 9.6
+        },
+        {
+          "dispatchedMs": 1492,
+          "acknowledgedMs": 1501,
+          "taps": 10,
+          "spanMs": 1493.5,
+          "idleMs": 395.20000000018626,
+          "fps": 14.1
+        },
+        {
+          "dispatchedMs": 1476,
+          "acknowledgedMs": 1492,
+          "taps": 10,
+          "spanMs": 1480.7999999998137,
+          "idleMs": 390.80000000074506,
+          "fps": 13.4
+        },
+        {
+          "dispatchedMs": 1441,
+          "acknowledgedMs": 1445,
+          "taps": 10,
+          "spanMs": 1440.6000000005588,
+          "idleMs": 449.79999999981374,
+          "fps": 13
+        }
+      ]
+    },
+    {
+      "condition": "captures-reload",
+      "errors": [],
+      "bursts": [
+        {
+          "dispatchedMs": 1441,
+          "acknowledgedMs": 1487,
+          "taps": 10,
+          "spanMs": 1473.7999999998137,
+          "idleMs": 396.29999999981374,
+          "fps": 11.6
+        },
+        {
+          "dispatchedMs": 1487,
+          "acknowledgedMs": 1499,
+          "taps": 10,
+          "spanMs": 1492.7000000001863,
+          "idleMs": 392.79999999981374,
+          "fps": 12.5
+        },
+        {
+          "dispatchedMs": 1465,
+          "acknowledgedMs": 1494,
+          "taps": 10,
+          "spanMs": 1407.8999999994412,
+          "idleMs": 388,
+          "fps": 10.8
+        },
+        {
+          "dispatchedMs": 1496,
+          "acknowledgedMs": 1502,
+          "taps": 10,
+          "spanMs": 1495.2999999998137,
+          "idleMs": 396,
+          "fps": 9.8
+        }
+      ]
+    }
+  ],
+  "ko": null,
+  "sources": {
+    "src/main.js": "82d3277335e586ecfabcec32b48e5dc719b9d19a6f73e7f4a9790d00f3f36f69",
+    "src/market.js": "b3fb44855ff56afef3732a2c2c281f5915802c879e3adb1e601b2100b545ca1f",
+    "tests/phone-check.cjs": "8e9c54e702d8edb0ccb357e6c232183df68692256dbd966b4e8f0ec130778932",
+    "tests/ko-timer-check.cjs": "381956a40b4139af2e5a52ba780fec12f0e4bd55675fcbad62b18dba70f56f3b",
+    "tests/performance-observer.cjs": "6e65b024044fda447a765f602b9cc0fc748174c2a66f905f62f9b15075a799b8"
+  }
+}
