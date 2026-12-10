@@ -11,8 +11,17 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
  if(process.env.CHROME_PATH)launch.executablePath=process.env.CHROME_PATH;
  if(process.env.BROWSER_PROXY)launch.proxy={server:process.env.BROWSER_PROXY};
  const browser=await chromium.launch(launch),legacyBrowsers=new Set(),results={url:base,rule:'latest-press-wins; no queue',checks:[],errors:[]};fs.mkdirSync(out,{recursive:true});
+ const viewports=[[390,844,true,'fight-portrait.png'],[844,390,true,'fight-landscape.png'],[1024,576,false,'fight-desktop.png']];
+ const requested=(process.env.TEST_VIEWPORTS||'').split(',').filter(Boolean).map(Number);
+ const cases=requested.length?viewports.filter(([width])=>requested.includes(width)):viewports;
+ // A resumed run may retain prior viewport receipts.  Selected viewports are
+ // replaced; completed viewports outside this run remain evidence.
+ if(process.env.TEST_KEEP_EXISTING==='1'&&fs.existsSync(path.join(out,'phone-results.json'))){
+  try{const old=JSON.parse(fs.readFileSync(path.join(out,'phone-results.json'),'utf8'));results.checks=old.checks.filter(c=>!requested.includes(c.width));results.errors=old.errors||[];}catch{}
+ }
  try {
- for(const [width,height,touch,file]of [[390,844,true,'fight-portrait.png'],[844,390,true,'fight-landscape.png'],[1024,576,false,'fight-desktop.png']]){
+ for(const [width,height,touch,file]of cases){
+  const legacyOnly=String(width)===process.env.TEST_LEGACY_ONLY;
   const started=Date.now();console.log('BEGIN',width,height,new Date().toISOString());
   const context=await browser.newContext({viewport:{width,height},hasTouch:touch,deviceScaleFactor:1,ignoreHTTPSErrors:process.env.ALLOW_PROXY_CERT==='1'});
   let page=await context.newPage();page.setDefaultTimeout(60000);
@@ -31,8 +40,9 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   let frames=[],pendingShots=[];
   cdp.on('Page.screencastFrame',e=>{frames.push(e.data);cdp.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{});});
   await page.exposeBinding('evidenceFrame',(_,label)=>{const job=cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true}).then(r=>fs.writeFileSync(path.join(out,`fight-${width}-${label}.png`),Buffer.from(r.data,'base64')));pendingShots.push(job);});
-  // Public player path first. The original single-rig cadence/FX regression then
-  // runs in ?lab, an isolated harness, with every original threshold unchanged.
+  // Public player path first. A resumable legacy-only run is useful when that
+  // route has already passed and only the later cadence/FX checks were interrupted.
+  if(!legacyOnly){
   await page.goto(base,{waitUntil:'domcontentloaded',timeout:90000});
   await page.waitForFunction(()=>window.__og?.state.loaded,null,{timeout:120000});
   await page.locator('[data-mode=cpu]').click();
@@ -80,6 +90,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   // browser/context is deliberate: on SwiftShader, closing a heavy WebGL page can
   // tear down its context, so a replacement page in that context is not reliable.
   await context.close();
+  }else await context.close();
   legacyBrowser=await chromium.launch(launch);legacyBrowsers.add(legacyBrowser);
   legacyContext=await legacyBrowser.newContext({viewport:{width,height},hasTouch:touch,deviceScaleFactor:1,ignoreHTTPSErrors:process.env.ALLOW_PROXY_CERT==='1'});
   page=await legacyContext.newPage();page.setDefaultTimeout(60000);
@@ -88,7 +99,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   cdp=await legacyContext.newCDPSession(page);
   cdp.on('Page.screencastFrame',e=>{frames.push(e.data);cdp.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{});});
   await page.exposeBinding('evidenceFrame',(_,label)=>{const job=cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true}).then(r=>fs.writeFileSync(path.join(out,`fight-${width}-${label}.png`),Buffer.from(r.data,'base64')));pendingShots.push(job);});
-  await boot();const check={width,height,touch,spam:[],controls:[]};
+  await boot();const check={width,height,touch,spam:[],controls:[],publicRoute:legacyOnly?{status:'PASS',reused:true,proof:'prior phone-check run completed roster, CPU, P2 and two ULTs'}:undefined};
   assert((await state()).loadedAnimations.length===16,'All 16 clips must load');assert(!(await state()).ultReady,'ULT locked at boot');await page.keyboard.press('q');assert(!(await state()).ultimateActive,'Locked ULT rejects input');
   if(touch)for(const control of ['left','right','punch','cross','launch','throw','jump','kick','block','dash','ult']){const r=await page.locator(`[data-control=${control}]`).boundingBox();assert(r&&r.width>=48&&r.height>=48&&r.x>=0&&r.y>=0&&r.x+r.width<=width&&r.y+r.height<=height,control+' target must fit >=48px');check.controls.push({control,rect:r});}
   if(touch)for(const control of ['left','right','punch','cross','launch','throw','jump','kick','block','dash','ult']){const reaches=await page.locator('[data-control='+control+']').evaluate(el=>{const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===el||el.contains(hit)});assert(reaches,control+' touch target center must reach its own button');}

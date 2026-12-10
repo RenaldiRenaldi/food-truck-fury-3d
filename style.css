@@ -47,3 +47,6 @@ body.in-menu #hud,body.in-menu #combat-hud,body.in-menu #touch-controls,body.in-
 @media(orientation:landscape) and (max-height:500px){#menu{padding:14px 28px 38px}h1{font-size:36px;margin:8px 0}.menu-tagline{font-size:9px}.eyebrow{font-size:8px;margin:5px}.mode-buttons{margin:14px 0}.mode-buttons button{min-height:48px;font-size:14px;padding:8px 25px}.menu-footnote{font-size:9px;margin:6px}#fighter-cards{gap:7px}.fighter-card{padding:6px}.fighter-card img{margin:4px 0 6px;max-height:95px}.fighter-card strong{font-size:11px;min-height:28px}.fighter-card em{font-size:7px;margin-top:4px}.fighter-card small{font-size:7px}#select-panel h2{margin:5px 0 10px;font-size:16px}.text-button{margin:4px;padding:10px}#p2-meter{top:30%;font-size:8px}#back-menu{top:20%}#sound{right:auto;left:16px;bottom:12px}body:not(.in-menu) #sound{bottom:125px;left:16px}}
 /* Menu controls never occlude the selectable roster cards. */
 body.in-menu #sound{visibility:hidden;pointer-events:none}
+/* Sound is a utility control; keep it legible without covering the arena. */
+#sound{min-height:32px;padding:6px 10px;font-size:8px;line-height:1;}
+.fighter-card:disabled{opacity:.36;filter:saturate(.45);cursor:not-allowed;transform:none!important}

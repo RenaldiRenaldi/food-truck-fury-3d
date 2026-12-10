@@ -8,9 +8,10 @@ export function retargetChef(target, source, sourceClip, names, hip) {
  const sourceIndex = new Map(source.skeleton.bones.map((bone, i) => [bone.name, i]));
  const bindings = target.bones.map((bone, i) => {
   const index = sourceIndex.get(names[bone.name]);
+  if(index===undefined)return null;
   return {bone, source:source.skeleton.bones[index],
    sourceInverse:bindRotation(source.skeleton,index).invert(), targetBind:bindRotation(target,i), values:[]};
- });
+ }).filter(Boolean);
  const mixer = new THREE.AnimationMixer(source);
  mixer.clipAction(sourceClip).play();
  const times = [], frames = Math.round(sourceClip.duration * 30);
@@ -27,7 +28,7 @@ export function retargetChef(target, source, sourceClip, names, hip) {
  mixer.stopAllAction();mixer.uncacheRoot(source);
  const tracks=bindings.map(b=>new THREE.QuaternionKeyframeTrack(`.bones[${b.bone.name}].quaternion`,times,b.values));
  const position=sourceClip.tracks.find(t=>t.name===`${hip}.position`);
- const targetHip=target.bones.find(b=>names[b.name]===hip);
+ const targetHip=bindings.find(b=>names[b.bone.name]===hip)?.bone;
  if(position){const sample=position.createInterpolant();tracks.push(new THREE.VectorKeyframeTrack(`.bones[${targetHip.name}].position`,times,times.flatMap(t=>Array.from(sample.evaluate(t)))));}
  return new THREE.AnimationClip(sourceClip.name,-1,tracks);
 }

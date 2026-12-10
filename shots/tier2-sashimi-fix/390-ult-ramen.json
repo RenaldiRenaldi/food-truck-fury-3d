@@ -1,0 +1,98 @@
+{
+  "selection": [
+    "ramen",
+    "smoke"
+  ],
+  "ultimateStage": 4,
+  "fireVisible": true,
+  "finisherEffects": [
+    "noodles",
+    "letterbox"
+  ],
+  "events": [
+    {
+      "id": 100,
+      "type": "impact",
+      "name": "cross",
+      "time": 38.785,
+      "wall": 71469.80000000002
+    },
+    {
+      "id": 101,
+      "type": "complete",
+      "name": "cross",
+      "time": 38.962,
+      "wall": 71746.99999999997
+    },
+    {
+      "id": 102,
+      "type": "start",
+      "name": "dash",
+      "time": 38.962,
+      "wall": 71747.19999999998
+    },
+    {
+      "id": 103,
+      "type": "ultimate-stage",
+      "name": "dash",
+      "time": 38.962,
+      "wall": 71747.30000000002
+    },
+    {
+      "id": 104,
+      "type": "complete",
+      "name": "dash",
+      "time": 39.312,
+      "wall": 72077.49999999997
+    },
+    {
+      "id": 105,
+      "type": "start",
+      "name": "roundhouse",
+      "time": 39.312,
+      "wall": 72077.80000000002
+    },
+    {
+      "id": 106,
+      "type": "ultimate-stage",
+      "name": "roundhouse",
+      "time": 39.312,
+      "wall": 72077.80000000002
+    },
+    {
+      "id": 107,
+      "type": "impact",
+      "name": "roundhouse",
+      "time": 39.658,
+      "wall": 72447.4
+    },
+    {
+      "id": 108,
+      "type": "complete",
+      "name": "roundhouse",
+      "time": 39.962,
+      "wall": 72846.9
+    },
+    {
+      "id": 109,
+      "type": "start",
+      "name": "ult",
+      "time": 39.962,
+      "wall": 72847.1
+    },
+    {
+      "id": 110,
+      "type": "ultimate-stage",
+      "name": "ult",
+      "time": 39.962,
+      "wall": 72847.1
+    },
+    {
+      "id": 111,
+      "type": "impact",
+      "name": "ult",
+      "time": 40.649,
+      "wall": 73547.80000000002
+    }
+  ]
+}

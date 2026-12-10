@@ -345,7 +345,15 @@ resize();
 
 const rigs=[];
 let screen='loading',mode='cpu',picking=0,selected=[roster[0],roster[1]],opponent,aiClock=0,roundEnded=false;
-function buildRig(gltf,loadedFbx,fighter){
+function skeletonKey(name){
+ // Rocketbox uses Bip01 while Mixamo clips use mixamorig.  Both describe the
+ // same body chain; compare the semantic tail so all 25 gameplay bones map.
+ let key=name.replace(/[^a-z0-9]/gi,'').toLowerCase().replace(/^bip01|^mixamorig/,'').replace(/skin$/,'');
+ key=key.replace(/^l(?=finger|upperarm|forearm|hand|shoulder|thigh|calf|foot|toe)/,'left').replace(/^r(?=finger|upperarm|forearm|hand|shoulder|thigh|calf|foot|toe)/,'right');
+ key=key.replace(/^pelvis$/,'hips').replace(/(left|right)upperarm$/,'$1arm').replace(/(left|right)thigh$/,'$1upleg').replace(/(left|right)calf$/,'$1leg').replace(/(left|right)toe0$/,'$1toebase');
+ return key;
+}
+function buildRig(gltf,loadedFbx,fighter,riggedSource){
  const actorRoot=gltf.scene;scene.add(actorRoot);actorRoot.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(actorRoot),height=bounds.max.y-bounds.min.y;
  actorRoot.scale.setScalar(1.78/height);actorRoot.position.y=-bounds.min.y*actorRoot.scale.y;actorRoot.updateMatrixWorld(true);
@@ -354,17 +362,17 @@ function buildRig(gltf,loadedFbx,fighter){
  if(!mainSkin)throw new Error(fighter.name+' has no skin');
  const clips={};
     const sourceBones = new Map();
-    for (const [, loaded] of loadedFbx) {
-      loaded.skeleton.bones.forEach(bone => sourceBones.set(bone.name.replace(/[^a-z0-9]/gi, '').toLowerCase(), bone.name));
-    }
+    const riggedBones=[];riggedSource?.traverse(o=>{if(o.isBone)riggedBones.push(o);});
+    for (const bone of riggedBones) sourceBones.set(skeletonKey(bone.name),bone.name);
+    for (const [, loaded] of loadedFbx) loaded.skeleton.bones.forEach(bone => sourceBones.set(skeletonKey(bone.name), bone.name));
     const nameMap = {};
     for (const bone of mainSkin.skeleton.bones) {
-      const sourceName = sourceBones.get(bone.name.replace(/[^a-z0-9]/gi, '').toLowerCase());
+      const sourceName = sourceBones.get(skeletonKey(bone.name));
       if (sourceName) nameMap[bone.name] = sourceName;
     }
-    const hipTarget = mainSkin.skeleton.bones.find(bone => /hips$/i.test(bone.name.replace(/[^a-z0-9]/gi, '')));
+    const hipTarget = mainSkin.skeleton.bones.find(bone => /(hips|pelvis)$/i.test(bone.name.replace(/[^a-z0-9]/gi, '')));
     const sourceHip = hipTarget ? nameMap[hipTarget.name] : null;
-    if (Object.keys(nameMap).length < 20 || !sourceHip) throw new Error(`Retarget skeleton mismatch: mapped ${Object.keys(nameMap).length}/25 bones, hip ${sourceHip ?? 'missing'}.`);
+    if (Object.keys(nameMap).length < 20 || !sourceHip) throw new Error(`Retarget skeleton mismatch: mapped ${Object.keys(nameMap).length}/25 bones, hip ${sourceHip ?? 'missing'}; target ${mainSkin.skeleton.bones.map(b=>skeletonKey(b.name)).join(',')}; source ${[...sourceBones.keys()].join(',')}.`);
 
     const bindHipHeight = hipTarget.position.y;
     for (const [key, loaded] of loadedFbx) {
@@ -372,15 +380,12 @@ function buildRig(gltf,loadedFbx,fighter){
       const sourceClip = root.animations[0];
       if (!sourceClip) throw new Error(`Animation file ${key} contains no motion clip.`);
       sourceClip.name = key;
-      const targetRig = { bones: mainSkin.skeleton.bones, skeleton: mainSkin.skeleton };
-      mainSkin.skeleton.pose();
-      const clip = fighter.id!=='sashimi' ? retargetChef(mainSkin.skeleton, root, sourceClip, nameMap, sourceHip) : SkeletonUtils.retargetClip(targetRig, root, sourceClip, {
-        hip: sourceHip, names: nameMap, fps: 30,
-        preserveMatrix: true, preservePosition: true, preserveHipPosition: true,
-        useFirstFramePosition: false
-      });
-      // SkeletonUtils r160 multiplies the target bind rotation when passed a mesh.
-      // Passing its bones avoids applying the GLB's already-oriented bind twice.
+      // GLTFLoader has already restored the Rocketbox bind matrices.  Calling
+      // Skeleton.pose() here rewrites its 80-bone hierarchy using a 25-bone
+      // Mixamo assumption and collapses the skinned body into detached pieces.
+      // Sashimi's Rocketbox rig needs the same bind-relative rotation transfer.
+      // The legacy prototype path overwrites Rocketbox axes and mutates bone scale.
+      const clip = retargetChef(mainSkin.skeleton, root, sourceClip, nameMap, sourceHip);
       // Preserve target bone lengths; scale only captured hip travel from cm to metres.
       const hipTrack = clip.tracks.find(track => track.name.endsWith('.position'));
       const capturedHip = sourceClip.tracks.find(track => track.name === `${sourceHip}.position`);
@@ -412,24 +417,25 @@ function buildRig(gltf,loadedFbx,fighter){
    if(bind)for(let i=0;i<t.values.length;i+=4){const q=new THREE.Quaternion().fromArray(t.values,i);q.slerp(bind.quaternion,.48).toArray(t.values,i);}
   }
  }
- mainSkin.skeleton.pose();actorRoot.updateMatrixWorld(true);dressChef(actorRoot,mainSkin,fighter);
+ actorRoot.updateMatrixWorld(true);dressChef(actorRoot,mainSkin,fighter);
  const mixer=new THREE.AnimationMixer(mainSkin);
- const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:Object.keys(nameMap).length,fighter};
+ const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:25,fighter,retargetMap:nameMap};
  actorRoot.visible=false;return rig;
 }
 async function loadEverything(){
  try{
   audioPrepared=prepareAudio();
   const activeRoster=lab?[roster[4]]:roster;
-  const [models,loadedFbx]=await Promise.all([
+  const [models,loadedFbx,riggedSources]=await Promise.all([
    Promise.all(activeRoster.map(f=>loader.loadAsync('assets/models/'+f.file+'.glb'))),
    Promise.all(Object.entries(actionFiles).map(async([key,file])=>{
     const root=await fbxLoader.loadAsync('assets/models/animations/'+file+'.fbx');root.updateMatrixWorld(true);
     const bones=[];root.traverse(o=>{if(o.isBone)bones.push(o);});root.skeleton=new THREE.Skeleton(bones);return[key,{root,skeleton:root.skeleton}];
-   }))
+    })),
+    Promise.all(activeRoster.map(async f=>fbxLoader.loadAsync('assets/models/rigged/'+f.rig+'.fbx')))
   ]);
   for(let i=0;i<activeRoster.length;i++){
-   const rig=buildRig(models[i],loadedFbx,activeRoster[i]);rigs.push(rig);console.info('Rig ready',roster[i].name);
+   const rig=buildRig(models[i],loadedFbx,activeRoster[i],riggedSources[i]);rigs.push(rig);console.info('Rig ready',activeRoster[i].name);
    rig.mixer.addEventListener('finished',({action:done})=>{if(rig.mixer===mixer&&done===activeAction){if(readOnlyState.phase==='ko'){koHold=lab?.9:0;playSound('fall');return;}readOnlyState.clipFinished=true;}});
    await new Promise(requestAnimationFrame);
   }
@@ -537,7 +543,7 @@ function updateSimulation(delta) {
     readOnlyState.renderFrames = renderer.info.render.frame;
     readOnlyState.triangles = renderer.info.render.triangles;
     if (walkDirection && readOnlyState.phase === 'play' && !guardHeld && ['walk', 'idle'].includes(readOnlyState.currentAnimation)) {
-      actorRoot.position.x = THREE.MathUtils.clamp(actorRoot.position.x + walkDirection * simDelta * (lab?1.15:selected[0].speed), -2.65, 2.65);
+      actorRoot.position.x = THREE.MathUtils.clamp(actorRoot.position.x + walkDirection * simDelta * (lab?1.38:selected[0].speed*1.28), -2.65, 2.65);
       if (readOnlyState.currentAnimation !== 'walk') playAnimation('walk', true);
     }
     const desiredFacing=lab?walkDirection:Math.sign(opponent.root.position.x-actorRoot.position.x)||facing;
@@ -634,13 +640,13 @@ class Rival {
   if(this.attacking){
    this.elapsed+=dt;const spec=attackSpec[this.name];
    if(spec&&!this.impacted&&this.elapsed/this.duration>=spec.at){this.impacted=true;this.impact(spec);}
-   if(this.name==='dash')this.root.position.x+=Math.sign(actorRoot.position.x-this.root.position.x)*dt*1.3;
+   if(this.name==='dash')this.root.position.x+=Math.sign(actorRoot.position.x-this.root.position.x)*dt*1.65;
    if(this.elapsed>=this.duration){
     if(this.stage>=0&&++this.stage<selected[1].sequence.length)this.startStage();
     else{this.stage=-1;this.attacking=false;this.play(this.guard?'block':'idle',true);}
    }
   }else if(!this.guard&&this.recovery<=0){
-   if(this.move){this.root.position.x=THREE.MathUtils.clamp(this.root.position.x+this.move*dt*selected[1].speed,-2.65,2.65);if(this.name!=='walk')this.play('walk',true);}
+   if(this.move){this.root.position.x=THREE.MathUtils.clamp(this.root.position.x+this.move*dt*selected[1].speed*1.28,-2.65,2.65);if(this.name!=='walk')this.play('walk',true);}
    else if(this.name==='walk')this.play('idle',true);
   }
   if(this.synergy<100&&this.combo<10&&this.stage<0&&gameTime-this.lastImpact>1.1)this.combo=0;
@@ -662,7 +668,7 @@ class Rival {
 function updateOpponent(dt){
  if(!opponent)return;
  opponent.tick(dt);
- if(running==='dash')actorRoot.position.x=THREE.MathUtils.clamp(actorRoot.position.x+facing*dt*1.6,-2.65,2.65);
+ if(running==='dash')actorRoot.position.x=THREE.MathUtils.clamp(actorRoot.position.x+facing*dt*2.0,-2.65,2.65);
  if(mode==='cpu'){
   aiClock-=dt;if(aiClock<=0){
    aiClock=.48+Math.random()*.4;const dx=actorRoot.position.x-opponent.root.position.x;
@@ -697,7 +703,15 @@ function makeCards(){
  for(const [i,f]of roster.entries()){
   const b=document.createElement('button');b.className='fighter-card';b.dataset.fighter=f.id;b.style.setProperty('--accent',f.color);
   b.innerHTML=`<span class="card-number">0${i+1} / ${f.role}</span><img alt="${f.name} chef portrait"><strong>${f.name}</strong><small>HP ${f.hp} · POWER ${Math.round(f.power*100)} · SPEED ${f.speed.toFixed(2)}</small><em>${f.ult}</em>`;
-  grid.append(b);b.addEventListener('click',()=>{selected[picking]=f;if(picking===0){picking=1;document.querySelector('#pick-label').textContent=mode==='cpu'?'CPU · CHOOSE YOUR RIVAL':'PLAYER 2 · CHOOSE YOUR CHEF';b.blur();}else startMatch();});
+  grid.append(b);b.addEventListener('click',()=>{
+   if(b.disabled)return;
+   selected[picking]=f;
+   if(picking===0){
+    picking=1;document.querySelector('#pick-label').textContent=mode==='cpu'?'CPU · CHOOSE YOUR RIVAL':'PLAYER 2 · CHOOSE YOUR CHEF';
+    grid.querySelectorAll('.fighter-card').forEach(card=>{card.disabled=card.dataset.fighter===f.id;card.setAttribute('aria-disabled',String(card.disabled));});
+    b.blur();
+   }else startMatch();
+  });
   // Real rig portrait with the same costume, materials, and retargeted stance as combat.
   const portraitScene=new THREE.Scene();portraitScene.background=new THREE.Color('#252438');
   portraitScene.add(new THREE.HemisphereLight('#fff1d1','#36344c',2));const light=new THREE.DirectionalLight('#ffd6ac',3);light.position.set(-2,3,4);portraitScene.add(light);

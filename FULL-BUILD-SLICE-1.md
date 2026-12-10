@@ -120,3 +120,29 @@ the three-context browser suite is the authoritative pass/fail run.
 - The AI is a simple approach/attack/guard/dash opponent, not an adaptive
   Tekken AI. Shop, coins, additional arenas, Arcade, Training and translations
   are outside Slice 1. No OpenGame deployment or submission was performed.
+
+## Tier 2 completed — 2026-12-10
+
+The supplied uncommitted Tier 2 Rocketbox casting is now verified: sports-male
+(Taco), male-adult (Ramen/Sam), military-male (Kebab), chef-female (Dessert), and
+construction-male (Sashimi). Tier 1 backups remain in assets/models/tier1-fallback/.
+Only Sashimi's remaining retarget exception needed repair: the legacy prototype
+path applied incompatible world transforms and scaled Bip01_Spine about 100x.
+Sashimi now uses the existing bind-relative retargetChef path; the other five
+fighters and the working pose() removal were preserved.
+
+All six render whole in the reviewed selection and combat screenshots. The full
+unchanged suite passed 390x844, 844x390 and 1024x576 with zero errors; authoritative
+receipt: shots/tier2-sashimi-fix/suite/phone-results.json. ULT simulation durations
+were 2.669, 2.665 and 2.667 seconds. After a VM restart, only the remaining public
+ULT captures were run; the suite was not repeated. All six Taco/Ramen ULT impact
+screenshots were personally reviewed at the three viewports, with distinct
+feast/noodle effects and complete bodies. Their JSON sidecars confirm the effect
+state; the capture command exited 0 with zero errors.
+
+Evidence and bounded diagnosis: shots/tier2-sashimi-fix/REVIEW.md. These remain
+Chromium/SwiftShader emulation and still-frame observations; physical-phone,
+every-frame animation and human listening approval are not claimed. No Slice 2,
+OpenGame deployment or jam submission was performed. Pages byte verification
+is performed after pushing this release; its receipt is kept outside the commit
+so it can identify the exact verified HEAD.

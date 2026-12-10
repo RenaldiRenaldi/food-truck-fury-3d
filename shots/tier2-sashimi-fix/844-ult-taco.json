@@ -1,0 +1,98 @@
+{
+  "selection": [
+    "taco",
+    "smoke"
+  ],
+  "ultimateStage": 3,
+  "fireVisible": true,
+  "finisherEffects": [
+    "feast",
+    "letterbox"
+  ],
+  "events": [
+    {
+      "id": 42,
+      "type": "complete",
+      "name": "throw",
+      "time": 13.235,
+      "wall": 45465.59999999998
+    },
+    {
+      "id": 43,
+      "type": "start",
+      "name": "launch",
+      "time": 13.235,
+      "wall": 45465.79999999999
+    },
+    {
+      "id": 44,
+      "type": "ultimate-stage",
+      "name": "launch",
+      "time": 13.235,
+      "wall": 45465.899999999965
+    },
+    {
+      "id": 45,
+      "type": "impact",
+      "name": "launch",
+      "time": 13.475,
+      "wall": 45706.59999999998
+    },
+    {
+      "id": 46,
+      "type": "complete",
+      "name": "launch",
+      "time": 13.739,
+      "wall": 46076.29999999999
+    },
+    {
+      "id": 47,
+      "type": "start",
+      "name": "cross",
+      "time": 13.739,
+      "wall": 46076.5
+    },
+    {
+      "id": 48,
+      "type": "ultimate-stage",
+      "name": "cross",
+      "time": 13.739,
+      "wall": 46076.5
+    },
+    {
+      "id": 49,
+      "type": "impact",
+      "name": "cross",
+      "time": 13.995,
+      "wall": 46305.899999999965
+    },
+    {
+      "id": 50,
+      "type": "complete",
+      "name": "cross",
+      "time": 14.244,
+      "wall": 46676.09999999998
+    },
+    {
+      "id": 51,
+      "type": "start",
+      "name": "ult",
+      "time": 14.244,
+      "wall": 46676.399999999965
+    },
+    {
+      "id": 52,
+      "type": "ultimate-stage",
+      "name": "ult",
+      "time": 14.244,
+      "wall": 46676.399999999965
+    },
+    {
+      "id": 53,
+      "type": "impact",
+      "name": "ult",
+      "time": 14.931,
+      "wall": 47376.69999999995
+    }
+  ]
+}

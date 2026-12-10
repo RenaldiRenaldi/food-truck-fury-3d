@@ -1,0 +1,12 @@
+{"elapsedMs":3804,"type":"requestfailed","data":{"url":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","error":"net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":3810,"type":"console","data":{"type":"error","text":"Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":3811,"type":"domcontentloaded","data":3811}
+{"elapsedMs":3988,"type":"requestfailed","data":{"url":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js","error":"net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":3988,"type":"console","data":{"type":"error","text":"Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":4080,"type":"requestfailed","data":{"url":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/FBXLoader.js","error":"net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":4081,"type":"console","data":{"type":"error","text":"Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":4172,"type":"requestfailed","data":{"url":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/SkeletonUtils.js","error":"net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":4172,"type":"console","data":{"type":"error","text":"Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":4268,"type":"requestfailed","data":{"url":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js","error":"net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":4268,"type":"console","data":{"type":"error","text":"Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"}}
+{"elapsedMs":18953,"type":"failure","data":"page.waitForFunction: Target page, context or browser has been closed\n    at /tmp/ftf-tier2-fresh-check.cjs:15:13"}

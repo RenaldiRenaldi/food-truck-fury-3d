@@ -1,0 +1,53 @@
+[
+  {
+    "mode": "bind",
+    "bones": 80,
+    "mapped": 20,
+    "bounds": [
+      1.348228347944296,
+      1.588210611871197,
+      0.3673833460958462
+    ],
+    "changedPositions": 0,
+    "changedScales": []
+  },
+  {
+    "mode": "legacy",
+    "bones": 80,
+    "mapped": 20,
+    "bounds": [
+      133.91111014672046,
+      78.4137784118653,
+      167.9163412174227
+    ],
+    "changedPositions": 0,
+    "changedScales": [
+      {
+        "bone": "Bip01_Spine",
+        "before": [
+          1,
+          1.0000001192092896,
+          1
+        ],
+        "after": [
+          99.9999888563496,
+          100.00000112604171,
+          99.99998982653419
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "bind-relative",
+    "bones": 80,
+    "mapped": 20,
+    "bounds": [
+      0.556452762390744,
+      1.5776465401397184,
+      0.7636897239908339
+    ],
+    "changedPositions": 0,
+    "changedScales": []
+  }
+]
+PASS actual Sashimi bind/legacy/bind-relative comparison

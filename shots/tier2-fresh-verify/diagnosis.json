@@ -1,0 +1,686 @@
+{
+  "started": "2026-12-10T02:25:00.706Z",
+  "console": [
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/sports-male-01/Textures/m021_body_color.tga",
+      "ms": 7287
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/m021/textures/m021_body_normal.tga",
+      "ms": 7288
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/m021/textures/m021_body_specular.tga",
+      "ms": 7294
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/sports-male-01/Textures/m021_head_color.tga",
+      "ms": 7294
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/m021/textures/m021_head_normal.tga",
+      "ms": 7294
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/m021/textures/m021_head_specular.tga",
+      "ms": 7295
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 7298
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 7298
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.",
+      "ms": 7306
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/military-male-01/Textures/sm002_body_color_acu.tga",
+      "ms": 8019
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_body_normal.tga",
+      "ms": 8090
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_body_specular.tga",
+      "ms": 8098
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/military-male-01/Textures/sm002_head_color.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_head_normal.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_head_specular.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_helmet_color_acu.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_helmet_normal.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_helmet_specular.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_equipment_color_acu.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_equipment_normal.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_equipment_specular.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_combat_knife_color.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_combat_knife_normal.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/sm002/textures/sm002_combat_knife_specular.tga",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 8099
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 8100
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 8100
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 8100
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 8100
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.",
+      "ms": 8100
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_opacity_color.tga",
+      "ms": 8787
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/male-adult-01/Textures/m002_body_color.tga",
+      "ms": 8788
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_body_normal.tga",
+      "ms": 8788
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_body_specular.tga",
+      "ms": 8788
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/male-adult-01/Textures/m002_head_color.tga",
+      "ms": 8789
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_head_normal.tga",
+      "ms": 8789
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_head_specular.tga",
+      "ms": 8789
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_opacity_color.tga",
+      "ms": 8789
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 8789
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 8789
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.",
+      "ms": 8792
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_opacity_color.tga",
+      "ms": 8910
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/male-adult-01/Textures/m002_body_color.tga",
+      "ms": 8910
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_body_normal.tga",
+      "ms": 8910
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_body_specular.tga",
+      "ms": 8910
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/male-adult-01/Textures/m002_head_color.tga",
+      "ms": 8910
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_head_normal.tga",
+      "ms": 8910
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_head_specular.tga",
+      "ms": 8910
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m002/textures/m002_opacity_color.tga",
+      "ms": 8910
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 8911
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 8911
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.",
+      "ms": 8989
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/chef-female-01/Textures/f110_body_color.tga",
+      "ms": 9214
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/f110/textures/f110_body_normal.tga",
+      "ms": 9214
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/f110/textures/f110_body_specular.tga",
+      "ms": 9214
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/chef-female-01/Textures/f110_head_color_a.tga",
+      "ms": 9214
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/f110/textures/f110_head_normal_a.tga",
+      "ms": 9214
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/without_opacity_version/f110/textures/f110_head_specular_a.tga",
+      "ms": 9214
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 9214
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 9214
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.",
+      "ms": 9220
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/construction-male-01/Textures/m111_body_color.tga",
+      "ms": 9720
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_body_normal.tga",
+      "ms": 9720
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_body_specular.tga",
+      "ms": 9721
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../tmp/rocketbox/construction-male-01/Textures/m111_head_color.tga",
+      "ms": 9721
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_head_normal.tga",
+      "ms": 9721
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_head_specular.tga",
+      "ms": 9721
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_helmet_color.tga",
+      "ms": 9721
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_helmet_normal.tga",
+      "ms": 9721
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_helmet_specular.tga",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_tools_color.tga",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_tools_normal.tga",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_tools_specular.tga",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_opacity_color.tga",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_opacity_color.tga",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_opacity_normal.tga",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "FBXLoader: TGA loader not found, creating placeholder texture for ../../../../temp/Humans/with_opacity_version/m111/textures/m111_opacity_specular.tga",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: %s map is not supported in three.js, skipping texture. SpecularFactor",
+      "ms": 9784
+    },
+    {
+      "type": "warning",
+      "text": "THREE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.",
+      "ms": 9785
+    },
+    {
+      "type": "info",
+      "text": "Rig ready Taco Titan",
+      "ms": 11186
+    },
+    {
+      "type": "info",
+      "text": "Rig ready Ramen Ronin",
+      "ms": 11588
+    },
+    {
+      "type": "info",
+      "text": "Rig ready Kebab Knight",
+      "ms": 12206
+    },
+    {
+      "type": "info",
+      "text": "Rig ready Dessert Duchess",
+      "ms": 13493
+    },
+    {
+      "type": "info",
+      "text": "Rig ready Sashimi Sensei",
+      "ms": 15407
+    },
+    {
+      "type": "info",
+      "text": "Rig ready Smokehouse Sam",
+      "ms": 16237
+    }
+  ],
+  "pageErrors": [],
+  "requestErrors": [],
+  "httpErrors": [],
+  "timings": {
+    "domContentLoadedMs": 1833,
+    "loadedMs": 31228
+  },
+  "state": {
+    "loaded": true,
+    "phase": "menu",
+    "currentAnimation": "idle",
+    "animationTime": 0,
+    "position": {
+      "x": 0,
+      "z": 0
+    },
+    "playerHealth": 100,
+    "rivalHealth": 100,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 2.3,
+    "audio": "off",
+    "animationDurations": {},
+    "burstVisible": false,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "title",
+    "synergy": 0,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 0,
+    "events": [],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 5.25
+  },
+  "fightState": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "hit",
+    "animationTime": 0.215,
+    "position": {
+      "x": -1.141,
+      "z": 0
+    },
+    "playerHealth": 79.64,
+    "rivalHealth": 95,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 17.4,
+    "audio": "on",
+    "animationDurations": {},
+    "burstVisible": true,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "fight",
+    "synergy": 0,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 5.893466666667472,
+    "events": [
+      {
+        "id": 1,
+        "type": "complete",
+        "name": "hit",
+        "time": 3.801,
+        "wall": 36922.200000000186
+      },
+      {
+        "id": 2,
+        "type": "complete",
+        "name": "hit",
+        "time": 5.327,
+        "wall": 38619.39999999944
+      }
+    ],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 6.708997763476909,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "simulationScale": 1,
+    "clipFinished": false,
+    "animationDuration": 0.4000000059604645,
+    "renderFrames": 104,
+    "triangles": 20386,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": -0.44095893333333286,
+      "animation": "idle",
+      "time": 0.036000000000000004,
+      "hp": 95,
+      "synergy": 54,
+      "combo": 3,
+      "ultReady": false
+    },
+    "mode": "cpu",
+    "sfxCount": 8,
+    "lastSfx": "punch",
+    "lastHit": {
+      "by": 2,
+      "blocked": false,
+      "damage": 6.44
+    },
+    "stoppedAnimationTime": 0,
+    "stopSamples": 46,
+    "stopTimeDrift": 0.7425666666661079,
+    "stoppedSeconds": 0.3318333333324022,
+    "idleAt": 38619.39999999944
+  }
+}
