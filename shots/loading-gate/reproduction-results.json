@@ -1,0 +1,142 @@
+{
+  "result": "PASS",
+  "scenario": "slow model requests; real early tap blocked; defensive early-select placeholder fills in place",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "loading": {
+        "loaded": false,
+        "disabled": [
+          true,
+          true
+        ],
+        "status": "LOADING FIGHTERS… 0/6",
+        "titleVisible": true,
+        "selectVisible": false,
+        "cards": 0
+      },
+      "earlySelect": {
+        "visible": true,
+        "cards": 0,
+        "message": "LOADING FIGHTERS… 0/6"
+      },
+      "ready": {
+        "loaded": true,
+        "screen": "select",
+        "visible": true,
+        "titleVisible": false,
+        "cards": [
+          "taco",
+          "ramen",
+          "kebab",
+          "dessert",
+          "sashimi",
+          "smoke"
+        ],
+        "buttons": [
+          false,
+          false
+        ],
+        "progress": [
+          "LOADING FIGHTERS… 0/6",
+          "LOADING FIGHTERS… 1/6",
+          "LOADING FIGHTERS… 2/6",
+          "LOADING FIGHTERS… 3/6",
+          "LOADING FIGHTERS… 4/6",
+          "LOADING FIGHTERS… 5/6",
+          "LOADING FIGHTERS… 6/6"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "loading": {
+        "loaded": false,
+        "disabled": [
+          true,
+          true
+        ],
+        "status": "LOADING FIGHTERS… 0/6",
+        "titleVisible": true,
+        "selectVisible": false,
+        "cards": 0
+      },
+      "earlySelect": null,
+      "ready": {
+        "loaded": true,
+        "screen": "select",
+        "visible": true,
+        "titleVisible": false,
+        "cards": [
+          "taco",
+          "ramen",
+          "kebab",
+          "dessert",
+          "sashimi",
+          "smoke"
+        ],
+        "buttons": [
+          false,
+          false
+        ],
+        "progress": [
+          "LOADING FIGHTERS… 0/6",
+          "LOADING FIGHTERS… 1/6",
+          "LOADING FIGHTERS… 2/6",
+          "LOADING FIGHTERS… 3/6",
+          "LOADING FIGHTERS… 4/6",
+          "LOADING FIGHTERS… 5/6",
+          "LOADING FIGHTERS… 6/6"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 576,
+      "loading": {
+        "loaded": false,
+        "disabled": [
+          true,
+          true
+        ],
+        "status": "LOADING FIGHTERS… 0/6",
+        "titleVisible": true,
+        "selectVisible": false,
+        "cards": 0
+      },
+      "earlySelect": null,
+      "ready": {
+        "loaded": true,
+        "screen": "select",
+        "visible": true,
+        "titleVisible": false,
+        "cards": [
+          "taco",
+          "ramen",
+          "kebab",
+          "dessert",
+          "sashimi",
+          "smoke"
+        ],
+        "buttons": [
+          false,
+          false
+        ],
+        "progress": [
+          "LOADING FIGHTERS… 0/6",
+          "LOADING FIGHTERS… 1/6",
+          "LOADING FIGHTERS… 2/6",
+          "LOADING FIGHTERS… 3/6",
+          "LOADING FIGHTERS… 4/6",
+          "LOADING FIGHTERS… 5/6",
+          "LOADING FIGHTERS… 6/6"
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

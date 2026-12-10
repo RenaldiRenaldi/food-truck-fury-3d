@@ -18,6 +18,8 @@ detectTouch();
 coarsePointer.addEventListener('change', detectTouch);
 const canvas = document.querySelector('#game');
 const statusLabel = document.querySelector('#status');
+const loadingGate = document.querySelector('#loading-gate');
+const modeButtons = [...document.querySelectorAll('[data-mode]')];
 const playerHealth = document.querySelector('#player-health');
 const rivalHealth = document.querySelector('#rival-health');
 const timerLabel = document.querySelector('#timer');
@@ -101,7 +103,7 @@ const actionFiles = {
   ko: 'Dying', victory: 'Victory', taunt: 'Taunt', cross: 'Back_Hand_Cross', launch: 'Uppercut', jump: 'Jumping', dash: 'Dodging_Right', ult: 'Armada', throw: 'Shoulder_Throw_Aggressor'
 };
 const readOnlyState = {
-  loaded: false, phase: 'loading', currentAnimation: 'loading', animationTime: 0,
+  loaded: false, phase: 'loading', currentAnimation: 'loading', animationTime: 0, fightersReady: 0,
   position: { x: 0, z: 0 }, playerHealth: 100, rivalHealth: 100,
   loadedAnimations: [], boneCount: 0, renderFps: 0, audio: 'off', animationDurations: {}
 };
@@ -436,6 +438,7 @@ async function loadEverything(){
   ]);
   for(let i=0;i<activeRoster.length;i++){
    const rig=buildRig(models[i],loadedFbx,activeRoster[i],riggedSources[i]);rigs.push(rig);console.info('Rig ready',activeRoster[i].name);
+   readOnlyState.fightersReady=rigs.length;updateLoadingGate();
    rig.mixer.addEventListener('finished',({action:done})=>{if(rig.mixer===mixer&&done===activeAction){if(readOnlyState.phase==='ko'){koHold=lab?.9:0;playSound('fall');return;}readOnlyState.clipFinished=true;}});
    await new Promise(requestAnimationFrame);
   }
@@ -443,10 +446,21 @@ async function loadEverything(){
   document.querySelector('.corner-label').innerHTML='<i></i> NEON NIGHT MARKET';
   readOnlyState.loaded=true;readOnlyState.loadedAnimations=Object.keys(actionFiles);readOnlyState.boneCount=25;
   readOnlyState.roster=rigs.map(r=>({id:r.fighter.id,bones:r.bones,clips:Object.keys(r.clips).length,chef:r.root.userData.chef}));
+  modeButtons.forEach(button=>{button.disabled=false;});loadingGate.hidden=true;
   if(lab){usePlayer(rigs[0]);readOnlyState.phase='play';screen='fight';actorRoot.position.x=0;ultimateSequence=[{name:'launch',seconds:.5},{name:'cross',seconds:.55},{name:'roundhouse',seconds:.65},{name:'ult',seconds:.95}];document.querySelector('#menu').hidden=true;}
-  else{makeCards();usePlayer(rigs[0]);showTitle();}
+  else{
+   usePlayer(rigs[0]);
+   if(screen==='select'){readOnlyState.phase='menu';makeCards();}
+   else{makeCards();if(screen==='loading'||screen==='title')showTitle();}
+  }
   playAnimation('idle',true);updateMeter();
- }catch(e){console.error('Game loading error',e);statusLabel.textContent='LOAD ERROR · CHECK NETWORK';statusLabel.classList.add('show');readOnlyState.phase='error';}
+ }catch(e){console.error('Game loading error',e);loadingGate.textContent='FIGHTER LOAD ERROR · CHECK NETWORK';statusLabel.textContent='LOAD ERROR · CHECK NETWORK';statusLabel.classList.add('show');readOnlyState.phase='error';}
+}
+function updateLoadingGate(){
+ const message=`LOADING FIGHTERS… ${readOnlyState.fightersReady}/${roster.length}`;
+ loadingGate.textContent=message;
+ const placeholder=document.querySelector('#fighter-cards [data-loading-placeholder]');
+ if(placeholder)placeholder.textContent=message;
 }
 function usePlayer(rig){actorRoot=rig.root;mixer=rig.mixer;clips=rig.clips;actorRoot.visible=true;actorRoot.rotation.y=Math.PI/2;activeAction=null;}
 loadEverything();
@@ -697,9 +711,14 @@ function showTitle(){
  document.querySelector('#menu').hidden=false;document.querySelector('#title-panel').hidden=false;document.querySelector('#select-panel').hidden=true;document.querySelector('#result-panel').hidden=true;
  document.body.classList.add('in-menu');statusLabel.classList.remove('show');
 }
-function showSelect(nextMode){mode=nextMode;picking=0;screen='select';readOnlyState.screen=screen;document.querySelector('#title-panel').hidden=true;document.querySelector('#select-panel').hidden=false;document.querySelector('#result-panel').hidden=true;document.querySelector('#pick-label').textContent='PLAYER 1 · CHOOSE YOUR CHEF';}
+function showSelect(nextMode){mode=nextMode;picking=0;screen='select';readOnlyState.screen=screen;readOnlyState.phase=readOnlyState.loaded?'menu':'loading';document.body.classList.add('in-menu');document.querySelector('#title-panel').hidden=true;document.querySelector('#select-panel').hidden=false;document.querySelector('#result-panel').hidden=true;document.querySelector('#pick-label').textContent='PLAYER 1 · CHOOSE YOUR CHEF';if(readOnlyState.loaded)makeCards();else showLoadingPlaceholder();}
+function showLoadingPlaceholder(){
+ const grid=document.querySelector('#fighter-cards');grid.replaceChildren();
+ const placeholder=document.createElement('p');placeholder.dataset.loadingPlaceholder='';placeholder.className='loading-placeholder';placeholder.setAttribute('role','status');placeholder.textContent=`LOADING FIGHTERS… ${readOnlyState.fightersReady||0}/${roster.length}`;grid.append(placeholder);
+}
 function makeCards(){
  const grid=document.querySelector('#fighter-cards');
+ grid.replaceChildren();
  for(const [i,f]of roster.entries()){
   const b=document.createElement('button');b.className='fighter-card';b.dataset.fighter=f.id;b.style.setProperty('--accent',f.color);
   b.innerHTML=`<span class="card-number">0${i+1} / ${f.role}</span><img alt="${f.name} chef portrait"><strong>${f.name}</strong><small>HP ${f.hp} · POWER ${Math.round(f.power*100)} · SPEED ${f.speed.toFixed(2)}</small><em>${f.ult}</em>`;
