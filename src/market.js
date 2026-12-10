@@ -1,4 +1,20 @@
 import * as THREE from 'three';
+let marketSign;
+// Keep the decorative background placard inside the camera's safe horizontal
+// frame as the fight travels. This changes scenery only, never the fight camera.
+export function frameMarketSign(camera){
+ if(!marketSign)return;
+ marketSign.position.x=0;camera.updateMatrixWorld(true);
+ const project=x=>new THREE.Vector3(x,marketSign.position.y,marketSign.position.z).project(camera);
+ const left=project(-1.05),right=project(1.05),centre=project(0);
+ const half=(right.x-left.x)/2,safe=.92-half;
+ const desired=THREE.MathUtils.clamp(centre.x,-Math.max(0,safe),Math.max(0,safe));
+ if(Math.abs(desired-centre.x)<1e-5)return;
+ const near=new THREE.Vector3(desired,centre.y,-1).unproject(camera);
+ const far=new THREE.Vector3(desired,centre.y,1).unproject(camera);
+ const t=(marketSign.position.z-near.z)/(far.z-near.z);
+ marketSign.position.x=near.x+(far.x-near.x)*t;
+}
 export function upgradeMarket(scene,box) {
  scene.background=new THREE.Color('#1a1033');scene.fog=new THREE.FogExp2('#271b39',.027);
  const sign=(text,x,y,z,color,w=2.5)=>{
@@ -6,9 +22,9 @@ export function upgradeMarket(scene,box) {
   g.fillStyle='#131725';g.fillRect(0,0,1024,256);g.strokeStyle=color;g.lineWidth=12;g.strokeRect(15,15,994,226);
   g.fillStyle=color;g.shadowColor=color;g.shadowBlur=18;g.font='900 76px sans-serif';g.textAlign='center';g.fillText(text,512,153);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);scene.add(m);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);scene.add(m);return m;
  };
- sign('NEON NIGHT MARKET',0,2.85,-4.25,'#ff4ca0',5.8);
+ marketSign=sign('NEON NIGHT MARKET',0,2.05,-3.4,'#ff4ca0',2.1);
  sign('TACO • GRILL',-4.1,2,-2.6,'#ffb340',2.3);sign('RAMEN • 24H',4.1,2,-2.6,'#43ffe0',2.1);
  // Corrugated truck panels, wheel wells, service windows, counters and readable menus.
  for(const side of [-1,1]){

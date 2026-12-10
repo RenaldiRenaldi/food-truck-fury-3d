@@ -1,0 +1,24 @@
+{
+  "baseline": "bfcbbfbc6fdf30892aeca4777bfde310578a9c2f",
+  "runtime": {
+    "index.html": "4d6606e9726d7b174a5f4bff13cf2afd961e984e052880cced30dc84063bdbcd",
+    "style.css": "c522999538e5f03f3af84c18b4151da0fefc75a1254fd94124d0283a5aff4406",
+    "src/main.js": "ddefeb86f74703685666c5c6005d2a43b6c825c866eea2538f64fa59d612dfb2",
+    "src/roster.js": "37fdcbc53d118ce05d8c683b72b9fe13046f9885ef65f9cb84ce9988bc5af1af",
+    "src/market.js": "5f9de25bc3f8a7a7ae733fd2acb84e627e28cd6a079e3db1186885e386376827",
+    "src/wardrobe.js": "ac3188c4a5cf815dc3b77252d0c785b3221834776c42f8ebe6142dc326cb9b71",
+    "src/retarget.js": "e554164a39b7d01b34d32442599e753321ea4d985dbf05ec2d1c4ad94bdb4dc9",
+    "assets/models/rocketbox-sports-male-01.glb": "79f04f402549b6e138206a99a6a0631828876066f91f8274e8af8adeae02e554",
+    "assets/models/rocketbox-male-adult-01.glb": "246de5966446597ec1d0a9d73ef2960308a091ad0e36e792ae9acb0be01cfcf5",
+    "assets/models/rocketbox-military-male-01.glb": "36352e7e3b99edf8fbf3298a743c34b68c9bd6ffebea6c4bb2d0c3a13a144031",
+    "assets/models/rocketbox-chef-female-01.glb": "a860c750a97b6a05eaec52b8029c14ceec8c8f197b3e456e25f43a37168de76f",
+    "assets/models/rocketbox-construction-male-01.glb": "e0cfb69208b0a3f58118007cfa2b1bb1924115ed533861775c7065392a993f27",
+    "assets/models/rocketbox-male-adult-01-smoke.glb": "fe21e0057c2cc4926534fa285b5913e7a2a09c0e431101db5c0ffa9cd1c28487"
+  },
+  "verificationTests": {
+    "tests/phone-check.cjs": "6b330fd7ec5daa72b2d062ffe741ebe91a00856ced5178a139570496d1204550",
+    "tests/defense-play.cjs": "6e73099ecb10a9b93f0f69ff283f03595d63b2a8a449ea41ad9a789ca833f550"
+  },
+  "freshSuiteCommand": "TEST_OUTPUT=shots/visual-fix/suite-fresh THREE_MIRROR=node_modules/three node tests/phone-check.cjs",
+  "defenseCommand": "node tests/defense-play.cjs"
+}

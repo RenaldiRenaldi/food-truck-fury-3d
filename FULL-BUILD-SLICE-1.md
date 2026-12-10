@@ -176,3 +176,85 @@ bytes and remote main matched the release HEAD. The receipt is retained at
 report update is a documentation-only follow-up; final HEAD is checked again
 after pushing it. No loading-gate implementation edits were needed in this
 finish session. Tier 1 fallback models remain present.
+
+## Tier 2 visual repair — final local verification, 2026-12-10
+
+This repair began from the committed loading-gate tree `bfcbbfb`. The loading
+gate and six Tier 1 fallback files remain intact. No Slice 2 or OpenGame
+publication is included.
+
+- Dressing: replaced the floating chest boxes with fitted Blender-authored
+  jacket surfaces, weighted to imported Mixamo armatures fitted to the native
+  anatomy. Taco wears an orange shirt. All six preserve native human fingers.
+- Market sign: reduced width to 2.1 metres, lowered it, and constrained its
+  horizontal framing as fighters travel, without changing the gameplay camera.
+- Sound: explicit touch selectors enforce a 32px utility button and place it
+  clear of the attack controls.
+- Transition: hide the title before showing selection; hidden panels cannot
+  animate over the next screen; restore the world render after portrait renders.
+- Arms and movement: align bind-pose limb directions before transferring
+  captured rotations; use the middle finger as the wrist chain axis. Retain
+  captured elbow bends and closed fingers, lift the low guard toward the chin,
+  retain it in walking/dodging, restore hip travel, and keep full kick amplitude.
+  Hit recoil bends the spine; the KO finishes before the result overlay.
+- Spawn: fighters begin at -0.9/+0.9, with the existing contact separation.
+- FIGHT: clear both announcement content and its visible class on the deadline
+  and whenever a menu opens.
+- Cards: clear disabled/ARIA state when rebuilding selection. Mirror selection
+  remains disabled only while choosing the rival.
+- CPU: decisions are spaced 1.1–1.7 seconds apart, attacks finish before another
+  decision, and CPU damage is halved. Local 2P damage and movement speeds remain.
+- Keyboard: verify the plain public build through real browser key events.
+  Existing direction+E followed by S supports short retreat/guard pulses; this
+  introduces no new binding or sidestep system.
+
+Final live play passed at 390×844 (36.192s, nine attacks) and 844×390
+(27.456s, seven attacks), both natural CPU KOs followed by rematch. Both report
+zero browser errors, six cards, restored card selection and a 32px sound control.
+The plain desktop keyboard route also passed movement, five attack keys, guard
+and receiving a hit, with zero errors. Builder and independent reviewer opened
+the final phone screenshots and all ten exact-game-rig motion sheets.
+
+Fresh finish session: full suite **3/3 PASS**, exit 0, errors `[]`, from
+`shots/visual-fix/suite-fresh/phone-results.json`. No reused viewport receipts.
+The runtime and verification-script hashes match `tested-tree.json`.
+
+| Viewport | Punch ten-tap span | Cross ten-tap span | ULT simulation duration |
+| --- | ---: | ---: | ---: |
+| 390×844 | 1487.2ms | 1399.5ms | 2.664s |
+| 844×390 | 1395.4ms | 1503.9ms | 2.669s |
+| 1024×576 | 1891.2ms | 1478.0ms | 2.657s |
+
+Every burst delivered ten inputs and ten starts; the 2000ms arrival limit,
+1000ms recovery limit and no-queue assertion remain unchanged. The isolated
+desktop context also passed every gameplay gate: punch 1507.4ms / cross
+1477.5ms, recovery 391.3ms / 486.3ms, errors `[]`. Its process exited 1 at the
+old final assertion that demanded three contexts even for a one-context filter;
+the harness now correctly requires all requested contexts (three when unfiltered).
+
+Diagnosis: browser/host dispatch artifact, not a cadence regression. Comparing
+bfcbbfb with the repair preserves 300ms punch / 340ms cross cadence, immediate
+restart and latest-press cancellation. The stale retry and its two Chromium
+trees were stopped before isolation. Full-suite desktop punch dispatch took
+1494ms but acknowledgement took 1910ms and delivered span reached 1891.2ms,
+showing variable browser delivery delay while recovery stayed 388.8ms. The old
+failure retained no exact overrun number; it cannot be reconstructed. Details
+and limits: `shots/visual-fix/DESKTOP-DIAGNOSIS.md`.
+
+Dedicated plain-public-build defense check passed three real CDP dash→guard
+cancels after 78.4, 98.8 and 93.2ms. Position moved -0.900→-1.521, facing
+stayed +1, errors `[]`; receipt: `shots/visual-fix/defense-results.json`.
+The screencast returned zero frames; no motion-recording claim is made.
+
+This finisher personally opened fresh select/fight screenshots at all three
+sizes, the other roster pairs, mid-round banner-clear frame, KO result, hand
+close-ups and diagnostic movement sheets. All twelve repair items remain
+accepted within the documented browser-emulation scope. Minor decorative
+RAMEN-sign/MENU overlap on desktop remains; the central NEON sign and combat
+HUD are clear. Retarget regression, seven combo-reset cases and six-model
+structural motion audit also passed freshly.
+
+No runtime changes were needed after the supplied visual repair. This finish
+session added timing receipts and corrected filtered-suite counting. The
+loading gate, phone behavior, input bindings and all six Tier 1 fallback models
+are preserved. No OpenGame deployment or submission was performed.

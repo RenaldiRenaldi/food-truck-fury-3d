@@ -1,0 +1,34 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "errors": [],
+    "round": {
+      "winner": "Taco Titan WINS",
+      "reason": "KO",
+      "seconds": 36.192000000001755
+    },
+    "attacks": 9,
+    "realMilliseconds": 171995,
+    "soundHeight": 32,
+    "keyboard": "CDP keys moved P1, guard and attacks played",
+    "cardsReset": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "errors": [],
+    "round": {
+      "winner": "Taco Titan WINS",
+      "reason": "KO",
+      "seconds": 27.45590000000108
+    },
+    "attacks": 7,
+    "realMilliseconds": 184518,
+    "soundHeight": 32,
+    "keyboard": "CDP keys moved P1, guard and attacks played",
+    "cardsReset": true
+  }
+]

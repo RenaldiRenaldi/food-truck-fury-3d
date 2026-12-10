@@ -1,0 +1,402 @@
+[
+  {
+    "clip": "idle",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-idle-0.png"
+  },
+  {
+    "clip": "idle",
+    "time": 0.4652380929674421,
+    "file": "shots/visual-fix/sweep-idle-1.png"
+  },
+  {
+    "clip": "idle",
+    "time": 0.9304761859348842,
+    "file": "shots/visual-fix/sweep-idle-2.png"
+  },
+  {
+    "clip": "idle",
+    "time": 1.3957142789023265,
+    "file": "shots/visual-fix/sweep-idle-3.png"
+  },
+  {
+    "clip": "idle",
+    "time": 1.8609523718697685,
+    "file": "shots/visual-fix/sweep-idle-4.png"
+  },
+  {
+    "clip": "idle",
+    "time": 2.326190464837211,
+    "file": "shots/visual-fix/sweep-idle-5.png"
+  },
+  {
+    "clip": "idle",
+    "time": 2.791428557804653,
+    "file": "shots/visual-fix/sweep-idle-6.png"
+  },
+  {
+    "clip": "idle",
+    "time": 3.2566666507720945,
+    "file": "shots/visual-fix/sweep-idle-7.png"
+  },
+  {
+    "clip": "walk",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-walk-0.png"
+  },
+  {
+    "clip": "walk",
+    "time": 0.14142857142857143,
+    "file": "shots/visual-fix/sweep-walk-1.png"
+  },
+  {
+    "clip": "walk",
+    "time": 0.28285714285714286,
+    "file": "shots/visual-fix/sweep-walk-2.png"
+  },
+  {
+    "clip": "walk",
+    "time": 0.42428571428571427,
+    "file": "shots/visual-fix/sweep-walk-3.png"
+  },
+  {
+    "clip": "walk",
+    "time": 0.5657142857142857,
+    "file": "shots/visual-fix/sweep-walk-4.png"
+  },
+  {
+    "clip": "walk",
+    "time": 0.7071428571428572,
+    "file": "shots/visual-fix/sweep-walk-5.png"
+  },
+  {
+    "clip": "walk",
+    "time": 0.8485714285714285,
+    "file": "shots/visual-fix/sweep-walk-6.png"
+  },
+  {
+    "clip": "walk",
+    "time": 0.99,
+    "file": "shots/visual-fix/sweep-walk-7.png"
+  },
+  {
+    "clip": "punch",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-punch-0.png"
+  },
+  {
+    "clip": "punch",
+    "time": 0.14142857142857143,
+    "file": "shots/visual-fix/sweep-punch-1.png"
+  },
+  {
+    "clip": "punch",
+    "time": 0.28285714285714286,
+    "file": "shots/visual-fix/sweep-punch-2.png"
+  },
+  {
+    "clip": "punch",
+    "time": 0.42428571428571427,
+    "file": "shots/visual-fix/sweep-punch-3.png"
+  },
+  {
+    "clip": "punch",
+    "time": 0.5657142857142857,
+    "file": "shots/visual-fix/sweep-punch-4.png"
+  },
+  {
+    "clip": "punch",
+    "time": 0.7071428571428572,
+    "file": "shots/visual-fix/sweep-punch-5.png"
+  },
+  {
+    "clip": "punch",
+    "time": 0.8485714285714285,
+    "file": "shots/visual-fix/sweep-punch-6.png"
+  },
+  {
+    "clip": "punch",
+    "time": 0.99,
+    "file": "shots/visual-fix/sweep-punch-7.png"
+  },
+  {
+    "clip": "cross",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-cross-0.png"
+  },
+  {
+    "clip": "cross",
+    "time": 0.2985714149475098,
+    "file": "shots/visual-fix/sweep-cross-1.png"
+  },
+  {
+    "clip": "cross",
+    "time": 0.5971428298950195,
+    "file": "shots/visual-fix/sweep-cross-2.png"
+  },
+  {
+    "clip": "cross",
+    "time": 0.8957142448425294,
+    "file": "shots/visual-fix/sweep-cross-3.png"
+  },
+  {
+    "clip": "cross",
+    "time": 1.194285659790039,
+    "file": "shots/visual-fix/sweep-cross-4.png"
+  },
+  {
+    "clip": "cross",
+    "time": 1.492857074737549,
+    "file": "shots/visual-fix/sweep-cross-5.png"
+  },
+  {
+    "clip": "cross",
+    "time": 1.7914284896850587,
+    "file": "shots/visual-fix/sweep-cross-6.png"
+  },
+  {
+    "clip": "cross",
+    "time": 2.0899999046325686,
+    "file": "shots/visual-fix/sweep-cross-7.png"
+  },
+  {
+    "clip": "roundhouse",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-roundhouse-0.png"
+  },
+  {
+    "clip": "roundhouse",
+    "time": 0.35095238549368724,
+    "file": "shots/visual-fix/sweep-roundhouse-1.png"
+  },
+  {
+    "clip": "roundhouse",
+    "time": 0.7019047709873745,
+    "file": "shots/visual-fix/sweep-roundhouse-2.png"
+  },
+  {
+    "clip": "roundhouse",
+    "time": 1.0528571564810618,
+    "file": "shots/visual-fix/sweep-roundhouse-3.png"
+  },
+  {
+    "clip": "roundhouse",
+    "time": 1.403809541974749,
+    "file": "shots/visual-fix/sweep-roundhouse-4.png"
+  },
+  {
+    "clip": "roundhouse",
+    "time": 1.7547619274684363,
+    "file": "shots/visual-fix/sweep-roundhouse-5.png"
+  },
+  {
+    "clip": "roundhouse",
+    "time": 2.1057143129621236,
+    "file": "shots/visual-fix/sweep-roundhouse-6.png"
+  },
+  {
+    "clip": "roundhouse",
+    "time": 2.4566666984558103,
+    "file": "shots/visual-fix/sweep-roundhouse-7.png"
+  },
+  {
+    "clip": "frontKick",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-frontKick-0.png"
+  },
+  {
+    "clip": "frontKick",
+    "time": 0.22238096032823834,
+    "file": "shots/visual-fix/sweep-frontKick-1.png"
+  },
+  {
+    "clip": "frontKick",
+    "time": 0.4447619206564767,
+    "file": "shots/visual-fix/sweep-frontKick-2.png"
+  },
+  {
+    "clip": "frontKick",
+    "time": 0.667142880984715,
+    "file": "shots/visual-fix/sweep-frontKick-3.png"
+  },
+  {
+    "clip": "frontKick",
+    "time": 0.8895238413129534,
+    "file": "shots/visual-fix/sweep-frontKick-4.png"
+  },
+  {
+    "clip": "frontKick",
+    "time": 1.1119048016411919,
+    "file": "shots/visual-fix/sweep-frontKick-5.png"
+  },
+  {
+    "clip": "frontKick",
+    "time": 1.33428576196943,
+    "file": "shots/visual-fix/sweep-frontKick-6.png"
+  },
+  {
+    "clip": "frontKick",
+    "time": 1.5566667222976684,
+    "file": "shots/visual-fix/sweep-frontKick-7.png"
+  },
+  {
+    "clip": "launch",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-launch-0.png"
+  },
+  {
+    "clip": "launch",
+    "time": 0.1842857074737549,
+    "file": "shots/visual-fix/sweep-launch-1.png"
+  },
+  {
+    "clip": "launch",
+    "time": 0.3685714149475098,
+    "file": "shots/visual-fix/sweep-launch-2.png"
+  },
+  {
+    "clip": "launch",
+    "time": 0.5528571224212646,
+    "file": "shots/visual-fix/sweep-launch-3.png"
+  },
+  {
+    "clip": "launch",
+    "time": 0.7371428298950196,
+    "file": "shots/visual-fix/sweep-launch-4.png"
+  },
+  {
+    "clip": "launch",
+    "time": 0.9214285373687744,
+    "file": "shots/visual-fix/sweep-launch-5.png"
+  },
+  {
+    "clip": "launch",
+    "time": 1.1057142448425292,
+    "file": "shots/visual-fix/sweep-launch-6.png"
+  },
+  {
+    "clip": "launch",
+    "time": 1.2899999523162842,
+    "file": "shots/visual-fix/sweep-launch-7.png"
+  },
+  {
+    "clip": "block",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-block-0.png"
+  },
+  {
+    "clip": "block",
+    "time": 0.3890476213182722,
+    "file": "shots/visual-fix/sweep-block-1.png"
+  },
+  {
+    "clip": "block",
+    "time": 0.7780952426365444,
+    "file": "shots/visual-fix/sweep-block-2.png"
+  },
+  {
+    "clip": "block",
+    "time": 1.1671428639548167,
+    "file": "shots/visual-fix/sweep-block-3.png"
+  },
+  {
+    "clip": "block",
+    "time": 1.5561904852730888,
+    "file": "shots/visual-fix/sweep-block-4.png"
+  },
+  {
+    "clip": "block",
+    "time": 1.945238106591361,
+    "file": "shots/visual-fix/sweep-block-5.png"
+  },
+  {
+    "clip": "block",
+    "time": 2.3342857279096334,
+    "file": "shots/visual-fix/sweep-block-6.png"
+  },
+  {
+    "clip": "block",
+    "time": 2.723333349227905,
+    "file": "shots/visual-fix/sweep-block-7.png"
+  },
+  {
+    "clip": "hit",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-hit-0.png"
+  },
+  {
+    "clip": "hit",
+    "time": 0.05571428656578064,
+    "file": "shots/visual-fix/sweep-hit-1.png"
+  },
+  {
+    "clip": "hit",
+    "time": 0.11142857313156128,
+    "file": "shots/visual-fix/sweep-hit-2.png"
+  },
+  {
+    "clip": "hit",
+    "time": 0.1671428596973419,
+    "file": "shots/visual-fix/sweep-hit-3.png"
+  },
+  {
+    "clip": "hit",
+    "time": 0.22285714626312256,
+    "file": "shots/visual-fix/sweep-hit-4.png"
+  },
+  {
+    "clip": "hit",
+    "time": 0.2785714328289032,
+    "file": "shots/visual-fix/sweep-hit-5.png"
+  },
+  {
+    "clip": "hit",
+    "time": 0.3342857193946838,
+    "file": "shots/visual-fix/sweep-hit-6.png"
+  },
+  {
+    "clip": "hit",
+    "time": 0.3900000059604644,
+    "file": "shots/visual-fix/sweep-hit-7.png"
+  },
+  {
+    "clip": "ko",
+    "time": 0,
+    "file": "shots/visual-fix/sweep-ko-0.png"
+  },
+  {
+    "clip": "ko",
+    "time": 0.6223809705461775,
+    "file": "shots/visual-fix/sweep-ko-1.png"
+  },
+  {
+    "clip": "ko",
+    "time": 1.244761941092355,
+    "file": "shots/visual-fix/sweep-ko-2.png"
+  },
+  {
+    "clip": "ko",
+    "time": 1.8671429116385325,
+    "file": "shots/visual-fix/sweep-ko-3.png"
+  },
+  {
+    "clip": "ko",
+    "time": 2.48952388218471,
+    "file": "shots/visual-fix/sweep-ko-4.png"
+  },
+  {
+    "clip": "ko",
+    "time": 3.1119048527308877,
+    "file": "shots/visual-fix/sweep-ko-5.png"
+  },
+  {
+    "clip": "ko",
+    "time": 3.734285823277065,
+    "file": "shots/visual-fix/sweep-ko-6.png"
+  },
+  {
+    "clip": "ko",
+    "time": 4.356666793823242,
+    "file": "shots/visual-fix/sweep-ko-7.png"
+  }
+]

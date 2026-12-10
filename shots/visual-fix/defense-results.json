@@ -1,0 +1,458 @@
+{
+  "errors": [],
+  "before": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "idle",
+    "animationTime": 0.924,
+    "fightersReady": 6,
+    "position": {
+      "x": -0.9,
+      "z": 0
+    },
+    "playerHealth": 110,
+    "rivalHealth": 95,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 4,
+    "audio": "on",
+    "animationDurations": {},
+    "burstVisible": false,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "fight",
+    "synergy": 0,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 0.9239000000003722,
+    "events": [],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 5.12348017227272,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "simulationScale": 1,
+    "clipFinished": false,
+    "animationDuration": 3.2666666507720947,
+    "renderFrames": 90,
+    "triangles": 21253,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": 0.9,
+      "animation": "idle",
+      "time": 0.9239000000003722,
+      "hp": 95,
+      "synergy": 0,
+      "combo": 0,
+      "ultReady": false
+    },
+    "mode": "local"
+  },
+  "after": {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "idle",
+    "animationTime": 0,
+    "fightersReady": 6,
+    "position": {
+      "x": -1.521,
+      "z": 0
+    },
+    "playerHealth": 110,
+    "rivalHealth": 95,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 4.5,
+    "audio": "on",
+    "animationDurations": {},
+    "burstVisible": false,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuRendered": true,
+    "screen": "fight",
+    "synergy": 0,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 3.718599999999621,
+    "events": [
+      {
+        "id": 1,
+        "type": "input",
+        "name": "dash",
+        "time": 1.084,
+        "wall": 54601.20000000112
+      },
+      {
+        "id": 2,
+        "type": "start",
+        "name": "dash",
+        "time": 1.084,
+        "wall": 54615.20000000112
+      },
+      {
+        "id": 3,
+        "type": "cancel",
+        "name": "dash",
+        "time": 1.176,
+        "wall": 54693.60000000149
+      },
+      {
+        "id": 4,
+        "type": "input",
+        "name": "dash",
+        "time": 2.081,
+        "wall": 55597.40000000037
+      },
+      {
+        "id": 5,
+        "type": "start",
+        "name": "dash",
+        "time": 2.081,
+        "wall": 55597.800000000745
+      },
+      {
+        "id": 6,
+        "type": "cancel",
+        "name": "dash",
+        "time": 2.177,
+        "wall": 55696.60000000149
+      },
+      {
+        "id": 7,
+        "type": "input",
+        "name": "dash",
+        "time": 3.08,
+        "wall": 56596
+      },
+      {
+        "id": 8,
+        "type": "start",
+        "name": "dash",
+        "time": 3.08,
+        "wall": 56598.5
+      },
+      {
+        "id": 9,
+        "type": "cancel",
+        "name": "dash",
+        "time": 3.175,
+        "wall": 56691.70000000112
+      }
+    ],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0,
+    "cameraDistance": 5.3005206351324965,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "simulationScale": 1,
+    "clipFinished": false,
+    "animationDuration": 2.7333333492279053,
+    "renderFrames": 103,
+    "triangles": 21253,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": 0.9,
+      "animation": "idle",
+      "time": 0.45193334922752854,
+      "hp": 95,
+      "synergy": 0,
+      "combo": 0,
+      "ultReady": false
+    },
+    "mode": "local",
+    "sfxCount": 8,
+    "lastSfx": "block",
+    "instantStart": {
+      "name": "dash",
+      "time": 0,
+      "wall": 56598.70000000112,
+      "weight": 1,
+      "playingActions": 1
+    }
+  },
+  "events": [
+    {
+      "id": 1,
+      "type": "input",
+      "name": "dash",
+      "time": 1.084,
+      "wall": 54601.20000000112
+    },
+    {
+      "id": 2,
+      "type": "start",
+      "name": "dash",
+      "time": 1.084,
+      "wall": 54615.20000000112
+    },
+    {
+      "id": 3,
+      "type": "cancel",
+      "name": "dash",
+      "time": 1.176,
+      "wall": 54693.60000000149
+    },
+    {
+      "id": 4,
+      "type": "input",
+      "name": "dash",
+      "time": 2.081,
+      "wall": 55597.40000000037
+    },
+    {
+      "id": 5,
+      "type": "start",
+      "name": "dash",
+      "time": 2.081,
+      "wall": 55597.800000000745
+    },
+    {
+      "id": 6,
+      "type": "cancel",
+      "name": "dash",
+      "time": 2.177,
+      "wall": 55696.60000000149
+    },
+    {
+      "id": 7,
+      "type": "input",
+      "name": "dash",
+      "time": 3.08,
+      "wall": 56596
+    },
+    {
+      "id": 8,
+      "type": "start",
+      "name": "dash",
+      "time": 3.08,
+      "wall": 56598.5
+    },
+    {
+      "id": 9,
+      "type": "cancel",
+      "name": "dash",
+      "time": 3.175,
+      "wall": 56691.70000000112
+    }
+  ],
+  "sent": [
+    {
+      "key": "a",
+      "type": "keyDown",
+      "wall": 1796889556234
+    },
+    {
+      "key": "e",
+      "type": "keyDown",
+      "wall": 1796889556235
+    },
+    {
+      "key": "e",
+      "type": "keyUp",
+      "wall": 1796889556235
+    },
+    {
+      "key": "s",
+      "type": "keyDown",
+      "wall": 1796889556333
+    },
+    {
+      "key": "a",
+      "type": "keyUp",
+      "wall": 1796889556334
+    },
+    {
+      "key": "s",
+      "type": "keyUp",
+      "wall": 1796889556933
+    },
+    {
+      "key": "a",
+      "type": "keyDown",
+      "wall": 1796889557233
+    },
+    {
+      "key": "e",
+      "type": "keyDown",
+      "wall": 1796889557234
+    },
+    {
+      "key": "e",
+      "type": "keyUp",
+      "wall": 1796889557234
+    },
+    {
+      "key": "s",
+      "type": "keyDown",
+      "wall": 1796889557337
+    },
+    {
+      "key": "a",
+      "type": "keyUp",
+      "wall": 1796889557337
+    },
+    {
+      "key": "s",
+      "type": "keyUp",
+      "wall": 1796889557933
+    },
+    {
+      "key": "a",
+      "type": "keyDown",
+      "wall": 1796889558236
+    },
+    {
+      "key": "e",
+      "type": "keyDown",
+      "wall": 1796889558237
+    },
+    {
+      "key": "e",
+      "type": "keyUp",
+      "wall": 1796889558237
+    },
+    {
+      "key": "s",
+      "type": "keyDown",
+      "wall": 1796889558333
+    },
+    {
+      "key": "a",
+      "type": "keyUp",
+      "wall": 1796889558333
+    },
+    {
+      "key": "s",
+      "type": "keyUp",
+      "wall": 1796889558934
+    }
+  ],
+  "frames": 0
+}

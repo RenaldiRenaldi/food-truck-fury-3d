@@ -50,3 +50,16 @@ body.in-menu #sound{visibility:hidden;pointer-events:none}
 /* Sound is a utility control; keep it legible without covering the arena. */
 #sound{min-height:32px;padding:6px 10px;font-size:8px;line-height:1;}
 .fighter-card:disabled{opacity:.36;filter:saturate(.45);cursor:not-allowed;transform:none!important}
+
+/* Compact sound control: beat touch rules and never stretch between two edges. */
+body.touch #sound,body:not(.touch) #sound{top:auto;bottom:12px;min-height:32px;height:32px;padding:6px 10px;font-size:8px;line-height:1}
+@media(orientation:portrait){body.touch:not(.in-menu) #sound{top:auto;bottom:12px}}
+@media(orientation:landscape) and (max-height:500px){body.touch:not(.in-menu) #sound{top:auto;bottom:12px;left:16px;right:auto}}
+/* Panel changes are atomic; a hidden title cannot participate in a transition. */
+#menu [hidden]{display:none!important;transition:none!important;animation:none!important}
+
+/* Utility controls occupy free space above the touch-control band. */
+@media(orientation:portrait){body.touch:not(.in-menu) #sound{top:125px;bottom:auto;right:16px;left:auto}}
+@media(orientation:landscape) and (max-height:500px){body.touch:not(.in-menu) #sound{top:auto;bottom:16px;left:145px;right:auto}}
+/* Combat values stay readable over the trucks as the camera follows a fight. */
+#combat-hud,#p2-meter{background:#111521e6;padding:4px 6px;border-radius:4px;text-shadow:0 1px 2px #000}

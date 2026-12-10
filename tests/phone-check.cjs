@@ -129,11 +129,13 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
     {jobs.push(cdp.send('Input.dispatchMouseEvent',{type:'mousePressed',x:rect.x+rect.width/2,y:rect.y+rect.height/2,button:'left',clickCount:1,pointerType:'touch'}));jobs.push(cdp.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:rect.x+rect.width/2,y:rect.y+rect.height/2,button:'left',clickCount:1,pointerType:'touch'}));}
 
    }
-   await Promise.all(jobs);await idle();const after=await state(),inputs=after.events.filter(e=>e.id>before&&e.type==='input'&&e.name===control),starts=after.events.filter(e=>e.id>before&&e.type==='start'&&e.name===control);
+   const dispatchedMs=Date.now()-sentAt;await Promise.all(jobs);const acknowledgedMs=Date.now()-sentAt;await idle();const after=await state(),inputs=after.events.filter(e=>e.id>before&&e.type==='input'&&e.name===control),starts=after.events.filter(e=>e.id>before&&e.type==='start'&&e.name===control);
+   const timing={width,control,taps:inputs.length,starts:starts.length,dispatchedMs,acknowledgedMs,spanMs:inputs.length?inputs.at(-1).wall-inputs[0].wall:null,idleMs:inputs.length?after.idleAt-inputs.at(-1).wall:null};
+   fs.writeFileSync(path.join(out,`burst-${width}-${control}.json`),JSON.stringify(timing,null,2));console.log('BURST TIMING',timing);
    assert(inputs.length===10&&starts.length===10,control+' ten taps must produce exactly ten punch-starts');
    const span=inputs.at(-1).wall-inputs[0].wall,recovery=after.idleAt-inputs.at(-1).wall;
    assert(span<=2000,control+' ten taps must arrive within 2 seconds');assert(recovery<=1000,control+' idle within 1 second');assert(after.queueLength===0,'No spam queue');
-   check.spam.push({control,taps:10,starts:starts.length,spanMs:span,idleMs:recovery,input:'CDP touch'});
+   check.spam.push({control,taps:10,starts:starts.length,spanMs:span,idleMs:recovery,dispatchedMs,acknowledgedMs,input:'CDP touch'});
    console.log('TEN-TAP',width,check.spam.at(-1));
   }
   await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:touch,maxTouchPoints:1});
@@ -207,7 +209,8 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   check.comboGate={input:'one CDP key press + nine impact-triggered DOM key pairs',combo:combo.combo,synergy:combo.synergy,throws,impactTimes:impacts.map(e=>e.time)};await idle();await press('ult');await idle();assert(!(await state()).ultReady,'Combo ULT reset');
   check.fps=(await state()).renderFps;results.checks.push(check);console.log('PASS',width,height,'elapsedSeconds',Math.round((Date.now()-started)/1000));fs.writeFileSync(path.join(out,'phone-results.json'),JSON.stringify(results,null,2));if(legacyContext)await legacyContext.close();if(legacyBrowser){await legacyBrowser.close();legacyBrowsers.delete(legacyBrowser);}
  }
- assert(results.checks.length===3,'All three viewport contexts must finish');
+ const expectedChecks=process.env.TEST_KEEP_EXISTING==='1'?3:cases.length;
+ assert(results.checks.length===expectedChecks,'All requested viewport contexts must finish');
  assert(!results.errors.length,'Browser errors: '+results.errors.join('; '));
  }finally{await browser.close();await Promise.allSettled([...legacyBrowsers].map(b=>b.close()));server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

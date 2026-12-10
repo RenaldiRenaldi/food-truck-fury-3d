@@ -1,0 +1,70 @@
+{
+  "url": "http://127.0.0.1:8012/",
+  "rule": "latest-press-wins; no queue",
+  "checks": [
+    {
+      "width": 1024,
+      "height": 576,
+      "touch": false,
+      "spam": [
+        {
+          "control": "punch",
+          "completedAfterLast": 1,
+          "idleMs": 387.5
+        },
+        {
+          "control": "kick",
+          "completedAfterLast": 1,
+          "idleMs": 992.7999999988824
+        },
+        {
+          "control": "punch",
+          "taps": 10,
+          "starts": 10,
+          "spanMs": 1507.3999999985099,
+          "idleMs": 391.30000000074506,
+          "input": "CDP touch"
+        },
+        {
+          "control": "cross",
+          "taps": 10,
+          "starts": 10,
+          "spanMs": 1477.5,
+          "idleMs": 486.30000000074506,
+          "input": "CDP touch"
+        }
+      ],
+      "controls": [],
+      "facing": true,
+      "ultimate": {
+        "stages": [
+          "launch",
+          "cross",
+          "roundhouse",
+          "ult"
+        ],
+        "seconds": 2.664999999999999
+      },
+      "comboGate": {
+        "input": "one CDP key press + nine impact-triggered DOM key pairs",
+        "combo": 10,
+        "synergy": 0,
+        "throws": 10,
+        "impactTimes": [
+          3.513,
+          4.137,
+          4.759,
+          5.382,
+          6.006,
+          6.631,
+          7.255,
+          7.875,
+          8.499,
+          9.123
+        ]
+      },
+      "fps": 6.8
+    }
+  ],
+  "errors": []
+}

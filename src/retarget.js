@@ -12,6 +12,20 @@ export function retargetChef(target, source, sourceClip, names, hip) {
   return {bone, source:source.skeleton.bones[index],
    sourceInverse:bindRotation(source.skeleton,index).invert(), targetBind:bindRotation(target,i), values:[]};
  }).filter(Boolean);
+ // Rest silhouettes differ (Rocketbox A-pose versus captured Mixamo T-pose).
+ // Align the actual shoulder/elbow/wrist chains before applying captured motion;
+ // transferring rotations alone preserves the downward A-pose in every guard.
+ const bindPosition=(skeleton,i)=>new THREE.Vector3().setFromMatrixPosition(
+  new THREE.Matrix4().copy(skeleton.boneInverses[i]).invert());
+ const targetIndex=new Map(target.bones.map((b,i)=>[b,i]));
+ for(const b of bindings){
+  const children=bindings.filter(c=>c.bone.parent===b.bone&&c.source.parent===b.source);
+  const child=children.find(c=>/HandMiddle1$/.test(c.source.name))||children[0];
+  if(!child||!/Arm|Forearm|Hand|Finger|Thigh|Calf|UpLeg|Leg/i.test(b.bone.name))continue;
+  const td=bindPosition(target,targetIndex.get(child.bone)).sub(bindPosition(target,targetIndex.get(b.bone))).normalize();
+  const sd=bindPosition(source.skeleton,sourceIndex.get(child.source.name)).sub(bindPosition(source.skeleton,sourceIndex.get(b.source.name))).normalize();
+  b.targetBind.premultiply(new THREE.Quaternion().setFromUnitVectors(td,sd));
+ }
  const mixer = new THREE.AnimationMixer(source);
  mixer.clipAction(sourceClip).play();
  const times = [], frames = Math.round(sourceClip.duration * 30);

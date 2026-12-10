@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Offline motion diagnostic — exact game rig builder</title>
+<style>body{margin:0;background:#252b35;color:white;font:16px sans-serif}canvas{display:block}#label{position:absolute;top:12px;left:12px}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<div id="label">Preparing motion diagnostic</div><canvas id="view"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {FBXLoader} from 'three/addons/loaders/FBXLoader.js';
+import {retargetChef} from '/src/retarget.js';
+import {dressChef} from '/src/wardrobe.js';
+import {roster} from '/src/roster.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color('#252b35');
+scene.add(new THREE.HemisphereLight('#ffe7bf','#303b61',2));const light=new THREE.DirectionalLight('#ffe0bd',3);light.position.set(-3,6,5);scene.add(light);
+const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#view'),antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.01,30);camera.position.set(2.9,1.5,3.7);camera.lookAt(0,1,0);
+const text=await(await fetch('/src/main.js')).text();
+const keySource=text.slice(text.indexOf('function skeletonKey('),text.indexOf('function buildRig('));
+const buildSource=text.slice(text.indexOf('function buildRig('),text.indexOf('async function loadEverything('));
+const actions=Function('return '+text.match(/const actionFiles = (\{[\s\S]*?\n\});/)[1])();
+const build=Function('THREE','scene','retargetChef','dressChef',keySource+buildSource+';return buildRig;')(THREE,scene,retargetChef,dressChef);
+const fbx=new FBXLoader(),loader=new GLTFLoader();
+const loaded=await Promise.all(Object.entries(actions).map(async([key,file])=>{const root=await fbx.loadAsync('/assets/models/animations/'+file+'.fbx');root.updateMatrixWorld(true);const bones=[];root.traverse(o=>{if(o.isBone)bones.push(o)});root.skeleton=new THREE.Skeleton(bones);return[key,{root,skeleton:root.skeleton}]}));
+const rigs=new Map();
+window.review={async pose(id,clip,time,close=false){let rig=rigs.get(id);if(!rig){const fighter=roster.find(f=>f.id===id);rig=build(await loader.loadAsync('/assets/models/'+fighter.file+'.glb'),loaded,fighter,null);rigs.set(id,rig);}for(const r of rigs.values())r.root.visible=false;rig.root.visible=true;rig.mixer.stopAllAction();rig.mixer.clipAction(rig.clips[clip]).reset().setLoop(THREE.LoopOnce,1).play();rig.mixer.setTime(time);rig.root.updateMatrixWorld(true);camera.position.set(2.9,1.5,3.7);camera.lookAt(0,1,0);if(close){const hand=rig.skin.skeleton.bones.find(b=>/RightHand$/.test(b.name)).getWorldPosition(new THREE.Vector3());camera.position.copy(hand).add(new THREE.Vector3(.4,.15,.7));camera.lookAt(hand);}document.querySelector('#label').textContent=`OFFLINE GAME-RIG DIAGNOSTIC · ${id} · ${clip} · ${time.toFixed(2)}s`;renderer.render(scene,camera);return {duration:rig.clips[clip].duration};},ready:true};
+</script>

@@ -1,0 +1,56 @@
+[
+  {
+    "model": "assets/models/rocketbox-sports-male-01.glb",
+    "jacketVertices": 626,
+    "jacketFaces": 1004,
+    "offsetMetres": 0.004,
+    "weights": "native anatomical weights transferred semantically to fitted imported Mixamo armature",
+    "mappedMixamoJoints": 52,
+    "maxRawTransformVertexDelta": 1.2013700229374393e-07
+  },
+  {
+    "model": "assets/models/rocketbox-male-adult-01.glb",
+    "jacketVertices": 522,
+    "jacketFaces": 713,
+    "offsetMetres": 0.004,
+    "weights": "native anatomical weights transferred semantically to fitted imported Mixamo armature",
+    "mappedMixamoJoints": 52,
+    "maxRawTransformVertexDelta": 1.2013700229374393e-07
+  },
+  {
+    "model": "assets/models/rocketbox-male-adult-01-smoke.glb",
+    "jacketVertices": 522,
+    "jacketFaces": 713,
+    "offsetMetres": 0.004,
+    "weights": "native anatomical weights transferred semantically to fitted imported Mixamo armature",
+    "mappedMixamoJoints": 52,
+    "maxRawTransformVertexDelta": 1.2013700229374393e-07
+  },
+  {
+    "model": "assets/models/rocketbox-military-male-01.glb",
+    "jacketVertices": 5300,
+    "jacketFaces": 6067,
+    "offsetMetres": 0.004,
+    "weights": "native anatomical weights transferred semantically to fitted imported Mixamo armature",
+    "mappedMixamoJoints": 52,
+    "maxRawTransformVertexDelta": 1.2013700229374393e-07
+  },
+  {
+    "model": "assets/models/rocketbox-chef-female-01.glb",
+    "jacketVertices": 782,
+    "jacketFaces": 1108,
+    "offsetMetres": 0.004,
+    "weights": "native anatomical weights transferred semantically to fitted imported Mixamo armature",
+    "mappedMixamoJoints": 52,
+    "maxRawTransformVertexDelta": 6.143906154658885e-08
+  },
+  {
+    "model": "assets/models/rocketbox-construction-male-01.glb",
+    "jacketVertices": 522,
+    "jacketFaces": 759,
+    "offsetMetres": 0.004,
+    "weights": "native anatomical weights transferred semantically to fitted imported Mixamo armature",
+    "mappedMixamoJoints": 52,
+    "maxRawTransformVertexDelta": 1.2013700229374393e-07
+  }
+]
