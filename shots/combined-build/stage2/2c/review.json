@@ -1,0 +1,40 @@
+{
+  "baseCommit": "fe08f0f",
+  "sourceHashes": {
+    "src/main.js": "8dbaa6813d575eae9652e313a8341cac85a1fbdc5c769aa8047678cf71412aac",
+    "src/wardrobe.js": "b00149bb268b898cc6e61f4be448688a32b3121ea6711d9c22caa7fa921162e0",
+    "src/roster.js": "37fdcbc53d118ce05d8c683b72b9fe13046f9885ef65f9cb84ce9988bc5af1af",
+    "tests/phone-check.cjs": "1c9a0415d662ae568b5d8181e478490f685ed211b8e1d8f1e03cbf77891b3db3",
+    "tests/combined-ult-roster.cjs": "14bd0697834f08dd8373a191442445873220d2fb0de4d40b5f4eb7ec986579ac"
+  },
+  "personallyOpened": [
+    "shots/combined-build/stage2/2c/final/1024-fight-kebab-dessert.png",
+    "shots/combined-build/stage2/2c/final/1024-fight-sashimi-smoke.png",
+    "shots/combined-build/stage2/2c/final/1024-fight-taco-ramen.png",
+    "shots/combined-build/stage2/2c/final/1024-select.png",
+    "shots/combined-build/stage2/2c/final/390-fight-kebab-dessert.png",
+    "shots/combined-build/stage2/2c/final/390-fight-sashimi-smoke.png",
+    "shots/combined-build/stage2/2c/final/390-fight-taco-ramen.png",
+    "shots/combined-build/stage2/2c/final/390-select.png",
+    "shots/combined-build/stage2/2c/final/844-fight-kebab-dessert.png",
+    "shots/combined-build/stage2/2c/final/844-fight-sashimi-smoke.png",
+    "shots/combined-build/stage2/2c/final/844-fight-taco-ramen.png",
+    "shots/combined-build/stage2/2c/final/844-select.png"
+  ],
+  "verdict": "Keep Stage 2c: all required tools visible in paired fight views at 390/844/1024; Sam has two cleavers, one per hand. No obvious detached tool or body-size regression in these stills. Select portraits retain existing chest crop and do not display tools.",
+  "limitations": [
+    "Unarmed mocap retained; no finger-closure or every-frame clipping verdict.",
+    "390 fighters remain cropped at screen edges; existing UI overlap retained.",
+    "Stylized procedural tools approximate illustration shapes and materials.",
+    "Builder review, Chromium/SwiftShader emulation; no physical-phone or audio-listening verdict."
+  ],
+  "pending": [
+    "Commit/push/Pages byte verification"
+  ],
+  "verification": {
+    "suite": "PASS 3/3; saved 390 + resumed 844/1024; thresholds unchanged 2000/1000ms",
+    "naturalKO": "PASS 1\u20130 \u2192 1\u20131 \u2192 2\u20131; rematch reset; all three result captures personally opened",
+    "ultimates": "PASS six exact sequences and six corresponding finisher effects through real public keys",
+    "offlineSockets": "INCOMPLETE: both processes killed, exit 137, no receipt; not a pass"
+  }
+}

@@ -1,3 +1,18 @@
+# Stage 2c accepted locally — commit/push/Pages pending
+
+Stage 2a `a1b32df` and 2b `fe08f0f` remain pushed. Resumed after VM restart and reviewed the uncommitted tool/body-fitting diff against `fe08f0f`, Stage 2c task and identity INDEX. No runtime correction was needed in this resumed session: culinary tools attach to hand bones and are detached only during body scale/floor fitting, then restored.
+
+Personally opened all seven mandatory primary reference images and all twelve `stage2/2c/final/` select/three-pair captures at 390/844/1024. Fight tools read correctly: Taco wok + spatula; Ramen oversized spoon; Kebab long flat skewer; Dessert white piping bag; Sashimi narrow yanagiba; Sam TWO cleavers, one per hand. No obvious detached props or fighter-size regression in those frames. Select portraits retain chest cropping and do not show tools. Existing portrait edge cropping/control overlap, simple materials, unarmed mocap and approximate grips remain; no finger-closure or every-frame clearance claim.
+
+Suite PASS 3/3, zero errors, unchanged arrival/recovery 2000/1000ms. Cross timings: 390 1477.6/432.2ms; 844 1462.7/494.5ms; 1024 1492.6/430.9ms. Receipt `stage2/2c/suite/phone-results.json` retains the saved completed 390 run and replaces interrupted 844 plus missing 1024 with fresh sequential runs (443s/672s). Original interrupted browser-closure log retained. A chained shell ended after saving desktop PASS and before KO launch; fresh standalone KO test then exited 0.
+
+Natural public-key best-of-three PASS: KO 1–0 → 1–1 → 2–1, rematch reset, zero errors; `stage2/2c/rounds/results.json`. Personally opened all three result screenshots: YOU WIN / YOU LOSE / YOU WIN and final REMATCH. No repeated Stage 1 giant-KO or timer pixel claim.
+
+All-six public-key ULT check PASS: each charged with real attacks, ran the exact roster sequence and reached its own finisher effect: EL GRANDE FEAST/feast, INFERNO RAMEN/noodles, SKEWER STORM/skewers, SUGAR RUSH/sugar, OMAKASE/water, SMOKEHOUSE INFERNO/smoke. `stage2/2c/ults/results.json`; no generic ULT replacement. No gameplay/suite thresholds changed. Optional offline socket audit was killed without a receipt on both the initial and bounded-memory retry (exit 137); NOT counted as a pass. Hand attachment is supported by the reviewed source and running fight captures, with no exhaustive motion-transform verdict.
+
+Evidence is Chromium/SwiftShader viewport emulation, builder pixel review, not physical-phone testing or an independent review. No audio listening or at-speed motion judgment. Scope preserved: no menu redesign, OpenGame deploy/submit, 2D/protected video-analysis edits or fallback deletion. Remaining: commit/push, full Pages bytes/hash verification, final receipt update, STOP.
+
+---
 # Stage 2b accepted — commit/push checkpoint
 
 Stage 2a `a1b32df` pushed and Pages verified: 93 files / 38,975,346 runtime bytes, `stage2/2a/pages-a1b32df.json`.

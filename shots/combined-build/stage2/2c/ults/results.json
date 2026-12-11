@@ -1,0 +1,108 @@
+{
+  "rows": [
+    {
+      "fighter": "taco",
+      "name": "EL GRANDE FEAST",
+      "stages": [
+        "throw",
+        "launch",
+        "cross",
+        "ult"
+      ],
+      "effect": {
+        "effects": [
+          "feast",
+          "letterbox"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "fighter": "ramen",
+      "name": "INFERNO RAMEN",
+      "stages": [
+        "punch",
+        "cross",
+        "dash",
+        "roundhouse",
+        "ult"
+      ],
+      "effect": {
+        "effects": [
+          "noodles",
+          "letterbox"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "fighter": "kebab",
+      "name": "SKEWER STORM",
+      "stages": [
+        "dash",
+        "frontKick",
+        "cross",
+        "ult"
+      ],
+      "effect": {
+        "effects": [
+          "skewers",
+          "letterbox"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "fighter": "dessert",
+      "name": "SUGAR RUSH",
+      "stages": [
+        "jump",
+        "punch",
+        "launch",
+        "ult"
+      ],
+      "effect": {
+        "effects": [
+          "sugar",
+          "letterbox"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "fighter": "sashimi",
+      "name": "OMAKASE",
+      "stages": [
+        "block",
+        "cross",
+        "frontKick",
+        "ult"
+      ],
+      "effect": {
+        "effects": [
+          "water",
+          "letterbox"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "fighter": "smoke",
+      "name": "SMOKEHOUSE INFERNO",
+      "stages": [
+        "taunt",
+        "throw",
+        "launch",
+        "ult"
+      ],
+      "effect": {
+        "effects": [
+          "smoke",
+          "letterbox"
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "errors": []
+}

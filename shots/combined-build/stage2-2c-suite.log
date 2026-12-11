@@ -1,0 +1,58 @@
+BEGIN 390 844 2026-12-11T13:12:55.274Z
+CAPTURE slice1-390-select.png 2026-12-11T13:13:28.661Z
+CAPTURE slice1-390-fight.png 2026-12-11T13:13:37.566Z
+CAPTURE slice1-390-local.png 2026-12-11T13:15:00.557Z
+SLICE1 390 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-390-facing-right.png 2026-12-11T13:16:40.294Z
+CAPTURE fight-390-facing-left.png 2026-12-11T13:16:59.541Z
+SPAM 390 punch { control: 'punch', completedAfterLast: 1, idleMs: 391.3999999994412 }
+SPAM 390 kick { control: 'kick', completedAfterLast: 1, idleMs: 993.7000000001863 }
+BURST TIMING {
+  width: 390,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1493,
+  acknowledgedMs: 1502,
+  spanMs: 1497.7999999998137,
+  idleMs: 392.09999999962747
+}
+TEN-TAP 390 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1497.7999999998137,
+  idleMs: 392.09999999962747,
+  dispatchedMs: 1493,
+  acknowledgedMs: 1502,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 390,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1476,
+  acknowledgedMs: 1489,
+  spanMs: 1477.6000000005588,
+  idleMs: 432.20000000018626
+}
+TEN-TAP 390 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1477.6000000005588,
+  idleMs: 432.20000000018626,
+  dispatchedMs: 1476,
+  acknowledgedMs: 1489,
+  input: 'CDP touch'
+}
+CAPTURE fight-portrait.png 2026-12-11T13:19:27.839Z
+PASS 390 844 elapsedSeconds 457
+BEGIN 844 390 2026-12-11T13:20:52.347Z
+CAPTURE slice1-844-select.png 2026-12-11T13:21:29.144Z
+CAPTURE slice1-844-fight.png 2026-12-11T13:21:37.739Z
+page.waitForFunction: Target page, context or browser has been closed
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:62:14 {
+  log: []
+}

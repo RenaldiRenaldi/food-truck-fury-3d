@@ -740,6 +740,9 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  }
  if(Object.keys(clips).length!==16)throw new Error('Missing clips: '+fighter.name);
  actorRoot.updateMatrixWorld(true);dressChef(actorRoot,mainSkin,fighter);
+ // Equipment keeps the fitted hand socket but must not change body scale/floor.
+ const chefTools=actorRoot.userData.chefTools.map(object=>({object,parent:object.parent}));
+ for(const {object,parent}of chefTools)parent.remove(object);
  const mixer=new THREE.AnimationMixer(mainSkin);
  mixer.clipAction(clips.idle).play();mixer.update(.25);actorRoot.updateMatrixWorld(true);
  for(const mesh of skins)mesh.computeBoundingBox();
@@ -748,6 +751,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  for(const mesh of skins)mesh.computeBoundingBox();
  const floorY=-new THREE.Box3().setFromObject(actorRoot).min.y;
  actorRoot.position.y+=floorY;actorRoot.userData.floorY=actorRoot.position.y;
+ for(const {object,parent}of chefTools)parent.add(object);
  mixer.stopAllAction();
  const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:25,fighter,retargetMap:nameMap};
  actorRoot.visible=false;return rig;
