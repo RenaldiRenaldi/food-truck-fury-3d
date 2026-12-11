@@ -1,0 +1,152 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "touch": true,
+    "hud": [
+      {
+        "text": "Taco Titan · PLAYER 1",
+        "nameVisible": true,
+        "portraitLoaded": true
+      },
+      {
+        "text": "Ramen Ronin · PLAYER 2",
+        "nameVisible": true,
+        "portraitLoaded": true
+      }
+    ],
+    "timer": {
+      "before": {
+        "wall": 73095.20000000019,
+        "timer": 27.012999999998197,
+        "screen": "fight"
+      },
+      "after": {
+        "wall": 83507.1000000001,
+        "timer": 16.61059999999855,
+        "screen": "fight"
+      },
+      "ratio": 0.999087582477717,
+      "timerText": "17"
+    },
+    "ko": {
+      "text": "K.O.",
+      "classes": "round-call ko-call show",
+      "fontPx": 132.6,
+      "opacity": "1"
+    },
+    "result": {
+      "winner": "Taco Titan WINS",
+      "reason": "KO",
+      "seconds": 10.432100000000688
+    },
+    "attacksLog": [
+      {
+        "wall": 108903.40000000037,
+        "hp": 78.2,
+        "spacing": 1.08
+      },
+      {
+        "wall": 110310.20000000019,
+        "hp": 61.400000000000006,
+        "spacing": 1.08
+      },
+      {
+        "wall": 111204.1000000001,
+        "hp": 44.60000000000001,
+        "spacing": 1.08
+      },
+      {
+        "wall": 112898.90000000037,
+        "hp": 27.800000000000008,
+        "spacing": 1.08
+      },
+      {
+        "wall": 114894.20000000019,
+        "hp": 11.000000000000007,
+        "spacing": 1.08
+      },
+      {
+        "wall": 115911.30000000028,
+        "hp": 0,
+        "spacing": 1.08
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "touch": true,
+    "hud": [
+      {
+        "text": "Taco Titan · PLAYER 1",
+        "nameVisible": true,
+        "portraitLoaded": true
+      },
+      {
+        "text": "Ramen Ronin · PLAYER 2",
+        "nameVisible": true,
+        "portraitLoaded": true
+      }
+    ],
+    "timer": {
+      "before": {
+        "wall": 77590.09999999963,
+        "timer": 24.822999999999194,
+        "screen": "fight"
+      },
+      "after": {
+        "wall": 87876.19999999972,
+        "timer": 14.606999999999207,
+        "screen": "fight"
+      },
+      "ratio": 0.9931849777855449,
+      "timerText": "15"
+    },
+    "ko": {
+      "text": "K.O.",
+      "classes": "round-call ko-call show",
+      "fontPx": 286.96,
+      "opacity": "1"
+    },
+    "result": {
+      "winner": "Taco Titan WINS",
+      "reason": "KO",
+      "seconds": 12.441000000000415
+    },
+    "attacksLog": [
+      {
+        "wall": 119788,
+        "hp": 78.2,
+        "spacing": 1.08
+      },
+      {
+        "wall": 120876.8999999999,
+        "hp": 61.400000000000006,
+        "spacing": 1.08
+      },
+      {
+        "wall": 123561.29999999981,
+        "hp": 44.60000000000001,
+        "spacing": 1.08
+      },
+      {
+        "wall": 124361.59999999963,
+        "hp": 27.800000000000008,
+        "spacing": 1.08
+      },
+      {
+        "wall": 127957.19999999972,
+        "hp": 11.000000000000007,
+        "spacing": 1.08
+      },
+      {
+        "wall": 130959.09999999963,
+        "hp": 0,
+        "spacing": 1.08
+      }
+    ],
+    "errors": []
+  }
+]

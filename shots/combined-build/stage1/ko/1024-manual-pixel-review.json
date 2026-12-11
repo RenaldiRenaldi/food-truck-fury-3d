@@ -1,0 +1,22 @@
+{
+  "width": 1024,
+  "height": 576,
+  "method": "Opened compositor frame 009 at full resolution; giant K.O. visibly covers center; frame 010 also shows callout; frame 011 has YOU WIN. Public real-key natural damage, no state writes. DOM polling run failed and is retained as failure.",
+  "koPixelAccepted": true,
+  "sha256": "99ab29bcaa44cd03e48971c045590771fc58665bee385d96584fabf011ea750d",
+  "timer": {
+    "before": {
+      "wall": 131000.29999999981,
+      "timer": 57.0258000000005,
+      "screen": "fight"
+    },
+    "after": {
+      "wall": 141979.59999999963,
+      "timer": 46.09549999999888,
+      "screen": "fight"
+    },
+    "ratio": 0.9955370560966371,
+    "timerText": "47"
+  },
+  "film": "1024-film-sheet.jpg"
+}

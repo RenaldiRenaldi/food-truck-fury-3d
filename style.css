@@ -97,11 +97,10 @@ body.in-menu .corner-label{visibility:hidden}
 /* Each health bar uses about 41% of the desktop width. */
 @media(min-width:900px){#hud{left:3%;right:3%;grid-template-columns:1fr 72px 1fr;gap:14px}.round strong{font-size:44px}}
 
-#status.ko-call{font-size:clamp(86px,18vw,184px);letter-spacing:-.06em}
-@media(max-width:500px){#status.ko-call{font-size:94px}}
-/* Keep the knockout call near forty percent of the viewport, including phones. */
-#status.ko-call{font-size:18vw;letter-spacing:-.06em}
-@media(max-width:500px){#status.ko-call{font-size:18vw}}
 @media(orientation:portrait){.fighter-card img{width:100%;height:120px;float:none;object-fit:cover;margin:4px 0}.fighter-card strong{min-height:0;padding-top:0}.fighter-card{padding:7px}.fighter-card em{margin-top:3px}#select-panel h2{margin-bottom:10px}.fighter-card img{filter:brightness(1.04) saturate(1.12)}}
 body:has(#result-panel:not([hidden])) #touch-controls,body:has(#result-panel:not([hidden])) #controls-hint{visibility:hidden}
 @media(orientation:portrait){.fighter-card img{height:140px;object-fit:contain;background:#484458}}
+
+/* Combined gameplay: dominant, bounded KO call at every aspect ratio. */
+#status.ko-call{font-size:clamp(120px,34vw,350px);letter-spacing:-.06em}
+@media(max-width:500px){#status.ko-call{font-size:34vw}}

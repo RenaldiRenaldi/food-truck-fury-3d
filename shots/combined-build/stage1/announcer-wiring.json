@@ -1,0 +1,280 @@
+{
+  "note": "Mock speech sink checks wiring only. Actual platform voice and audio quality remain unheard. Supplied script count is inconsistent: 23 distinct phrases, 25 events with Fight repeated three times.",
+  "spoken": [
+    {
+      "text": "Taco Titan!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Ramen Ronin!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Kebab Knight!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Dessert Duchess!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Sashimi Sensei!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Smokehouse Sam!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Round One",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Fight!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Round Two",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Fight!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Final Round",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Fight!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "K.O.",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Perfect!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Great!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Time Up",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "You Win",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "You Lose",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Draw",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "El grande feast!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Inferno ramen!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Skewer storm!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Sugar rush!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Omakase!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    },
+    {
+      "text": "Smokehouse inferno!",
+      "lang": "en-US",
+      "rate": 1.02,
+      "pitch": 0.78,
+      "volume": 0.82,
+      "voice": {
+        "lang": "en-US",
+        "name": "Daniel"
+      }
+    }
+  ]
+}

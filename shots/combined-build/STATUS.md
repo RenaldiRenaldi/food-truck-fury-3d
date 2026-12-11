@@ -1,0 +1,72 @@
+# Combined build status
+
+Stage 1 reviewed and ready for commit/push/Pages verification. Stage 2 NOT started.
+Current session is Stage 1 finish-only; STOP after documentation and Pages verification.
+Baseline HEAD: 3847958 (see git history for full hash).
+Read full task, video analysis, identity index; opened seven required primary references.
+Scope: 3D repository only; no OpenGame deployment/submission; preserve fallback models and untracked video evidence.
+
+Planned checkpoints: gameplay + existing suite and public-route KO/timer evidence → commit/push/Pages verification → 2a outfit → 2b face → 2c weapons, each with screenshots, regression checks and separate commits.
+
+Interpretation: a single latest pending attack applies to real matches; lab retains immediate input restarts required by the existing suite. Arrival/recovery thresholds stay 2000/1000 ms.
+
+Current checkpoint (11 Dec 2026): reviewed complete uncommitted diff against HEAD and read the original task, video analysis, identity index, and announcer script. Opened the six mandated character reference art images and Sam's user reference. No changes to the 2D repo or `shots/video-analysis-20261211/`.
+
+Diff review: spacing, interrupted-launcher recovery, baked stance/attack turns, block pushback/FX, combo timing, portrait/KO framing, footstep synth, buffered input, round wins, and select names are represented. A first pass found announcer coverage incomplete (no fighter/result/ultimate speech and no Draw); it is being completed before Stage 1 acceptance. The existing combined gameplay and reaction checks still need to pass on this final tree. Full three-viewport suite, natural KO and result captures, timer/loading evidence, screenshot review, Stage 1 commit/push and Pages byte/hash comparison are still outstanding.
+
+Stage 2 has not started. Planned per-step evidence/commit checkpoints remain 2a outfit, 2b face, 2c weapons. Current last commit: 3847958 (baseline); current work is uncommitted.
+
+Resume checkpoint 2026-12-11: reread both task files, full gameplay analysis, identity index and required seven images. Reviewed Stage 1 diff; removed duplicate ultimate speech at finisher while preserving the release call and visual finisher. Interrupted-launcher negative-control test PASS (baseline defect reproduced, five corrected chains). Combined public gameplay check is running, then sequential phone suite / natural KO-timer / progressive loading checks. No Stage 2 edits yet; baseline remains 3847958. Browser TTS voice availability and perceived quality remain device-dependent and unheard in this session.
+
+Combined gameplay PASS: 247 CPU spacing samples over the round, min 1.225 m / max 3.116 m / median 2.551 m. Real-key buffer kept the running roundhouse and replaced the pending jab with cross; no browser errors. Receipts: stage1/gameplay/results.json and stage1/gameplay.log. Full unchanged suite launched sequentially, log stage1-suite-resumed.log; not yet accepted.
+
+Visual review during suite: opened fresh 390 select and fight captures. Six names correct; bent knees / wider stance visible, fist guard intact. Portrait fighters are larger but not 55–70% screen height (remaining honest gap). Current generic clothes and military/construction helmets remain obvious Stage 2 work, not accepted identity. Announcer mapping check passed all listed calls with low pitch/rate and selected English male voice in a mock sink; script heading says 26 but contains 23 distinct phrases (25 events with Fight repeated three times). No claim of hearing browser TTS.
+
+Unchanged suite progress: 390×844 PASS (416 s), original 2000 ms arrival / 1000 ms recovery gates unchanged. Final public-route CPU/P2/ULT checks passed; cadence ten-cross arrival 1470.8 ms, recovery 429.6 ms. 844×390 currently running. Suite receipts from earlier sessions are not treated as this session's acceptance.
+
+Stage 2 diagnosis (no runtime identity edits yet): select portraits are rendered from the raw GLB before dressChef(), so current select cards bypass the existing helmet removal and chef materials entirely. Stage 2 must dress the normalized portrait clone too, while keeping first-model progressive selection. Added public-route identity capture harness (tests/combined-identity.cjs), not yet run. Offline actual-rig samples: idle knee flexion ~64°/59°, torso lean varies (first sample 10.9°); no claim of a uniform 15–20° torso angle.
+
+Portrait review correction: the previous unbounded fit-to-separation still shrank spawn fighters. Capped public portrait camera at 4.9–5.5 m (allowing edge cropping at wide spacing, as the analysis recommends). Need fresh portrait captures and rerun 390 suite on this tree; 844/1024 and lab camera behavior unchanged. Current suite continues for those viewports; no acceptance/commit yet.
+
+844×390 suite PASS (422 s), ten-cross arrival 1459.2 ms / recovery 422.4 ms, thresholds unchanged. Opened 844 fight and 1024 select captures; names/HUD legible. Desktop suite running. Added public-key best-of-three test to exercise a 1–1 split, final round, 2–1 winner and rematch reset (pending run). Removed obsolete untracked tools/combined-stage1.py: a one-off text replacement mutator that could reapply superseded edits.
+
+Desktop cadence passed: ten-cross arrival 1475.5 ms / recovery 431.5 ms. Desktop suite still finishing FX/combo checks. KO capture test now also asserts all six exact names before each viewport select capture; no timing thresholds changed. Loading test now honors TEST_OUTPUT to keep this session's evidence isolated. Planned remaining sequential acceptance: portrait suite rerun → KO/timer all three → split best-of-three → progressive loading all three → pixel review → Stage 1 commit/push/Pages.
+
+Suite run finished exit 0: 390 PASS 416 s / 844 PASS 422 s / 1024 PASS 680 s. Desktop completion included all FX/combo gates. As required after the portrait camera correction, a final 390 rerun is now running with prior 844/1024 receipts retained (same unchanged 2000/1000 gates). Sequential shell chain will stop on any failure, then otherwise run KO/timer → best-of-three → loading, logs named stage1-*.log. Stage 1 remains uncommitted; Stage 2 runtime untouched.
+
+Opened corrected portrait fight capture (mtime 14:53 WIB): noticeably larger fighters, roughly 40–45% of the 844px screen in this frame, guard/knees readable, feet overlap the upper touch controls. Keep this compromise; 55–70% remains NOT achieved and must appear in FINAL-REVIEW. Final 390 rerun has passed public CPU/P2/two ULT checks and is finishing lab cadence/combo. No Stage 1 commit yet.
+
+Final portrait rerun PASS 422 s (ten-cross arrival 1492.1 ms / recovery 433.9 ms). Combined suite receipts now cover current source camera behavior at 390/844/1024 with zero errors and unchanged gates. KO/timer script running next in same fail-closed chain.
+
+Natural KO/timer acceptance: 390 PASS (ratio .99909, K.O. 132.6px at opacity 1, YOU WIN); 844 PASS (ratio .99318, K.O. 286.96px at opacity 1, YOU WIN). Opened 390 KO + YOU WIN pixels; giant text and filled round pip visible. Desktop KO pending. Local-P2 labels and persistent combo/impact remnants remain minor presentation limitations; no fake health/state mutations used.
+
+Desktop KO/timer attempt FAILED: after fight screenshot, timer interval ended in result rather than fight (ko-timer-check.cjs:25). No 1024 timer/KO acceptance; fail-closed chain stopped, so rounds/loading did not run. Re-run 1024 alone unchanged gate before diagnosing further. Final suite remains PASS; no commit or identity runtime changes.
+
+Desktop timer retry also failed after fight capture (finish rather than fight). Diagnostic run now records before/after interval values even on failure. Harness corrected to restart a fresh bare round after the fight screenshot before timing; no game time or threshold changes. This isolates expensive software-GPU readback from timer measurement. Desktop timer + K.O. still unverified; no commit.
+
+Diagnostic confirmed harness contamination: desktop sample BEFORE interval had only 7.2909 seconds remaining (wall 124033.5 ms), after sample at 135624.4 ms was result. Thus the screenshot consumed the available round before the ten-second interval. New fresh-round bare timer run is active (stage1-ko-desktop-bare.log); earlier failed ratio .62877 is not evidence of a game-clock speed defect. No acceptance until fresh run completes.
+
+Bare desktop timer PASS ratio .99602. Desktop KO capture FAILED: screenshot/readback raced result transition; opened 1024-ko.png and it is YOU WIN, not K.O. (do NOT count it). Added compositor screencast frame retention for desktop final attacks; next run must yield an opened actual K.O. frame before acceptance. No game clock pausing or state writes.
+
+Desktop film attempt: bare timer PASS again (1.00465), but polling missed K.O. before result and visibility check timed out. Still NOT accepted. Screencast handler now saves arriving frames immediately, including on failed runs. Independent best-of-three test running, then progressive loading; desktop KO film retry will follow. Stage 1 not committed, Stage 2 runtime not started.
+
+Best-of-three PASS via real keys: natural KO score 1–0, P2 KO to 1–1, Final Round P1 KO to 2–1; correct NEXT ROUND/REMATCH, matchComplete only after two wins, rematch resets pips. Receipts stage1/rounds/results.json + three screenshots. Loading test now running. Desktop K.O. pixel acceptance remains pending.
+
+Progressive loading PASS all 390/844/1024, zero errors, retained first pick while five models/rigs delayed, completion progress exactly 6/6. Receipt stage1/loading/results.json. Desktop K.O. rerun active with compositor frames saved immediately on arrival (stage1-ko-desktop-film-saved.log). All other Stage 1 requested automated checks now passed. Need 1024 giant K.O. pixel acceptance + remaining screenshots review + Stage 1 commit/push/Pages; Stage 2 untouched.
+
+Desktop K.O. PIXEL VERIFIED: opened compositor film contact sheet, then 009.png at full 1024×576. Giant K.O. plainly visible in 009/010, natural KO fall visible, YOU WIN in 011/012. Copied verified frame to stage1/ko/1024-ko-verified.png and wrote 1024-manual-pixel-review.json. Polling assertion still failed (retained honestly); independent actual compositor pixels satisfy requested evidence. Latest bare timer .99554. All requested Stage 1 evidence now present; diff review/commit/push/Pages pending at that checkpoint. The next session scope explicitly excludes Stage 2.
+
+
+## Finish-only review — 2026-12-11
+
+Read this status and the finish task fully before reviewing the complete tracked diff and new tests against baseline 3847958. Runtime source/CSS preserved from the verified checkpoint; no new gameplay or identity edits. Fixed one test portability issue: `combined-reaction-check.mjs` now reads the defective baseline at 3847958 instead of HEAD, so committing the fix does not invalidate its negative control. Reran it successfully (five interrupted-launcher chains); module/script syntax checks and `git diff --check` passed. The long browser suites were NOT rerun this session.
+
+Saved acceptance audited: `stage1/suite/phone-results.json` has three viewport checks and zero errors, arrival/recovery 2000/1000ms unchanged. Its metadata says viewportOrder [390] because the final portrait-only rerun retained the accepted 844/1024 receipts; this is not a single final uninterrupted three-viewport run. Its historical "no queue" rule describes the lab cadence route; public P1 uses one latest pending attack, verified separately in `stage1/gameplay/results.json`. P2 input buffering is not added.
+
+Personally reopened all nine `stage1/ko/{390,844,1024}-{select,fight,ko}.png` views, using `1024-ko-verified.png` for the desktop KO (the old `1024-ko.png` is a rejected late result). All six correct roster names are visible. Also reopened 390/844 YOU WIN and desktop compositor frame 011, showing YOU WIN with KO / Taco Titan WINS. Desktop KO pixels match frame 009 and the manual-review SHA-256. Desktop polling assertion remains FAILED in `stage1-ko-desktop-film-saved.log`; there is no automated 1024 KO PASS in `ko/results.json`. Desktop acceptance is the separately reviewed compositor frame plus bare timer ratio .995537; 390/844 timer ratios .999088/.993185 and natural KO/result checks passed.
+
+Best-of-three real-key receipt proves 1–0 → 1–1 → 2–1 and rematch reset. Progressive loading receipt passes 390/844/1024 with a retained first pick and completion 6/6, zero errors. These are existing Chromium/SwiftShader emulation results, not physical-phone or hardware performance passes.
+
+**Remaining limits:** portrait fighter height roughly 40–45% in the reviewed frame; **55–70% NOT achieved**. Edge cropping and feet/control overlap persist. No uniform 15–20° torso angle or 1.5-shoulder-width stance is established. Stronger turn/extension code and block pushback/stun/blue FX exist, but no every-frame animation or ten-block perceptual verdict is claimed. High/mid/low guard differentiation, recorded character shouts and a dedicated KO sting are not added. Announcer wiring covers supplied phrases (23 distinct / 25 events, despite the script heading's 26); device-dependent TTS is unheard. Generic outfits, helmets, faces and weapons remain Stage 2 work. Existing asset-inspection images and the unrun identity-capture harness are preparation only, not Stage 2 acceptance.
+
+Pending at this documentation checkpoint: Stage 1 commit, push, full Pages byte/hash check, then a report-only receipt update and STOP. No OpenGame deployment/submission; no changes to 2D or `shots/video-analysis-20261211/`; fallback models retained.

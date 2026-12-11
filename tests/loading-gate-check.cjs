@@ -7,7 +7,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
 (async()=>{
  await new Promise(resolve=>server.listen(8014,'127.0.0.1',resolve));
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
- const out='shots/loading-progressive';fs.mkdirSync(out,{recursive:true});
+ const out=process.env.TEST_OUTPUT||'shots/loading-progressive';fs.mkdirSync(out,{recursive:true});
  const results=[];
  try{
   for(const [width,height] of [[390,844],[844,390],[1024,576]]){

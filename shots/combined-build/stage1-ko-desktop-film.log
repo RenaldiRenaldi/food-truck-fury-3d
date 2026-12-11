@@ -1,0 +1,12 @@
+HUD 1024 [{"text":"Taco Titan · PLAYER 1","nameVisible":true,"portraitLoaded":true},{"text":"Ramen Ronin · PLAYER 2","nameVisible":true,"portraitLoaded":true}]
+TIMER 1024 1.004650840529081
+KO VISIBILITY {
+  state: 'result',
+  status: '<div id="status" role="status" class="round-call ko-call"></div>',
+  opacity: '0'
+}
+page.waitForFunction: Timeout 15000ms exceeded.
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ko-timer-check.cjs:40:15 {
+  log: [],
+  name: 'TimeoutError'
+}

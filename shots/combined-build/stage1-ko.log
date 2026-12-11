@@ -1,0 +1,16 @@
+HUD 390 [{"text":"Taco Titan · PLAYER 1","nameVisible":true,"portraitLoaded":true},{"text":"Ramen Ronin · PLAYER 2","nameVisible":true,"portraitLoaded":true}]
+TIMER 390 0.999087582477717
+KO PASS 390 {"ko":{"text":"K.O.","classes":"round-call ko-call show","fontPx":132.6,"opacity":"1"},"result":{"winner":"Taco Titan WINS","reason":"KO","seconds":10.432100000000688}}
+HUD 844 [{"text":"Taco Titan · PLAYER 1","nameVisible":true,"portraitLoaded":true},{"text":"Ramen Ronin · PLAYER 2","nameVisible":true,"portraitLoaded":true}]
+TIMER 844 0.9931849777855449
+KO PASS 844 {"ko":{"text":"K.O.","classes":"round-call ko-call show","fontPx":286.96,"opacity":"1"},"result":{"winner":"Taco Titan WINS","reason":"KO","seconds":12.441000000000415}}
+HUD 1024 [{"text":"Taco Titan · PLAYER 1","nameVisible":true,"portraitLoaded":true},{"text":"Ramen Ronin · PLAYER 2","nameVisible":true,"portraitLoaded":true}]
+AssertionError [ERR_ASSERTION]: 'result' == 'fight'
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ko-timer-check.cjs:25:45 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'result',
+  expected: 'fight',
+  operator: '==',
+  diff: 'simple'
+}

@@ -1,0 +1,11 @@
+HUD 1024 [{"text":"Taco Titan · PLAYER 1","nameVisible":true,"portraitLoaded":true},{"text":"Ramen Ronin · PLAYER 2","nameVisible":true,"portraitLoaded":true}]
+TIMER 1024 0.9955370560966371
+AssertionError [ERR_ASSERTION]: '' == 'K.O.'
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ko-timer-check.cjs:54:34 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'K.O.',
+  operator: '==',
+  diff: 'simple'
+}

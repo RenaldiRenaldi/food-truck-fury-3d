@@ -476,3 +476,48 @@ with its exact-HEAD receipt retained at `/tmp/food-truck-finish3-final-pages.jso
 All six current HUD captures and all three YOU WIN captures were personally
 opened. Desktop giant-KO screenshot proof remains incomplete as disclosed
 above; gaps 3/4/5/6 remain partial. No OpenGame deployment/submission.
+
+
+## Combined build — Stage 1 finish-only, 2026-12-11
+
+Reviewed the Stage 1 diff from baseline `3847958` against the saved checkpoint.
+Runtime remains the tested checkpoint: CPU mid-range retreats/whiff punishment,
+interrupted-launcher reset, baked lower stance and stronger attack turns,
+one latest pending P1 attack in public matches, 1.6s combo window, block
+pushback/stun/blue FX, larger portrait framing and KO callout/zoom, no loser
+slide, synthesized footsteps, expanded announcer and first-to-two round wins.
+Lab cadence keeps immediate restarts; P2 buffering is not implemented.
+Only the launcher regression's defective baseline reference needed correction
+from moving HEAD to fixed `3847958`; its five-chain negative control passed
+freshly. No additional gameplay or Stage 2 identity edits were made.
+
+Audited existing receipts in `shots/combined-build/stage1/` (long browser tests
+not rerun in this finish session):
+
+| Check | Accepted evidence / limit |
+| --- | --- |
+| Suite | `suite/phone-results.json`, three viewport results, errors `[]`; final 390 rerun plus retained 844/1024 results. Arrival 2000ms / recovery 1000ms unchanged. |
+| CPU/buffer | `gameplay/results.json`, 247 spacing samples, median 2.551m; running roundhouse preserved and pending jab replaced by cross. |
+| KO/timer 390/844 | `ko/results.json`, natural KO and YOU WIN; timer ratios .999088 / .993185. |
+| Desktop timer | `ko/1024-timer.json`, bare ten-second ratio .995537. |
+| Desktop KO | `ko/1024-ko-verified.png` (compositor 009), giant K.O. personally reopened; frame 011 shows KO / Taco Titan WINS / YOU WIN. Polling assertion FAILED and is retained; separate pixel review supplies acceptance. |
+| Best of three | `rounds/results.json`, 1–0 → 1–1 → 2–1, NEXT ROUND/REMATCH and reset verified. |
+| Progressive loading | `loading/results.json`, all three viewports PASS; retained first selection, completion 6/6, zero errors. |
+
+This finisher reopened select/fight/KO at 390/844/1024 and all three result
+views. Six exact roster names are visible. Portrait fighters reach roughly
+**40–45%** of screen height in the reviewed frame; **55–70% is NOT achieved**.
+Closer framing trades size for edge cropping and feet/control overlap.
+Stance and attack code improvements do not establish a uniform 15–20° lean,
+exact stance width or every-frame motion quality. High/mid/low guard remains
+unimplemented. Announcer wiring is checked, but no human listening verdict,
+recorded shouts or dedicated KO sting is claimed; browser TTS varies by device.
+The supplied script lists 23 distinct phrases / 25 events despite its 26 heading.
+Local-P2 text and lingering impact/combo effects remain presentation limits.
+These are Chromium/SwiftShader emulation results, not physical-phone or
+real-hardware performance acceptance and not Tekken parity.
+
+Stage 2 outfits, faces and weapons have **not started**. Existing diagnosis
+images and an unrun identity-capture harness are preparation only. This session
+ends after Stage 1 commit/push/Pages verification and records that receipt below.
+No OpenGame deploy/submission, 2D edits or video-analysis evidence changes.

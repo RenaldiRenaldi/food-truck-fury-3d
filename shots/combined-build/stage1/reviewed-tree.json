@@ -1,0 +1,46 @@
+{
+  "recordedAt": "2026-12-11T09:22:14.077110+00:00",
+  "purpose": "Finish-session reviewed tree before commit; hashes recorded now, not contemporaneously with prior browser runs. Runtime unchanged from supplied checkpoint.",
+  "files": [
+    {
+      "file": "src/main.js",
+      "bytes": 96197,
+      "sha256": "01640611be76662fd7dec4c8482fd19f3386f81eea3f5898e7e0482866958f18"
+    },
+    {
+      "file": "style.css",
+      "bytes": 17828,
+      "sha256": "adc7bbd48ebf0c5d79883e7ac5fe8b89fae625b4847f16f5b5e7478641ceb1fe"
+    },
+    {
+      "file": "tests/phone-check.cjs",
+      "bytes": 25691,
+      "sha256": "1c9a0415d662ae568b5d8181e478490f685ed211b8e1d8f1e03cbf77891b3db3"
+    },
+    {
+      "file": "tests/combined-gameplay.cjs",
+      "bytes": 3126,
+      "sha256": "e2313478c1fa899f055f19f6bbc87438433399445a7bbf2da5bb6eb9bd9def45"
+    },
+    {
+      "file": "tests/combined-rounds.cjs",
+      "bytes": 3332,
+      "sha256": "ebabe6e6d793b299fcc0430c94d583424a9e6eff4fa5821f02e8a0dadb3c4bfc"
+    },
+    {
+      "file": "tests/combined-reaction-check.mjs",
+      "bytes": 1198,
+      "sha256": "76025f4d9dc66097d954c34da30a1daca0584e9a01a37a17db2e5717b09d3335"
+    },
+    {
+      "file": "tests/ko-timer-check.cjs",
+      "bytes": 8117,
+      "sha256": "e2c9ca4be8d6b56feb8e3c15bb26358a8feecfbc46897738126961e1f7e1b2b9"
+    },
+    {
+      "file": "tests/loading-gate-check.cjs",
+      "bytes": 6368,
+      "sha256": "78005047c0bbebbf55bc0bf7798c6545da61ab223db6ec857c8478c2e4252fcf"
+    }
+  ]
+}

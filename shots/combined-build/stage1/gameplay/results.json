@@ -1,0 +1,95 @@
+{
+  "buffer": [
+    {
+      "id": 1,
+      "type": "input",
+      "name": "roundhouse",
+      "time": 0.306,
+      "wall": 59241.399999999965
+    },
+    {
+      "id": 2,
+      "type": "start",
+      "name": "roundhouse",
+      "time": 0.306,
+      "wall": 59242.09999999998
+    },
+    {
+      "id": 3,
+      "type": "input",
+      "name": "punch",
+      "time": 0.311,
+      "wall": 59245.899999999965
+    },
+    {
+      "id": 4,
+      "type": "buffer",
+      "name": "punch",
+      "time": 0.311,
+      "wall": 59245.899999999965
+    },
+    {
+      "id": 5,
+      "type": "input",
+      "name": "cross",
+      "time": 0.314,
+      "wall": 59248.29999999999
+    },
+    {
+      "id": 6,
+      "type": "buffer",
+      "name": "cross",
+      "time": 0.314,
+      "wall": 59248.29999999999
+    },
+    {
+      "id": 7,
+      "type": "impact",
+      "name": "roundhouse",
+      "time": 0.775,
+      "wall": 59711.09999999998
+    },
+    {
+      "id": 8,
+      "type": "complete",
+      "name": "roundhouse",
+      "time": 1.208,
+      "wall": 60223.29999999999
+    },
+    {
+      "id": 9,
+      "type": "input",
+      "name": "cross",
+      "time": 1.208,
+      "wall": 60223.59999999998
+    },
+    {
+      "id": 10,
+      "type": "start",
+      "name": "cross",
+      "time": 1.208,
+      "wall": 60225.29999999999
+    },
+    {
+      "id": 11,
+      "type": "impact",
+      "name": "cross",
+      "time": 1.383,
+      "wall": 60398.79999999999
+    },
+    {
+      "id": 12,
+      "type": "complete",
+      "name": "cross",
+      "time": 1.55,
+      "wall": 60690.5
+    }
+  ],
+  "spacing": {
+    "samples": 247,
+    "min": 1.2251270400000271,
+    "max": 3.116079040000251,
+    "median": 2.5511066133335243
+  },
+  "errors": []
+}
