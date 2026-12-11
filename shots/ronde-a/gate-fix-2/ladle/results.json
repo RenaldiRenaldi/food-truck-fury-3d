@@ -1,0 +1,2280 @@
+[
+  {
+    "width": 1024,
+    "height": 576,
+    "shots": [
+      {
+        "name": "ramen-smoke-idle",
+        "state": {
+          "loaded": true,
+          "phase": "play",
+          "currentAnimation": "idle",
+          "animationTime": 0.792,
+          "fightersReady": 6,
+          "modelsReady": 6,
+          "position": {
+            "x": -1.05,
+            "z": 0
+          },
+          "playerHealth": 95,
+          "rivalHealth": 120,
+          "loadedAnimations": [
+            "idle",
+            "walk",
+            "punch",
+            "roundhouse",
+            "frontKick",
+            "block",
+            "hit",
+            "ko",
+            "victory",
+            "taunt",
+            "cross",
+            "launch",
+            "jump",
+            "dash",
+            "ult",
+            "throw"
+          ],
+          "boneCount": 25,
+          "renderFps": 0.5,
+          "audio": "on",
+          "animationDurations": {},
+          "titleToUsableMs": 886,
+          "vsCpuToFirstPickableCardMs": 13,
+          "roundWins": {
+            "p1": 0,
+            "p2": 0
+          },
+          "cameraDistance": 4.250001097103535,
+          "burstVisible": false,
+          "fireVisible": false,
+          "finisherEffects": [],
+          "titleUsableAt": 1483.5,
+          "firstModelVisibleMs": 43354,
+          "firstFighterReadyMs": 44173,
+          "roster": [
+            {
+              "id": "taco",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "ramen",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "kebab",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "dessert",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "sashimi",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "smoke",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            }
+          ],
+          "menuDiorama": true,
+          "menuRendered": true,
+          "screen": "fight",
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false,
+          "queueLength": 0,
+          "ultimateStage": -1,
+          "ultimateActive": false,
+          "gameTime": 38.119399999999565,
+          "events": [],
+          "facing": 1,
+          "yaw": 1.5707963267948966,
+          "hitStop": 0,
+          "cinematic": 0,
+          "shake": 0,
+          "menuAnimationTime": 0.742299999999814,
+          "liveGrounding": {
+            "p1": {
+              "animation": "idle",
+              "soleHeights": [
+                0.0060000194349772995,
+                0.006000000000000005
+              ],
+              "correction": -0.10419081629856475
+            },
+            "p2": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006000000000000005,
+                0.006000018159088905
+              ],
+              "correction": -0.10247792304194714
+            }
+          },
+          "crowd": "soft filtered crowd ambience",
+          "modeRequestedAt": 60102.5,
+          "matchComplete": false,
+          "countdown": 1,
+          "introRenderedCount": 1,
+          "introFrames": 4,
+          "selection": [
+            "ramen",
+            "smoke"
+          ],
+          "timerSeconds": 21.888599999998252,
+          "simulationScale": 1,
+          "clipFinished": false,
+          "idleBobAmplitude": 0,
+          "idleBob": 0,
+          "cpuIdleBobAmplitude": 0,
+          "spacing": 2.1,
+          "spacingRange": {
+            "min": 2.1,
+            "max": 2.1
+          },
+          "audioContextState": "running",
+          "guard": false,
+          "animationDuration": 3.2666666507720947,
+          "renderFrames": 120,
+          "triangles": 32613,
+          "opponent": {
+            "name": "Smokehouse Sam",
+            "x": 1.05,
+            "z": 0,
+            "guard": false,
+            "animation": "idle",
+            "time": 0.7917669368748848,
+            "hp": 120,
+            "synergy": 0,
+            "combo": 0,
+            "ultReady": false
+          },
+          "mode": "local"
+        },
+        "frames": 3,
+        "timestamp": 1797026151.817769
+      },
+      {
+        "name": "ramen-smoke-block",
+        "state": {
+          "loaded": true,
+          "phase": "result",
+          "currentAnimation": "block",
+          "animationTime": 2.675,
+          "fightersReady": 6,
+          "modelsReady": 6,
+          "position": {
+            "x": -1.05,
+            "z": 0
+          },
+          "playerHealth": 95,
+          "rivalHealth": 120,
+          "loadedAnimations": [
+            "idle",
+            "walk",
+            "punch",
+            "roundhouse",
+            "frontKick",
+            "block",
+            "hit",
+            "ko",
+            "victory",
+            "taunt",
+            "cross",
+            "launch",
+            "jump",
+            "dash",
+            "ult",
+            "throw"
+          ],
+          "boneCount": 25,
+          "renderFps": 0.7,
+          "audio": "on",
+          "animationDurations": {},
+          "titleToUsableMs": 886,
+          "vsCpuToFirstPickableCardMs": 13,
+          "roundWins": {
+            "p1": 0,
+            "p2": 0
+          },
+          "cameraDistance": 7.2,
+          "burstVisible": false,
+          "fireVisible": false,
+          "finisherEffects": [],
+          "titleUsableAt": 1483.5,
+          "firstModelVisibleMs": 43354,
+          "firstFighterReadyMs": 44173,
+          "roster": [
+            {
+              "id": "taco",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "ramen",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "kebab",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "dessert",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "sashimi",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "smoke",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            }
+          ],
+          "menuDiorama": true,
+          "menuRendered": true,
+          "screen": "result",
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false,
+          "queueLength": 0,
+          "ultimateStage": -1,
+          "ultimateActive": false,
+          "gameTime": 60.007399999999954,
+          "events": [],
+          "facing": 1,
+          "yaw": 1.5707963267948966,
+          "hitStop": 0,
+          "cinematic": 0,
+          "shake": 0,
+          "menuAnimationTime": 0.742299999999814,
+          "liveGrounding": {
+            "p1": {
+              "animation": "block",
+              "soleHeights": [
+                0.00699149210438676,
+                0.006
+              ],
+              "correction": -0.009304004546170535
+            },
+            "p2": {
+              "animation": "block",
+              "soleHeights": [
+                0.006976085533286986,
+                0.006
+              ],
+              "correction": -0.00915940687869144
+            }
+          },
+          "crowd": "soft filtered crowd ambience",
+          "modeRequestedAt": 60102.5,
+          "matchComplete": false,
+          "countdown": 1,
+          "introRenderedCount": 1,
+          "introFrames": 4,
+          "selection": [
+            "ramen",
+            "smoke"
+          ],
+          "timerSeconds": 0.0005999999984065904,
+          "simulationScale": 1,
+          "clipFinished": false,
+          "idleBobAmplitude": 0,
+          "idleBob": 0,
+          "cpuIdleBobAmplitude": 0,
+          "spacing": 2.1,
+          "spacingRange": {
+            "min": 2.1,
+            "max": 2.1
+          },
+          "audioContextState": "running",
+          "guard": true,
+          "animationDuration": 2.7333333492279053,
+          "renderFrames": 130,
+          "triangles": 32613,
+          "opponent": {
+            "name": "Smokehouse Sam",
+            "x": 1.05,
+            "z": 0,
+            "guard": true,
+            "animation": "block",
+            "time": 2.6746665554046234,
+            "hp": 120,
+            "synergy": 0,
+            "combo": 0,
+            "ultReady": false
+          },
+          "mode": "local",
+          "sfxCounts": {
+            "block": 2,
+            "punch": 1,
+            "fall": 2
+          },
+          "sfxCount": 5,
+          "lastSfx": "fall",
+          "result": {
+            "winner": "DRAW",
+            "reason": "TIME",
+            "seconds": 60
+          }
+        },
+        "frames": 3,
+        "timestamp": 1797026184.683122
+      },
+      {
+        "name": "ramen-defeat",
+        "state": {
+          "loaded": true,
+          "phase": "result",
+          "currentAnimation": "ko",
+          "animationTime": 0,
+          "fightersReady": 6,
+          "modelsReady": 6,
+          "position": {
+            "x": 1.75,
+            "z": 0
+          },
+          "playerHealth": 0,
+          "rivalHealth": 120,
+          "loadedAnimations": [
+            "idle",
+            "walk",
+            "punch",
+            "roundhouse",
+            "frontKick",
+            "block",
+            "hit",
+            "ko",
+            "victory",
+            "taunt",
+            "cross",
+            "launch",
+            "jump",
+            "dash",
+            "ult",
+            "throw"
+          ],
+          "boneCount": 25,
+          "renderFps": 0.5,
+          "audio": "on",
+          "animationDurations": {},
+          "titleToUsableMs": 886,
+          "vsCpuToFirstPickableCardMs": 13,
+          "roundWins": {
+            "p1": 0,
+            "p2": 1
+          },
+          "cameraDistance": 7.2,
+          "burstVisible": false,
+          "fireVisible": false,
+          "finisherEffects": [],
+          "titleUsableAt": 1483.5,
+          "firstModelVisibleMs": 43354,
+          "firstFighterReadyMs": 44173,
+          "roster": [
+            {
+              "id": "taco",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "ramen",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "kebab",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "dessert",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "sashimi",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "smoke",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            }
+          ],
+          "menuDiorama": true,
+          "menuRendered": true,
+          "screen": "result",
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false,
+          "queueLength": 0,
+          "ultimateStage": -1,
+          "ultimateActive": false,
+          "gameTime": 76.87813333334081,
+          "events": [
+            {
+              "id": 1,
+              "type": "round",
+              "name": "ko",
+              "time": 60.007,
+              "wall": 139108.59999999963
+            },
+            {
+              "id": 2,
+              "type": "reaction",
+              "name": "slam",
+              "time": 65.711,
+              "wall": 170717.09999999963
+            },
+            {
+              "id": 3,
+              "type": "complete",
+              "name": "hit",
+              "time": 66.436,
+              "wall": 171601.40000000037
+            },
+            {
+              "id": 4,
+              "type": "reaction",
+              "name": "slam",
+              "time": 67.794,
+              "wall": 172985.59999999963
+            },
+            {
+              "id": 5,
+              "type": "complete",
+              "name": "hit",
+              "time": 68.514,
+              "wall": 173819.2000000002
+            },
+            {
+              "id": 6,
+              "type": "reaction",
+              "name": "slam",
+              "time": 70.202,
+              "wall": 175508.09999999963
+            },
+            {
+              "id": 7,
+              "type": "complete",
+              "name": "hit",
+              "time": 70.927,
+              "wall": 176388.7000000002
+            },
+            {
+              "id": 8,
+              "type": "reaction",
+              "name": "slam",
+              "time": 71.956,
+              "wall": 177412
+            },
+            {
+              "id": 9,
+              "type": "complete",
+              "name": "hit",
+              "time": 72.679,
+              "wall": 178298.2999999998
+            },
+            {
+              "id": 10,
+              "type": "reaction",
+              "name": "slam",
+              "time": 74.242,
+              "wall": 179886.09999999963
+            },
+            {
+              "id": 11,
+              "type": "complete",
+              "name": "hit",
+              "time": 74.966,
+              "wall": 180723.90000000037
+            }
+          ],
+          "facing": 1,
+          "yaw": 1.5707963267948966,
+          "hitStop": 0.034166666666666665,
+          "cinematic": 0,
+          "shake": 0.06,
+          "menuAnimationTime": 0.09406669844406983,
+          "liveGrounding": {
+            "p1": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006000000000000005,
+                0.006000012416570333
+              ],
+              "correction": -0.06595394737944515
+            },
+            "p2": {
+              "animation": "victory",
+              "soleHeights": [
+                0.007488552510156893,
+                0.006
+              ],
+              "correction": -5.204170427930421e-18
+            }
+          },
+          "crowd": "soft filtered crowd ambience",
+          "modeRequestedAt": 150119.40000000037,
+          "matchComplete": false,
+          "countdown": 1,
+          "introRenderedCount": 1,
+          "introFrames": 5,
+          "selection": [
+            "ramen",
+            "smoke"
+          ],
+          "timerSeconds": 42.39269999999944,
+          "simulationScale": 1,
+          "clipFinished": true,
+          "idleBobAmplitude": 0,
+          "idleBob": 0,
+          "cpuIdleBobAmplitude": 0,
+          "spacing": 1.08,
+          "audioContextState": "running",
+          "guard": false,
+          "animationDuration": 4.366666793823242,
+          "renderFrames": 159,
+          "triangles": 32549,
+          "opponent": {
+            "name": "Smokehouse Sam",
+            "x": 2.8300851200003363,
+            "z": 0,
+            "guard": false,
+            "animation": "throw",
+            "time": 1.326008809851409,
+            "hp": 120,
+            "synergy": 0,
+            "combo": 1,
+            "ultReady": false
+          },
+          "mode": "local",
+          "sfxCounts": {
+            "block": 2,
+            "punch": 2,
+            "fall": 15,
+            "whoosh": 16
+          },
+          "sfxCount": 35,
+          "lastSfx": "fall",
+          "spacingRange": {
+            "min": 1.08,
+            "max": 2.1
+          },
+          "walkSteps": 5,
+          "lastStepAt": 64.5995000000009,
+          "lastHit": {
+            "by": 2,
+            "blocked": false,
+            "damage": 18.2
+          },
+          "stoppedAnimationTime": 0,
+          "reaction": {
+            "kind": "slam",
+            "attack": "throw",
+            "wall": 179886.09999999963
+          },
+          "comboOwner": 2,
+          "comboHits": 1,
+          "comboDamage": 18.2,
+          "throwSlam": {
+            "height": 0,
+            "pitch": 0,
+            "grounded": false
+          },
+          "stopSamples": 112,
+          "stopTimeDrift": 1.9123333333333303,
+          "stoppedSeconds": 0.7990666666661078,
+          "throwFloorContacts": 5,
+          "idleAt": 180723.90000000037,
+          "result": {
+            "winner": "Smokehouse Sam WINS",
+            "reason": "KO",
+            "seconds": 17.669800000000564
+          }
+        },
+        "frames": 3,
+        "timestamp": 1797026270.179701
+      },
+      {
+        "name": "transition-0",
+        "state": {
+          "loaded": true,
+          "phase": "play",
+          "currentAnimation": "idle",
+          "animationTime": 0,
+          "fightersReady": 6,
+          "modelsReady": 6,
+          "position": {
+            "x": 1.75,
+            "z": 0
+          },
+          "playerHealth": 95,
+          "rivalHealth": 120,
+          "loadedAnimations": [
+            "idle",
+            "walk",
+            "punch",
+            "roundhouse",
+            "frontKick",
+            "block",
+            "hit",
+            "ko",
+            "victory",
+            "taunt",
+            "cross",
+            "launch",
+            "jump",
+            "dash",
+            "ult",
+            "throw"
+          ],
+          "boneCount": 25,
+          "renderFps": 0.6,
+          "audio": "on",
+          "animationDurations": {},
+          "titleToUsableMs": 886,
+          "vsCpuToFirstPickableCardMs": 13,
+          "roundWins": {
+            "p1": 0,
+            "p2": 1
+          },
+          "cameraDistance": 4.8,
+          "burstVisible": false,
+          "fireVisible": false,
+          "finisherEffects": [],
+          "titleUsableAt": 1483.5,
+          "firstModelVisibleMs": 43354,
+          "firstFighterReadyMs": 44173,
+          "roster": [
+            {
+              "id": "taco",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "ramen",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "kebab",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "dessert",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "sashimi",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "smoke",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            }
+          ],
+          "menuDiorama": true,
+          "menuRendered": true,
+          "screen": "intro",
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false,
+          "queueLength": 0,
+          "ultimateStage": -1,
+          "ultimateActive": false,
+          "gameTime": 76.87813333334081,
+          "events": [
+            {
+              "id": 1,
+              "type": "round",
+              "name": "ko",
+              "time": 60.007,
+              "wall": 139108.59999999963
+            },
+            {
+              "id": 2,
+              "type": "reaction",
+              "name": "slam",
+              "time": 65.711,
+              "wall": 170717.09999999963
+            },
+            {
+              "id": 3,
+              "type": "complete",
+              "name": "hit",
+              "time": 66.436,
+              "wall": 171601.40000000037
+            },
+            {
+              "id": 4,
+              "type": "reaction",
+              "name": "slam",
+              "time": 67.794,
+              "wall": 172985.59999999963
+            },
+            {
+              "id": 5,
+              "type": "complete",
+              "name": "hit",
+              "time": 68.514,
+              "wall": 173819.2000000002
+            },
+            {
+              "id": 6,
+              "type": "reaction",
+              "name": "slam",
+              "time": 70.202,
+              "wall": 175508.09999999963
+            },
+            {
+              "id": 7,
+              "type": "complete",
+              "name": "hit",
+              "time": 70.927,
+              "wall": 176388.7000000002
+            },
+            {
+              "id": 8,
+              "type": "reaction",
+              "name": "slam",
+              "time": 71.956,
+              "wall": 177412
+            },
+            {
+              "id": 9,
+              "type": "complete",
+              "name": "hit",
+              "time": 72.679,
+              "wall": 178298.2999999998
+            },
+            {
+              "id": 10,
+              "type": "reaction",
+              "name": "slam",
+              "time": 74.242,
+              "wall": 179886.09999999963
+            },
+            {
+              "id": 11,
+              "type": "complete",
+              "name": "hit",
+              "time": 74.966,
+              "wall": 180723.90000000037
+            },
+            {
+              "id": 12,
+              "type": "round",
+              "name": "ko",
+              "time": 76.878,
+              "wall": 182683.7999999998
+            }
+          ],
+          "facing": 1,
+          "yaw": 1.5707963267948966,
+          "hitStop": 0,
+          "cinematic": 0,
+          "shake": 0,
+          "menuAnimationTime": 0.09406669844406983,
+          "liveGrounding": {
+            "p1": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006000000000000005,
+                0.006000060766866655
+              ],
+              "correction": -0.09676066188376775
+            },
+            "p2": {
+              "animation": "idle",
+              "soleHeights": [
+                0.00600004300905832,
+                0.006000000000000005
+              ],
+              "correction": -0.0951632427533694
+            }
+          },
+          "crowd": "soft filtered crowd ambience",
+          "modeRequestedAt": 150119.40000000037,
+          "matchComplete": false,
+          "countdown": 3,
+          "introRenderedCount": 3,
+          "introFrames": 1,
+          "selection": [
+            "ramen",
+            "smoke"
+          ],
+          "timerSeconds": 60,
+          "simulationScale": 1,
+          "clipFinished": true,
+          "idleBobAmplitude": 0,
+          "idleBob": 0,
+          "cpuIdleBobAmplitude": 0,
+          "spacing": 1.08,
+          "audioContextState": "running",
+          "guard": false,
+          "animationDuration": 4.366666793823242,
+          "renderFrames": 159,
+          "triangles": 32549,
+          "opponent": {
+            "name": "Smokehouse Sam",
+            "x": 2.8300851200003363,
+            "z": 0,
+            "guard": false,
+            "animation": "throw",
+            "time": 1.326008809851409,
+            "hp": 120,
+            "synergy": 0,
+            "combo": 1,
+            "ultReady": false
+          },
+          "mode": "local",
+          "sfxCounts": {
+            "block": 2,
+            "punch": 2,
+            "fall": 15,
+            "whoosh": 16
+          },
+          "sfxCount": 35,
+          "lastSfx": "fall",
+          "walkSteps": 5,
+          "lastStepAt": 64.5995000000009,
+          "stoppedAnimationTime": 0,
+          "reaction": {
+            "kind": "slam",
+            "attack": "throw",
+            "wall": 179886.09999999963
+          },
+          "comboOwner": 2,
+          "comboHits": 1,
+          "comboDamage": 18.2,
+          "throwSlam": {
+            "height": 0,
+            "pitch": 0,
+            "grounded": false
+          },
+          "stopSamples": 112,
+          "stopTimeDrift": 1.9123333333333303,
+          "stoppedSeconds": 0.7990666666661078,
+          "throwFloorContacts": 5,
+          "idleAt": 180723.90000000037
+        }
+      },
+      {
+        "name": "transition-1",
+        "state": {
+          "loaded": true,
+          "phase": "play",
+          "currentAnimation": "idle",
+          "animationTime": 0,
+          "fightersReady": 6,
+          "modelsReady": 6,
+          "position": {
+            "x": 1.75,
+            "z": 0
+          },
+          "playerHealth": 95,
+          "rivalHealth": 120,
+          "loadedAnimations": [
+            "idle",
+            "walk",
+            "punch",
+            "roundhouse",
+            "frontKick",
+            "block",
+            "hit",
+            "ko",
+            "victory",
+            "taunt",
+            "cross",
+            "launch",
+            "jump",
+            "dash",
+            "ult",
+            "throw"
+          ],
+          "boneCount": 25,
+          "renderFps": 0.5,
+          "audio": "on",
+          "animationDurations": {},
+          "titleToUsableMs": 886,
+          "vsCpuToFirstPickableCardMs": 13,
+          "roundWins": {
+            "p1": 0,
+            "p2": 1
+          },
+          "cameraDistance": 4.8,
+          "burstVisible": false,
+          "fireVisible": false,
+          "finisherEffects": [],
+          "titleUsableAt": 1483.5,
+          "firstModelVisibleMs": 43354,
+          "firstFighterReadyMs": 44173,
+          "roster": [
+            {
+              "id": "taco",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "ramen",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "kebab",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "dessert",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "sashimi",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "smoke",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            }
+          ],
+          "menuDiorama": true,
+          "menuRendered": true,
+          "screen": "intro",
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false,
+          "queueLength": 0,
+          "ultimateStage": -1,
+          "ultimateActive": false,
+          "gameTime": 76.87813333334081,
+          "events": [
+            {
+              "id": 1,
+              "type": "round",
+              "name": "ko",
+              "time": 60.007,
+              "wall": 139108.59999999963
+            },
+            {
+              "id": 2,
+              "type": "reaction",
+              "name": "slam",
+              "time": 65.711,
+              "wall": 170717.09999999963
+            },
+            {
+              "id": 3,
+              "type": "complete",
+              "name": "hit",
+              "time": 66.436,
+              "wall": 171601.40000000037
+            },
+            {
+              "id": 4,
+              "type": "reaction",
+              "name": "slam",
+              "time": 67.794,
+              "wall": 172985.59999999963
+            },
+            {
+              "id": 5,
+              "type": "complete",
+              "name": "hit",
+              "time": 68.514,
+              "wall": 173819.2000000002
+            },
+            {
+              "id": 6,
+              "type": "reaction",
+              "name": "slam",
+              "time": 70.202,
+              "wall": 175508.09999999963
+            },
+            {
+              "id": 7,
+              "type": "complete",
+              "name": "hit",
+              "time": 70.927,
+              "wall": 176388.7000000002
+            },
+            {
+              "id": 8,
+              "type": "reaction",
+              "name": "slam",
+              "time": 71.956,
+              "wall": 177412
+            },
+            {
+              "id": 9,
+              "type": "complete",
+              "name": "hit",
+              "time": 72.679,
+              "wall": 178298.2999999998
+            },
+            {
+              "id": 10,
+              "type": "reaction",
+              "name": "slam",
+              "time": 74.242,
+              "wall": 179886.09999999963
+            },
+            {
+              "id": 11,
+              "type": "complete",
+              "name": "hit",
+              "time": 74.966,
+              "wall": 180723.90000000037
+            },
+            {
+              "id": 12,
+              "type": "round",
+              "name": "ko",
+              "time": 76.878,
+              "wall": 182683.7999999998
+            }
+          ],
+          "facing": 1,
+          "yaw": 1.5707963267948966,
+          "hitStop": 0,
+          "cinematic": 0,
+          "shake": 0,
+          "menuAnimationTime": 0.09406669844406983,
+          "liveGrounding": {
+            "p1": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006,
+                0.006000059591190205
+              ],
+              "correction": -1.1622647289044608e-16
+            },
+            "p2": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006000044166459046,
+                0.006
+              ],
+              "correction": 1.1574006145848026e-9
+            }
+          },
+          "crowd": "soft filtered crowd ambience",
+          "modeRequestedAt": 150119.40000000037,
+          "matchComplete": false,
+          "countdown": 3,
+          "introRenderedCount": 3,
+          "introFrames": 2,
+          "selection": [
+            "ramen",
+            "smoke"
+          ],
+          "timerSeconds": 60,
+          "simulationScale": 1,
+          "clipFinished": true,
+          "idleBobAmplitude": 0,
+          "idleBob": 0,
+          "cpuIdleBobAmplitude": 0,
+          "spacing": 1.08,
+          "audioContextState": "running",
+          "guard": false,
+          "animationDuration": 4.366666793823242,
+          "renderFrames": 159,
+          "triangles": 32549,
+          "opponent": {
+            "name": "Smokehouse Sam",
+            "x": 2.8300851200003363,
+            "z": 0,
+            "guard": false,
+            "animation": "throw",
+            "time": 1.326008809851409,
+            "hp": 120,
+            "synergy": 0,
+            "combo": 1,
+            "ultReady": false
+          },
+          "mode": "local",
+          "sfxCounts": {
+            "block": 2,
+            "punch": 2,
+            "fall": 15,
+            "whoosh": 16
+          },
+          "sfxCount": 35,
+          "lastSfx": "fall",
+          "walkSteps": 5,
+          "lastStepAt": 64.5995000000009,
+          "stoppedAnimationTime": 0,
+          "reaction": {
+            "kind": "slam",
+            "attack": "throw",
+            "wall": 179886.09999999963
+          },
+          "comboOwner": 2,
+          "comboHits": 1,
+          "comboDamage": 18.2,
+          "throwSlam": {
+            "height": 0,
+            "pitch": 0,
+            "grounded": false
+          },
+          "stopSamples": 112,
+          "stopTimeDrift": 1.9123333333333303,
+          "stoppedSeconds": 0.7990666666661078,
+          "throwFloorContacts": 5,
+          "idleAt": 180723.90000000037
+        }
+      },
+      {
+        "name": "transition-2",
+        "state": {
+          "loaded": true,
+          "phase": "play",
+          "currentAnimation": "idle",
+          "animationTime": 0,
+          "fightersReady": 6,
+          "modelsReady": 6,
+          "position": {
+            "x": 1.75,
+            "z": 0
+          },
+          "playerHealth": 95,
+          "rivalHealth": 120,
+          "loadedAnimations": [
+            "idle",
+            "walk",
+            "punch",
+            "roundhouse",
+            "frontKick",
+            "block",
+            "hit",
+            "ko",
+            "victory",
+            "taunt",
+            "cross",
+            "launch",
+            "jump",
+            "dash",
+            "ult",
+            "throw"
+          ],
+          "boneCount": 25,
+          "renderFps": 0.5,
+          "audio": "on",
+          "animationDurations": {},
+          "titleToUsableMs": 886,
+          "vsCpuToFirstPickableCardMs": 13,
+          "roundWins": {
+            "p1": 0,
+            "p2": 1
+          },
+          "cameraDistance": 4.8,
+          "burstVisible": false,
+          "fireVisible": false,
+          "finisherEffects": [],
+          "titleUsableAt": 1483.5,
+          "firstModelVisibleMs": 43354,
+          "firstFighterReadyMs": 44173,
+          "roster": [
+            {
+              "id": "taco",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "ramen",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "kebab",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "dessert",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "sashimi",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "smoke",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            }
+          ],
+          "menuDiorama": true,
+          "menuRendered": true,
+          "screen": "intro",
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false,
+          "queueLength": 0,
+          "ultimateStage": -1,
+          "ultimateActive": false,
+          "gameTime": 76.87813333334081,
+          "events": [
+            {
+              "id": 1,
+              "type": "round",
+              "name": "ko",
+              "time": 60.007,
+              "wall": 139108.59999999963
+            },
+            {
+              "id": 2,
+              "type": "reaction",
+              "name": "slam",
+              "time": 65.711,
+              "wall": 170717.09999999963
+            },
+            {
+              "id": 3,
+              "type": "complete",
+              "name": "hit",
+              "time": 66.436,
+              "wall": 171601.40000000037
+            },
+            {
+              "id": 4,
+              "type": "reaction",
+              "name": "slam",
+              "time": 67.794,
+              "wall": 172985.59999999963
+            },
+            {
+              "id": 5,
+              "type": "complete",
+              "name": "hit",
+              "time": 68.514,
+              "wall": 173819.2000000002
+            },
+            {
+              "id": 6,
+              "type": "reaction",
+              "name": "slam",
+              "time": 70.202,
+              "wall": 175508.09999999963
+            },
+            {
+              "id": 7,
+              "type": "complete",
+              "name": "hit",
+              "time": 70.927,
+              "wall": 176388.7000000002
+            },
+            {
+              "id": 8,
+              "type": "reaction",
+              "name": "slam",
+              "time": 71.956,
+              "wall": 177412
+            },
+            {
+              "id": 9,
+              "type": "complete",
+              "name": "hit",
+              "time": 72.679,
+              "wall": 178298.2999999998
+            },
+            {
+              "id": 10,
+              "type": "reaction",
+              "name": "slam",
+              "time": 74.242,
+              "wall": 179886.09999999963
+            },
+            {
+              "id": 11,
+              "type": "complete",
+              "name": "hit",
+              "time": 74.966,
+              "wall": 180723.90000000037
+            },
+            {
+              "id": 12,
+              "type": "round",
+              "name": "ko",
+              "time": 76.878,
+              "wall": 182683.7999999998
+            }
+          ],
+          "facing": 1,
+          "yaw": 1.5707963267948966,
+          "hitStop": 0,
+          "cinematic": 0,
+          "shake": 0,
+          "menuAnimationTime": 0.09406669844406983,
+          "liveGrounding": {
+            "p1": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006000016938006109,
+                0.006
+              ],
+              "correction": 0.010551800351770385
+            },
+            "p2": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006,
+                0.00600001969595087
+              ],
+              "correction": 0.010387752084509145
+            }
+          },
+          "crowd": "soft filtered crowd ambience",
+          "modeRequestedAt": 150119.40000000037,
+          "matchComplete": false,
+          "countdown": 2,
+          "introRenderedCount": 2,
+          "introFrames": 3,
+          "selection": [
+            "ramen",
+            "smoke"
+          ],
+          "timerSeconds": 60,
+          "simulationScale": 1,
+          "clipFinished": true,
+          "idleBobAmplitude": 0,
+          "idleBob": 0,
+          "cpuIdleBobAmplitude": 0,
+          "spacing": 1.08,
+          "audioContextState": "running",
+          "guard": false,
+          "animationDuration": 4.366666793823242,
+          "renderFrames": 159,
+          "triangles": 32549,
+          "opponent": {
+            "name": "Smokehouse Sam",
+            "x": 2.8300851200003363,
+            "z": 0,
+            "guard": false,
+            "animation": "throw",
+            "time": 1.326008809851409,
+            "hp": 120,
+            "synergy": 0,
+            "combo": 1,
+            "ultReady": false
+          },
+          "mode": "local",
+          "sfxCounts": {
+            "block": 2,
+            "punch": 2,
+            "fall": 15,
+            "whoosh": 16
+          },
+          "sfxCount": 35,
+          "lastSfx": "fall",
+          "walkSteps": 5,
+          "lastStepAt": 64.5995000000009,
+          "stoppedAnimationTime": 0,
+          "reaction": {
+            "kind": "slam",
+            "attack": "throw",
+            "wall": 179886.09999999963
+          },
+          "comboOwner": 2,
+          "comboHits": 1,
+          "comboDamage": 18.2,
+          "throwSlam": {
+            "height": 0,
+            "pitch": 0,
+            "grounded": false
+          },
+          "stopSamples": 112,
+          "stopTimeDrift": 1.9123333333333303,
+          "stoppedSeconds": 0.7990666666661078,
+          "throwFloorContacts": 5,
+          "idleAt": 180723.90000000037
+        }
+      },
+      {
+        "name": "transition-3",
+        "state": {
+          "loaded": true,
+          "phase": "play",
+          "currentAnimation": "idle",
+          "animationTime": 0,
+          "fightersReady": 6,
+          "modelsReady": 6,
+          "position": {
+            "x": 1.75,
+            "z": 0
+          },
+          "playerHealth": 95,
+          "rivalHealth": 120,
+          "loadedAnimations": [
+            "idle",
+            "walk",
+            "punch",
+            "roundhouse",
+            "frontKick",
+            "block",
+            "hit",
+            "ko",
+            "victory",
+            "taunt",
+            "cross",
+            "launch",
+            "jump",
+            "dash",
+            "ult",
+            "throw"
+          ],
+          "boneCount": 25,
+          "renderFps": 0.5,
+          "audio": "on",
+          "animationDurations": {},
+          "titleToUsableMs": 886,
+          "vsCpuToFirstPickableCardMs": 13,
+          "roundWins": {
+            "p1": 0,
+            "p2": 1
+          },
+          "cameraDistance": 4.8,
+          "burstVisible": false,
+          "fireVisible": false,
+          "finisherEffects": [],
+          "titleUsableAt": 1483.5,
+          "firstModelVisibleMs": 43354,
+          "firstFighterReadyMs": 44173,
+          "roster": [
+            {
+              "id": "taco",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "ramen",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "kebab",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "dessert",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "sashimi",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "smoke",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            }
+          ],
+          "menuDiorama": true,
+          "menuRendered": true,
+          "screen": "intro",
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false,
+          "queueLength": 0,
+          "ultimateStage": -1,
+          "ultimateActive": false,
+          "gameTime": 76.87813333334081,
+          "events": [
+            {
+              "id": 1,
+              "type": "round",
+              "name": "ko",
+              "time": 60.007,
+              "wall": 139108.59999999963
+            },
+            {
+              "id": 2,
+              "type": "reaction",
+              "name": "slam",
+              "time": 65.711,
+              "wall": 170717.09999999963
+            },
+            {
+              "id": 3,
+              "type": "complete",
+              "name": "hit",
+              "time": 66.436,
+              "wall": 171601.40000000037
+            },
+            {
+              "id": 4,
+              "type": "reaction",
+              "name": "slam",
+              "time": 67.794,
+              "wall": 172985.59999999963
+            },
+            {
+              "id": 5,
+              "type": "complete",
+              "name": "hit",
+              "time": 68.514,
+              "wall": 173819.2000000002
+            },
+            {
+              "id": 6,
+              "type": "reaction",
+              "name": "slam",
+              "time": 70.202,
+              "wall": 175508.09999999963
+            },
+            {
+              "id": 7,
+              "type": "complete",
+              "name": "hit",
+              "time": 70.927,
+              "wall": 176388.7000000002
+            },
+            {
+              "id": 8,
+              "type": "reaction",
+              "name": "slam",
+              "time": 71.956,
+              "wall": 177412
+            },
+            {
+              "id": 9,
+              "type": "complete",
+              "name": "hit",
+              "time": 72.679,
+              "wall": 178298.2999999998
+            },
+            {
+              "id": 10,
+              "type": "reaction",
+              "name": "slam",
+              "time": 74.242,
+              "wall": 179886.09999999963
+            },
+            {
+              "id": 11,
+              "type": "complete",
+              "name": "hit",
+              "time": 74.966,
+              "wall": 180723.90000000037
+            },
+            {
+              "id": 12,
+              "type": "round",
+              "name": "ko",
+              "time": 76.878,
+              "wall": 182683.7999999998
+            }
+          ],
+          "facing": 1,
+          "yaw": 1.5707963267948966,
+          "hitStop": 0,
+          "cinematic": 0,
+          "shake": 0,
+          "menuAnimationTime": 0.09406669844406983,
+          "liveGrounding": {
+            "p1": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006000019957593689,
+                0.006
+              ],
+              "correction": -5.204170427930421e-18
+            },
+            "p2": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006,
+                0.0060000167233012994
+              ],
+              "correction": -2.9726495761467353e-9
+            }
+          },
+          "crowd": "soft filtered crowd ambience",
+          "modeRequestedAt": 150119.40000000037,
+          "matchComplete": false,
+          "countdown": 2,
+          "introRenderedCount": 2,
+          "introFrames": 4,
+          "selection": [
+            "ramen",
+            "smoke"
+          ],
+          "timerSeconds": 60,
+          "simulationScale": 1,
+          "clipFinished": true,
+          "idleBobAmplitude": 0,
+          "idleBob": 0,
+          "cpuIdleBobAmplitude": 0,
+          "spacing": 1.08,
+          "audioContextState": "running",
+          "guard": false,
+          "animationDuration": 4.366666793823242,
+          "renderFrames": 159,
+          "triangles": 32549,
+          "opponent": {
+            "name": "Smokehouse Sam",
+            "x": 2.8300851200003363,
+            "z": 0,
+            "guard": false,
+            "animation": "throw",
+            "time": 1.326008809851409,
+            "hp": 120,
+            "synergy": 0,
+            "combo": 1,
+            "ultReady": false
+          },
+          "mode": "local",
+          "sfxCounts": {
+            "block": 2,
+            "punch": 2,
+            "fall": 15,
+            "whoosh": 16
+          },
+          "sfxCount": 35,
+          "lastSfx": "fall",
+          "walkSteps": 5,
+          "lastStepAt": 64.5995000000009,
+          "stoppedAnimationTime": 0,
+          "reaction": {
+            "kind": "slam",
+            "attack": "throw",
+            "wall": 179886.09999999963
+          },
+          "comboOwner": 2,
+          "comboHits": 1,
+          "comboDamage": 18.2,
+          "throwSlam": {
+            "height": 0,
+            "pitch": 0,
+            "grounded": false
+          },
+          "stopSamples": 112,
+          "stopTimeDrift": 1.9123333333333303,
+          "stoppedSeconds": 0.7990666666661078,
+          "throwFloorContacts": 5,
+          "idleAt": 180723.90000000037
+        }
+      },
+      {
+        "name": "transition-4",
+        "state": {
+          "loaded": true,
+          "phase": "play",
+          "currentAnimation": "idle",
+          "animationTime": 0,
+          "fightersReady": 6,
+          "modelsReady": 6,
+          "position": {
+            "x": 1.75,
+            "z": 0
+          },
+          "playerHealth": 95,
+          "rivalHealth": 120,
+          "loadedAnimations": [
+            "idle",
+            "walk",
+            "punch",
+            "roundhouse",
+            "frontKick",
+            "block",
+            "hit",
+            "ko",
+            "victory",
+            "taunt",
+            "cross",
+            "launch",
+            "jump",
+            "dash",
+            "ult",
+            "throw"
+          ],
+          "boneCount": 25,
+          "renderFps": 0.6,
+          "audio": "on",
+          "animationDurations": {},
+          "titleToUsableMs": 886,
+          "vsCpuToFirstPickableCardMs": 13,
+          "roundWins": {
+            "p1": 0,
+            "p2": 1
+          },
+          "cameraDistance": 4.8,
+          "burstVisible": false,
+          "fireVisible": false,
+          "finisherEffects": [],
+          "titleUsableAt": 1483.5,
+          "firstModelVisibleMs": 43354,
+          "firstFighterReadyMs": 44173,
+          "roster": [
+            {
+              "id": "taco",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "ramen",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "kebab",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "dessert",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "sashimi",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "smoke",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            }
+          ],
+          "menuDiorama": true,
+          "menuRendered": true,
+          "screen": "intro",
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false,
+          "queueLength": 0,
+          "ultimateStage": -1,
+          "ultimateActive": false,
+          "gameTime": 76.87813333334081,
+          "events": [
+            {
+              "id": 1,
+              "type": "round",
+              "name": "ko",
+              "time": 60.007,
+              "wall": 139108.59999999963
+            },
+            {
+              "id": 2,
+              "type": "reaction",
+              "name": "slam",
+              "time": 65.711,
+              "wall": 170717.09999999963
+            },
+            {
+              "id": 3,
+              "type": "complete",
+              "name": "hit",
+              "time": 66.436,
+              "wall": 171601.40000000037
+            },
+            {
+              "id": 4,
+              "type": "reaction",
+              "name": "slam",
+              "time": 67.794,
+              "wall": 172985.59999999963
+            },
+            {
+              "id": 5,
+              "type": "complete",
+              "name": "hit",
+              "time": 68.514,
+              "wall": 173819.2000000002
+            },
+            {
+              "id": 6,
+              "type": "reaction",
+              "name": "slam",
+              "time": 70.202,
+              "wall": 175508.09999999963
+            },
+            {
+              "id": 7,
+              "type": "complete",
+              "name": "hit",
+              "time": 70.927,
+              "wall": 176388.7000000002
+            },
+            {
+              "id": 8,
+              "type": "reaction",
+              "name": "slam",
+              "time": 71.956,
+              "wall": 177412
+            },
+            {
+              "id": 9,
+              "type": "complete",
+              "name": "hit",
+              "time": 72.679,
+              "wall": 178298.2999999998
+            },
+            {
+              "id": 10,
+              "type": "reaction",
+              "name": "slam",
+              "time": 74.242,
+              "wall": 179886.09999999963
+            },
+            {
+              "id": 11,
+              "type": "complete",
+              "name": "hit",
+              "time": 74.966,
+              "wall": 180723.90000000037
+            },
+            {
+              "id": 12,
+              "type": "round",
+              "name": "ko",
+              "time": 76.878,
+              "wall": 182683.7999999998
+            }
+          ],
+          "facing": 1,
+          "yaw": 1.5707963267948966,
+          "hitStop": 0,
+          "cinematic": 0,
+          "shake": 0,
+          "menuAnimationTime": 0.09406669844406983,
+          "liveGrounding": {
+            "p1": {
+              "animation": "idle",
+              "soleHeights": [
+                0.005999999999999998,
+                0.006000017566117781
+              ],
+              "correction": 0.02650681968932011
+            },
+            "p2": {
+              "animation": "idle",
+              "soleHeights": [
+                0.0060000816066249005,
+                0.005999999999999998
+              ],
+              "correction": 0.026094845957396966
+            }
+          },
+          "crowd": "soft filtered crowd ambience",
+          "modeRequestedAt": 150119.40000000037,
+          "matchComplete": false,
+          "countdown": 1,
+          "introRenderedCount": 1,
+          "introFrames": 5,
+          "selection": [
+            "ramen",
+            "smoke"
+          ],
+          "timerSeconds": 60,
+          "simulationScale": 1,
+          "clipFinished": true,
+          "idleBobAmplitude": 0,
+          "idleBob": 0,
+          "cpuIdleBobAmplitude": 0,
+          "spacing": 1.08,
+          "audioContextState": "running",
+          "guard": false,
+          "animationDuration": 4.366666793823242,
+          "renderFrames": 159,
+          "triangles": 32549,
+          "opponent": {
+            "name": "Smokehouse Sam",
+            "x": 2.8300851200003363,
+            "z": 0,
+            "guard": false,
+            "animation": "throw",
+            "time": 1.326008809851409,
+            "hp": 120,
+            "synergy": 0,
+            "combo": 1,
+            "ultReady": false
+          },
+          "mode": "local",
+          "sfxCounts": {
+            "block": 2,
+            "punch": 2,
+            "fall": 15,
+            "whoosh": 16
+          },
+          "sfxCount": 35,
+          "lastSfx": "fall",
+          "walkSteps": 5,
+          "lastStepAt": 64.5995000000009,
+          "stoppedAnimationTime": 0,
+          "reaction": {
+            "kind": "slam",
+            "attack": "throw",
+            "wall": 179886.09999999963
+          },
+          "comboOwner": 2,
+          "comboHits": 1,
+          "comboDamage": 18.2,
+          "throwSlam": {
+            "height": 0,
+            "pitch": 0,
+            "grounded": false
+          },
+          "stopSamples": 112,
+          "stopTimeDrift": 1.9123333333333303,
+          "stoppedSeconds": 0.7990666666661078,
+          "throwFloorContacts": 5,
+          "idleAt": 180723.90000000037
+        }
+      },
+      {
+        "name": "transition-5",
+        "state": {
+          "loaded": true,
+          "phase": "play",
+          "currentAnimation": "idle",
+          "animationTime": 0,
+          "fightersReady": 6,
+          "modelsReady": 6,
+          "position": {
+            "x": 1.75,
+            "z": 0
+          },
+          "playerHealth": 95,
+          "rivalHealth": 120,
+          "loadedAnimations": [
+            "idle",
+            "walk",
+            "punch",
+            "roundhouse",
+            "frontKick",
+            "block",
+            "hit",
+            "ko",
+            "victory",
+            "taunt",
+            "cross",
+            "launch",
+            "jump",
+            "dash",
+            "ult",
+            "throw"
+          ],
+          "boneCount": 25,
+          "renderFps": 0.5,
+          "audio": "on",
+          "animationDurations": {},
+          "titleToUsableMs": 886,
+          "vsCpuToFirstPickableCardMs": 13,
+          "roundWins": {
+            "p1": 0,
+            "p2": 1
+          },
+          "cameraDistance": 4.479274110823179,
+          "burstVisible": false,
+          "fireVisible": false,
+          "finisherEffects": [],
+          "titleUsableAt": 1483.5,
+          "firstModelVisibleMs": 43354,
+          "firstFighterReadyMs": 44173,
+          "roster": [
+            {
+              "id": "taco",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "ramen",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "kebab",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "dessert",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "sashimi",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            },
+            {
+              "id": "smoke",
+              "bones": 25,
+              "clips": 16,
+              "chef": true
+            }
+          ],
+          "menuDiorama": true,
+          "menuRendered": true,
+          "screen": "fight",
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false,
+          "queueLength": 0,
+          "ultimateStage": -1,
+          "ultimateActive": false,
+          "gameTime": 76.87813333334081,
+          "events": [
+            {
+              "id": 1,
+              "type": "round",
+              "name": "ko",
+              "time": 60.007,
+              "wall": 139108.59999999963
+            },
+            {
+              "id": 2,
+              "type": "reaction",
+              "name": "slam",
+              "time": 65.711,
+              "wall": 170717.09999999963
+            },
+            {
+              "id": 3,
+              "type": "complete",
+              "name": "hit",
+              "time": 66.436,
+              "wall": 171601.40000000037
+            },
+            {
+              "id": 4,
+              "type": "reaction",
+              "name": "slam",
+              "time": 67.794,
+              "wall": 172985.59999999963
+            },
+            {
+              "id": 5,
+              "type": "complete",
+              "name": "hit",
+              "time": 68.514,
+              "wall": 173819.2000000002
+            },
+            {
+              "id": 6,
+              "type": "reaction",
+              "name": "slam",
+              "time": 70.202,
+              "wall": 175508.09999999963
+            },
+            {
+              "id": 7,
+              "type": "complete",
+              "name": "hit",
+              "time": 70.927,
+              "wall": 176388.7000000002
+            },
+            {
+              "id": 8,
+              "type": "reaction",
+              "name": "slam",
+              "time": 71.956,
+              "wall": 177412
+            },
+            {
+              "id": 9,
+              "type": "complete",
+              "name": "hit",
+              "time": 72.679,
+              "wall": 178298.2999999998
+            },
+            {
+              "id": 10,
+              "type": "reaction",
+              "name": "slam",
+              "time": 74.242,
+              "wall": 179886.09999999963
+            },
+            {
+              "id": 11,
+              "type": "complete",
+              "name": "hit",
+              "time": 74.966,
+              "wall": 180723.90000000037
+            },
+            {
+              "id": 12,
+              "type": "round",
+              "name": "ko",
+              "time": 76.878,
+              "wall": 182683.7999999998
+            }
+          ],
+          "facing": 1,
+          "yaw": 1.5707963267948966,
+          "hitStop": 0,
+          "cinematic": 0,
+          "shake": 0,
+          "menuAnimationTime": 0.09406669844406983,
+          "liveGrounding": {
+            "p1": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006000091883471498,
+                0.006
+              ],
+              "correction": -0.006843457291255245
+            },
+            "p2": {
+              "animation": "idle",
+              "soleHeights": [
+                0.006000090455176682,
+                0.006
+              ],
+              "correction": -0.0067371599094223685
+            }
+          },
+          "crowd": "soft filtered crowd ambience",
+          "modeRequestedAt": 150119.40000000037,
+          "matchComplete": false,
+          "countdown": 1,
+          "introRenderedCount": 1,
+          "introFrames": 5,
+          "selection": [
+            "ramen",
+            "smoke"
+          ],
+          "timerSeconds": 60,
+          "simulationScale": 1,
+          "clipFinished": true,
+          "idleBobAmplitude": 0,
+          "idleBob": 0,
+          "cpuIdleBobAmplitude": 0,
+          "spacing": 1.08,
+          "audioContextState": "running",
+          "guard": false,
+          "animationDuration": 4.366666793823242,
+          "renderFrames": 159,
+          "triangles": 32549,
+          "opponent": {
+            "name": "Smokehouse Sam",
+            "x": 2.8300851200003363,
+            "z": 0,
+            "guard": false,
+            "animation": "throw",
+            "time": 1.326008809851409,
+            "hp": 120,
+            "synergy": 0,
+            "combo": 1,
+            "ultReady": false
+          },
+          "mode": "local",
+          "sfxCounts": {
+            "block": 2,
+            "punch": 2,
+            "fall": 15,
+            "whoosh": 16
+          },
+          "sfxCount": 35,
+          "lastSfx": "fall",
+          "walkSteps": 5,
+          "lastStepAt": 64.5995000000009,
+          "stoppedAnimationTime": 0,
+          "reaction": {
+            "kind": "slam",
+            "attack": "throw",
+            "wall": 179886.09999999963
+          },
+          "comboOwner": 2,
+          "comboHits": 1,
+          "comboDamage": 18.2,
+          "throwSlam": {
+            "height": 0,
+            "pitch": 0,
+            "grounded": false
+          },
+          "stopSamples": 112,
+          "stopTimeDrift": 1.9123333333333303,
+          "stoppedSeconds": 0.7990666666661078,
+          "throwFloorContacts": 5,
+          "idleAt": 180723.90000000037
+        }
+      }
+    ],
+    "errors": []
+  }
+]

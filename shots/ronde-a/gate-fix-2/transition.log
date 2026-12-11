@@ -1,0 +1,15 @@
+GOTO 1024
+LOADED 1024
+START MATCH 1024
+FIGHT 1024
+CAPTURING 1024 natural-ko {"p1":{"animation":"victory","soleHeights":[0.007812006997227283,0.006000000000000005],"correction":-0.17608838206524946},"p2":{"animation":"idle","soleHeights":[0.006000000000000005,0.00600001004144024],"correction":-0.06410184999356028}}
+CAPTURE 1024 natural-ko
+CAPTURING 1024 next-round-intro {"p1":{"animation":"victory","soleHeights":[0.007529110464481343,0.006],"correction":2.1684043449710089e-16},"p2":{"animation":"idle","soleHeights":[0.006000000000000005,0.00600001004144024],"correction":-0.06410184999356028}}
+CAPTURE 1024 next-round-intro
+CAPTURING 1024 next-round-fight {"p1":{"animation":"idle","soleHeights":[0.006000000000000005,0.006000013054327957],"correction":-0.09760224507538717},"p2":{"animation":"idle","soleHeights":[0.006000000000000005,0.006000055030989548],"correction":-0.09578579987173741}}
+CAPTURE 1024 next-round-fight
+START MATCH 1024
+FIGHT 1024
+CAPTURING 1024 wide-result {"p1":{"animation":"victory","soleHeights":[0.0073246871094372265,0.005999999999999998],"correction":0.017845275303526635},"p2":{"animation":"idle","soleHeights":[0.006000095754721928,0.005999999999999998],"correction":0.03503640343913749}}
+CAPTURE 1024 wide-result
+LIVE GATE PASS 1024

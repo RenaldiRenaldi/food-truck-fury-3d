@@ -1,0 +1,12 @@
+GOTO 1024
+LOADED 1024
+START MATCH 1024
+FIGHT 1024
+CAPTURING 1024 ramen-smoke-idle {"p1":{"animation":"idle","soleHeights":[0.006000000000000005,0.006000061441226001],"correction":-0.06783090693728111},"p2":{"animation":"idle","soleHeights":[0.006000000180423237,0.006000000000000005],"correction":-0.06668323287468803}}
+CAPTURE 1024 ramen-smoke-idle
+CAPTURING 1024 ramen-smoke-block {"p1":{"animation":"block","soleHeights":[0.006000000000000005,0.006000001203569694],"correction":-0.06729719876855533},"p2":{"animation":"block","soleHeights":[0.006000020980421961,0.006000000000000005],"correction":-0.06615780020017648}}
+CAPTURE 1024 ramen-smoke-block
+START MATCH 1024
+FIGHT 1024
+CAPTURING 1024 ramen-defeat {"p1":{"animation":"idle","soleHeights":[0.006000000000000005,0.006000012416570333],"correction":-0.06595394737944515},"p2":{"animation":"victory","soleHeights":[0.007488552510156898,0.006000000000000005],"correction":-0.171858456603309}}
+CAPTURE 1024 ramen-defeat

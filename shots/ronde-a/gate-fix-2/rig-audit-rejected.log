@@ -1,0 +1,15 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: taco/block/0: tool enters face 0.8839343932414645
+    at file:///home/hatch/workspace/opengame/food-truck-fury-3d/tests/ronde-a-gate2-rigs.mjs:27:599 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

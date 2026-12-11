@@ -1,0 +1,134 @@
+{
+  "method": "Personally opened full-size saved public-fight screenshots; frame samples read, not video at speed",
+  "sourceHashes": {
+    "src/main.js": "f4239ce3a0e4b138316e0f33341efbcf4e639fa6684da0cf263da97e73689a37",
+    "src/wardrobe.js": "a83403f2990a839cd830625652af772110b3456953df30b266dcc68337b82eb3",
+    "style.css": "8c6790c6078073e593c99c4808618d6f70d5f8c5578b8e9d331e7c92448fa1e8"
+  },
+  "opened": [
+    {
+      "file": "live/1024-block.jpg",
+      "sha256": "429e0198cb7fe19ad473d93fb27b4dd11ff33fa4cb1f14fa49c4d9d79de13149"
+    },
+    {
+      "file": "live/1024-jab-contact-live.png",
+      "sha256": "a912169dfc0915e17eb31916b709bc74ef73d1f726c9a7f4341d24c85afbf25d"
+    },
+    {
+      "file": "live/1024-kebab-dessert-block.jpg",
+      "sha256": "ec6c5e4a6501ba8d974a5dc00ca4547b031e74acb82c941347677062d88c1680"
+    },
+    {
+      "file": "live/1024-sashimi-smoke-block.jpg",
+      "sha256": "1dbd9caddafae13d8dae0d4a9a27f44977c634470592d75e66489d20fe8e2cfa"
+    },
+    {
+      "file": "ladle/1024-ramen-smoke-block.jpg",
+      "sha256": "4b2bff2d92a11ae11e881313f8d67ddc738a850b4d7fe4ded8c80b2e83ed2413"
+    },
+    {
+      "file": "ladle/1024-ramen-defeat.jpg",
+      "sha256": "dc45293cff7dfef3674f00c05be7d56b5aa803a382fc7ba3c8032d3f54ff0d54"
+    },
+    {
+      "file": "ladle/1024-transition-0.png",
+      "sha256": "cec949664498f82a55b496d18cc1d240c29e267a76d8235f4fb5a47dbef4c947"
+    },
+    {
+      "file": "ladle/1024-transition-3.png",
+      "sha256": "a1eafc1653e61e8f4c22affe6fc1806ea1607eb4ad76622b2145ba89d2bd9804"
+    },
+    {
+      "file": "ladle/1024-transition-5.png",
+      "sha256": "52363e000575ec66aaf1ae28ef67dd787036c92e532aa19ad43443bf01030e09"
+    },
+    {
+      "file": "live/1024-natural-ko.jpg",
+      "sha256": "c3b0250bf9a7aaa49e9e1ae664f363439f560ba37c14908fce7181e4173466d2"
+    },
+    {
+      "file": "live/1024-wide-result.jpg",
+      "sha256": "0fb4416cb0abad12c3614b2e6cae693735921b31b72863a77733a91be18d96c8"
+    },
+    {
+      "file": "live/1024-idle.jpg",
+      "sha256": "b935ac9fb134c7f68cf6935256ed105a1ec30e1b18ef5313e9d66e0d8e05b0e4"
+    },
+    {
+      "file": "live/1024-walk-live.png",
+      "sha256": "a2a3cd879474aeffcb59b396793b0a848bf5c30194ec7e4838128d565326c87e"
+    },
+    {
+      "file": "ladle/1024-ramen-smoke-idle.jpg",
+      "sha256": "10adf64e5b7296fbc0cd89b841ad6e56e17cd78672fd272a2d16e61d502b3f80"
+    },
+    {
+      "file": "ladle/1024-transition-1.png",
+      "sha256": "5910448fda148f20d79c45f5b112333a5c1b5cca4cc348c87fcb5b657d437439"
+    },
+    {
+      "file": "ladle/1024-transition-2.png",
+      "sha256": "a1eafc1653e61e8f4c22affe6fc1806ea1607eb4ad76622b2145ba89d2bd9804"
+    },
+    {
+      "file": "ladle/1024-transition-4.png",
+      "sha256": "3a53165f9271fc9c3a8cff991c27ba8abe52bc83d8f69340dc0fd09030faf88b"
+    },
+    {
+      "file": "live/1024-next-round-fight.jpg",
+      "sha256": "9ee20a1cb2974dbcf846b11f33e829648b31e56785773ca147c59d1b338a17f4"
+    },
+    {
+      "file": "live-final/390-idle.jpg",
+      "sha256": "5d4f8bdfe06b87c51545f12ebbf97e8bbf17578f4e414d97db4dea97d85fb2dc"
+    },
+    {
+      "file": "live-final/390-block.jpg",
+      "sha256": "a89cfc228fe6ce155b8d3578fc5fa849cdf560669947a6086135532f2503eb89"
+    },
+    {
+      "file": "live-final/390-jab-contact-live.png",
+      "sha256": "ba4fe982a083397ed4d3f8aa8e1a60e461881b9a8b1a4361ea14091c3abcd6d6"
+    },
+    {
+      "file": "live-final/390-natural-ko.jpg",
+      "sha256": "83653f4308a145924ce890a3c0fc56fb4268ce9f06b03c0d90cecf80c3fb2c47"
+    },
+    {
+      "file": "live-final/390-next-round-fight.jpg",
+      "sha256": "6fd8f004742506ff32fd78dcd15cf7b475c21d2dd5a153ed69c7bfc41229b08f"
+    },
+    {
+      "file": "live-final/844-idle.jpg",
+      "sha256": "16f4b1f4ed3379d002080a46d60074980bd2887f9f5a4c7e6de6b60cf1ba36cf"
+    },
+    {
+      "file": "live-final/844-block.jpg",
+      "sha256": "41579435480fc2398c741f3f2212d243cef05247750471301f367b1ff7a65c8c"
+    },
+    {
+      "file": "live-final/844-jab-contact-live.png",
+      "sha256": "49a0bed991eea15db8e226b9afe861f3f88f16fa8e7e448b6c883825c0ab0dad"
+    },
+    {
+      "file": "live-final/844-natural-ko.jpg",
+      "sha256": "d06c78c512bac277bd2dd1d1aa733e29f5f1b6e7918994746a1d2cf0c52a2bd9"
+    },
+    {
+      "file": "live-final/844-next-round-fight.jpg",
+      "sha256": "19eaa3ebc48f4978a1169cd41601217fe8c21548ee87a70d1e84b3cf6d9eb5fe"
+    },
+    {
+      "file": "live-final/844-wide-result.jpg",
+      "sha256": "125074e20150520eced282de99a0adeb629d284513a058d47ba16e8ff49aad30"
+    },
+    {
+      "file": "live-final/390-wide-result.jpg",
+      "sha256": "402494cc3fc9930aa6e33533675db9dc2138d1cc6b896d45e9ff5fe8f01e37ca"
+    },
+    {
+      "file": "suite/slice1-1024-fight.png",
+      "sha256": "69b1023bb35fff883b764f37631431688813c56f796c3d07c90875043479a993"
+    }
+  ]
+}

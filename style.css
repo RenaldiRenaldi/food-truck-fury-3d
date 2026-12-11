@@ -176,3 +176,18 @@ body:has(#result-panel:not([hidden])) #result-panel button{min-height:36px;margi
  body:not(.in-menu) #combat-readout{bottom:148px;font-size:17px}
  body:not(.in-menu) #back-menu{top:auto;bottom:5px;left:240px;right:auto;min-height:36px}
 }
+
+/* Gate round 2: readable meters at the judging viewport, with explicit percent. */
+body:not(.in-menu) #combat-hud,body:not(.in-menu) #p2-meter{font-size:16px;font-weight:900;padding:8px 12px;line-height:1.25}
+body:not(.in-menu) #combat-hud{bottom:48px;gap:10px}
+body:not(.in-menu) #p2-meter{bottom:8px}
+#combat-hud .synergy-track{width:120px;height:12px}
+@media(orientation:portrait){
+ body:not(.in-menu) #combat-hud{top:112px;bottom:auto;font-size:13px;gap:6px;padding:7px 8px}
+ body:not(.in-menu) #p2-meter{top:162px;bottom:auto;font-size:13px;padding:7px 8px}
+ body:not(.in-menu) #back-menu,body:not(.in-menu) #sound{top:205px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ body:not(.in-menu) #combat-hud{bottom:113px;font-size:14px;padding:5px 8px}
+ body:not(.in-menu) #p2-meter{bottom:79px;font-size:14px;padding:5px 8px}
+}
