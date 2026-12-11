@@ -1,3 +1,16 @@
+# Stage 2b accepted — commit/push checkpoint
+
+Stage 2a `a1b32df` pushed and Pages verified: 93 files / 38,975,346 runtime bytes, `stage2/2a/pages-a1b32df.json`.
+
+Stage 2b final source: fitted head-bone facial shells (Taco mustache/goatee, Ramen small goatee/white band/spikes, Kebab fullest salt-and-pepper beard, Dessert pink pleated ruffle, Sashimi shaved scalp/dotted navy rope/tiny tuft/chin goatee, Sam shorter gray beard/black cap). Fixed stale face-shell bounds that visibly shrank fighters. Rejected rectangular/noisy face attempts and rigid Dessert added locks; only `stage2/2b/final-v2/` is accepted. Personally opened select + three pairs at 390/844/1024. No floating face pieces seen in those frames; source anatomy remains approximate, facial masks/stylized cap shapes remain visibly simple.
+
+Unchanged suite PASS 3/3, zero errors; 2000/1000ms arrival/recovery gates unchanged. Cross arrival/recovery: 390 1399.5/434.1ms; 844 1468.8/495.7ms; 1024 1453.6/427.0ms. Sequential full run, receipts `stage2/2b/suite/phone-results.json`. Natural public-key KO/best-of-three PASS: 1–0 → 1–1 → 2–1, rematch reset, zero errors; `stage2/2b/rounds/results.json`. Opened round-1 YOU WIN pixels. No repeated Stage 1 timer/giant-KO pixel claim. Chromium/SwiftShader emulation, not physical phones; builder pixel review only, no independent reviewer/audio listening.
+
+2b commit/push now; 2c not applied yet. No menu redesign, OpenGame action, 2D changes, fallback deletion, or protected video-analysis change. The legacy history below is superseded where inconsistent.
+
+---
+Previous checkpoint and history (superseded where stated above):
+
 # Current checkpoint — Stage 2a accepted, Stage 2b next
 
 Baseline Stage 1: 52ab952, already pushed/live; no Stage 1 redo. Stage 2a outfit runtime and capture harness changes accepted after personally opening select + all three fighter-pair fights at 390/844/1024. Evidence: `stage2/2a/accepted-v2/` (390/844) and `stage2/2a/desktop/` (1024). Intermediate rejected attempts retained and explained in stage2/WORKING-NOTES.md. Seven mandatory primary references opened before edits.

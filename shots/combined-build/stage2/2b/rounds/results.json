@@ -1,0 +1,51 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "winner": 1,
+      "strikes": 6,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 18.058800000000332
+      },
+      "roundWins": {
+        "p1": 1,
+        "p2": 0
+      },
+      "matchComplete": false
+    },
+    {
+      "round": 2,
+      "winner": 2,
+      "strikes": 19,
+      "result": {
+        "winner": "Ramen Ronin WINS",
+        "reason": "KO",
+        "seconds": 26.283500000000828
+      },
+      "roundWins": {
+        "p1": 1,
+        "p2": 1
+      },
+      "matchComplete": false
+    },
+    {
+      "round": 3,
+      "winner": 1,
+      "strikes": 6,
+      "result": {
+        "winner": "Taco Titan WINS",
+        "reason": "KO",
+        "seconds": 15.111600000000479
+      },
+      "roundWins": {
+        "p1": 2,
+        "p2": 1
+      },
+      "matchComplete": true
+    }
+  ],
+  "rematchReset": true,
+  "errors": []
+}

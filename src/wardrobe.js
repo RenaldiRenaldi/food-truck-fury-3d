@@ -125,7 +125,60 @@ export function dressChef(root, skin, fighter) {
  if(fighter.id==='smoke'){
   const crown=detail(head,new THREE.SphereGeometry(.103,24,14,0,Math.PI*2,0,Math.PI/2),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z));
   crown.scale.y*=.75;
-  detail(head,new THREE.SphereGeometry(.085,20,10),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z+.083)).scale.set(.085/.085,.012/.085,.10/.085);
+  detail(head,new THREE.SphereGeometry(.085,20,10),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z+.083)).scale.multiply(new THREE.Vector3(1,.012/.085,.10/.085));
+ }
+ // Face pieces use the measured head joint and its world-space fit, then
+ // inherit that bone through every captured pose. Faces remain approximations.
+
+ function oval(x,y,z,rx,ry,rz,color){const m=detail(head,new THREE.SphereGeometry(1,16,12),color,new THREE.Vector3(p.x+x,p.y+y,p.z+z));m.scale.multiply(new THREE.Vector3(rx,ry,rz));return m;}
+ function faceSurface(name,color,mask){
+  const source=[];root.traverse(o=>{if(o.isSkinnedMesh&&(Array.isArray(o.material)?o.material:[o.material]).some(m=>/head/i.test(m.name)))source.push(o);});
+  for(const o of source){
+   const geometry=o.geometry.clone(),pos=geometry.attributes.position,vertices=[];
+   for(let i=0;i<pos.count;i++)vertices.push(...o.applyBoneTransform(i,new THREE.Vector3().fromBufferAttribute(pos,i)).applyMatrix4(o.matrixWorld).sub(p).toArray());
+   geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.computeVertexNormals();geometry.computeBoundingBox();geometry.computeBoundingSphere();
+   const mat=detailMaterial(color,.96);mat.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 facePoint;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfacePoint=position;');
+    shader.fragmentShader='varying vec3 facePoint;float sq(float v){return v*v;}\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+     vec3 f=facePoint;float x=abs(f.x);if(!(${mask}))discard;
+     float grain=sin(f.x*2200.0+sin(f.y*900.0))*sin(f.y*1800.0)*.06;diffuseColor.rgb*=1.0+grain;${fighter.id==='kebab'?"diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.49,.45),smoothstep(.025,.06,grain)*.22);":''}`);
+   };mat.customProgramCacheKey=()=>fighter.id+name;
+   const m=piece(head,geometry,mat,p);m.name=name;m.castShadow=false;m.scale.multiplyScalar(1.015);
+  }
+ }
+ if(fighter.id==='taco'){
+  faceSurface('Taco mustache and goatee','#2c2018','f.z>.09 && (sq((x-.018)/.024)+sq((f.y-.045)/.007)<1.0 || sq(f.x/.022)+sq((f.y+.006)/.026)<1.0)');
+ }
+ if(fighter.id==='ramen'){
+  faceSurface('Ramen small goatee','#2b211b','f.z>.09 && sq(f.x/.016)+sq((f.y+.009)/.023)<1.0');
+  const band=detail(head,new THREE.CylinderGeometry(.101,.101,.028,32,1,true),'#f5f0e2',new THREE.Vector3(p.x,p.y+.153,p.z+.006));band.scale.z*=1.04;
+  for(const side of [-1,1])oval(side*.075,.11,-.08,.016,.058,.008,'#eee8dd').rotation.z=side*.35;
+  // Uneven swept spikes rather than a second cap silhouette.
+  for(let i=0;i<9;i++){
+   const x=(i%3-1)*.045,z=(Math.floor(i/3)-1)*.04;
+   const spike=detail(head,new THREE.ConeGeometry(.028,.075+(i%3)*.012,5),'#231f1d',new THREE.Vector3(p.x+x,p.y+.222,p.z+z));spike.rotation.z=-x*3;
+  }
+ }
+ if(fighter.id==='kebab'){
+  faceSurface('Kebab salt pepper beard','#3d3c37','f.z>.04 && ((sq(f.x/.077)+sq((f.y-.012)/.063)<1.0 && f.y<.025-.20*x)||(x>.047 && x<.080 && f.y<.065-x*.18 && f.y>-.005)||(sq(f.x/.042)+sq((f.y-.048)/.009)<1.0))');
+  oval(0,-.029,.091,.052,.035,.023,'#484943');
+ }
+ if(fighter.id==='dessert'){
+  // Soft pleated fabric, with a continuous scalloped rim rather than beads.
+  const ruffle=new THREE.CylinderGeometry(.117,.093,.065,96,4,true),rp=ruffle.attributes.position;
+  for(let i=0;i<rp.count;i++){const a=Math.atan2(rp.getZ(i),rp.getX(i)),t=(rp.getY(i)+.0325)/.065,k=1+Math.sin(a*16)*.075*t;rp.setXYZ(i,rp.getX(i)*k,rp.getY(i)+Math.cos(a*16)*.006*t,rp.getZ(i)*k);}
+  ruffle.computeVertexNormals();detail(head,ruffle,'#eeb1ca',new THREE.Vector3(p.x,p.y+.215,p.z));
+ }
+ if(fighter.id==='sashimi'){
+  // Close scalp shell covers source hair without changing the source face.
+  faceSurface('Sashimi shaved scalp','#bba088','f.y>.135 || (f.y>.085 && f.z<.065)');
+  const rope=detail(head,new THREE.TorusGeometry(.092,.012,8,36),'#293d56',new THREE.Vector3(p.x,p.y+.155,p.z));rope.rotateX(Math.PI/2);rope.scale.y*=1.05;
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2;oval(Math.cos(a)*.098,.155,Math.sin(a)*.10,.0038,.004,.0038,'#eee8d4');}
+  oval(0,.225,-.035,.012,.022,.013,'#b9b6ac');faceSurface('Sashimi chin goatee','#8d8d80','f.z>.09 && sq(f.x/.016)+sq((f.y+.01)/.025)<1.0');
+ }
+ if(fighter.id==='smoke'){
+  faceSurface('Sam short gray beard','#8b8f88','f.z>.05 && ((sq(f.x/.075)+sq((f.y-.009)/.044)<1.0 && f.y<.019-.14*x)||(x>.050 && x<.079 && f.y<.055-x*.15 && f.y>-.002)||(sq(f.x/.040)+sq((f.y-.045)/.007)<1.0))');
+  oval(0,-.021,.092,.043,.021,.020,'#8a8e87');
  }
  // Jackets are fitted skinned surfaces authored in Blender, sharing the body weights.
  root.userData.chef=true;
