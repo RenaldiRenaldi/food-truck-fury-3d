@@ -28,13 +28,23 @@
     "Stylized procedural tools approximate illustration shapes and materials.",
     "Builder review, Chromium/SwiftShader emulation; no physical-phone or audio-listening verdict."
   ],
-  "pending": [
-    "Commit/push/Pages byte verification"
-  ],
+  "pending": [],
   "verification": {
     "suite": "PASS 3/3; saved 390 + resumed 844/1024; thresholds unchanged 2000/1000ms",
     "naturalKO": "PASS 1\u20130 \u2192 1\u20131 \u2192 2\u20131; rematch reset; all three result captures personally opened",
     "ultimates": "PASS six exact sequences and six corresponding finisher effects through real public keys",
     "offlineSockets": "INCOMPLETE: both processes killed, exit 137, no receipt; not a pass"
+  },
+  "release": {
+    "commit": "bb99d5fbad4736ac968d97fb50b0c0a183cbd179",
+    "pagesDeployment": "48798939019",
+    "filesMatched": 93,
+    "runtimeBytes": 38984207,
+    "main": {
+      "file": "src/main.js",
+      "bytes": 96774,
+      "sha256": "8dbaa6813d575eae9652e313a8341cac85a1fbdc5c769aa8047678cf71412aac"
+    },
+    "receipt": "pages-bb99d5f.json"
   }
 }

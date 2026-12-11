@@ -1,4 +1,4 @@
-# Stage 2c accepted locally — commit/push/Pages pending
+# Stage 2c released — STOP checkpoint
 
 Stage 2a `a1b32df` and 2b `fe08f0f` remain pushed. Resumed after VM restart and reviewed the uncommitted tool/body-fitting diff against `fe08f0f`, Stage 2c task and identity INDEX. No runtime correction was needed in this resumed session: culinary tools attach to hand bones and are detached only during body scale/floor fitting, then restored.
 
@@ -10,7 +10,9 @@ Natural public-key best-of-three PASS: KO 1–0 → 1–1 → 2–1, rematch res
 
 All-six public-key ULT check PASS: each charged with real attacks, ran the exact roster sequence and reached its own finisher effect: EL GRANDE FEAST/feast, INFERNO RAMEN/noodles, SKEWER STORM/skewers, SUGAR RUSH/sugar, OMAKASE/water, SMOKEHOUSE INFERNO/smoke. `stage2/2c/ults/results.json`; no generic ULT replacement. No gameplay/suite thresholds changed. Optional offline socket audit was killed without a receipt on both the initial and bounded-memory retry (exit 137); NOT counted as a pass. Hand attachment is supported by the reviewed source and running fight captures, with no exhaustive motion-transform verdict.
 
-Evidence is Chromium/SwiftShader viewport emulation, builder pixel review, not physical-phone testing or an independent review. No audio listening or at-speed motion judgment. Scope preserved: no menu redesign, OpenGame deploy/submit, 2D/protected video-analysis edits or fallback deletion. Remaining: commit/push, full Pages bytes/hash verification, final receipt update, STOP.
+Evidence is Chromium/SwiftShader viewport emulation, builder pixel review, not physical-phone testing or an independent review. No audio listening or at-speed motion judgment. Scope preserved: no menu redesign, OpenGame deploy/submit, 2D/protected video-analysis edits or fallback deletion. Stage 2c runtime/evidence commit `bb99d5fbad4736ac968d97fb50b0c0a183cbd179` pushed to origin/main. Pages deployment `48798939019` succeeded. First byte check correctly failed on old `src/main.js` while Pages was publishing; subsequent full `tests/verify-pages.py` exited 0: 93 files matched, 38,984,207 runtime bytes, local HEAD = remote main. Live main.js 96,774 bytes, SHA-256 `8dbaa6813d575eae9652e313a8341cac85a1fbdc5c769aa8047678cf71412aac` identical to local. Receipt `stage2/2c/pages-bb99d5f.json`.
+
+This final receipt is documentation only; runtime remains the booted/reviewed tree above. Final documentation commit/push follows, then STOP. No further gameplay, identity, menu or deployment work.
 
 ---
 # Stage 2b accepted — commit/push checkpoint
