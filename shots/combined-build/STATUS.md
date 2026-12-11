@@ -1,4 +1,4 @@
-# Ronde A gate-fix — acceptance passed; Pages verification pending
+# Ronde A gate-fix released — STOP checkpoint
 
 Baseline 716c5f1. Grounding/contact shadows, distinct block, visible contact spark/flash, complete pair result framing, readable synergy/combo meters and compact fixed hand grips for all six chefs implemented. Idle/jab clip hashes preserved. No rounds B/C, OpenGame deploy/submit, 2D or protected video-analysis changes.
 
@@ -6,7 +6,7 @@ Suite PASS 3/3 at 1024×576, 390×844, 844×390; errors []; original 2000/1000ms
 
 Independent actual-skinned live sole/socket audit PASS 936 poses, floating/detached negative controls rejected, minimum tool-floor clearance 0.062709m. All 18 weapon sheets personally opened (558 ordered frames across six chefs/eight props); compact grips follow hand bones, no obvious face/body/floor clipping in reviewed views. Final desktop/landscape fight/result and corrected portrait idle/block + result screenshots personally opened; both fighters/tools visible, meter rows clear. `../ronde-a/gate-fix/REVIEW.md`, `final-visual-review.json`, `weapon-visual-review.json`.
 
-Limits: headless Chromium/SwiftShader viewport emulation, ordered frames only; no physical-phone, at-speed or audio-listening claim. Runtime/evidence commit and push next, then full Pages byte comparison, final receipt and STOP. Older release notes below are historical and superseded by this gate-fix.
+Limits: headless Chromium/SwiftShader viewport emulation, ordered frames only; no physical-phone, at-speed or audio-listening claim. Runtime/evidence commit `501045c4c0a0081fb1e61e35f22e21ac712bbb60` pushed. Pages build/workflow `48875438665` succeeded for that commit. Full `tests/verify-pages.py` exit 0: all 93 files byte-identical, 39,012,185 runtime bytes, local HEAD = origin/main. Receipt: `../ronde-a/gate-fix/pages-501045c.json`; live main.js 115,925 bytes, SHA-256 `e8913f7350a0ecfed28ff89c9c59c6bcb951472eb7bf1d4f95e587f769d7b5e0`. This final documentation/receipt commit changes no runtime. Commit/push then STOP. Older release notes below are historical and superseded by this gate-fix.
 
 ---
 
