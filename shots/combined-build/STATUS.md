@@ -1,3 +1,17 @@
+# Ronde A released — STOP checkpoint
+
+Ronde A runtime/tests/evidence committed and pushed as `963a4a40c1d4b306d38174badd9492a1af448f43` from baseline `f6bf44d`. Final-only session left movement and suite unchanged. Saved suite PASS 3/3, errors [], original 2000/1000ms arrival/recovery thresholds retained; saved intro/contact checks passed. See `../ronde-a/acceptance/suite-audit.json` and `camera-isolation.json` for the affected portrait rerun and telemetry-only source lineage.
+
+Fresh public-key natural best-of-three KO PASS 1–0 → 1–1 → 2–1, match complete, REMATCH resets score, errors []: `../ronde-a/acceptance/rounds-final/results.json`. Completed receipt and BEST OF THREE PASS were saved before outer exit 143 during browser cleanup. Personally opened all three result screenshots, including final REMATCH. Winner bodies/feet readable; raised tools touch/clip the top edge in rounds 1/2, fallen Taco feet extend past the left edge in round 2, and result panel overlaps fallen Ramen in rounds 1/3. Camera distance >=4.5 assertion passed each round. Full personal review with image hashes: `../ronde-a/acceptance/winner-camera-review.json`.
+
+Progressive loading PASS all three sizes 390/844/1024, exit 0, errors []: five models held, first fighter pickable, first pick retained, all six complete, completed loading bar and label hidden, fight entered. Receipt: `../ronde-a/acceptance/loading/results.json`.
+
+Pages workflow `48855009957` succeeded for runtime commit `963a4a40c1d4b306d38174badd9492a1af448f43`. Full `tests/verify-pages.py` exited 0: 93 files matched, 39,003,039 runtime bytes, local HEAD = origin/main. Live main.js 109,629 bytes, SHA-256 `7a50d2c316ecc32b980c5b45a405309357b82690b19d3eca640262ff15feda91` identical to local. Receipt: `../ronde-a/acceptance/pages-963a4a4.json`. First check correctly rejected stale main.js during publication; failure log retained separately.
+
+Evidence uses headless Chromium/SwiftShader viewport emulation, personally opened stills, no physical-device/audio-listening/at-speed claim. Existing mesh/tool/face limitations remain recorded in `../ronde-a/REVIEW.md`. No movement redo, suite rerun, rounds B/C, OpenGame deploy/submit, 2D repo or protected video-analysis changes in this final session. Unrelated untracked files remain unstaged. This final documentation/Pages-receipt commit changes no runtime. Commit/push then STOP.
+
+---
+
 # Stage 3 released — STOP checkpoint
 
 Menu redesign completed from `8c9f365`, runtime `206503f` pushed. Personally opened final title/title-motion/select at 390/844/1024 (desktop primary): live market with visible Taco/Ramen, readable full title sign, no prototype/3D badge, two firm buttons, keyboard help without desktop touch hint, prime-stall story hook and larger roster cards with roles/stats/ULT. Saved Stage 3 suite audited PASS 3/3, errors [], unchanged 2000/1000ms gates; saved natural public-key best-of-three KO PASS 1–0 → 1–1 → 2–1, rematch reset, all three result pixels opened. Resumed edits after those tests were title copy and touch-hint CSS only. Fresh progressive loading PASS all three sizes, exit 0, errors [], retained first pick while five models held, complete 6/6, fight reached.
