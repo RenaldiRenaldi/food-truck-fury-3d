@@ -1,0 +1,10 @@
+HUD 844 [{"text":"Taco Titan · PLAYER 1","nameVisible":true,"portraitLoaded":true},{"text":"Ramen Ronin · PLAYER 2","nameVisible":true,"portraitLoaded":true}]
+TIMER 844 1.000137139274758
+KO PASS 844 {"ko":{"text":"K.O.","classes":"round-call ko-call show","fontPx":151.92,"opacity":"1"},"result":{"winner":"Taco Titan WINS","reason":"KO","seconds":14.963599999999971}}
+HUD 1024 [{"text":"Taco Titan · PLAYER 1","nameVisible":true,"portraitLoaded":true},{"text":"Ramen Ronin · PLAYER 2","nameVisible":true,"portraitLoaded":true}]
+TIMER 1024 1.0053846922190444
+page.waitForFunction: Timeout 3000ms exceeded.
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ko-timer-check.cjs:31:15 {
+  log: [],
+  name: 'TimeoutError'
+}

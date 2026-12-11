@@ -1,0 +1,6 @@
+TIMER 390 1.000415443416661 48
+page.waitForFunction: Timeout 12000ms exceeded.
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ko-timer-check.cjs:13:43 {
+  log: [],
+  name: 'TimeoutError'
+}

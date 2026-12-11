@@ -1,0 +1,4 @@
+TIMER 390 1.000104890770677 48
+Error: Punch input recorded but animation was not observed: {"screen":"fight","animation":"idle","time":1.83,"tail":[{"id":1,"type":"input","name":"punch","time":47.547,"wall":84511},{"id":2,"type":"start","name":"punch","time":47.547,"wall":84511.79999999981},{"id":3,"type":"impact","name":"punch","time":47.675,"wall":84703.29999999981},{"id":4,"type":"complete","name":"punch","time":47.853,"wall":84906.29999999981}]}
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ko-timer-check.cjs:13:414
+    at async /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ko-timer-check.cjs:13:256

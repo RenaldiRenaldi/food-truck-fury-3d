@@ -1,0 +1,14 @@
+{
+  "before": {
+    "wall": 101447,
+    "timer": 21.49379999999801,
+    "screen": "fight"
+  },
+  "after": {
+    "wall": 111819.5,
+    "timer": 11.122999999998372,
+    "screen": "fight"
+  },
+  "ratio": 0.9998361050855279,
+  "timerText": "12"
+}

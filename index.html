@@ -13,25 +13,25 @@
 <body>
   <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">
     <div id="hud" aria-label="Fight HUD">
-      <div class="fighter fighter-left"><div class="fighter-name"><span>01 / STREET COOK</span><span>PLAYER</span></div><div class="bar"><i id="player-health"></i></div></div>
-      <div class="round"><strong id="timer">60</strong><span>PROTOTYPE</span></div>
-      <div class="fighter fighter-right"><div class="fighter-name"><span>NIGHT MARKET</span><span>DEMO METER</span></div><div class="bar"><i id="rival-health"></i></div></div>
+      <div class="fighter fighter-left"><div class="fighter-name"><img id="p1-portrait" alt=""><span>PLAYER 1</span></div><div class="bar"><i id="player-health"></i></div><div class="round-pips" id="p1-round-pips" aria-label="Player 1 round wins"><i></i><i></i></div></div>
+      <div class="round"><strong id="timer">60</strong><span>ROUND 1</span></div>
+      <div class="fighter fighter-right"><div class="fighter-name"><span>PLAYER 2</span><img id="p2-portrait" alt=""></div><div class="bar"><i id="rival-health"></i></div><div class="round-pips" id="p2-round-pips" aria-label="Player 2 round wins"><i></i><i></i></div></div>
     </div>
-    <div id="combat-hud"><span>SYNERGY</span><div class="synergy-track"><i id="synergy"></i></div><b id="combo">COMBO x0</b><b id="ult-ready">ULT LOCKED</b></div><div id="impact-flash"></div>
-    <div id="combat-readout" role="status"></div><div id="p2-meter"></div><div class="corner-label"><i></i> ONE FIGHTER · ONE ARENA · MOCAP TEST</div>
+    <div id="combat-hud"><span>P1 SYNERGY</span><div class="synergy-track"><i id="synergy"></i></div><b id="combo">P1 COMBO x0</b><b id="ult-ready">P1 ULT LOCKED</b></div><div id="impact-flash"></div>
+    <div id="combat-readout" role="status"></div><div id="p2-meter"></div><div class="corner-label"><i></i> ONE FIGHTER · ONE ARENA</div>
     <div id="status" role="status">LOADING ARENA…</div>
     <button id="sound" aria-label="Turn sound on">SOUND OFF</button>
     <button id="back-menu" data-menu>MENU</button>
     <div id="local-note" hidden>Local 2P requires a second player on this keyboard.</div>
-    <div id="controls-hint">A / D MOVE · J JAB · U CROSS · I LAUNCH · O THROW · SPACE JUMP · E DASH (BACK + E BACKDASH · BLOCK + E SIDESTEP) · Q ULT · K KICK · L FRONT KICK · HOLD S BLOCK<br>P2: ← / → MOVE · ↓ GUARD · 1 JAB · 2 CROSS · 3 KICK · 4 LAUNCH · 5 THROW · 6 JUMP · 7 DASH · 9 ULT</div>
+    <div id="controls-hint">A / D MOVE · J JAB · U CROSS · I LAUNCH · O THROW · SPACE JUMP · E BACKDASH · C SIDESTEP · Q ULT · K KICK · L FRONT KICK · HOLD S BLOCK<br>P2: ← / → MOVE · ↓ GUARD · 1 JAB · 2 CROSS · 3 KICK · 4 LAUNCH · 5 THROW · 6 JUMP · 7 DASH · 9 ULT</div>
     <section id="menu" aria-label="Main menu">
-      <div id="title-panel"><p class="eyebrow">SIX CHEFS. ONE STREET. NO RESERVATIONS.</p><h1>FOOD-TRUCK<br><span>FURY</span><sup>3D</sup></h1><p class="menu-tagline">NEON NIGHT MARKET</p><p id="loading-gate" role="status" aria-live="polite">LOADING FIGHTERS… 0/6</p><div class="mode-buttons"><button data-mode="cpu" disabled>VS CPU <small>Take on the market</small></button><button data-mode="local" disabled>LOCAL 2P <small>Share a keyboard</small></button></div><p class="menu-footnote">Win by knockout or the highest health after 60 seconds.<br>Build 100% synergy or a 10-hit combo to unleash your chef's ultimate.</p></div>
+      <div id="title-panel"><p class="eyebrow">SIX CHEFS. ONE STREET. NO RESERVATIONS.</p><h1>FOOD-TRUCK<br><span>FURY</span><sup>3D</sup></h1><p class="menu-tagline">NEON NIGHT MARKET</p><p id="loading-gate" role="status" aria-live="polite">LOADING FIGHTERS… 0/6</p><div class="load-progress" role="progressbar" aria-label="Fighter loading progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="load-progress-fill"></i></div><div class="mode-buttons"><button data-mode="cpu" disabled>VS CPU <small>Take on the market</small></button><button data-mode="local" disabled>LOCAL 2P <small>Share a keyboard</small></button></div><p class="menu-footnote">Win by knockout or the highest health after 60 seconds.<br>Build 100% synergy or a 10-hit combo to unleash your chef's ultimate.</p></div>
       <div id="select-panel" hidden><p class="eyebrow">THE NIGHT MARKET ROSTER</p><h2 id="pick-label">PLAYER 1 · CHOOSE YOUR CHEF</h2><div id="fighter-cards"></div><button data-menu class="text-button">BACK TO MENU</button></div>
       <div id="result-panel" hidden><p id="result-reason" class="eyebrow"></p><h2 id="result-title"></h2><button id="rematch">REMATCH</button><button data-menu>MAIN MENU</button></div>
     </section>
     <div id="touch-controls" aria-label="Touch controls">
       <div class="move-group"><button data-control="left" aria-label="Move left">◀</button><button data-control="right" aria-label="Move right">▶</button></div>
-      <div class="attack-group"><button data-control="punch">JAB</button><button data-control="cross">CROSS</button><button data-control="launch">LAUNCH</button><button data-control="throw">THROW</button><button data-control="jump">JUMP</button><button data-control="kick" aria-label="KICK roundhouse">KICK<small>ROUND</small></button><button data-control="block">BLOCK</button><button data-control="dash">DASH</button><button data-control="ult" disabled>ULT</button></div>
+      <div class="attack-group"><button data-control="punch">JAB</button><button data-control="cross">CROSS</button><button data-control="launch">LAUNCH</button><button data-control="throw">THROW</button><button data-control="jump">JUMP</button><button data-control="kick" aria-label="KICK roundhouse">KICK<small>ROUND</small></button><button data-control="block">BLOCK</button><button data-control="dash">BACK</button><button data-control="sidestep">STEP</button><button data-control="ult" disabled>ULT</button></div>
     </div>
     <canvas id="game" aria-label="3D food market fighting arena"></canvas>
   </main>

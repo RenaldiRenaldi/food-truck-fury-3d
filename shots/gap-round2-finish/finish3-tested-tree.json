@@ -1,0 +1,11 @@
+{
+  "base": "310b2b555d299b8323c83683bb51078058de9a94",
+  "scope": "HUD and KO/timer focused check; retained suite and loading checkpoint not rerun",
+  "files": {
+    "index.html": "5280e521f3dd0b3cc8d62a57ad50e42e7235de4474c1a1507ad6af40559598d2",
+    "src/main.js": "1567a8967698df2c1d10d4661e35c29148e0fbda2a77dc7cc30fb2865c53c155",
+    "style.css": "6370e0d9274de1f3cf274acb91423e556c5bcccd9c29ffe88be7796b12481b36",
+    "tests/ko-timer-check.cjs": "83137e008657d432d2992f805263fb3af5f1fe2f0918883aa2009159abb950a3",
+    "tests/loading-gate-check.cjs": "aac1085df68b54c58ba69f163ae03879d69cf2b41c1a05eac4a482b165dfe933"
+  }
+}

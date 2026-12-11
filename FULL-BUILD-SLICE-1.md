@@ -384,3 +384,81 @@ first verifier attempt encountered the previous `src/main.js` during deployment;
 the subsequent complete attempt passed every file. This documentation/evidence
 follow-up changes no runtime bytes and is pushed separately; its final HEAD and
 remote equality are checked after push. No gameplay suite was rerun.
+
+## Tekken gap round 2 — finish 3 (base 310b2b5)
+
+Started from the supplied dirty working tree without resuming the previous
+session. The fresh gameplay suite and held-request loading check were preserved
+and not rerun. This finisher changed only portrait generation/framing and the
+obsolete CSS rule hiding the P1 name; fight logic is unchanged from the supplied
+suite-tested tree. Detailed diagnosis: `shots/gap-round2-finish/FINISH3-REVIEW.md`.
+
+| Gap | Honest status |
+| --- | --- |
+| 1 Progressive selection | Implemented; existing held-request checkpoint passes. |
+| 2 Impact readability | Implemented; existing suite passes. Perceptual sound acceptance remains unverified. |
+| 3 Movement and spacing | **Partial**: new bindings/dashes/CPU spacing exist; natural stepping and sustained mid-range quality are not established. |
+| 4 Attack animation | **Partial**: turn/knee/launcher code exists; full extension, natural turn and guard-return motion acceptance remain unverified. |
+| 5 Living idle | **Partial**: vertical breathing bob exists; weight transfer and foot/heel articulation are missing. |
+| 6 Sound/announcer | **Partial**: sound defaults, unlock, effects, speech and synthetic crowd are wired; nobody listened in this finish, browser speech varies. |
+| 7 HUD | Two reported defects repaired: refreshed cloned skin bounds and head/shoulder framing; removed the rule hiding the P1 name at 390px. Visual evidence and focused acceptance below. |
+
+Existing authoritative suite: `shots/gap-round2-finish/suite/phone-results.json`,
+3/3 PASS, errors `[]`, unchanged arrival/recovery thresholds 2000/1000ms.
+
+| Viewport | Punch span | Cross span | ULT duration |
+| --- | ---: | ---: | ---: |
+| 390×844 | 1498.9ms | 1492.9ms | 2.664s |
+| 844×390 | 1401.9ms | 1467.6ms | 2.655s |
+| 1024×576 | 1398.0ms | 1479.4ms | 2.670s |
+
+Existing progressive-loading evidence: `shots/gap-round2-finish/loading.log`.
+Title-to-usable: 885/889/742ms; first pickable card after mode selection:
+104/99/92ms at 390/844/1024. This is the controlled **held-request scenario**:
+five models and all rigs held, Taco selectable beside five skeleton cards,
+progress 1/6, then all six ready after release, zero errors. These are not
+real-world download times. Portrait normalization retains progressive scheduling.
+
+The dedicated KO harness had impossible range preconditions (punch at 2.10m;
+throw loop demanded ≤1.05m against 1.08m collision separation) and missed short
+animation observations. Its replacement uses public menus and real keyboard
+movement/throws, no injected HP/state. A separate ten-second quiet round measures
+timer/wall time with the original ±6% gate. Failed intermediate attempts are
+retained and explained, not counted as passes. The external agent-generation
+deadlock cannot be diagnosed from repository logs; no engine deadlock is proven.
+
+Scope remains Chromium/SwiftShader viewport emulation, not physical phones,
+listening or animation viewed at speed. No OpenGame deploy or submission.
+All six `assets/models/tier1-fallback/` files remain present.
+
+### Focused HUD / KO acceptance
+
+Personally opened all six current `shots/gap-round2-finish/ko/` select/fight
+screenshots at 390/844/1024. Heads and upper bodies replace clothing crops;
+Taco/Ramen HUD circles show heads; both names remain visible including P1 at
+390. Sashimi retains the model's closed visor. Also reviewed 390/844 giant KO
+and YOU WIN screenshots. Current HUD proof is `*-select.png` / `*-fight.png`;
+old guard/attack images predate the repair and are historical only.
+
+| Viewport | Dedicated timer/wall ratio | KO font at full opacity | Natural result | Giant KO screenshot |
+| --- | ---: | ---: | --- | --- |
+| 390 | 1.000550 | 70.2px | Taco Titan WINS / KO / YOU WIN | Personally reviewed, PASS |
+| 844 | 1.000137 | 151.92px | Taco Titan WINS / KO / YOU WIN | Personally reviewed, PASS |
+| 1024 | 0.999519 | 184.32px | Taco Titan WINS / KO / YOU WIN | **Incomplete**: capture arrived after result transition |
+
+`ko/results.json` retains the successful natural-result/DOM/timer receipts,
+zero browser errors at all three sizes. 390 completed in the initial focused
+run; 844 and 1024 completed separately after capture failures. This is not a
+single uninterrupted 3/3 process pass. Dedicated timer intervals contain no
+combat/capture and retain the original ±6% gate. A later desktop attempt also
+measured 0.999836 but failed visual observation; it is not the accepted receipt.
+
+The desktop screenshot labelled KO was personally rejected and renamed
+`1024-ko-late-result.png`: it actually shows YOU WIN. Its later diagnostic
+records `screen: result`, empty status text, opacity 0 by the time the query
+executes. CDP rendering/readback and host scheduling allowed the 4.2s finish
+phase to expire before visual capture; a test-only debugger observation attempt
+also missed the CSS-visible moment. Therefore desktop giant-KO pixel proof is
+explicitly incomplete, although DOM styling, natural KO and YOU WIN succeeded.
+No fight change or full-suite rerun was made to work around a capture problem.
+The failed attempts and precise scope remain in FINISH3-REVIEW.md and logs.

@@ -9,7 +9,7 @@ body.touch #game{touch-action:none}
 @media(orientation:portrait){
 #stage{width:100vw;height:100vh;height:100dvh}
 #hud{top:max(24px,env(safe-area-inset-top));left:4%;right:4%;grid-template-columns:1fr 47px 1fr;gap:10px}
-.fighter-name{font-size:8px;letter-spacing:.06em}.fighter-name span:last-child{display:none}.bar{height:9px}.round strong{font-size:24px}.round span{font-size:7px}
+.fighter-name{font-size:8px;letter-spacing:.06em}.bar{height:9px}.round strong{font-size:24px}.round span{font-size:7px}
 .corner-label{top:11%;left:4%;font-size:8px;max-width:65%;line-height:1.7}
 #sound{top:10%;right:4%;padding:9px;font-size:8px;min-height:44px}
 #controls-hint{bottom:3%;font-size:8px;line-height:1.8}
@@ -45,8 +45,25 @@ body.touch .attack-group{display:grid;grid-template-columns:repeat(5,52px);gap:6
 body.in-menu #hud,body.in-menu #combat-hud,body.in-menu #touch-controls,body.in-menu #controls-hint,body.in-menu #p2-meter,body.in-menu #local-note{visibility:hidden}#sound{z-index:8;top:auto;bottom:12px;right:16px;min-height:44px}#back-menu{position:absolute;z-index:5;right:16px;top:22%;background:#1b1a27b0;color:#ffdfab;border:1px solid #ffdb8c70;border-radius:20px;font-size:9px;padding:10px 16px;min-height:44px}body.in-menu #back-menu{display:none}#p2-meter{position:absolute;right:5.3%;top:18%;font-size:9px;color:#b7e6df;z-index:3}#local-note{position:absolute;top:25%;right:4%;font-size:8px;color:#d0bcd1;z-index:3;max-width:130px;text-align:right}#result-panel{background:#1b142cdb;padding:35px;border-top:3px solid #ffce79;max-width:95%}#result-panel button{font-size:12px;margin:8px;min-height:48px}
 @media(orientation:portrait){#menu{padding:18px 14px 64px}#fighter-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fighter-card{padding:7px;background:#242334}.fighter-card img{width:108px;height:108px;float:left;margin:6px 8px 6px 0}.fighter-card strong{font-size:12px;min-height:25px;padding-top:7px}.fighter-card small{font-size:7px}.fighter-card em{font-size:7px;clear:both;min-height:9px;margin-top:4px}.card-number{font-size:7px;min-height:12px}#select-panel h2{font-size:14px}#p2-meter{top:20%;right:4%;font-size:8px}#back-menu{top:10%;right:4%}#local-note{top:23%;font-size:7px}h1{font-size:44px}.mode-buttons{gap:9px}.mode-buttons button{padding:12px 20px;font-size:15px}}
 @media(orientation:landscape) and (max-height:500px){#menu{padding:14px 28px 38px}h1{font-size:36px;margin:8px 0}.menu-tagline{font-size:9px}.eyebrow{font-size:8px;margin:5px}.mode-buttons{margin:14px 0}.mode-buttons button{min-height:48px;font-size:14px;padding:8px 25px}.menu-footnote{font-size:9px;margin:6px}#fighter-cards{gap:7px}.fighter-card{padding:6px}.fighter-card img{margin:4px 0 6px;max-height:95px}.fighter-card strong{font-size:11px;min-height:28px}.fighter-card em{font-size:7px;margin-top:4px}.fighter-card small{font-size:7px}#select-panel h2{margin:5px 0 10px;font-size:16px}.text-button{margin:4px;padding:10px}#p2-meter{top:30%;font-size:8px}#back-menu{top:20%}#sound{right:auto;left:16px;bottom:12px}body:not(.in-menu) #sound{bottom:125px;left:16px}}
+
+/* Round information stays legible on a phone and makes ownership explicit. */
+.fighter-name{align-items:center}
+.fighter-name img{width:30px;height:30px;object-fit:cover;border:2px solid #ffe2a1;border-radius:50%;background:#2a2538;box-shadow:0 0 12px #0008}
+.fighter-right .fighter-name img{order:2}
+.round-pips{display:flex;gap:5px;margin-top:5px}
+.fighter-right .round-pips{justify-content:flex-end}
+.round-pips i{display:block;width:9px;height:9px;border-radius:50%;border:1px solid #ffe2a1;background:#161a1a;opacity:.8}
+.round-pips i.won{background:#ffd166;box-shadow:0 0 8px #ffd166}
+.load-progress{height:8px;width:min(430px,85vw);margin:10px auto 2px;border:1px solid #ffe2a166;border-radius:99px;background:#101719cc;overflow:hidden}
+.load-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#7fe1d2,#ffd166);transition:width .22s ease}
+.fighter-card.is-loading{min-height:250px;display:grid;place-items:center;text-align:center;background:linear-gradient(110deg,#252337 25%,#3b3550 37%,#252337 63%);background-size:200% 100%;animation:card-shimmer 1.25s linear infinite;color:#d9cede}
+.fighter-card.is-loading::before{content:'LOADING';font-size:10px;letter-spacing:.18em;font-weight:900;color:#ffe2a0}
+@keyframes card-shimmer{to{background-position:-200% 0}}
+.fighter-card[aria-disabled="true"]{cursor:wait;opacity:.55}
+.fighter-card.is-loading:disabled{background:linear-gradient(110deg,#292637 25%,#454052 37%,#292637 63%);background-size:200% 100%;border-color:#ffffff30;animation:card-shimmer 1.25s linear infinite}
+#impact-flash{position:absolute;inset:0;z-index:2;pointer-events:none;background:#fff;opacity:0;mix-blend-mode:screen;transition:opacity .06s}
 /* Menu controls never occlude the selectable roster cards. */
-body.in-menu #sound{visibility:hidden;pointer-events:none}
+body.in-menu #sound{visibility:visible;pointer-events:auto;z-index:8}
 /* Sound is a utility control; keep it legible without covering the arena. */
 #sound{min-height:32px;padding:6px 10px;font-size:8px;line-height:1;}
 .fighter-card:disabled{opacity:.36;filter:saturate(.45);cursor:not-allowed;transform:none!important}

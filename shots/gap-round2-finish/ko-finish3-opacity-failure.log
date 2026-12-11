@@ -1,0 +1,11 @@
+HUD 390 [{"text":"Taco Titan · PLAYER 1","nameVisible":true,"portraitLoaded":true},{"text":"Ramen Ronin · PLAYER 2","nameVisible":true,"portraitLoaded":true}]
+TIMER 390 0.9995578963554832
+AssertionError [ERR_ASSERTION]: KO visibly opaque
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ko-timer-check.cjs:41:139 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

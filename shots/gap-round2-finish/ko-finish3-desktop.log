@@ -1,0 +1,3 @@
+HUD 1024 [{"text":"Taco Titan · PLAYER 1","nameVisible":true,"portraitLoaded":true},{"text":"Ramen Ronin · PLAYER 2","nameVisible":true,"portraitLoaded":true}]
+TIMER 1024 0.9995192735689912
+KO PASS 1024 {"ko":{"text":"K.O.","classes":"round-call ko-call show","fontPx":184.32,"opacity":"1"},"result":{"winner":"Taco Titan WINS","reason":"KO","seconds":23.48860000000161}}

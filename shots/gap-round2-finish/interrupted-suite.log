@@ -1,0 +1,49 @@
+BEGIN 390 844 2026-12-11T03:09:47.834Z
+CAPTURE slice1-390-select.png 2026-12-11T03:10:17.338Z
+CAPTURE slice1-390-fight.png 2026-12-11T03:10:24.818Z
+CAPTURE slice1-390-local.png 2026-12-11T03:11:37.244Z
+SLICE1 390 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-390-facing-right.png 2026-12-11T03:13:12.029Z
+CAPTURE fight-390-facing-left.png 2026-12-11T03:13:28.423Z
+SPAM 390 punch { control: 'punch', completedAfterLast: 1, idleMs: 398.80000000074506 }
+SPAM 390 kick { control: 'kick', completedAfterLast: 1, idleMs: 990.1000000005588 }
+BURST TIMING {
+  width: 390,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1471,
+  acknowledgedMs: 1478,
+  spanMs: 1394.8999999994412,
+  idleMs: 396
+}
+TEN-TAP 390 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1394.8999999994412,
+  idleMs: 396,
+  dispatchedMs: 1471,
+  acknowledgedMs: 1478,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 390,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1480,
+  acknowledgedMs: 1487,
+  spanMs: 1482.2999999998137,
+  idleMs: 431.79999999981374
+}
+TEN-TAP 390 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1482.2999999998137,
+  idleMs: 431.79999999981374,
+  dispatchedMs: 1480,
+  acknowledgedMs: 1487,
+  input: 'CDP touch'
+}

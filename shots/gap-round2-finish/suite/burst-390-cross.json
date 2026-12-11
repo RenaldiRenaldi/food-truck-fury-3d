@@ -1,0 +1,10 @@
+{
+  "width": 390,
+  "control": "cross",
+  "taps": 10,
+  "starts": 10,
+  "dispatchedMs": 1492,
+  "acknowledgedMs": 1502,
+  "spanMs": 1492.8999999999069,
+  "idleMs": 428.20000000006985
+}
