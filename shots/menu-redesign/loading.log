@@ -1,0 +1,198 @@
+{
+  "result": "PASS",
+  "scenario": "five model and all character rig requests held; first model enables card and first pick; shared animation rigging continues in background",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "titleToUsableMs": 999,
+      "vsCpuToFirstPickableCardMs": 44,
+      "loading": {
+        "text": "LOADING FIGHTERS… 0/6",
+        "buttons": [
+          false,
+          false
+        ],
+        "progress": 0
+      },
+      "progressive": {
+        "ready": 1,
+        "loaded": false,
+        "cards": [
+          {
+            "id": "taco",
+            "disabled": false,
+            "loading": false
+          },
+          {
+            "id": "ramen",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "kebab",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "dessert",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "sashimi",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "smoke",
+            "disabled": true,
+            "loading": true
+          }
+        ],
+        "progress": "1"
+      },
+      "complete": {
+        "labels": [
+          "taco",
+          "ramen",
+          "kebab",
+          "dessert",
+          "sashimi",
+          "smoke"
+        ],
+        "allReady": 6,
+        "progress": 6
+      },
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "titleToUsableMs": 848,
+      "vsCpuToFirstPickableCardMs": 100,
+      "loading": {
+        "text": "LOADING FIGHTERS… 0/6",
+        "buttons": [
+          false,
+          false
+        ],
+        "progress": 0
+      },
+      "progressive": {
+        "ready": 1,
+        "loaded": false,
+        "cards": [
+          {
+            "id": "taco",
+            "disabled": false,
+            "loading": false
+          },
+          {
+            "id": "ramen",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "kebab",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "dessert",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "sashimi",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "smoke",
+            "disabled": true,
+            "loading": true
+          }
+        ],
+        "progress": "1"
+      },
+      "complete": {
+        "labels": [
+          "taco",
+          "ramen",
+          "kebab",
+          "dessert",
+          "sashimi",
+          "smoke"
+        ],
+        "allReady": 6,
+        "progress": 6
+      },
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 576,
+      "titleToUsableMs": 992,
+      "vsCpuToFirstPickableCardMs": 35,
+      "loading": {
+        "text": "LOADING FIGHTERS… 0/6",
+        "buttons": [
+          false,
+          false
+        ],
+        "progress": 0
+      },
+      "progressive": {
+        "ready": 1,
+        "loaded": false,
+        "cards": [
+          {
+            "id": "taco",
+            "disabled": false,
+            "loading": false
+          },
+          {
+            "id": "ramen",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "kebab",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "dessert",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "sashimi",
+            "disabled": true,
+            "loading": true
+          },
+          {
+            "id": "smoke",
+            "disabled": true,
+            "loading": true
+          }
+        ],
+        "progress": "1"
+      },
+      "complete": {
+        "labels": [
+          "taco",
+          "ramen",
+          "kebab",
+          "dessert",
+          "sashimi",
+          "smoke"
+        ],
+        "allReady": 6,
+        "progress": 6
+      },
+      "errors": []
+    }
+  ]
+}

@@ -104,3 +104,49 @@ body:has(#result-panel:not([hidden])) #touch-controls,body:has(#result-panel:not
 /* Combined gameplay: dominant, bounded KO call at every aspect ratio. */
 #status.ko-call{font-size:clamp(120px,34vw,350px);letter-spacing:-.06em}
 @media(max-width:500px){#status.ko-call{font-size:34vw}}
+
+/* Stage 3: the interface frames a living arena, leaving the neon window clear. */
+body.in-menu #menu{background:linear-gradient(90deg,#130d22f5 0%,#130d22da 35%,#130d2220 66%,#130d2220);padding:24px 5%;place-items:center start}
+#title-panel{width:43%;text-align:left;align-self:center}
+#title-panel .eyebrow{font-size:9px;line-height:1.6;letter-spacing:.16em;margin:0 0 10px}
+#title-panel h1{font-size:clamp(28px,4.1vw,49px);margin:0;line-height:.94;font-weight:950;letter-spacing:-.06em}
+#title-panel h1 span{font-size:1.85em}
+.menu-tagline{font-size:9px;letter-spacing:.20em;margin:14px 0;color:#92f3e1}
+.mode-buttons{display:grid;gap:10px;margin:15px 0}
+.mode-buttons button{width:100%;border-radius:0;min-height:58px;border-left:5px solid #fff0c2;text-align:left;padding:10px 16px;font-size:21px;letter-spacing:.015em;box-shadow:4px 4px 0 #791f46}
+.mode-buttons button:last-child{border-left-color:#dbfff5;box-shadow:4px 4px 0 #176269}
+.mode-buttons button:hover,.mode-buttons button:focus-visible{background:#fff0ba}
+.mode-buttons small{font-size:8px;letter-spacing:.12em}
+.menu-controls{font-size:9px;line-height:1.8;color:#d8d3e5;margin:18px 0 8px}.menu-controls b{display:block;color:#ffda88;font-size:9px;letter-spacing:.16em}.menu-controls span{display:block}
+.menu-footnote{font-size:9px;line-height:1.6;color:#bdb5ce;margin:8px 0}
+#select-panel{width:100%;align-self:center;background:linear-gradient(#160f24ee,#160f24cc);padding:16px 0 0}
+#select-panel .eyebrow{margin:0 0 4px}#select-panel h2{margin:4px 0 14px}
+#fighter-cards{gap:9px}.fighter-card{padding:7px;border-radius:0;background:#221d32;border-color:#71677c}
+.fighter-card img{height:auto;width:100%;aspect-ratio: .79;object-fit:cover;margin:6px 0 9px;filter:brightness(1.08)}
+.card-number{font-size:9px;line-height:1.5;min-height:27px;color:#fff0ca;letter-spacing:.035em}
+.fighter-card strong{font-size:14px;line-height:1.2;min-height:34px;color:#fff0d7}
+.fighter-card small{font-size:9px;line-height:1.6}.fighter-card em{font-size:9px;line-height:1.5;min-height:28px;color:#ffda86}
+#select-panel .text-button{margin:6px 0 0;min-height:44px;padding:10px}
+body.in-menu #sound{right:14px;bottom:10px;left:auto}
+@media(orientation:landscape) and (max-height:500px){
+ body.in-menu #menu{padding:14px 4%}#title-panel{width:43%}#title-panel h1{font-size:31px}.menu-tagline{margin:8px 0}.mode-buttons{margin:10px 0;gap:8px}.mode-buttons button{min-height:49px;font-size:18px;padding:7px 12px}.menu-controls{margin:12px 0 4px;font-size:8px;line-height:1.6}.menu-footnote{font-size:8px}#title-panel .eyebrow{font-size:7px;margin-bottom:7px}
+ #select-panel{padding:4px 0 0}#select-panel h2{font-size:16px;margin-bottom:7px}#fighter-cards{gap:7px}.fighter-card img{aspect-ratio:1.1;margin:4px 0 6px}.fighter-card strong{font-size:12px;min-height:29px}.fighter-card small,.fighter-card em{font-size:8px}.card-number{font-size:8px;min-height:24px}
+}
+@media(orientation:portrait){
+ body.in-menu #menu{padding:26px 16px 48px;place-items:start center;background:linear-gradient(#130d22f0 0%,#130d22b0 25%,#130d2200 37%,#130d2200 54%,#130d22ed 67%,#130d22 100%)}
+ #title-panel{width:100%;align-self:stretch;text-align:center;display:flex;flex-direction:column}#title-panel h1{font-size:39px}#title-panel h1 br{display:none}#title-panel h1 span{display:block;font-size:1.8em}#title-panel .eyebrow{font-size:8px;margin-bottom:10px}.menu-tagline{margin:10px 0}
+ #loading-gate{font-size:9px;margin:0}.load-progress{max-width:180px;margin:5px auto}
+ .mode-buttons{margin:auto 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode-buttons button{font-size:20px;min-height:68px;padding:10px}.mode-buttons small{font-size:7px;line-height:1.6;letter-spacing:.04em}
+ .menu-controls{font-size:9px;margin:7px 0}.menu-footnote{font-size:9px;margin:7px 0 0}
+ #select-panel{align-self:start;padding:0;background:#160f24dd}#select-panel h2{font-size:15px;margin:5px 0 12px}#select-panel .eyebrow{font-size:8px}
+ #fighter-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fighter-card img{height:148px;aspect-ratio:auto;object-fit:cover;float:none;margin:3px 0 5px}.fighter-card{padding:7px}.card-number{font-size:9px;min-height:14px}.fighter-card strong{font-size:13px;min-height:17px;padding:0}.fighter-card small{font-size:8px;line-height:1.6}.fighter-card em{font-size:8px;min-height:12px;margin:4px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.fighter-card{transition:none}}
+/* Let mode rows fill the hero column and keep short landscape viewports bounded. */
+#title-panel .load-progress{width:100%;margin:7px 0 2px;height:6px}
+.mode-buttons{grid-template-columns:minmax(0,1fr)}
+@media(orientation:landscape) and (max-height:500px){#title-panel h1{font-size:28px}#title-panel #loading-gate{margin:6px 0 0;font-size:8px}.mode-buttons{margin:9px 0;gap:7px}.mode-buttons button{min-height:46px}.menu-controls{margin:9px 0 4px;line-height:1.5}.menu-footnote{font-size:8px;line-height:1.4;margin:5px 0}.fighter-card img{max-height:none}}
+@media(orientation:portrait){#title-panel .load-progress{width:180px;margin:5px auto}.mode-buttons{grid-template-columns:1fr 1fr}}
+
+/* Device-specific help keeps the desktop title focused on keyboard play. */
+body:not(.touch) .menu-controls .touch-menu-hint{display:none}

@@ -1,0 +1,218 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "cards": [
+      {
+        "name": "Taco Titan",
+        "role": "01 / Grappler",
+        "stats": "HP 110 · POWER 120 · SPEED 0.92",
+        "ult": "ULT / EL GRANDE FEAST",
+        "rect": {
+          "width": 175,
+          "height": 234
+        }
+      },
+      {
+        "name": "Ramen Ronin",
+        "role": "02 / Rushdown",
+        "stats": "HP 95 · POWER 92 · SPEED 1.42",
+        "ult": "ULT / INFERNO RAMEN",
+        "rect": {
+          "width": 175,
+          "height": 234
+        }
+      },
+      {
+        "name": "Kebab Knight",
+        "role": "03 / Grill duelist",
+        "stats": "HP 105 · POWER 108 · SPEED 1.12",
+        "ult": "ULT / SKEWER STORM",
+        "rect": {
+          "width": 175,
+          "height": 234
+        }
+      },
+      {
+        "name": "Dessert Duchess",
+        "role": "04 / Frost patissier",
+        "stats": "HP 90 · POWER 100 · SPEED 1.25",
+        "ult": "ULT / SUGAR RUSH",
+        "rect": {
+          "width": 175,
+          "height": 234
+        }
+      },
+      {
+        "name": "Sashimi Sensei",
+        "role": "05 / Precision master",
+        "stats": "HP 95 · POWER 112 · SPEED 1.20",
+        "ult": "ULT / OMAKASE",
+        "rect": {
+          "width": 175,
+          "height": 234
+        }
+      },
+      {
+        "name": "Smokehouse Sam",
+        "role": "06 / Heavy pitmaster",
+        "stats": "HP 120 · POWER 130 · SPEED 0.80",
+        "ult": "ULT / SMOKEHOUSE INFERNO",
+        "rect": {
+          "width": 175,
+          "height": 234
+        }
+      }
+    ],
+    "errors": [],
+    "loading": {
+      "firstModelMs": 24136,
+      "firstRigMs": 24609,
+      "firstPickMs": 64
+    }
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "cards": [
+      {
+        "name": "Taco Titan",
+        "role": "01 / Grappler",
+        "stats": "HP 110 · POWER 120 · SPEED 0.92",
+        "ult": "ULT / EL GRANDE FEAST",
+        "rect": {
+          "width": 124,
+          "height": 236
+        }
+      },
+      {
+        "name": "Ramen Ronin",
+        "role": "02 / Rushdown",
+        "stats": "HP 95 · POWER 92 · SPEED 1.42",
+        "ult": "ULT / INFERNO RAMEN",
+        "rect": {
+          "width": 124,
+          "height": 236
+        }
+      },
+      {
+        "name": "Kebab Knight",
+        "role": "03 / Grill duelist",
+        "stats": "HP 105 · POWER 108 · SPEED 1.12",
+        "ult": "ULT / SKEWER STORM",
+        "rect": {
+          "width": 124,
+          "height": 236
+        }
+      },
+      {
+        "name": "Dessert Duchess",
+        "role": "04 / Frost patissier",
+        "stats": "HP 90 · POWER 100 · SPEED 1.25",
+        "ult": "ULT / SUGAR RUSH",
+        "rect": {
+          "width": 124,
+          "height": 236
+        }
+      },
+      {
+        "name": "Sashimi Sensei",
+        "role": "05 / Precision master",
+        "stats": "HP 95 · POWER 112 · SPEED 1.20",
+        "ult": "ULT / OMAKASE",
+        "rect": {
+          "width": 124,
+          "height": 236
+        }
+      },
+      {
+        "name": "Smokehouse Sam",
+        "role": "06 / Heavy pitmaster",
+        "stats": "HP 120 · POWER 130 · SPEED 0.80",
+        "ult": "ULT / SMOKEHOUSE INFERNO",
+        "rect": {
+          "width": 124,
+          "height": 236
+        }
+      }
+    ],
+    "errors": [],
+    "loading": {
+      "firstModelMs": 24773,
+      "firstRigMs": 25363,
+      "firstPickMs": 77
+    }
+  },
+  {
+    "width": 1024,
+    "height": 576,
+    "cards": [
+      {
+        "name": "Taco Titan",
+        "role": "01 / Grappler",
+        "stats": "HP 110 · POWER 120 · SPEED 0.92",
+        "ult": "ULT / EL GRANDE FEAST",
+        "rect": {
+          "width": 146,
+          "height": 323
+        }
+      },
+      {
+        "name": "Ramen Ronin",
+        "role": "02 / Rushdown",
+        "stats": "HP 95 · POWER 92 · SPEED 1.42",
+        "ult": "ULT / INFERNO RAMEN",
+        "rect": {
+          "width": 146,
+          "height": 323
+        }
+      },
+      {
+        "name": "Kebab Knight",
+        "role": "03 / Grill duelist",
+        "stats": "HP 105 · POWER 108 · SPEED 1.12",
+        "ult": "ULT / SKEWER STORM",
+        "rect": {
+          "width": 146,
+          "height": 323
+        }
+      },
+      {
+        "name": "Dessert Duchess",
+        "role": "04 / Frost patissier",
+        "stats": "HP 90 · POWER 100 · SPEED 1.25",
+        "ult": "ULT / SUGAR RUSH",
+        "rect": {
+          "width": 146,
+          "height": 323
+        }
+      },
+      {
+        "name": "Sashimi Sensei",
+        "role": "05 / Precision master",
+        "stats": "HP 95 · POWER 112 · SPEED 1.20",
+        "ult": "ULT / OMAKASE",
+        "rect": {
+          "width": 146,
+          "height": 323
+        }
+      },
+      {
+        "name": "Smokehouse Sam",
+        "role": "06 / Heavy pitmaster",
+        "stats": "HP 120 · POWER 130 · SPEED 0.80",
+        "ult": "ULT / SMOKEHOUSE INFERNO",
+        "rect": {
+          "width": 146,
+          "height": 323
+        }
+      }
+    ],
+    "errors": [],
+    "loading": {
+      "firstModelMs": 46433,
+      "firstRigMs": 46795,
+      "firstPickMs": 138
+    }
+  }
+]

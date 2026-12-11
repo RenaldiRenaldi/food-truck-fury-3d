@@ -1,0 +1,18 @@
+{
+  "index.html": {
+    "bytes": 4795,
+    "sha256": "7df5cac58cc12f49fe6fdaf87b39fcc6023d7ab35a951dd8f149a643013f70f1"
+  },
+  "style.css": {
+    "bytes": 23103,
+    "sha256": "9f0ba040af2e86886267629ce58899f811fb6622c0c9d593a37bab3e6e22bdc0"
+  },
+  "src/main.js": {
+    "bytes": 97517,
+    "sha256": "85ea7c87065c8a3f996f5c73ee90a97d866c75b059bac6022ab7a537d90d67b2"
+  },
+  "src/market.js": {
+    "bytes": 5286,
+    "sha256": "1ac5c69652720fca24136a7bd791e912302dac1716da511d55c6dc2688a71a25"
+  }
+}

@@ -4,7 +4,7 @@ let marketSign;
 // frame as the fight travels. This changes scenery only, never the fight camera.
 export function frameMarketSign(camera){
  if(!marketSign)return;
- marketSign.position.x=0;camera.updateMatrixWorld(true);
+ marketSign.scale.setScalar(1);marketSign.position.set(0,2.05,-3.4);camera.updateMatrixWorld(true);
  const project=x=>new THREE.Vector3(x,marketSign.position.y,marketSign.position.z).project(camera);
  const left=project(-1.05),right=project(1.05),centre=project(0);
  const half=(right.x-left.x)/2,safe=.92-half;
@@ -14,6 +14,15 @@ export function frameMarketSign(camera){
  const far=new THREE.Vector3(desired,centre.y,1).unproject(camera);
  const t=(marketSign.position.z-near.z)/(far.z-near.z);
  marketSign.position.x=near.x+(far.x-near.x)*t;
+}
+// Place the real arena sign in the title's reserved world window.
+export function frameMenuSign(camera,tall){
+ if(!marketSign)return;
+ camera.updateMatrixWorld(true);
+ const ndc=new THREE.Vector3(tall?0:.48,tall?.39:.64,.5).unproject(camera);
+ const ray=ndc.sub(camera.position);const t=(-3.4-camera.position.z)/ray.z;
+ marketSign.position.copy(camera.position).addScaledVector(ray,t);
+ marketSign.scale.setScalar(tall?1.32:1.5);
 }
 export function upgradeMarket(scene,box) {
  scene.background=new THREE.Color('#1a1033');scene.fog=new THREE.FogExp2('#271b39',.027);
