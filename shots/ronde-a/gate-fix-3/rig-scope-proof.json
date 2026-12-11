@@ -1,0 +1,7 @@
+{
+  "auditedSourceSha": "fe73e93781ecbe58d3ecbf2ccb0f285e40b52f5d3db6893010581bd54eb54425",
+  "finalSourceSha": "afa8e8ebd78e54a616b7cb8edd26927fb615949457b3d63358233d3272cf61f4",
+  "rigSectionSha": "9d213819a6aee7a28ab594b7d961c2cd619383ae98948070724813c60bd400cc",
+  "rigSectionIdentical": true,
+  "laterChange": "Only effect drawing excludes decorative KO particles from the enlarged contact spark."
+}
