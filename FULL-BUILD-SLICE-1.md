@@ -521,3 +521,19 @@ Stage 2 outfits, faces and weapons have **not started**. Existing diagnosis
 images and an unrun identity-capture harness are preparation only. This session
 ends after Stage 1 commit/push/Pages verification and records that receipt below.
 No OpenGame deploy/submission, 2D edits or video-analysis evidence changes.
+
+
+### Stage 1 Pages receipt and stopping point
+
+Runtime/evidence commit `199a425c24d2e47f314f88c3274e441cfd5b6fa3` was pushed to main.
+Pages deployment `48753546160` succeeded; the full verifier exited 0 with
+**93 matching files / 38,972,158 runtime bytes**, local HEAD equal
+to remote main. Receipt: `shots/combined-build/stage1/pages-199a425.json`.
+Live `src/main.js` is **96,197 bytes**, SHA-256
+`01640611be76662fd7dec4c8482fd19f3386f81eea3f5898e7e0482866958f18`,
+identical to local. Two earlier checks correctly rejected old CSS while the
+deployment was still running; the post-deployment check passed.
+
+This receipt update changes documentation only. Stage 1 is live with the
+limits above: portrait height ~40–45%, **55–70% NOT achieved**. Stage 2 remains
+not started, and this session stops here.

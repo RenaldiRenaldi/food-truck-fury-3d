@@ -1,6 +1,6 @@
 # Combined build status
 
-Stage 1 reviewed and ready for commit/push/Pages verification. Stage 2 NOT started.
+Stage 1 committed, pushed and Pages byte-verified at 199a425. Stage 2 NOT started.
 Current session is Stage 1 finish-only; STOP after documentation and Pages verification.
 Baseline HEAD: 3847958 (see git history for full hash).
 Read full task, video analysis, identity index; opened seven required primary references.
@@ -70,3 +70,10 @@ Best-of-three real-key receipt proves 1–0 → 1–1 → 2–1 and rematch rese
 **Remaining limits:** portrait fighter height roughly 40–45% in the reviewed frame; **55–70% NOT achieved**. Edge cropping and feet/control overlap persist. No uniform 15–20° torso angle or 1.5-shoulder-width stance is established. Stronger turn/extension code and block pushback/stun/blue FX exist, but no every-frame animation or ten-block perceptual verdict is claimed. High/mid/low guard differentiation, recorded character shouts and a dedicated KO sting are not added. Announcer wiring covers supplied phrases (23 distinct / 25 events, despite the script heading's 26); device-dependent TTS is unheard. Generic outfits, helmets, faces and weapons remain Stage 2 work. Existing asset-inspection images and the unrun identity-capture harness are preparation only, not Stage 2 acceptance.
 
 Pending at this documentation checkpoint: Stage 1 commit, push, full Pages byte/hash check, then a report-only receipt update and STOP. No OpenGame deployment/submission; no changes to 2D or `shots/video-analysis-20261211/`; fallback models retained.
+
+
+## Stage 1 released — STOP checkpoint
+
+Stage 1 commit: `199a425c24d2e47f314f88c3274e441cfd5b6fa3`, pushed to origin/main. GitHub Pages build/deployment `48753546160` succeeded. After two correctly failing checks while the deployment still served old CSS, `python3 tests/verify-pages.py` exited 0: **93 files matched**, **38,972,158 runtime bytes**, local HEAD = remote main. Receipt: `stage1/pages-199a425.json`. Live `src/main.js`: **96,197 bytes**, SHA-256 `01640611be76662fd7dec4c8482fd19f3386f81eea3f5898e7e0482866958f18`, identical to local.
+
+This final receipt is a documentation-only follow-up to the verified runtime commit. Stage 1 is committed, pushed and live, with limitations above; 55–70% portrait size remains NOT achieved. Stage 2 NOT started. Session stops here by explicit user scope. No OpenGame action, 2D changes, fallback deletion or video-analysis changes.
