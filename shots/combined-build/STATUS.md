@@ -1,3 +1,13 @@
+# Stage 3 released — STOP checkpoint
+
+Menu redesign completed from `8c9f365`, runtime `206503f` pushed. Personally opened final title/title-motion/select at 390/844/1024 (desktop primary): live market with visible Taco/Ramen, readable full title sign, no prototype/3D badge, two firm buttons, keyboard help without desktop touch hint, prime-stall story hook and larger roster cards with roles/stats/ULT. Saved Stage 3 suite audited PASS 3/3, errors [], unchanged 2000/1000ms gates; saved natural public-key best-of-three KO PASS 1–0 → 1–1 → 2–1, rematch reset, all three result pixels opened. Resumed edits after those tests were title copy and touch-hint CSS only. Fresh progressive loading PASS all three sizes, exit 0, errors [], retained first pick while five models held, complete 6/6, fight reached.
+
+Runtime commit `206503ff8b9ef06d9cc8f421c30a9f9ad709f9bb` pushed to origin/main. Pages deployment `48817496837` succeeded. Full `tests/verify-pages.py` exited 0: 93 files matched, 38,990,927 runtime bytes; local HEAD equals remote main. Live main.js 97,517 bytes, SHA-256 `85ea7c87065c8a3f996f5c73ee90a97d866c75b059bac6022ab7a537d90d67b2` identical to local. Receipt: `../menu-redesign/pages-206503f.json`. Two earlier checks correctly failed on stale index.html during publication.
+
+Full evidence and limitations: `../menu-redesign/REVIEW.md`, checkpoint `../menu-redesign/STATUS.md`. Taco wok partially obscures face; simplified materials persist. SwiftShader viewport emulation, no real-device/audio/smoothness claim. No new modes, no OpenGame deploy/submit, 2D/protected video-analysis changes or later rounds. Documentation receipt commit follows, then STOP.
+
+---
+
 # Stage 2c released — STOP checkpoint
 
 Stage 2a `a1b32df` and 2b `fe08f0f` remain pushed. Resumed after VM restart and reviewed the uncommitted tool/body-fitting diff against `fe08f0f`, Stage 2c task and identity INDEX. No runtime correction was needed in this resumed session: culinary tools attach to hand bones and are detached only during body scale/floor fitting, then restored.
