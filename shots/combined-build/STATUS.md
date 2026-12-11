@@ -160,3 +160,8 @@ This final receipt is a documentation-only follow-up to the verified runtime com
 ## Ronde A gate-fix round 2 — acceptance complete, publication pending
 
 Continued from HEAD 3ec2d94 after VM restart. Contact shadows/flat-foot transitions, held block indicator, larger longer contact spark, enlarged percentage synergy HUD and weapon fits/clearance are accepted. Source-matched six-chef rig audit: 1,860 poses, floor/head/socket checks pass. Personally opened LIVE fight pixels at desktop 1024 and 390/844, roster block/ladle/defeat and transition samples. Natural KO through real keys at all three widths, zero browser errors. Full suite PASS 3/3 in one uninterrupted run, original 2000/1000ms thresholds unchanged, six ten-tap bursts start 10/10 attacks. Details and limits: ../ronde-a/gate-fix-2/STATUS.md; screenshot hashes in personal-review.json. Chromium/SwiftShader emulation; no physical-phone, at-speed film or listened-audio claim. Commit/push/Pages receipt follows; stop after it. No OpenGame, Ronde B/C, 2D or protected video-analysis work.
+
+
+## Ronde A gate-fix round 2 released — STOP
+
+Runtime/evidence commit `d4baab783e3696bb5edf00ba0102fcb1d7b92f4d` pushed. Pages build/deployment `48890848652` succeeded. Full Pages byte verification exited 0: **93 files matched**, **39,017,384 runtime bytes**, local HEAD = origin/main. Receipt: ../ronde-a/gate-fix-2/pages-d4baab7.json; stderr empty. Suite PASS 3/3, natural public-key KO at 1024/390/844, personal LIVE fight screenshot review and 1,860-pose tool/grounding audit complete. Final documentation-only commit records this receipt without runtime changes. STOP. No OpenGame deploy/submit, 2D or protected video-analysis changes.

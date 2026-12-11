@@ -13,4 +13,8 @@ Verification:
 
 Limits: Chromium 1169/SwiftShader viewport emulation, not physical-phone proof. Motion read from frame samples, not watched at speed. Audio not listened to. Scope is gate-fix round 2 only.
 
-Publication: runtime/evidence commit + push and full Pages byte verification pending. No OpenGame deployment/submission. No Ronde B/C, 2D repo or shots/video-analysis-20261211/ changes. STOP after publication receipts.
+Publication: runtime/evidence commit `d4baab783e3696bb5edf00ba0102fcb1d7b92f4d` pushed to origin/main. Pages build/deployment `48890848652` succeeded. `python3 tests/verify-pages.py` exited 0: 93 files byte-identical, 39,017,384 runtime bytes, local HEAD = origin/main. Receipt: pages-d4baab7.json (stderr empty). Final documentation-only receipt commit follows; runtime remains unchanged. No OpenGame deployment/submission. No Ronde B/C, 2D repo or shots/video-analysis-20261211/ changes. STOP after publication receipts.
+
+## STOP checkpoint
+
+All authorized round-2 work is complete. Final receipt updates only documentation; suite and runtime checks are not rerun for documentation. Protected paths untouched and unrelated untracked checkpoint files left alone.
