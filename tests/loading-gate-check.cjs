@@ -49,6 +49,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    assert(await page.locator('[data-fighter=taco]').isDisabled(),'First selection stays locked after all remaining cards arrive');
    const progress=await page.evaluate(()=>({labels:[...document.querySelectorAll('.fighter-card')].map(b=>b.dataset.fighter),allReady:window.__og.state.fightersReady,progress:Number(document.querySelector('.load-progress').getAttribute('aria-valuenow'))}));
    assert(progress.allReady===6&&progress.progress===6&&progress.labels.length===6,'All six individual cards eventually become ready');
+   assert(await page.locator('.load-progress').isHidden()&&await page.locator('#loading-gate').isHidden(),'Completed loading bar and label must be hidden');
    await page.screenshot({path:path.join(out,`${width}-select-ready.png`)});
    await page.locator('[data-fighter=ramen]').click();
    await page.waitForFunction(()=>window.__og.state.screen==='fight');

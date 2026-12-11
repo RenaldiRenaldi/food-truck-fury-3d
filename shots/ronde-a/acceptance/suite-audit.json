@@ -1,0 +1,77 @@
+{
+  "sourceSha": "69b7dd7521b9e68733c7e4d55fce6cce387e2150d9e52ae009ea2234d3249679",
+  "suite": "PASS 3/3 completed viewport receipts; errors []",
+  "runs": "Initial full run saved all three PASS receipts before outer exit 143 during cleanup. Final camera-only portrait correction rerun exited 0, retains unaffected 844/1024. See camera-isolation.json.",
+  "thresholds": {
+    "arrivalMs": 2000,
+    "recoveryMs": 1000
+  },
+  "cadence": [
+    {
+      "width": 844,
+      "control": "punch",
+      "taps": 10,
+      "starts": 10,
+      "spanMs": 1488.3000000000466,
+      "idleMs": 391.69999999995343,
+      "dispatchedMs": 1486,
+      "acknowledgedMs": 1496,
+      "input": "CDP touch"
+    },
+    {
+      "width": 844,
+      "control": "cross",
+      "taps": 10,
+      "starts": 10,
+      "spanMs": 1498.1000000000931,
+      "idleMs": 489.29999999993015,
+      "dispatchedMs": 1498,
+      "acknowledgedMs": 1509,
+      "input": "CDP touch"
+    },
+    {
+      "width": 1024,
+      "control": "punch",
+      "taps": 10,
+      "starts": 10,
+      "spanMs": 1412.8999999999069,
+      "idleMs": 384.30000000004657,
+      "dispatchedMs": 1443,
+      "acknowledgedMs": 1455,
+      "input": "CDP touch"
+    },
+    {
+      "width": 1024,
+      "control": "cross",
+      "taps": 10,
+      "starts": 10,
+      "spanMs": 1408.5,
+      "idleMs": 490.5999999998603,
+      "dispatchedMs": 1469,
+      "acknowledgedMs": 1483,
+      "input": "CDP touch"
+    },
+    {
+      "width": 390,
+      "control": "punch",
+      "taps": 10,
+      "starts": 10,
+      "spanMs": 1447.2000000001863,
+      "idleMs": 440.60000000009313,
+      "dispatchedMs": 1443,
+      "acknowledgedMs": 1458,
+      "input": "CDP touch"
+    },
+    {
+      "width": 390,
+      "control": "cross",
+      "taps": 10,
+      "starts": 10,
+      "spanMs": 1473.8999999999069,
+      "idleMs": 490.8000000002794,
+      "dispatchedMs": 1468,
+      "acknowledgedMs": 1480,
+      "input": "CDP touch"
+    }
+  ]
+}

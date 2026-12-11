@@ -1,0 +1,7 @@
+{
+  "originalSourceSha": "10ffadb4fea1de83523e806b83a696d9b2eb25211397dfc8d05fa9f845bd6355",
+  "finalSourceSha": "7a50d2c316ecc32b980c5b45a405309357b82690b19d3eca640262ff15feda91",
+  "difference": "Only two portrait camera expressions and one portrait-distance local; exact prior source reconstructed and hash matched. Rig builder, desktop/landscape gameplay and lab behavior unchanged.",
+  "affectedSuiteRerun": "390px; retains accepted 844/1024 receipts",
+  "telemetryOnlyFollowup": "Read-only cameraDistance refreshed each render; removing that line exactly reconstructs the portrait-suite source hash. No behavior change."
+}

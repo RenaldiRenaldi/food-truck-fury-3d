@@ -1,0 +1,4 @@
+CAPTURE 1024 block-push
+CAPTURE 1024 contact
+CAPTURE 1024 throw-slam
+PUBLIC PASS 1024

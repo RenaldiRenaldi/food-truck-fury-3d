@@ -1,0 +1,39 @@
+{
+  "baseline": "f6bf44d",
+  "sourceSha": "10ffadb4fea1de83523e806b83a696d9b2eb25211397dfc8d05fa9f845bd6355",
+  "diffReview": "Complete tracked runtime and test diffs reviewed; countdown roundNumber fix retained. No further runtime edits needed during initial review. Existing suite thresholds unchanged.",
+  "personallyOpened": [
+    "sheets/taco-walk.jpg",
+    "sheets/taco-dash.jpg",
+    "sheets/taco-controller-jump.jpg",
+    "sheets/taco-cross.jpg",
+    "sheets/taco-launch.jpg",
+    "sheets/taco-block.jpg",
+    "sheets/taco-stepLeft.jpg",
+    "sheets/taco-roundhouse.jpg",
+    "sheets/taco-frontKick.jpg",
+    "sheets/taco-slam-review.jpg",
+    "sheets/ramen-walk.jpg",
+    "sheets/dessert-cross.jpg",
+    "sheets/sashimi-launch.jpg",
+    "sheets/smoke-frontKick.jpg",
+    "sheets/kebab-controller-pairedThrow.jpg",
+    "acceptance/ramen-overview.jpg",
+    "acceptance/dessert-overview.jpg",
+    "acceptance/sashimi-overview.jpg",
+    "acceptance/smoke-overview.jpg",
+    "acceptance/kebab-overview.jpg"
+  ],
+  "limits": [
+    "Read motion as sequential frames, not watched at speed",
+    "No audio listening",
+    "Viewport emulation on Chromium/SwiftShader, not real phones",
+    "Diagnostic captures sample production rig/controller functions; public route acceptance separate"
+  ],
+  "acceptance": "pending browser receipts",
+  "cameraCorrection": "390 fight initially cropped both fighters; expanded portrait camera by separation/aspect, personally opened corrected fight capture. Desktop unchanged. Source mapping in camera-isolation.json.",
+  "failedAttempts": [
+    "public.log: strict mid-flight rAF sampler timed out; production diagnostic jump sequence remains separate proof",
+    "intro.log: countdown text/health/timer checks passed before zero compositor-frame assertion failed; retry uses direct captures"
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "shots/ronde-a/sheets/taco-walk.jpg",
+    "sha256": "2f7cafa66705a33e9e7dc9f6927e2cc12b1b4ddeb4d665f00f15a09ae9da5e48"
+  },
+  {
+    "file": "shots/ronde-a/sheets/taco-dash.jpg",
+    "sha256": "fe28b079391d3d0a68b725dbce86894b138d7507c7edff3e3063d406e1b7d7b0"
+  },
+  {
+    "file": "shots/ronde-a/sheets/taco-controller-jump.jpg",
+    "sha256": "f28aaeee1f29a0c6c77d3b07ce1294a1d9dc526dbeff71e0bf513d6cebf9f881"
+  },
+  {
+    "file": "shots/ronde-a/sheets/taco-cross.jpg",
+    "sha256": "8f115ab63207e3b959c8908e55747a44ad6b1d7836fda8ee6412727c24e1f5d5"
+  },
+  {
+    "file": "shots/ronde-a/sheets/taco-launch.jpg",
+    "sha256": "c20a053aff3d25e70b72ef8bdf714e2ffcbd792769f27727a442149835e365b1"
+  },
+  {
+    "file": "shots/ronde-a/sheets/taco-block.jpg",
+    "sha256": "0828479c51dcd651e4e28fe694bebc5eb9204acf5286c3854d75a926e292411f"
+  },
+  {
+    "file": "shots/ronde-a/sheets/taco-stepLeft.jpg",
+    "sha256": "7051ed373c649819ab23573ae10dbf7137da8ab582f2954e2c8e1dc3d2757edd"
+  },
+  {
+    "file": "shots/ronde-a/sheets/taco-roundhouse.jpg",
+    "sha256": "56428fdc9139d4726964ab34ea682efe2f15a58dca23d3e9cf646c77ea697f93"
+  },
+  {
+    "file": "shots/ronde-a/sheets/taco-frontKick.jpg",
+    "sha256": "74fc089f8c926cb8fc32ee6ba3d8bac4f70ec1d196b88612ab8b7b950d554593"
+  },
+  {
+    "file": "shots/ronde-a/sheets/taco-slam-review.jpg",
+    "sha256": "ddd7dd867fa81309da1975bef0a968cba13503b234d391a83809c415143c0575"
+  },
+  {
+    "file": "shots/ronde-a/sheets/ramen-walk.jpg",
+    "sha256": "38ed6193208911fbc0860c0e52fd89397cfd58170e13419d4f44a00c8be3aa0a"
+  },
+  {
+    "file": "shots/ronde-a/sheets/dessert-cross.jpg",
+    "sha256": "00febbcada9743d520bc9f5849b88d72a1a3b4f0677e9563a2d5c28c46dcbfcf"
+  },
+  {
+    "file": "shots/ronde-a/sheets/sashimi-launch.jpg",
+    "sha256": "eb8233d474fe8fcc2a5a085c725fdc7c23c0436f74fee239d09afb0374ff8fb8"
+  },
+  {
+    "file": "shots/ronde-a/sheets/smoke-frontKick.jpg",
+    "sha256": "1677f1103887c45177d20cd84be15a7f5166f8b128dcbbd494bb3e76c6d96183"
+  },
+  {
+    "file": "shots/ronde-a/sheets/kebab-controller-pairedThrow.jpg",
+    "sha256": "7a411d9513476e0c0fcf12f37696bd06dd1241d17f5f7b90849c2c62fee71c87"
+  }
+]

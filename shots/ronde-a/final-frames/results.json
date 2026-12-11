@@ -1,0 +1,473 @@
+{
+  "receipts": [
+    {
+      "id": "taco",
+      "clip": "idle",
+      "duration": 3.2666666507720947,
+      "frames": 23
+    },
+    {
+      "id": "taco",
+      "clip": "walk",
+      "duration": 0.72,
+      "frames": 23
+    },
+    {
+      "id": "taco",
+      "clip": "dash",
+      "duration": 0.72,
+      "frames": 10
+    },
+    {
+      "id": "taco",
+      "clip": "stepLeft",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "taco",
+      "clip": "stepRight",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "taco",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "taco",
+      "clip": "punch",
+      "duration": 1,
+      "frames": 10
+    },
+    {
+      "id": "taco",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "taco",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "taco",
+      "clip": "block",
+      "duration": 2.7333333492279053,
+      "frames": 23
+    },
+    {
+      "id": "taco",
+      "clip": "roundhouse",
+      "duration": 2.4666666984558105,
+      "frames": 28
+    },
+    {
+      "id": "taco",
+      "clip": "frontKick",
+      "duration": 1.5666667222976685,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "ramen",
+      "clip": "idle",
+      "duration": 3.2666666507720947,
+      "frames": 23
+    },
+    {
+      "id": "ramen",
+      "clip": "walk",
+      "duration": 0.72,
+      "frames": 23
+    },
+    {
+      "id": "ramen",
+      "clip": "dash",
+      "duration": 0.72,
+      "frames": 10
+    },
+    {
+      "id": "ramen",
+      "clip": "stepLeft",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "ramen",
+      "clip": "stepRight",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "ramen",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "ramen",
+      "clip": "punch",
+      "duration": 1,
+      "frames": 10
+    },
+    {
+      "id": "ramen",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "ramen",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "ramen",
+      "clip": "block",
+      "duration": 2.7333333492279053,
+      "frames": 23
+    },
+    {
+      "id": "ramen",
+      "clip": "roundhouse",
+      "duration": 2.4666666984558105,
+      "frames": 28
+    },
+    {
+      "id": "ramen",
+      "clip": "frontKick",
+      "duration": 1.5666667222976685,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "kebab",
+      "clip": "idle",
+      "duration": 3.2666666507720947,
+      "frames": 23
+    },
+    {
+      "id": "kebab",
+      "clip": "walk",
+      "duration": 0.72,
+      "frames": 23
+    },
+    {
+      "id": "kebab",
+      "clip": "dash",
+      "duration": 0.72,
+      "frames": 10
+    },
+    {
+      "id": "kebab",
+      "clip": "stepLeft",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "kebab",
+      "clip": "stepRight",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "kebab",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "kebab",
+      "clip": "punch",
+      "duration": 1,
+      "frames": 10
+    },
+    {
+      "id": "kebab",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "kebab",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "kebab",
+      "clip": "block",
+      "duration": 2.7333333492279053,
+      "frames": 23
+    },
+    {
+      "id": "kebab",
+      "clip": "roundhouse",
+      "duration": 2.4666666984558105,
+      "frames": 28
+    },
+    {
+      "id": "kebab",
+      "clip": "frontKick",
+      "duration": 1.5666667222976685,
+      "frames": 25
+    },
+    {
+      "id": "kebab",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "dessert",
+      "clip": "idle",
+      "duration": 3.2666666507720947,
+      "frames": 23
+    },
+    {
+      "id": "dessert",
+      "clip": "walk",
+      "duration": 0.72,
+      "frames": 23
+    },
+    {
+      "id": "dessert",
+      "clip": "dash",
+      "duration": 0.72,
+      "frames": 10
+    },
+    {
+      "id": "dessert",
+      "clip": "stepLeft",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "dessert",
+      "clip": "stepRight",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "dessert",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "dessert",
+      "clip": "punch",
+      "duration": 1,
+      "frames": 10
+    },
+    {
+      "id": "dessert",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "dessert",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "dessert",
+      "clip": "block",
+      "duration": 2.7333333492279053,
+      "frames": 23
+    },
+    {
+      "id": "dessert",
+      "clip": "roundhouse",
+      "duration": 2.4666666984558105,
+      "frames": 28
+    },
+    {
+      "id": "dessert",
+      "clip": "frontKick",
+      "duration": 1.5666667222976685,
+      "frames": 25
+    },
+    {
+      "id": "dessert",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "sashimi",
+      "clip": "idle",
+      "duration": 3.2666666507720947,
+      "frames": 23
+    },
+    {
+      "id": "sashimi",
+      "clip": "walk",
+      "duration": 0.72,
+      "frames": 23
+    },
+    {
+      "id": "sashimi",
+      "clip": "dash",
+      "duration": 0.72,
+      "frames": 10
+    },
+    {
+      "id": "sashimi",
+      "clip": "stepLeft",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "sashimi",
+      "clip": "stepRight",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "sashimi",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "sashimi",
+      "clip": "punch",
+      "duration": 1,
+      "frames": 10
+    },
+    {
+      "id": "sashimi",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "sashimi",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "sashimi",
+      "clip": "block",
+      "duration": 2.7333333492279053,
+      "frames": 23
+    },
+    {
+      "id": "sashimi",
+      "clip": "roundhouse",
+      "duration": 2.4666666984558105,
+      "frames": 28
+    },
+    {
+      "id": "sashimi",
+      "clip": "frontKick",
+      "duration": 1.5666667222976685,
+      "frames": 25
+    },
+    {
+      "id": "sashimi",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "smoke",
+      "clip": "idle",
+      "duration": 3.2666666507720947,
+      "frames": 23
+    },
+    {
+      "id": "smoke",
+      "clip": "walk",
+      "duration": 0.72,
+      "frames": 23
+    },
+    {
+      "id": "smoke",
+      "clip": "dash",
+      "duration": 0.72,
+      "frames": 10
+    },
+    {
+      "id": "smoke",
+      "clip": "stepLeft",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "smoke",
+      "clip": "stepRight",
+      "duration": 0.28,
+      "frames": 10
+    },
+    {
+      "id": "smoke",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "smoke",
+      "clip": "punch",
+      "duration": 1,
+      "frames": 10
+    },
+    {
+      "id": "smoke",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "smoke",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "smoke",
+      "clip": "block",
+      "duration": 2.7333333492279053,
+      "frames": 23
+    },
+    {
+      "id": "smoke",
+      "clip": "roundhouse",
+      "duration": 2.4666666984558105,
+      "frames": 28
+    },
+    {
+      "id": "smoke",
+      "clip": "frontKick",
+      "duration": 1.5666667222976685,
+      "frames": 25
+    },
+    {
+      "id": "smoke",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,420 @@
+{
+  "url": "http://127.0.0.1:8012/",
+  "rule": "latest-press-wins; no queue",
+  "harness": {
+    "viewportBrowser": "fresh Chromium per viewport; public browser closed before cadence",
+    "viewportOrder": [
+      390
+    ],
+    "desktopWarmup": "eight observed game renders before burst",
+    "desktopCadenceBrowser": "fresh after capture phase",
+    "thresholds": {
+      "arrivalMs": 2000,
+      "recoveryMs": 1000
+    }
+  },
+  "checks": [
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "spam": [
+        {
+          "control": "punch",
+          "completedAfterLast": 1,
+          "idleMs": 382.5999999999767
+        },
+        {
+          "control": "kick",
+          "completedAfterLast": 1,
+          "idleMs": 994.1999999999534
+        },
+        {
+          "control": "punch",
+          "taps": 10,
+          "starts": 10,
+          "spanMs": 1488.3000000000466,
+          "idleMs": 391.69999999995343,
+          "dispatchedMs": 1486,
+          "acknowledgedMs": 1496,
+          "input": "CDP touch"
+        },
+        {
+          "control": "cross",
+          "taps": 10,
+          "starts": 10,
+          "spanMs": 1498.1000000000931,
+          "idleMs": 489.29999999993015,
+          "dispatchedMs": 1498,
+          "acknowledgedMs": 1509,
+          "input": "CDP touch"
+        }
+      ],
+      "controls": [
+        {
+          "control": "left",
+          "rect": {
+            "x": 18,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "right",
+          "rect": {
+            "x": 75,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "punch",
+          "rect": {
+            "x": 566,
+            "y": 277,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "cross",
+          "rect": {
+            "x": 619,
+            "y": 277,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "launch",
+          "rect": {
+            "x": 672,
+            "y": 277,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "throw",
+          "rect": {
+            "x": 725,
+            "y": 277,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "jump",
+          "rect": {
+            "x": 778,
+            "y": 277,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "kick",
+          "rect": {
+            "x": 566,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "block",
+          "rect": {
+            "x": 619,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "dash",
+          "rect": {
+            "x": 672,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          }
+        },
+        {
+          "control": "ult",
+          "rect": {
+            "x": 778,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          }
+        }
+      ],
+      "facing": true,
+      "ultimate": {
+        "stages": [
+          "launch",
+          "cross",
+          "roundhouse",
+          "ult"
+        ],
+        "seconds": 2.667999999999992
+      },
+      "comboGate": {
+        "input": "one CDP key press + nine impact-triggered DOM key pairs",
+        "combo": 10,
+        "synergy": 0,
+        "throws": 10,
+        "impactTimes": [
+          9.409,
+          10.034,
+          10.659,
+          11.284,
+          11.91,
+          12.534,
+          13.161,
+          13.786,
+          14.406,
+          15.029
+        ]
+      },
+      "fps": 13.7
+    },
+    {
+      "width": 1024,
+      "height": 576,
+      "touch": false,
+      "spam": [
+        {
+          "control": "punch",
+          "completedAfterLast": 1,
+          "idleMs": 411.5
+        },
+        {
+          "control": "kick",
+          "completedAfterLast": 1,
+          "idleMs": 984.8000000000466
+        },
+        {
+          "control": "punch",
+          "taps": 10,
+          "starts": 10,
+          "spanMs": 1412.8999999999069,
+          "idleMs": 384.30000000004657,
+          "dispatchedMs": 1443,
+          "acknowledgedMs": 1455,
+          "input": "CDP touch"
+        },
+        {
+          "control": "cross",
+          "taps": 10,
+          "starts": 10,
+          "spanMs": 1408.5,
+          "idleMs": 490.5999999998603,
+          "dispatchedMs": 1469,
+          "acknowledgedMs": 1483,
+          "input": "CDP touch"
+        }
+      ],
+      "controls": [],
+      "facing": true,
+      "ultimate": {
+        "stages": [
+          "launch",
+          "cross",
+          "roundhouse",
+          "ult"
+        ],
+        "seconds": 2.6700000000000017
+      },
+      "comboGate": {
+        "input": "one CDP key press + nine impact-triggered DOM key pairs",
+        "combo": 10,
+        "synergy": 0,
+        "throws": 10,
+        "impactTimes": [
+          25.104,
+          25.73,
+          26.354,
+          26.975,
+          27.599,
+          28.221,
+          28.849,
+          29.476,
+          30.1,
+          30.725
+        ]
+      },
+      "fps": 21.2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "spam": [
+        {
+          "control": "punch",
+          "completedAfterLast": 1,
+          "idleMs": 385
+        },
+        {
+          "control": "kick",
+          "completedAfterLast": 1,
+          "idleMs": 987.1000000000931
+        },
+        {
+          "control": "punch",
+          "taps": 10,
+          "starts": 10,
+          "spanMs": 1447.2000000001863,
+          "idleMs": 440.60000000009313,
+          "dispatchedMs": 1443,
+          "acknowledgedMs": 1458,
+          "input": "CDP touch"
+        },
+        {
+          "control": "cross",
+          "taps": 10,
+          "starts": 10,
+          "spanMs": 1473.8999999999069,
+          "idleMs": 490.8000000002794,
+          "dispatchedMs": 1468,
+          "acknowledgedMs": 1480,
+          "input": "CDP touch"
+        }
+      ],
+      "controls": [
+        {
+          "control": "left",
+          "rect": {
+            "x": 12,
+            "y": 760,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "right",
+          "rect": {
+            "x": 71,
+            "y": 760,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "punch",
+          "rect": {
+            "x": 208,
+            "y": 595,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "cross",
+          "rect": {
+            "x": 267,
+            "y": 595,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "launch",
+          "rect": {
+            "x": 326,
+            "y": 595,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "throw",
+          "rect": {
+            "x": 208,
+            "y": 654,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "jump",
+          "rect": {
+            "x": 267,
+            "y": 654,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "kick",
+          "rect": {
+            "x": 326,
+            "y": 654,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "block",
+          "rect": {
+            "x": 208,
+            "y": 713,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "dash",
+          "rect": {
+            "x": 267,
+            "y": 713,
+            "width": 52,
+            "height": 52
+          }
+        },
+        {
+          "control": "ult",
+          "rect": {
+            "x": 208,
+            "y": 772,
+            "width": 52,
+            "height": 52
+          }
+        }
+      ],
+      "facing": true,
+      "ultimate": {
+        "stages": [
+          "launch",
+          "cross",
+          "roundhouse",
+          "ult"
+        ],
+        "seconds": 2.662000000000006
+      },
+      "comboGate": {
+        "input": "one CDP key press + nine impact-triggered DOM key pairs",
+        "combo": 10,
+        "synergy": 0,
+        "throws": 10,
+        "impactTimes": [
+          8.611,
+          9.236,
+          9.861,
+          10.486,
+          11.112,
+          11.733,
+          12.357,
+          12.978,
+          13.601,
+          14.223
+        ]
+      },
+      "fps": 10.3
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,1318 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { roster } from './roster.js';
+import { dressChef } from './wardrobe.js';
+import { upgradeMarket, frameMarketSign, frameMenuSign } from './market.js';
+import { retargetChef } from './retarget.js';
+const lab = new URLSearchParams(location.search).has('lab');
+const coarsePointer = matchMedia('(pointer: coarse)');
+function detectTouch() {
+  const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || coarsePointer.matches;
+  document.body.classList.toggle('touch', touch);
+}
+detectTouch();
+coarsePointer.addEventListener('change', detectTouch);
+const canvas = document.querySelector('#game');
+const statusLabel = document.querySelector('#status');
+const loadingGate = document.querySelector('#loading-gate');
+const loadProgressFill = document.querySelector('#load-progress-fill');
+const loadProgress = document.querySelector('.load-progress');
+const modeButtons = [...document.querySelectorAll('[data-mode]')];
+const playerHealth = document.querySelector('#player-health');
+const rivalHealth = document.querySelector('#rival-health');
+const timerLabel = document.querySelector('#timer');
+const soundButton = document.querySelector('#sound');
+const clock = new THREE.Clock();
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#283d3b');
+scene.fog = new THREE.FogExp2('#283d3b', 0.025);
+const camera = new THREE.PerspectiveCamera(39, 16 / 9, 0.1, 70);
+camera.position.set(0, 2.2, 5.25);
+
+const hemi = new THREE.HemisphereLight('#ffe7bf', '#303b61', .85);
+scene.add(hemi);
+const keyLight = new THREE.DirectionalLight('#ffe0bd', 3.4);
+keyLight.position.set(-3.5, 7, 4.5);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+keyLight.shadow.camera.left = -5; keyLight.shadow.camera.right = 5;
+keyLight.shadow.camera.top = 7; keyLight.shadow.camera.bottom = -3;
+keyLight.shadow.bias = -0.00025; keyLight.shadow.normalBias=.018;
+keyLight.shadow.camera.near=.5;keyLight.shadow.camera.far=18;
+scene.add(keyLight);
+const tealLight = new THREE.PointLight('#42d8c1', 85, 8, 2);
+tealLight.position.set(3, 2.8, -1.5); scene.add(tealLight);
+const warmLight = new THREE.PointLight('#ff8752', 72, 8, 2);
+warmLight.position.set(-3.5, 2.4, -1.3); scene.add(warmLight);
+
+function material(color, roughness = .83, metalness = 0) {
+  return new THREE.MeshStandardMaterial({ color, roughness, metalness });
+}
+function box(name, size, position, color, opts = {}) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material(color, opts.roughness ?? .82, opts.metalness ?? 0));
+  mesh.name = name; mesh.position.set(...position); mesh.castShadow = true; mesh.receiveShadow = true;
+  scene.add(mesh); return mesh;
+}
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 18), material('#343632'));
+floor.name = 'night-market-asphalt'; floor.rotation.x = -Math.PI / 2; floor.position.y = -.025; floor.receiveShadow = true; scene.add(floor);
+const floorMark = new THREE.Mesh(new THREE.PlaneGeometry(10, 5.5), new THREE.MeshStandardMaterial({ color: '#675448', roughness: 1, transparent: true, opacity: .35 }));
+floorMark.rotation.x = -Math.PI / 2; floorMark.position.set(0, .003, 0); scene.add(floorMark);
+// Keep the foreground clear around the fighter; stalls and lanterns frame a compact night-market stage.
+box('rear-stall', [10, 1.4, .42], [0, .7, -4.3], '#394340');
+box('stall-counter-left', [2.6, .95, 1.0], [-4.1, .48, -2.75], '#654734');
+box('stall-counter-right', [2.3, .95, 1.0], [4.1, .48, -2.75], '#4c4939');
+box('awning-left', [2.9, .18, 1.45], [-4.1, 1.55, -3.0], '#b94d35');
+box('awning-right', [2.65, .18, 1.45], [4.1, 1.55, -3.0], '#2b8b80');
+box('stall-top', [10.4, .15, .76], [0, 1.6, -4.25], '#a75535');
+for (const x of [-4.9, -3.3, 3.25, 4.95]) box('stall-post', [.095, 2.45, .1], [x, 1.22, -3.73], '#d3a26b', { metalness: .1 });
+for (const x of [-3.65, 0, 3.65]) {
+  const lantern = new THREE.Mesh(new THREE.BoxGeometry(.29, .48, .29), new THREE.MeshStandardMaterial({ color: '#fbac58', emissive: '#e96822', emissiveIntensity: 1.45, roughness: .45 }));
+  lantern.position.set(x, 2.0, -3.76); lantern.castShadow = true; scene.add(lantern);
+  // Emissive lanterns keep the arena inexpensive; only the two large practical fills light the character.
+}
+box('backdrop-shadow', [18, 5, .2], [0, 2.1, -6.0], '#27312d');
+const groundGlow = new THREE.Mesh(new THREE.CircleGeometry(2.1, 48), new THREE.MeshBasicMaterial({ color: '#d28a4c', transparent: true, opacity: .095, depthWrite: false }));
+const contactShadow = new THREE.Mesh(new THREE.CircleGeometry(.48, 32), new THREE.MeshBasicMaterial({color:'#101814', transparent:true,opacity:.33,depthWrite:false}));
+contactShadow.rotation.x = -Math.PI/2; contactShadow.scale.y=.55; contactShadow.position.y=.012; // Real mesh shadows replace the prototype contact ellipse.
+groundGlow.rotation.x = -Math.PI / 2; groundGlow.position.y = .008; scene.add(groundGlow);
+
+const marketEnvironment=upgradeMarket(scene,box);
+// Batch static stalls/pavers by material; skinned fighters remain independent.
+const batches=new Map();scene.updateMatrixWorld(true);
+for(const mesh of [...scene.children])if(mesh.isMesh&&!Array.isArray(mesh.material)&&!mesh.material.map){
+ const m=mesh.material,key=[m.type,m.color?.getHex(),m.roughness,m.metalness,m.emissive?.getHex(),m.emissiveIntensity,m.opacity,m.transparent].join(':');
+ if(!batches.has(key))batches.set(key,{material:m,geometries:[]});const geometry=mesh.geometry.clone();geometry.applyMatrix4(mesh.matrixWorld);batches.get(key).geometries.push(geometry);scene.remove(mesh);
+}
+for(const b of batches.values()){const mesh=new THREE.Mesh(mergeGeometries(b.geometries),b.material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name='market-static-batch';scene.add(mesh);}
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(marketEnvironment,0).texture;pmrem.dispose();
+const loader = new GLTFLoader();
+const fbxLoader = new FBXLoader();
+const actionFiles = {
+  idle: 'Fighting_Idle', walk: 'Walking', punch: 'Punching', roundhouse: 'Roundhouse_Kick',
+  frontKick: 'Kicking', block: 'Standing_Block_Idle', hit: 'Hit_Reaction',
+  ko: 'Dying', victory: 'Victory', taunt: 'Taunt', cross: 'Back_Hand_Cross', launch: 'Uppercut', jump: 'Jumping', dash: 'Dodging_Right', ult: 'Armada', throw: 'Shoulder_Throw_Aggressor'
+};
+const readOnlyState = {
+  loaded: false, phase: 'loading', currentAnimation: 'loading', animationTime: 0, fightersReady: 0, modelsReady: 0,
+  position: { x: 0, z: 0 }, playerHealth: 100, rivalHealth: 100,
+  loadedAnimations: [], boneCount: 0, renderFps: 0, audio: 'on', animationDurations: {},
+  titleToUsableMs: null, vsCpuToFirstPickableCardMs: null, roundWins: { p1: 0, p2: 0 }
+};
+window.__og = Object.freeze({ get state() { return Object.freeze({ ...readOnlyState, position: Object.freeze({ ...readOnlyState.position }), loadedAnimations: Object.freeze([...readOnlyState.loadedAnimations]) }); } });
+
+let actorRoot, mixer, clips = {}, activeAction, soundEnabled = false, audioContext, music, sounds = {}, audioUnlocked = false, soundPreference = true, crowdSource, crowdGain;
+const titleShownAt = performance.now();
+let walkDirection = 0, guardHeld = false, currentHealth = 100, enemyHealth = 100, audioPrepared, musicBuffer;
+let animationTime = 0, stateTimer = 60, statusTimeout, statusDeadline=0, guardTimeout, fpsFrames = 0, fpsElapsed = 0;
+let koHold = 0;
+const tempVector = new THREE.Vector3();
+const inspectRig = new URLSearchParams(location.search).has('inspect');
+const sfxFiles = { punch: 'punch.ogg', kick: 'kick.ogg', block: 'shield-block.ogg', fall: 'body-fall.ogg', whoosh: 'sword-swing.ogg' };
+
+function announce(text, ms = 800, speech = true) {
+  statusLabel.classList.toggle('inferno',text.includes('NIGHT MARKET INFERNO'));
+  statusLabel.classList.toggle('ko-call',text==='K.O.');
+  statusLabel.classList.toggle('round-call',/^(ROUND|FIGHT|K\.O\.|TIME UP)/.test(text));
+  statusLabel.textContent = text.toUpperCase(); statusLabel.classList.add('show'); clearTimeout(statusTimeout);
+  statusDeadline=performance.now()+ms;
+  statusTimeout = setTimeout(hideAnnouncement, ms);
+  if (speech) announceVoice(text);
+}
+function speakAnnouncer(phrase) {
+  if (!soundEnabled || !phrase || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const line = new SpeechSynthesisUtterance(phrase);
+  line.lang = 'en-US'; line.rate = 1.02; line.pitch = .78; line.volume = .82;
+  const voice = window.speechSynthesis.getVoices().find(v => /^en(-|_)/i.test(v.lang) && /male|daniel|alex|fred|ralph/i.test(v.name));
+  if (voice) line.voice = voice;
+  window.speechSynthesis.speak(line);
+}
+function announceVoice(text) {
+  if (!soundEnabled) return;
+  const round = {'ROUND 1':'Round One','ROUND 2':'Round Two','ROUND 3':'Final Round'};
+  const ult = text.startsWith('ULTIMATE · ') ? roster.find(f => f.ult === text.slice(11))?.ult : null;
+  const phrase = round[text] || ({'FIGHT!':'Fight!','K.O.':'K.O.','TIME UP':'Time Up','YOU WIN':'You Win','YOU LOSE':'You Lose','DRAW':'Draw','Perfect!':'Perfect!','Great!':'Great!'}[text]) || (ult ? `${ult[0]}${ult.slice(1).toLowerCase()}!` : '');
+  speakAnnouncer(phrase);
+}
+function hideAnnouncement(){if(screen==='finish')return;statusLabel.classList.remove('show');statusLabel.textContent='';statusDeadline=0;}
+function audioReady() {
+  if (!audioContext) audioContext = new AudioContext();
+  if (audioContext.state === 'suspended') audioContext.resume();
+}
+async function decodeAudio(url) {
+  const response = await fetch(url); if (!response.ok) throw new Error(`Audio request ${response.status}: ${url}`);
+  return audioContext.decodeAudioData(await response.arrayBuffer());
+}
+async function prepareAudio() {
+  audioContext = new AudioContext();
+  const [loop, punch, kick, block, fall, whoosh] = await Promise.all([
+    decodeAudio('assets/audio/fight_looped.ogg'), ...Object.values(sfxFiles).map(file => decodeAudio(`assets/audio/sfx/${file}`))
+  ]);
+  musicBuffer = loop; sounds = { punch, kick, block, fall, whoosh };
+}
+function turnSoundOn() {
+  audioReady(); audioUnlocked = true; soundEnabled = true;
+  readOnlyState.audio = 'on'; soundButton.textContent = 'SOUND ON'; soundButton.setAttribute('aria-label', 'Turn sound off');
+  if (!music && musicBuffer) {
+    music = audioContext.createBufferSource(); music.buffer = musicBuffer; music.loop = true;
+    const musicGain = audioContext.createGain(); musicGain.gain.value = .2;
+    music.connect(musicGain).connect(audioContext.destination); music.start();
+  }
+  startCrowdBed();
+}
+function startCrowdBed(){
+ if(!audioContext||crowdSource)return;
+ const length=audioContext.sampleRate*2,buffer=audioContext.createBuffer(1,length,audioContext.sampleRate),samples=buffer.getChannelData(0);
+ for(let i=0;i<length;i++)samples[i]=(Math.random()*2-1)*.16;
+ crowdSource=audioContext.createBufferSource();crowdSource.buffer=buffer;crowdSource.loop=true;
+ const filter=audioContext.createBiquadFilter();filter.type='bandpass';filter.frequency.value=620;filter.Q.value=.55;
+ crowdGain=audioContext.createGain();crowdGain.gain.value=.045;
+ crowdSource.connect(filter).connect(crowdGain).connect(audioContext.destination);crowdSource.start();
+ readOnlyState.crowd='soft filtered crowd ambience';
+}
+function stopCrowdBed(){
+ if(crowdSource){crowdSource.stop();crowdSource.disconnect();crowdSource=null;}
+ crowdGain?.disconnect();crowdGain=null;
+}
+function unlockAudio() { if (soundPreference) { if (!audioUnlocked) turnSoundOn(); else audioReady(); } }
+function playSound(name) {
+  if (!soundEnabled || !sounds[name] || !audioContext) return;
+  readOnlyState.sfxCounts={...readOnlyState.sfxCounts,[name]:(readOnlyState.sfxCounts?.[name]||0)+1};
+  readOnlyState.sfxCount = (readOnlyState.sfxCount || 0) + 1; readOnlyState.lastSfx = name;
+  const source = audioContext.createBufferSource(); source.buffer = sounds[name];
+  source.onended=()=>{source.disconnect();gain.disconnect();};
+  const gain = audioContext.createGain(); gain.gain.value = .82;
+  source.connect(gain).connect(audioContext.destination); source.start();
+}
+function footstep(){
+ if(!soundEnabled||!audioContext)return;
+ const o=audioContext.createOscillator(),g=audioContext.createGain(),t=audioContext.currentTime;
+ o.type='triangle';o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(40,t+.06);
+ g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.075);
+ o.connect(g).connect(audioContext.destination);o.start(t);o.stop(t+.08);o.onended=()=>{o.disconnect();g.disconnect();};
+}
+function blockEffect(root){
+ const p=root.position.clone();p.y+=1.35;
+ bursts.push({point:p,age:0,fresh:true,contact:true,block:true,owner:root,fighter:selected[root===actorRoot?0:1]});
+}
+soundButton.textContent = 'SOUND ON';
+soundButton.setAttribute('aria-label', 'Turn sound on');
+soundButton.addEventListener('click', () => {
+  if (!audioUnlocked) { turnSoundOn(); return; }
+  if (soundEnabled) {
+    soundEnabled = false; soundPreference = false; readOnlyState.audio = 'off';
+    soundButton.textContent = 'SOUND OFF'; soundButton.setAttribute('aria-label', 'Turn sound on');
+    if (music) { music.stop(); music = null; }
+    stopCrowdBed();window.speechSynthesis?.cancel();
+    audioContext.suspend();
+  } else { soundPreference = true; turnSoundOn(); }
+});
+document.addEventListener('pointerdown', () => unlockAudio(), { passive: true });
+
+function playAnimation(name, loop = false, instant = false) {
+  const next = clips[name]; if (!next || !mixer) return;
+  const nextAction = mixer.clipAction(next);
+  if (instant) mixer.stopAllAction();
+  else if (nextAction === activeAction) nextAction.stop();
+  nextAction.reset().setEffectiveWeight(1).setEffectiveTimeScale(1); nextAction.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1);
+  nextAction.clampWhenFinished = !loop; nextAction.enabled = true;
+  if (!instant && activeAction && activeAction !== nextAction) nextAction.crossFadeFrom(activeAction, .16, false);
+  if(!lab&&name==='ko')nextAction.setEffectiveTimeScale(next.duration/1.25);
+  nextAction.play(); activeAction = nextAction; readOnlyState.currentAnimation = name; animationTime = 0;readOnlyState.animationTime=0;
+}
+// Latest press wins; only the explicitly requested ULT cinematic has automatic stages.
+const attackSpec = {
+ punch: {sound:'punch', damage:7, gain:12, at:.42, limb:'LeftHand'},
+ cross: {sound:'punch', damage:7, gain:14, at:.5, limb:'RightHand'},
+ roundhouse: {sound:'kick', damage:12, gain:16, at:.52, limb:'RightFoot', heavy:true},
+ frontKick: {sound:'kick', damage:9, gain:14, at:.45, limb:'RightFoot'},
+ launch: {sound:'punch', damage:7, gain:22, at:.48, limb:'LeftHand', heavy:true},
+ throw: {sound:'fall', damage:0, gain:0, at:.62, limb:'RightHand', heavy:true},
+ ult: {sound:'kick', damage:12, gain:0, at:.72, limb:'LeftFoot', heavy:true}
+};
+let ultimateStage=-1;
+let ultimateSequence=[{name:"launch",seconds:.5},{name:"cross",seconds:.55},{name:"roundhouse",seconds:.65},{name:"ult",seconds:.95}];
+let dashDirection=1, dashMode="forward", stepDirection=1, dashGuard=false;
+const arenaLimit=4.2, contactDistance=1.08;
+let pendingAttack=null;
+let running=null, impacted=false, synergy=0, combo=0, lastImpact=-Infinity, ready=false;
+let slowRemaining=0, comboDamage=0, readoutUntil=0;
+const reactions=[];
+let gameTime=0, stopRemaining=0, shake=0, cinematic=0, facing=1, turnFrom=Math.PI/2, turnElapsed=.15, flashRemaining=0;
+let stepDistance=0, lastStepAt=0;
+const events=[];
+let eventSerial=0;
+function record(type,name) { events.push({id:++eventSerial,type,name,time:+gameTime.toFixed(3),wall:performance.now()}); if(events.length>160) events.shift(); }
+function recordStop(step) { const time=activeAction?.time; readOnlyState.stopSamples=(readOnlyState.stopSamples||0)+1; readOnlyState.stopTimeDrift=Math.max(readOnlyState.stopTimeDrift||0,Math.abs(time-readOnlyState.stoppedAnimationTime)); readOnlyState.stoppedSeconds=(readOnlyState.stoppedSeconds||0)+step; readOnlyState.stoppedAnimationTime=activeAction?.time; }
+function updateMeter() {
+ ready=ready || synergy>=100 || combo>=10;
+ document.querySelector('#synergy').style.width=synergy+'%';
+ document.querySelector('#combo').textContent='P1 COMBO x'+combo;
+ const button=document.querySelector('[data-control=ult]');
+ button.disabled=!ready; button.classList.toggle('ready',ready);
+ document.querySelector('#ult-ready').textContent=ready?'P1 ULT READY':'P1 ULT LOCKED';
+ Object.assign(readOnlyState,{synergy,combo,ultReady:ready,queueLength:pendingAttack?1:0,ultimateStage,ultimateActive:ultimateStage>=0,gameTime,events:events.map(e=>({...e})),facing,yaw:actorRoot?.rotation.y,hitStop:stopRemaining,cinematic,shake,cameraDistance:camera.position.z});
+}
+function action(name) {
+ advanceSimulation();
+ if ((!lab && screen!=='fight') || readOnlyState.fightersReady===0 || readOnlyState.phase==='ko' || ultimateStage>=0 || (name==='ult'&&!ready)) return;
+ record('input',name);
+ if(!lab && running && attackSpec[running]){pendingAttack=name;record('buffer',name);updateMeter();return;}
+ if(running)record('cancel',running);
+ stopRemaining=0;
+ if(name==='ult') {
+  synergy=0;combo=0;ready=false;walkDirection=0;guardHeld=false;ultimateStage=0;
+  record('ultimate-start',lab?'inferno':selected[0].ult); if(!lab){ultimateTone(selected[0]);announceVoice('ULTIMATE · '+selected[0].ult);}startUltimateStage();
+ } else startAction(name==='sidestep'?'dash':name,true,undefined,name==='sidestep');
+}
+function startAction(name,instant=false,seconds,forceSidestep=false) {
+ if(name==='dash'){
+  dashDirection=walkDirection||-facing;
+  dashMode=forceSidestep||guardHeld?'sidestep':dashDirection===-facing?'backdash':'forward';
+  if(dashMode==='sidestep')stepDirection=actorRoot.position.z>0?-1:1;
+  record('movement',dashMode);readOnlyState.dashMode=dashMode;
+ }
+ if(name!=='dash')guardHeld=false;
+ running=name;impacted=false;dashGuard=name==='dash'&&dashMode!=='forward';
+ playAnimation(name,false,instant);
+ const cadence={punch:.30,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:lab?.65:.28};
+ const duration=seconds||cadence[name];
+ if(duration)activeAction.setEffectiveTimeScale(activeAction.getClip().duration/duration);
+ playSound('whoosh');record('start',name);updateMeter();
+ // Apply frame zero in this input event, rather than waiting for an old fade to finish.
+ if(instant){mixer.update(0);readOnlyState.instantStart={name,time:activeAction.time,wall:performance.now(),weight:activeAction.getEffectiveWeight(),playingActions:Object.values(clips).filter(c=>mixer.existingAction(c)?.isRunning()).length};}
+}
+function startUltimateStage() {
+ const stage=ultimateSequence[ultimateStage];
+ cinematic=1;startAction(stage.name,false,stage.seconds);record('ultimate-stage',stage.name);
+}
+function completeAction() {
+ record('complete',running);
+ if(running==='dash')readOnlyState.lastMovement={mode:dashMode,x:actorRoot.position.x,z:actorRoot.position.z,spacing:opponent?Math.abs(actorRoot.position.x-opponent.root.position.x):0,guard:dashGuard};
+ if(ultimateStage>=0) {
+  if(++ultimateStage<ultimateSequence.length){startUltimateStage();return;}
+  ultimateStage=-1;record('ultimate-complete','inferno');
+ }
+ running=null;dashGuard=false;
+ if(pendingAttack){const next=pendingAttack;pendingAttack=null;action(next);return;}
+ readOnlyState.idleAt=performance.now();playAnimation(guardHeld?'block':walkDirection?'walk':'idle',true,true);
+ updateMeter();
+}
+function impact() {
+ const spec=attackSpec[running]; if(!spec)return;
+ let playerConnected=false;
+ playSound(spec.sound);
+ const finisher=ultimateStage===ultimateSequence.length-1;
+ if(finisher){slowRemaining=.25;readOnlyState.finisherSlow={scale:.35,seconds:.25};playSound('punch');playSound('fall');cinematic=1;announce('ULTIMATE · '+selected[0].ult,1300,false);}
+ if(lab){enemyHealth=Math.max(0,enemyHealth-(ultimateStage>=0&&!finisher?0:spec.damage));rivalHealth.style.width=enemyHealth+'%';}
+ else if(opponent && Math.abs(actorRoot.position.z-opponent.root.position.z)<.42 && Math.abs(actorRoot.position.x-opponent.root.position.x)<(finisher?2.5:running==='throw'?1.1:1.45)) {
+  const blocked=(opponent.guard||opponent.dashGuard)&&running!=='throw'&&!(running==='frontKick'&&opponent.name==='dash');const damage=(finisher?32:running==='throw'?14:spec.damage)*selected[0].power*(blocked?.18:1);
+  enemyHealth=Math.max(0,enemyHealth-damage);playerConnected=true;opponent.synergy=Math.min(100,opponent.synergy+5);
+  if(blocked){playSound('block');opponent.root.position.x+=Math.sign(opponent.root.position.x-actorRoot.position.x)*.2;opponent.recovery=.18;opponent.move=0;blockEffect(opponent.root);}else if(opponent.stage<0){
+   const counter=opponent.attacking&&attackSpec[opponent.name];
+   opponent.attacking=false;opponent.move=0;opponent.play(enemyHealth<=0?'ko':'hit',false,.4);opponent.recovery=.42;
+   if(enemyHealth>0)react(opponent.root,running,counter);
+   showCombo(damage,counter,1);
+  }
+  rivalHealth.style.width=100*enemyHealth/selected[1].hp+'%';readOnlyState.lastHit={by:1,blocked,damage};
+ }
+ if(ultimateStage<0) { combo=gameTime-lastImpact<=1.6?combo+1:1; lastImpact=gameTime;synergy=Math.min(100,synergy+spec.gain); }
+ readOnlyState.stoppedAnimationTime=activeAction.time; stopRemaining=finisher?.14:.08; shake=finisher?.16:spec.heavy?.065:playerConnected?.032:0;
+ const bone=findBone(actorRoot,spec.limb);
+ actorRoot.updateMatrixWorld(true);
+ readOnlyState.impactFeedback={name:running,stopSeconds:stopRemaining,shake,cinematic};
+ const point=bone?bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(actorRoot.position.x+facing*.7,1.2,0);
+ spawnBurst(point,finisher);if(playerConnected){bursts.at(-1).contact=true;bursts.at(-1).limb=null;flashRemaining=.11;document.querySelector('#impact-flash').style.opacity='.28';}record('impact',running);updateMeter();
+ window.dispatchEvent(new CustomEvent('combat-impact',{detail:{name:running}}));
+}
+function doGuard(on) {
+  if ((!lab&&screen!=='fight') || readOnlyState.fightersReady===0 || readOnlyState.phase === 'ko' || ultimateStage>=0) return;
+  guardHeld = on;
+  if (on) {
+    pendingAttack=null;updateMeter();
+    if(running){record('cancel',running);running=null;stopRemaining=0;}
+    readOnlyState.phase = 'play'; playAnimation('block', true);playSound('block');
+    if (!guardTimeout) guardTimeout = setTimeout(() => {
+      guardTimeout = null;
+      if (guardHeld) playSound('block');
+    }, 570);
+  } else {
+    clearTimeout(guardTimeout); guardTimeout = null;
+    if (!running && readOnlyState.phase === 'play' && walkDirection === 0) playAnimation('idle', true);
+  }
+}
+function beginKo() {
+  if (readOnlyState.fightersReady===0 || ultimateStage>=0) return;
+  running=null; clearTimeout(guardTimeout); guardTimeout = null; guardHeld = false; walkDirection = 0;
+  readOnlyState.phase = 'ko'; currentHealth = 0; playerHealth.style.width = '0%';
+  playAnimation('ko'); announce('KNOCKOUT', 1600); koHold = 0;
+}
+function handleKeyDown(event) {
+  const key = event.key.toLowerCase();
+  if(!lab){if(key==='escape'){showTitle();return;}if(screen!=='fight')return;if(p2Key(event,true))return;}
+  if (['arrowleft', 'arrowright', ' '].includes(key)) event.preventDefault();
+  if (event.repeat && !['a','d','arrowleft','arrowright','s'].includes(key)) return;
+  unlockAudio(); if (soundEnabled) audioReady();
+  if(ultimateStage>=0)return;
+  switch (key) {
+    case 'a': case 'arrowleft': walkDirection = -1; break;
+    case 'd': case 'arrowright': walkDirection = 1; break;
+    case 's': if (!event.repeat) doGuard(true); break;
+    case 'j': action('punch', 'punch', 7); break;
+    case 'k': action('roundhouse', 'kick', 12); break;
+    case 'l': action('frontKick', 'kick', 9); break;
+    case 'u': action('cross'); break;
+    case 'i': action('launch'); break;
+    case 'o': action('throw'); break;
+    case ' ': action('jump'); break;
+    case 'e': action('dash'); break;
+    case 'c': action('sidestep'); break;
+    case 'q': action('ult'); break;
+    case 'h': if(!lab)break; action('hit', 'punch'); announce('HIT REACTION DEMO'); break;
+    case 't': if(!lab)break; action('taunt', null); break;
+    case 'r': if(!lab)break; beginKo(); break;
+    case 'v': if(!lab)break; action('victory', null); announce('VICTORY', 1200); break;
+  }
+}
+function handleKeyUp(event) {
+  const key = event.key.toLowerCase();
+  if(!lab&&p2Key(event,false))return;
+  if (key === 'a' || key === 'd' || key === 'arrowleft' || key === 'arrowright') { walkDirection = 0; if (readOnlyState.currentAnimation === 'walk') playAnimation('idle', true); }
+  if (key === 's') doGuard(false);
+}
+window.addEventListener('keydown', handleKeyDown);
+window.addEventListener('keyup', handleKeyUp);
+function releaseControls() {
+  pendingAttack=null;walkDirection = 0;if(opponent){opponent.move=0;opponent.guard=false;}
+  if (guardHeld) doGuard(false);
+  if (readOnlyState.currentAnimation === 'walk') playAnimation('idle', true);
+}
+window.addEventListener('blur', releaseControls);
+window.addEventListener('touchcancel', releaseControls);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseControls(); });
+
+document.querySelectorAll('[data-control]').forEach(button => {
+  const keyFor = { left: 'a', right: 'd', punch: 'j', kick: 'k', block: 's', cross:'u', launch:'i', throw:'o', jump:' ', dash:'e', sidestep:'c', ult:'q' }[button.dataset.control];
+  button.addEventListener('pointerdown', event => {
+    event.preventDefault(); button.setPointerCapture(event.pointerId);
+    const down = new KeyboardEvent('keydown', { key: keyFor, bubbles: true, cancelable: true }); window.dispatchEvent(down);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(type, event => {
+    event.preventDefault(); window.dispatchEvent(new KeyboardEvent('keyup', { key: keyFor, bubbles: true }));
+  });
+});
+
+function resize() {
+  const bounds = canvas.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  renderer.setSize(bounds.width, bounds.height, false);
+  camera.aspect = bounds.width / bounds.height;
+  camera.fov = bounds.height > bounds.width ? 43 : 39; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(document.querySelector('#stage'));
+resize();
+
+const rigs=[];
+const modelPortraits=[];
+let pendingMatch=false;
+let introRemaining=0, winnerRoot=null, finishFrames=0;
+let screen='loading',mode='cpu',picking=0,selected=[roster[0],roster[1]],opponent,aiClock=0,roundEnded=false,finishRemaining=0;
+const roundWins={p1:0,p2:0};
+function updateRoundPips(){
+ readOnlyState.roundWins={p1:roundWins.p1,p2:roundWins.p2};
+ for(const [id,count] of [['p1-round-pips',roundWins.p1],['p2-round-pips',roundWins.p2]])document.querySelectorAll(`#${id} i`).forEach((pip,i)=>pip.classList.toggle('won',i<count));
+}
+function setHudPortraits(){
+ for(const [id,f] of [['p1-portrait',selected[0]],['p2-portrait',selected[1]]]){
+  const image=document.querySelector(`#${id}`);if(image){image.alt=f.name;image.src=portraitCache.get(f.id)||'';}
+ }
+ updateRoundPips();
+}
+function skeletonKey(name){
+ // Rocketbox uses Bip01 while Mixamo clips use mixamorig.  Both describe the
+ // same body chain; compare the semantic tail so all 25 gameplay bones map.
+ let key=name.replace(/[^a-z0-9]/gi,'').toLowerCase().replace(/^bip01|^mixamorig/,'').replace(/skin$/,'');
+ key=key.replace(/^l(?=finger|clavicle|upperarm|forearm|hand|shoulder|thigh|calf|foot|toe)/,'left').replace(/^r(?=finger|clavicle|upperarm|forearm|hand|shoulder|thigh|calf|foot|toe)/,'right');
+ key=key.replace(/^(left|right)finger([0-4])([12]?)$/,(_,side,digit,joint)=>side+'hand'+['thumb','index','middle','ring','pinky'][+digit]+(joint?+joint+1:1)).replace(/(left|right)clavicle$/,'$1shoulder');
+ key=key.replace(/^pelvis$/,'hips').replace(/(left|right)upperarm$/,'$1arm').replace(/(left|right)thigh$/,'$1upleg').replace(/(left|right)calf$/,'$1leg').replace(/(left|right)toe0$/,'$1toebase');
+ return key;
+}
+function buildRig(gltf,loadedFbx,fighter,riggedSource){
+ const actorRoot=gltf.scene;scene.add(actorRoot);actorRoot.updateMatrixWorld(true);
+ const bounds=new THREE.Box3().setFromObject(actorRoot),height=bounds.max.y-bounds.min.y;
+ actorRoot.scale.setScalar(1.78/height);actorRoot.position.y=-bounds.min.y*actorRoot.scale.y;actorRoot.updateMatrixWorld(true);
+ const skins=[];actorRoot.traverse(o=>{if(o.isSkinnedMesh)skins.push(o);});
+ const mainSkin=skins.reduce((largest,o)=>!largest||o.geometry.attributes.position.count>largest.geometry.attributes.position.count?o:largest,null);
+ if(!mainSkin)throw new Error(fighter.name+' has no skin');
+ const clips={};
+    const sourceBones = new Map();
+    const riggedBones=[];riggedSource?.traverse(o=>{if(o.isBone)riggedBones.push(o);});
+    for (const bone of riggedBones) sourceBones.set(skeletonKey(bone.name),bone.name);
+    for (const [, loaded] of loadedFbx) loaded.skeleton.bones.forEach(bone => sourceBones.set(skeletonKey(bone.name), bone.name));
+    const nameMap = {};
+    for (const bone of mainSkin.skeleton.bones) {
+      const sourceName = sourceBones.get(skeletonKey(bone.name));
+      if (sourceName) nameMap[bone.name] = sourceName;
+    }
+    const hipTarget = mainSkin.skeleton.bones.find(bone => /(hips|pelvis)$/i.test(bone.name.replace(/[^a-z0-9]/gi, '')));
+    const sourceHip = hipTarget ? nameMap[hipTarget.name] : null;
+    if (Object.keys(nameMap).length < 20 || !sourceHip) throw new Error(`Retarget skeleton mismatch: mapped ${Object.keys(nameMap).length}/25 bones, hip ${sourceHip ?? 'missing'}; target ${mainSkin.skeleton.bones.map(b=>skeletonKey(b.name)).join(',')}; source ${[...sourceBones.keys()].join(',')}.`);
+
+    const bindHipHeight = hipTarget.position.y;
+    for (const [key, loaded] of loadedFbx) {
+      const { root, skeleton } = loaded;
+      const sourceClip = root.animations[0];
+      if (!sourceClip) throw new Error(`Animation file ${key} contains no motion clip.`);
+      sourceClip.name = key;
+      // GLTFLoader has already restored the Rocketbox bind matrices.  Calling
+      // Skeleton.pose() here rewrites its 80-bone hierarchy using a 25-bone
+      // Mixamo assumption and collapses the skinned body into detached pieces.
+      // Sashimi's Rocketbox rig needs the same bind-relative rotation transfer.
+      // The legacy prototype path overwrites Rocketbox axes and mutates bone scale.
+      const clip = retargetChef(mainSkin.skeleton, root, sourceClip, nameMap, sourceHip);
+      // Preserve target bone lengths; scale only captured hip travel from cm to metres.
+      const hipTrack = clip.tracks.find(track => track.name.endsWith('.position'));
+      const capturedHip = sourceClip.tracks.find(track => track.name === `${sourceHip}.position`);
+      const sourceRestHeight = skeleton.bones.find(bone => bone.name === sourceHip).position.y;
+      if (hipTrack && capturedHip) {
+        const sample = capturedHip.createInterpolant();
+        const first = Array.from(sample.evaluate(0));
+        const parentScale=hipTarget.parent.getWorldScale(new THREE.Vector3()).y;
+        const scale=hipTarget.getWorldPosition(new THREE.Vector3()).y/((sourceRestHeight||Math.abs(first[1])||100)*parentScale);
+        for (let i = 0; i < hipTrack.times.length; i++) {
+          const value = sample.evaluate(hipTrack.times[i]);
+          const inPlace = ['punch', 'walk', 'idle', 'block', 'cross', 'launch', 'jump', 'dash', 'ult', 'throw'].includes(key);
+          hipTrack.values[i * 3] = inPlace ? 0 : (value[0] - first[0]) * scale;
+          hipTrack.values[i * 3 + 1] = bindHipHeight + (value[1] - sourceRestHeight) * scale;
+          hipTrack.values[i * 3 + 2] = inPlace ? 0 : (value[2] - first[2]) * scale;
+        }
+      }
+      if(key==='throw') {
+        const trimmed=THREE.AnimationUtils.subclip(clip,key,35,100,30);
+        clip.tracks=trimmed.tracks;clip.duration=trimmed.duration;
+      }
+      clip.name = key; clips[key] = clip;
+    }
+
+ // Align the captured extension with the existing impact clock. The cross
+ // take includes a long recovery after its single strike; do not hit in that tail.
+ for(const [name,peak] of [['punch',.55],['cross',.3]]){
+  const clip=clips[name],at=attackSpec[name].at;
+  for(const track of clip.tracks){
+   const sample=track.clone().createInterpolant(),size=track.getValueSize();
+   for(let i=0;i<track.times.length;i++){
+    const phase=track.times[i]/clip.duration;
+    const from=phase<=at?phase/at*peak:peak+(phase-at)/(1-at)*(1-peak);
+    track.values.set(sample.evaluate(from*clip.duration),i*size);
+   }
+  }
+ }
+
+ // Raise the captured low lead fist to chin level. Rotate the upper-arm chain
+ // as a unit, retaining the captured elbow bend and the fist's world orientation.
+ // Bake this small pose correction once; the original breathing/weight shift stays.
+ const head=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)==='head');
+ const rest=mainSkin.skeleton.bones.map(b=>({b,q:b.quaternion.clone(),p:b.position.clone()}));
+ const guardMixer=new THREE.AnimationMixer(mainSkin);
+ guardMixer.clipAction(clips.idle).play();
+ const guardTracks=new Map();
+ for(const side of ['left','right']){
+  const arm=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'arm');
+  const hand=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'hand');
+  if(!arm||!hand||!head)continue;
+  const armTrack=clips.idle.tracks.find(t=>t.name===`.bones[${arm.name}].quaternion`);
+  const handTrack=clips.idle.tracks.find(t=>t.name===`.bones[${hand.name}].quaternion`);
+  const av=[],hv=[];
+  for(const t of armTrack.times){
+   guardMixer.setTime(t);actorRoot.updateMatrixWorld(true);
+   const shoulder=arm.getWorldPosition(new THREE.Vector3());
+   const fist=hand.getWorldPosition(new THREE.Vector3());
+   const reach=fist.distanceTo(shoulder),goal=fist.clone();
+   goal.y=Math.max(goal.y,head.getWorldPosition(new THREE.Vector3()).y-.07);
+   const rise=THREE.MathUtils.clamp(goal.y-shoulder.y,-reach*.9,reach*.9);
+   const horizontal=new THREE.Vector3(fist.x-shoulder.x,0,fist.z-shoulder.z).normalize().multiplyScalar(Math.sqrt(reach*reach-rise*rise));
+   goal.copy(shoulder).add(horizontal);goal.y=shoulder.y+rise;
+   const wrist=hand.getWorldQuaternion(new THREE.Quaternion());
+   const lift=new THREE.Quaternion().setFromUnitVectors(fist.sub(shoulder).normalize(),goal.sub(shoulder).normalize());
+   const world=arm.getWorldQuaternion(new THREE.Quaternion()).premultiply(lift);
+   arm.quaternion.copy(arm.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+   actorRoot.updateMatrixWorld(true);
+   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(wrist));
+   av.push(...arm.quaternion.toArray());hv.push(...hand.quaternion.toArray());
+  }
+  guardTracks.set(armTrack,av);guardTracks.set(handTrack,hv);
+ }
+ guardMixer.stopAllAction();guardMixer.uncacheRoot(mainSkin);
+ for(const [track,values]of guardTracks)track.values.set(values);
+ for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}
+ actorRoot.updateMatrixWorld(true);
+ // The supplied block take reaches with open palms. Keep its defensive accent
+ // over the captured fighting stance, including the closed fingers and planted feet.
+ for(const track of clips.block.tracks){
+  const idle=clips.idle.tracks.find(t=>t.name===track.name);if(!idle)continue;
+  const sample=idle.createInterpolant();
+  for(let i=0;i<track.times.length;i++){
+   const value=sample.evaluate(track.times[i]%clips.idle.duration);
+   if(track.name.endsWith('.position'))track.values.set(value,i*3);
+   else if(/(Shoulder|Clavicle|Arm|Forearm)/i.test(track.name))new THREE.Quaternion().fromArray(track.values,i*4).slerp(new THREE.Quaternion().fromArray(value),.85).toArray(track.values,i*4);
+   else track.values.set(value,i*4);
+  }
+ }
+ // Combat steps and defensive dodges retain the standing fighter's guard.
+ for(const track of [...clips.walk.tracks,...clips.dash.tracks]){
+  if(!/(Shoulder|Clavicle|Arm|Forearm|Hand|Finger|Spine).*quaternion/i.test(track.name))continue;
+  const guard=clips.idle.tracks.find(t=>t.name===track.name);if(!guard)continue;
+  const sample=guard.createInterpolant();for(let i=0;i<track.times.length;i++)track.values.set(sample.evaluate(track.times[i]%clips.idle.duration),i*4);
+ }
+ for(const track of clips.dash.tracks){
+  if(!/(Leg|Foot|Toe).*quaternion/.test(track.name))continue;
+  const gait=clips.walk.tracks.find(t=>t.name===track.name);if(!gait)continue;
+  const sample=gait.createInterpolant();for(let i=0;i<track.times.length;i++)track.values.set(sample.evaluate(track.times[i]/clips.dash.duration*clips.walk.duration),i*4);
+ }
+ // Bake a wider, lowered fighting stance once, keeping the captured gait.
+ for(const name of ['idle','walk','block']){
+  const clip=clips[name];
+  for(const [key,axis,angle] of [
+   ['leftupleg',new THREE.Vector3(1,0,0),-.27],['rightupleg',new THREE.Vector3(1,0,0),-.46],
+   ['leftleg',new THREE.Vector3(1,0,0),.48],['rightleg',new THREE.Vector3(1,0,0),.62],
+   ['spine',new THREE.Vector3(1,0,0),.15],['spine1',new THREE.Vector3(1,0,0),.12]]){
+   const b=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===key);if(!b)continue;
+   const track=clip.tracks.find(t=>t.name===`.bones[${b.name}].quaternion`);if(!track)continue;
+   const localAxis=axis.clone().applyQuaternion(b.parent.getWorldQuaternion(new THREE.Quaternion()).invert());
+   for(let i=0;i<track.values.length;i+=4)new THREE.Quaternion().fromArray(track.values,i).premultiply(new THREE.Quaternion().setFromAxisAngle(localAxis,angle)).toArray(track.values,i);
+  }
+  const hip=clip.tracks.find(t=>t.name.endsWith('.position'));
+  if(hip)for(let i=1;i<hip.values.length;i+=3)hip.values[i]-=.07/(hipTarget.parent.getWorldScale(new THREE.Vector3()).y||1);
+ }
+ // Return every strike to its own rig's raised guard; preserve the contact pose.
+ for(const name of ['punch','cross','launch','roundhouse','frontKick','throw']){
+  const clip=clips[name],at=attackSpec[name].at;
+  for(const track of clip.tracks){
+   if(!track.name.endsWith('quaternion'))continue;
+   const guard=clips.idle.tracks.find(t=>t.name===track.name);if(!guard)continue;
+   const sample=guard.createInterpolant();
+   const arm=/(Arm|ForeArm|Hand|Finger|Shoulder)/i.test(track.name);
+   const opposite=['punch','launch'].includes(name)?/Right/.test(track.name):name==='cross'?/Left/.test(track.name):false;
+   for(let i=0;i<track.times.length;i++){
+    const phase=track.times[i]/clip.duration;
+    const recovery=THREE.MathUtils.smoothstep(phase,Math.max(at+.1,.62),.92);
+    const preparation=name==='launch'&&arm?1-THREE.MathUtils.smoothstep(phase,0,.28):0;
+    const blend=opposite&&arm?.96:Math.max(recovery,preparation);
+    if(blend)new THREE.Quaternion().fromArray(track.values,i*4).slerp(new THREE.Quaternion().fromArray(sample.evaluate(0)),blend).toArray(track.values,i*4);
+   }
+  }
+ }
+ // The dodge pelvis belongs to a deep duck, whereas its legs have already been
+ // replaced with a walking step. Keep the complete captured walking lower body.
+ for(const track of clips.dash.tracks){
+  if(!/Hips/.test(track.name))continue;
+  const gait=clips.walk.tracks.find(t=>t.name===track.name);if(!gait)continue;
+  const sample=gait.createInterpolant(),size=track.getValueSize();
+  for(let i=0;i<track.times.length;i++)track.values.set(sample.evaluate(track.times[i]/clips.dash.duration*clips.walk.duration),i*size);
+ }
+ // Plant strikes on the standing guard's legs instead of the source take's
+ // sitting pelvis. Keep captured upper-body motion, torque and breathing.
+ for(const name of ['punch','cross','launch']){
+  const clip=clips[name];
+  for(const track of clip.tracks){
+   if(!/(Hips|UpLeg|Leg|Foot|Toe)/.test(track.name))continue;
+   const guard=clips.idle.tracks.find(t=>t.name===track.name);if(!guard)continue;
+   const value=guard.createInterpolant().evaluate(0),size=track.getValueSize();
+   for(let i=0;i<track.times.length;i++){
+    track.values.set(value,i*size);
+    if(/Hips.*quaternion/.test(track.name)){
+     const phase=track.times[i]/clip.duration,at=attackSpec[name].at;
+     const wave=phase<at?THREE.MathUtils.smoothstep(phase,0,at):1-THREE.MathUtils.smoothstep(phase,at,.86);
+     const axis=new THREE.Vector3(0,1,0).applyQuaternion(hipTarget.parent.getWorldQuaternion(new THREE.Quaternion()).invert());
+     new THREE.Quaternion().fromArray(track.values,i*4).premultiply(new THREE.Quaternion().setFromAxisAngle(axis,(name==='punch'?-1:1)*.28*wave)).toArray(track.values,i*4);
+    }
+   }
+  }
+ }
+ // Bake a bounded torso correction on each rig. A strike may lean, but its
+ // head-to-hips axis stays within 20 degrees; hit/launcher/KO clips are untouched.
+ const spine=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)==='spine');
+ for(const name of ['punch','cross','launch']){
+  const clip=clips[name],track=clip.tracks.find(t=>t.name===`.bones[${spine.name}].quaternion`),values=[];
+  const poseMixer=new THREE.AnimationMixer(mainSkin);const poseAction=poseMixer.clipAction(clip);poseAction.setLoop(THREE.LoopOnce,1);poseAction.clampWhenFinished=true;poseAction.play();
+  for(const t of track.times){
+   poseMixer.setTime(t);actorRoot.updateMatrixWorld(true);
+   for(let correctionPass=0;correctionPass<3;correctionPass++){
+   const axis=head.getWorldPosition(new THREE.Vector3()).sub(hipTarget.getWorldPosition(new THREE.Vector3())).normalize();
+   const angle=axis.angleTo(new THREE.Vector3(0,1,0)),limit=THREE.MathUtils.degToRad(20);
+   if(angle>limit){
+    const goal=axis.clone().setY(0).normalize().multiplyScalar(Math.sin(limit));goal.y=Math.cos(limit);
+    const correction=new THREE.Quaternion().setFromUnitVectors(axis,goal);
+    const world=spine.getWorldQuaternion(new THREE.Quaternion()).premultiply(correction);
+    spine.quaternion.copy(spine.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+   }
+   actorRoot.updateMatrixWorld(true);
+   }
+   values.push(...spine.quaternion.toArray());
+  }
+  poseMixer.stopAllAction();poseMixer.uncacheRoot(mainSkin);track.values.set(values);
+ }
+ for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}
+ // Finish the captured jab/cross extension at contact without replacing the
+ // shoulder's recorded path. Retain wrist orientation and the returning guard.
+ for(const [name,side,strength]of [['punch','left',.72],['cross','right',.35]]){
+  const clip=clips[name],at=attackSpec[name].at;
+  const arm=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'arm');
+  const elbow=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'forearm');
+  const hand=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'hand');
+  const elbowTrack=clip.tracks.find(t=>t.name===`.bones[${elbow.name}].quaternion`),handTrack=clip.tracks.find(t=>t.name===`.bones[${hand.name}].quaternion`);
+  const armTrack=clip.tracks.find(t=>t.name===`.bones[${arm.name}].quaternion`);
+  const av=[],ev=[],hv=[],poseMixer=new THREE.AnimationMixer(mainSkin);const poseAction=poseMixer.clipAction(clip);poseAction.setLoop(THREE.LoopOnce,1);poseAction.clampWhenFinished=true;poseAction.play();
+  for(const t of elbowTrack.times){
+   poseMixer.setTime(t);actorRoot.updateMatrixWorld(true);
+   const phase=t/clip.duration;
+   const weight=strength*(phase<at?THREE.MathUtils.smoothstep(phase,at-.14,at):1-THREE.MathUtils.smoothstep(phase,at,at+.18));
+   const wrist=hand.getWorldQuaternion(new THREE.Quaternion());
+   if(name==='cross'){
+    const shoulder=arm.getWorldPosition(new THREE.Vector3()),fist=hand.getWorldPosition(new THREE.Vector3());
+    const target=new THREE.Vector3(0,head.getWorldPosition(new THREE.Vector3()).y-.08,shoulder.z+fist.distanceTo(shoulder));
+    const aim=new THREE.Quaternion().setFromUnitVectors(fist.sub(shoulder).normalize(),target.sub(shoulder).normalize());
+    const envelope=phase<at?THREE.MathUtils.smoothstep(phase,at-.22,at):1-THREE.MathUtils.smoothstep(phase,at,at+.2);
+    aim.slerp(new THREE.Quaternion(),1-envelope);
+    const aimed=arm.getWorldQuaternion(new THREE.Quaternion()).premultiply(aim);
+    arm.quaternion.copy(arm.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(aimed));actorRoot.updateMatrixWorld(true);
+   }
+   av.push(...arm.quaternion.toArray());
+   const shoulder=arm.getWorldPosition(new THREE.Vector3()),joint=elbow.getWorldPosition(new THREE.Vector3()),fist=hand.getWorldPosition(new THREE.Vector3());
+   const correction=new THREE.Quaternion().setFromUnitVectors(fist.sub(joint).normalize(),joint.clone().sub(shoulder).normalize());
+   correction.slerp(new THREE.Quaternion(),1-weight);
+   const world=elbow.getWorldQuaternion(new THREE.Quaternion()).premultiply(correction);
+   elbow.quaternion.copy(elbow.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));actorRoot.updateMatrixWorld(true);
+   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(wrist));
+   ev.push(...elbow.quaternion.toArray());hv.push(...hand.quaternion.toArray());
+  }
+  poseMixer.stopAllAction();poseMixer.uncacheRoot(mainSkin);armTrack.values.set(av);elbowTrack.values.set(ev);handTrack.values.set(hv);
+ }
+ for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}
+ // Distribute the striking turn across hips and chest in the clip's own space.
+ // The envelope is zero at both guard poses and peaks at the contact clock.
+ for(const name of ['punch','cross','launch','roundhouse','frontKick']){
+  const clip=clips[name],at=attackSpec[name].at;
+  for(const [bone,angle] of [[hipTarget,.5],[spine,.35]]){
+   const track=clip.tracks.find(t=>t.name===`.bones[${bone.name}].quaternion`);if(!track)continue;
+   const axis=new THREE.Vector3(0,1,0).applyQuaternion(bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert());
+   for(let i=0;i<track.times.length;i++){
+    const phase=track.times[i]/clip.duration,wave=phase<at?THREE.MathUtils.smoothstep(phase,0,at):1-THREE.MathUtils.smoothstep(phase,at,.86);
+    new THREE.Quaternion().fromArray(track.values,i*4).premultiply(new THREE.Quaternion().setFromAxisAngle(axis,(name==='punch'?-1:1)*angle*wave)).toArray(track.values,i*4);
+   }
+  }
+ }
+ // Finish the recorded kick at contact: straighten the knee without stretching
+ // bones, then retain the recorded retraction and the returning raised guard.
+ for(const name of ['roundhouse','frontKick']){
+  const clip=clips[name],at=attackSpec[name].at;
+  const thigh=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)==='rightupleg'),knee=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)==='rightleg'),foot=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)==='rightfoot');
+  const track=clip.tracks.find(t=>t.name===`.bones[${knee.name}].quaternion`),values=[];
+  const poseMixer=new THREE.AnimationMixer(mainSkin),a=poseMixer.clipAction(clip);a.setLoop(THREE.LoopOnce,1);a.clampWhenFinished=true;a.play();
+  for(const t of track.times){
+   poseMixer.setTime(t);actorRoot.updateMatrixWorld(true);
+   const phase=t/clip.duration,weight=.96*(phase<at?THREE.MathUtils.smoothstep(phase,at-.2,at):1-THREE.MathUtils.smoothstep(phase,at+.08,at+.28));
+   const hip=thigh.getWorldPosition(new THREE.Vector3()),joint=knee.getWorldPosition(new THREE.Vector3()),toe=foot.getWorldPosition(new THREE.Vector3());
+   const correction=new THREE.Quaternion().setFromUnitVectors(toe.sub(joint).normalize(),joint.clone().sub(hip).normalize()).slerp(new THREE.Quaternion(),1-weight);
+   const world=knee.getWorldQuaternion(new THREE.Quaternion()).premultiply(correction);
+   knee.quaternion.copy(knee.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));values.push(...knee.quaternion.toArray());
+  }
+  poseMixer.stopAllAction();poseMixer.uncacheRoot(mainSkin);track.values.set(values);
+ }
+ for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}
+ // Exaggerate the captured spinal recoil, retaining its timing and direction.
+ for(const track of clips.hit.tracks){
+  if(!/Spine[12]?.*quaternion/.test(track.name))continue;
+  const b=mainSkin.skeleton.bones.find(b=>track.name.includes('['+b.name+']'));if(!b)continue;
+  for(let i=0;i<track.values.length;i+=4){const q=new THREE.Quaternion().fromArray(track.values,i);b.quaternion.clone().slerp(q,1.4).toArray(track.values,i);}
+ }
+ if(Object.keys(clips).length!==16)throw new Error('Missing clips: '+fighter.name);
+ actorRoot.updateMatrixWorld(true);dressChef(actorRoot,mainSkin,fighter);
+ // Equipment keeps the fitted hand socket but must not change body scale/floor.
+ const chefTools=actorRoot.userData.chefTools.map(object=>({object,parent:object.parent}));
+ for(const {object,parent}of chefTools)parent.remove(object);
+ const mixer=new THREE.AnimationMixer(mainSkin);
+ mixer.clipAction(clips.idle).play();mixer.update(.25);actorRoot.updateMatrixWorld(true);
+ for(const mesh of skins)mesh.computeBoundingBox();
+ const posed=new THREE.Box3().setFromObject(actorRoot),posedHeight=posed.max.y-posed.min.y;
+ actorRoot.scale.multiplyScalar(1.88/posedHeight);actorRoot.updateMatrixWorld(true);
+ for(const mesh of skins)mesh.computeBoundingBox();
+ const floorY=-new THREE.Box3().setFromObject(actorRoot).min.y;
+ actorRoot.position.y+=floorY;actorRoot.userData.floorY=actorRoot.position.y;
+ for(const {object,parent}of chefTools)parent.add(object);
+ mixer.stopAllAction();
+ const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:25,fighter,retargetMap:nameMap};
+ actorRoot.visible=false;return rig;
+}
+async function loadEverything(){
+ try{
+  audioPrepared=prepareAudio().then(()=>{if(soundEnabled&&!music)turnSoundOn();}).catch(error=>{console.warn('Audio preparation deferred',error);return null;});
+  const activeRoster=lab?[roster[4]]:roster;
+  const modelJobs=activeRoster.map(f=>loader.loadAsync('assets/models/'+f.file+'.glb'));
+  const riggedJobs=activeRoster.map(f=>fbxLoader.loadAsync('assets/models/rigged/'+f.rig+'.fbx'));
+  const actionJobs=Promise.all(Object.entries(actionFiles).map(async([key,file])=>{
+    const root=await fbxLoader.loadAsync('assets/models/animations/'+file+'.fbx');root.updateMatrixWorld(true);
+    const bones=[];root.traverse(o=>{if(o.isBone)bones.push(o);});root.skeleton=new THREE.Skeleton(bones);return[key,{root,skeleton:root.skeleton}];
+  }));
+  const jobs=activeRoster.map(async(f,i)=>{
+    const model=await modelJobs[i];
+    modelPortraits[i]=renderStaticPortrait(model.scene,f);
+    readOnlyState.modelsReady+=1;updateLoadingGate();
+    if(readOnlyState.modelsReady===1){readOnlyState.firstModelVisibleMs=Math.round(performance.now()-titleShownAt);modeButtons.forEach(button=>{button.disabled=false;});}
+    if(screen==='select')makeCards();
+    const [loadedFbx,riggedSource]=await Promise.all([actionJobs,riggedJobs[i]]);
+    const rig=buildRig(model,loadedFbx,f,riggedSource);
+    const slot=lab?0:i;rigs[slot]=rig;console.info('Rig ready',f.name);
+    readOnlyState.fightersReady+=1;readOnlyState.loadedAnimations=Object.keys(actionFiles);readOnlyState.boneCount=25;updateLoadingGate();
+    if(readOnlyState.fightersReady===1){
+      readOnlyState.firstFighterReadyMs=Math.round(performance.now()-titleShownAt);
+    }
+    rig.mixer.addEventListener('finished',({action:done})=>{if(rig.mixer===mixer&&done===activeAction){if(readOnlyState.phase==='ko'){koHold=lab?.9:0;playSound('fall');return;}readOnlyState.clipFinished=true;}});
+    if(pendingMatch&&selected.every(fighter=>rigs[roster.indexOf(fighter)])){pendingMatch=false;startMatch();}
+    await new Promise(requestAnimationFrame);
+  });
+  await Promise.all(jobs);
+  await audioPrepared;
+
+  readOnlyState.loaded=true;
+  readOnlyState.roster=rigs.filter(Boolean).map(r=>({id:r.fighter.id,bones:r.bones,clips:Object.keys(r.clips).length,chef:r.root.userData.chef}));
+  if(lab){usePlayer(rigs[0]);readOnlyState.phase='play';screen='fight';actorRoot.position.x=0;ultimateSequence=[{name:'launch',seconds:.5},{name:'cross',seconds:.55},{name:'roundhouse',seconds:.65},{name:'ult',seconds:.95}];document.querySelector('#menu').hidden=true;}
+  else if(['loading','title','select'].includes(screen)){
+   usePlayer(rigs[0]);
+   if(screen==='select'){readOnlyState.phase='menu';makeCards();}
+   else{makeCards();if(screen==='loading'||screen==='title')showTitle();}
+  }
+  if(lab||['title','select'].includes(screen))playAnimation('idle',true);updateMeter();
+ }catch(e){console.error('Game loading error',e);loadingGate.textContent='FIGHTER LOAD ERROR · CHECK NETWORK';statusLabel.textContent='LOAD ERROR · CHECK NETWORK';statusLabel.classList.add('show');readOnlyState.phase='error';}
+}
+function updateLoadingGate(){
+ const message=`LOADING FIGHTERS… ${readOnlyState.modelsReady}/${roster.length}`;
+ loadingGate.textContent=message;
+ loadProgressFill.style.width=`${Math.round(readOnlyState.modelsReady/roster.length*100)}%`;
+ loadProgress.setAttribute('aria-valuenow',String(readOnlyState.modelsReady));
+ const placeholder=document.querySelector('#fighter-cards [data-loading-placeholder]');
+ if(placeholder)placeholder.textContent=message;
+ if(screen==='select'&&readOnlyState.modelsReady>0)makeCards();
+}
+function renderStaticPortrait(sourceRoot,fighter){
+ const portraitScene=new THREE.Scene();portraitScene.background=new THREE.Color('#484458');
+ portraitScene.add(new THREE.HemisphereLight('#fff1d1','#9692ab',1.8));const light=new THREE.DirectionalLight('#fff3df',2.6);light.position.set(-2,3,4);portraitScene.add(light);
+ const clone=SkeletonUtils.clone(sourceRoot);clone.visible=true;clone.rotation.set(0,0,0);
+ // Cloned skins retain stale pose bounds until their bone matrices are updated.
+ clone.updateMatrixWorld(true);clone.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox();}});
+ const bounds=new THREE.Box3().setFromObject(clone),height=Math.max(.01,bounds.max.y-bounds.min.y);clone.scale.multiplyScalar(1.88/height);clone.updateMatrixWorld(true);
+ const fitted=new THREE.Box3().setFromObject(clone),center=fitted.getCenter(new THREE.Vector3());
+ clone.position.add(new THREE.Vector3(-center.x,-fitted.min.y,-center.z));portraitScene.add(clone);
+ const skins=[];clone.traverse(o=>{if(o.isSkinnedMesh)skins.push(o)});
+ const skin=skins.reduce((a,b)=>!a||b.geometry.attributes.position.count>a.geometry.attributes.position.count?b:a,null);
+ dressChef(clone,skin,fighter);clone.rotation.y=-.65;clone.updateMatrixWorld(true);
+ const cam=new THREE.PerspectiveCamera(32,1,.1,20);cam.position.set(0,1.67,1.22);cam.lookAt(0,1.62,0);
+ const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(220,220,false);renderer.render(portraitScene,cam);
+ const image=canvas.toDataURL('image/png');resize();renderer.shadowMap.enabled=shadows;portraitScene.clear();return image;
+}
+function usePlayer(rig){actorRoot=rig.root;mixer=rig.mixer;clips=rig.clips;actorRoot.visible=true;actorRoot.rotation.y=Math.PI/2;activeAction=null;}
+loadEverything();
+
+const fxCanvas=document.createElement('canvas');fxCanvas.id='combat-fx';
+fxCanvas.setAttribute('aria-hidden','true');document.querySelector('#stage').append(fxCanvas);
+const fx=fxCanvas.getContext('2d'),bursts=[],embers=[];
+function spawnBurst(point,fire) {
+ bursts.push({point:point.clone(),limb:attackSpec[running]?.limb,age:0,fire,fresh:true,owner:actorRoot,fighter:selected[0]});
+ if(fire)document.querySelector('#impact-flash').style.opacity='.8';
+ readOnlyState.burst={ult:fire,kind:fire?'inferno':'wind',point:point.toArray(),opacity:fire?1:.32,width:fire?1.1:.36,lifetime:fire?1.1:.16};
+}
+function screenPoint(point) {
+ const v=point.clone().project(camera);return {x:(v.x+1)*fxCanvas.width/2,y:(1-v.y)*fxCanvas.height/2};
+}
+function updateBursts(dt) {
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(fxCanvas.width!==w||fxCanvas.height!==h){fxCanvas.width=w;fxCanvas.height=h;}
+ fx.clearRect(0,0,w,h);
+ const unit=h/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.z);
+ // A short orange trail follows the spinning foot, not a stationary screen decoration.
+ if(ultimateStage===3) {
+  actorRoot.updateMatrixWorld(true);const foot=actorRoot.getObjectByName('mixamorigLeftFoot');
+  if(foot)for(let j=0;j<6;j++){const point=foot.getWorldPosition(new THREE.Vector3());point.x+=Math.sin(j*2.4)*.12;point.y+=j*.035;embers.push({point,age:0});if(embers.length>96)embers.shift();}
+ }
+ for(let i=embers.length-1;i>=0;i--){const e=embers[i];e.age+=dt;if(e.age>.8){embers.splice(i,1);continue;}const p=screenPoint(e.point);fx.fillStyle=`rgba(255,${130+Math.floor(e.age*200)},36,${.65*(1-e.age/.8)})`;fx.beginPath();fx.arc(p.x,p.y-e.age*unit*.4,unit*.055,0,Math.PI*2);fx.fill();}
+ for(let i=bursts.length-1;i>=0;i--) {
+  const b=bursts[i];if(b.fresh)b.fresh=false;else b.age+=dt;
+  const life=b.fire?1.1:.16;if(b.age>life){bursts.splice(i,1);continue;}
+  if(!b.fire&&b.limb){b.owner.updateMatrixWorld(true);findBone(b.owner,b.limb)?.getWorldPosition(b.point);}
+  const p=screenPoint(b.point),q=1-b.age/life;
+  fx.save();fx.translate(p.x,p.y);
+  if(b.block){fx.strokeStyle=`rgba(125,220,255,${q})`;fx.lineWidth=3;fx.beginPath();fx.arc(0,0,unit*.2,0,Math.PI*2);fx.stroke();}
+  else if(!b.fire) {
+   // Two narrow, low-opacity curves, <=.36 world units wide vs a 1.78m cook.
+   fx.strokeStyle=`rgba(225,235,235,${.32*q})`;fx.lineWidth=1.3;
+   if(b.contact){fx.strokeStyle=b.fighter.color;fx.lineWidth=2;fx.shadowColor=b.fighter.color;fx.shadowBlur=7;for(let j=0;j<8;j++){const a=j*Math.PI/4;fx.beginPath();fx.moveTo(Math.cos(a)*unit*.035,Math.sin(a)*unit*.035);fx.lineTo(Math.cos(a)*unit*(.09+(j%2)*.025),Math.sin(a)*unit*(.09+(j%2)*.025));fx.stroke();}fx.fillStyle='#fff7d6';fx.beginPath();fx.arc(0,0,unit*.035,0,Math.PI*2);fx.fill();fx.shadowBlur=0;fx.strokeStyle=`rgba(225,235,235,${.32*q})`;}
+   for(let j=0;j<2;j++){fx.beginPath();fx.ellipse(0,j*unit*.025,unit*.18,unit*.065,-facing*.5,Math.PI*.15,Math.PI*1.15);fx.stroke();}
+  } else if(!lab){drawUltimateFX(fx,b,unit,q,w,h,p);} else {
+   // Adapted visual construction from drawUltimateFX: layered glow and curved flame tongues.
+   fx.globalCompositeOperation='screen';
+   const radius=Math.max(unit*1.45,w*.6),glow=fx.createRadialGradient(0,-unit*.12,0,0,-unit*.12,radius);
+   glow.addColorStop(0,`rgba(255,246,176,${.8*q})`);glow.addColorStop(.3,`rgba(255,164,38,${.7*q})`);glow.addColorStop(.7,`rgba(255,59,12,${.35*q})`);glow.addColorStop(1,'#ff321000');fx.fillStyle=glow;fx.fillRect(-radius,-radius*1.3,radius*2,radius*2);
+   // Gold shafts, steam puffs and rising embers are distinct from the fire tongues.
+   for(let j=0;j<16;j++){const a=j*Math.PI/8;fx.fillStyle=`rgba(255,221,123,${.18*q})`;fx.beginPath();fx.moveTo(0,0);fx.arc(0,0,Math.hypot(w,h)*1.5,a,a+.065);fx.closePath();fx.fill();}
+   // Ground-anchored expanding elliptical shockwave, independent of the airborne foot.
+   const ground=screenPoint(new THREE.Vector3(actorRoot.position.x,.03,0));
+   const ring=unit*(.65+b.age*3.2);
+   fx.strokeStyle=`rgba(255,222,137,${q})`;fx.shadowColor='#ffad32';fx.shadowBlur=18;fx.lineWidth=5*q+2;
+   fx.beginPath();fx.ellipse(ground.x-p.x,ground.y-p.y,ring,ring*.24,0,0,Math.PI*2);fx.stroke();fx.shadowBlur=0;
+   for(let j=0;j<26;j++) {
+    const x=(j/25-.5)*unit*1.9,base=unit*(.14+Math.sin(j*1.7)*.08),fh=unit*(.85+.65*(.5+.5*Math.sin(j*2.3+b.age*15))),fw=unit*.085;
+    fx.fillStyle=`rgba(255,${j%2?90:164},28,${.8*q})`;fx.beginPath();fx.moveTo(x-fw,base);fx.bezierCurveTo(x-fw*2,base-fh*.4,x+fw,base-fh*.7,x-fw*.3,base-fh);fx.bezierCurveTo(x+fw*2,base-fh*.55,x+fw,base-fh*.2,x+fw,base);fx.fill();
+    fx.fillStyle=`rgba(255,241,170,${.9*q})`;fx.beginPath();fx.moveTo(x-fw*.4,base);fx.quadraticCurveTo(x-fw,base-fh*.4,x,base-fh*.7);fx.quadraticCurveTo(x+fw,base-fh*.25,x+fw*.4,base);fx.fill();
+   }
+   fx.globalCompositeOperation='source-over';
+   for(let j=0;j<6;j++){fx.fillStyle=`rgba(236,241,234,${.18*q})`;fx.beginPath();fx.ellipse(Math.sin(j*2+b.age*3)*unit*.45,-unit*(.35+j*.08+b.age*.5),unit*(.12+j*.015),unit*.09,0,0,Math.PI*2);fx.fill();}
+   for(let j=0;j<72;j++){const angle=j*2.4;const x=Math.sin(angle)*unit*(.2+b.age*.6),y=-unit*(.1+(j%7)*.065+b.age*.8);fx.fillStyle=`rgba(255,${140+j%3*40},55,${q})`;fx.fillRect(x,y,3,unit*.05);}
+  }
+  fx.restore();
+ }
+ if(ultimateStage>=0||bursts.some(b=>b.fire)){fx.fillStyle='#050504';fx.fillRect(0,0,w,h*.065);fx.fillRect(0,h*.935,w,h*.065);}
+ const flash=document.querySelector('#impact-flash');flashRemaining=Math.max(0,flashRemaining-dt);if(flashRemaining===0&&!bursts.some(b=>b.fire&&b.age===0))flash.style.opacity='0';
+ readOnlyState.burstVisible=bursts.length>0;readOnlyState.fireVisible=bursts.some(b=>b.fire);
+ readOnlyState.finisherEffects=readOnlyState.fireVisible?(lab?['fire','steam','gold-rays','embers','shockwave','letterbox']:[...new Set(bursts.filter(b=>b.fire).map(b=>b.fighter.fx)),'letterbox']):[];
+}
+// The simulation runs on elapsed wall time independently of expensive software rendering.
+// Input and recovery cannot accrue a renderer-dependent backlog.
+function updateSimulation(delta) {
+ if(!mixer || document.hidden)return;
+ for(const root of [actorRoot,opponent?.root].filter(Boolean))if(!reactions.some(r=>r.root===root))root.rotation.x=0;
+ if(!lab&&screen==='intro'){introRemaining-=delta;mixer.update(delta);opponent.mixer.update(delta);if(introRemaining<=0){camera.position.set((actorRoot.position.x+opponent.root.position.x)/2,2.15,canvas.clientHeight>canvas.clientWidth?8.2:4.6);screen='fight';readOnlyState.screen=screen;announce('FIGHT!',1000);simulationWall=performance.now();}return;}
+ if(!lab&&screen==='finish'){mixer.update(delta);opponent.mixer.update(delta);finishRemaining-=delta;if(finishRemaining<=0&&finishFrames>=3)endRound();return;}
+ if(!lab&&screen!=='fight'){mixer.update(Math.min(delta,.05));if(screen==='title'||screen==='select')readOnlyState.menuAnimationTime=activeAction?.time||0;if((screen==='result'||screen==='title'||screen==='select')&&opponent)opponent.mixer.update(Math.min(delta,.05));return;}
+ if(!lab&&roundEnded)return;
+    if (koHold > 0) { koHold -= delta; if (koHold <= 0) { currentHealth = 100; playerHealth.style.width = '100%'; readOnlyState.phase = 'play'; playAnimation('idle', true); announce('STANCE RESET'); } }
+    let simDelta=0;
+    let remaining=delta;
+    for(;remaining>0;) {
+      const wallStep=Math.min(1/120,remaining);remaining-=wallStep;
+      const step=wallStep*(slowRemaining>0?.35:1);
+      readOnlyState.simulationScale=slowRemaining>0?.35:1;
+      if(stopRemaining>0) {
+        recordStop(step);stopRemaining=Math.max(0,stopRemaining-wallStep);continue;
+      }
+      slowRemaining=Math.max(0,slowRemaining-wallStep);
+      simDelta+=step;gameTime+=step;
+      readOnlyState.clipFinished=false;
+      mixer.update(step);animationTime+=step;
+      if(!running && (readOnlyState.currentAnimation==='idle'||readOnlyState.currentAnimation==='block')){
+       const bob=Math.sin(gameTime*4.1)*.018;actorRoot.position.y=(actorRoot.userData.floorY||0)+bob;
+       readOnlyState.idleBobAmplitude=.036;readOnlyState.idleBob=Number(bob.toFixed(4));
+      }else if(actorRoot.userData.floorY!==undefined)actorRoot.position.y=actorRoot.userData.floorY;
+      if(walkDirection&&!guardHeld&&!running){
+       stepDistance+=Math.abs(step*(selected[0]?.speed||1));
+       if(stepDistance-lastStepAt>.62){lastStepAt=stepDistance;readOnlyState.walkSteps=(readOnlyState.walkSteps||0)+1;readOnlyState.lastStepAt=gameTime;footstep();}
+      }
+      if(!lab)updateOpponent(step);updateReactions(step);
+      if(running && !impacted && attackSpec[running] && activeAction.time/activeAction.getClip().duration>=attackSpec[running].at) {impacted=true;impact();}
+      if(running && readOnlyState.clipFinished) {completeAction();}
+    }
+    for (const clip of Object.values(clips)) { const old = mixer.existingAction(clip); if (old && old !== activeAction && old.getEffectiveWeight() < .001) old.stop(); }
+    // A charged ULT stays latched until use, including on slow renderers.
+    if(performance.now()>readoutUntil)document.querySelector('#combat-readout').textContent='';
+    if(combo && !ready && ultimateStage<0 && gameTime-lastImpact>1.6) combo=0;
+    updateMeter();
+    readOnlyState.animationTime = Number((activeAction ? activeAction.time : 0).toFixed(3));
+    readOnlyState.animationDuration = activeAction ? activeAction.getClip().duration : 0;
+    readOnlyState.renderFrames = renderer.info.render.frame;
+    readOnlyState.triangles = renderer.info.render.triangles;
+    if (walkDirection && readOnlyState.phase === 'play' && !guardHeld && ['walk', 'idle'].includes(readOnlyState.currentAnimation)) {
+      actorRoot.position.x = THREE.MathUtils.clamp(actorRoot.position.x + walkDirection * simDelta * (lab?1.38:selected[0].speed*1.28), -arenaLimit, arenaLimit);
+      if (readOnlyState.currentAnimation !== 'walk') playAnimation('walk', true);
+      activeAction.setEffectiveTimeScale(walkDirection===-facing?-1:1);
+    }
+    const desiredFacing=lab?walkDirection:Math.sign(opponent.root.position.x-actorRoot.position.x)||facing;
+    if(desiredFacing && facing!==desiredFacing){facing=desiredFacing;turnFrom=actorRoot.rotation.y;turnElapsed=0;}
+    turnElapsed=Math.min(.13,turnElapsed+simDelta);
+    actorRoot.rotation.y=THREE.MathUtils.lerp(turnFrom,facing*Math.PI/2,turnElapsed/.13);
+    contactShadow.position.x = actorRoot.position.x;
+    readOnlyState.position = { x: Number(actorRoot.position.x.toFixed(3)), z: Number(actorRoot.position.z.toFixed(3)) };
+    if (inspectRig) {
+      const poses = {};
+      actorRoot.updateMatrixWorld(true);
+      actorRoot.traverse(bone => { if (bone.isBone) poses[bone.name] = bone.getWorldPosition(new THREE.Vector3()).toArray(); });
+      readOnlyState.bones = poses;
+      const measures=[];
+      for(const root of [actorRoot,...(!lab&&opponent?[opponent.root]:[])]){
+       root.updateMatrixWorld(true);const points=[];root.traverse(o=>{if(o.isBone)points.push(o.getWorldPosition(new THREE.Vector3()));});
+       const head=findBone(root,'Head'),headP=head?.getWorldPosition(new THREE.Vector3());
+       const projected=points.map(p=>p.clone().project(camera).y),top=Math.max(...projected),bottom=Math.min(...projected);
+       measures.push({name:root===actorRoot?selected[0].id:selected[1].id,boneHeightPixels:(top-bottom)*canvas.clientHeight/2,headY:headP?.y,root:root.position.toArray()});
+      }readOnlyState.measurements=measures;
+
+    }
+    if(!lab){
+     const dx=opponent.root.position.x-actorRoot.position.x;if(Math.abs(dx)<contactDistance){const shift=(contactDistance-Math.abs(dx))*.5*(Math.sign(dx)||1);actorRoot.position.x-=shift;opponent.root.position.x+=shift;}
+     actorRoot.position.x=THREE.MathUtils.clamp(actorRoot.position.x,-arenaLimit,arenaLimit);opponent.root.position.x=THREE.MathUtils.clamp(opponent.root.position.x,-arenaLimit,arenaLimit);
+     stateTimer=Math.max(0,stateTimer-delta);timerLabel.textContent=String(Math.ceil(stateTimer)).padStart(2,'0');
+     readOnlyState.opponent={name:selected[1].name,x:opponent.root.position.x,z:opponent.root.position.z,guard:opponent.guard,animation:opponent.name,time:opponent.active.time,hp:enemyHealth,synergy:opponent.synergy,combo:opponent.combo,ultReady:opponent.synergy>=100||opponent.combo>=10};
+     readOnlyState.mode=mode;readOnlyState.screen=screen;
+     document.querySelector('#p2-meter').textContent=`P2 SYNERGY ${Math.round(opponent.synergy)}% · COMBO x${opponent.combo} · ${opponent.synergy>=100||opponent.combo>=10?'ULT READY':'ULT LOCKED'}`;
+     if((currentHealth<=0||enemyHealth<=0||stateTimer<=0)&&ultimateStage<0&&opponent.stage<0){screen='finish';readOnlyState.screen=screen;finishFrames=0;finishRemaining=4.2;releaseControls();announce(stateTimer<=0?'TIME UP':'K.O.',4100);record('round','ko');const loser=currentHealth<=0?actorRoot:opponent.root;for(let j=0;j<12;j++){const point=new THREE.Vector3(loser.position.x+Math.sin(j*2.4)*.38,.08+Math.abs(Math.cos(j))*.35,loser.position.z+Math.cos(j*2.4)*.2);bursts.push({point,age:0,fresh:true,contact:true,owner:loser,fighter:loser===actorRoot?selected[0]:selected[1]});}playSound('punch');playSound('fall');if(currentHealth<=0)playAnimation('ko');if(enemyHealth<=0)opponent.play('ko');}
+    }
+    readOnlyState.playerHealth = currentHealth; readOnlyState.rivalHealth = enemyHealth;
+}
+let simulationWall=performance.now();
+function advanceSimulation() {
+ const now=performance.now(),dt=(now-simulationWall)/1000;
+ simulationWall=now;
+ updateSimulation(dt);
+}
+// Keep elapsed time even when a slow render delays a timer. Flush the old action
+// before an input restart so pre-press time is never applied to the new clip.
+setInterval(advanceSimulation,1000/120);
+const fpsWindow = [];let labRenderAge=1;
+function animate() {
+  requestAnimationFrame(animate);
+  if(statusDeadline&&performance.now()>=statusDeadline)hideAnnouncement();
+  const rawDelta = clock.getDelta();
+  const delta = document.hidden ? 0 : Math.min(rawDelta, .5);
+  if (mixer) {
+    tempVector.set(actorRoot.position.x * .17, 1.04, 0);
+    tempVector.x = actorRoot.position.x * (canvas.clientHeight > canvas.clientWidth ? 1 : .65);
+    camera.position.y += ((canvas.clientHeight > canvas.clientWidth ? 2.25 : 2.15) - camera.position.y) * (1 - Math.exp(-delta * 2));
+    if(!lab&&opponent)tempVector.x=(actorRoot.position.x+opponent.root.position.x)/2;
+    camera.position.x += (tempVector.x - camera.position.x) * (1 - Math.exp(-delta * 2.1));
+    const separation=!lab&&opponent?Math.abs(actorRoot.position.x-opponent.root.position.x):0;
+    const portrait=canvas.clientHeight>canvas.clientWidth;
+    const targetDistance = (lab?THREE.MathUtils.clamp(5.25+Math.abs(actorRoot.position.x)*.34,5.25,6.1):portrait?THREE.MathUtils.clamp(4.7+separation*.25,4.9,5.5):Math.max(4.25,3.6+separation*.3))-cinematic*.35-(!lab&&screen==='finish'?.65:0);
+    camera.position.z += (targetDistance - camera.position.z) * (1 - Math.exp(-delta * 1.75));
+    cinematic=Math.max(0,cinematic-rawDelta*.65);
+
+    shake=Math.max(0,shake-rawDelta*.22);
+    camera.position.x+=Math.sin(gameTime*131)*shake;camera.position.y+=Math.cos(gameTime*107)*shake*.5;
+    if(!lab&&screen==='intro'){
+     const focus=introRemaining>1.1?actorRoot:opponent.root;
+     camera.position.lerp(new THREE.Vector3(focus.position.x,1.5,3.4),1-Math.exp(-delta*5));
+     camera.lookAt(focus.position.x,1.05,0);
+    }else if(!lab&&screen==='result'&&winnerRoot){
+     const portrait=canvas.clientHeight>canvas.clientWidth;
+     camera.position.set(winnerRoot.position.x+(portrait?0:.7),1.55,portrait?3.6:2.9);
+     camera.lookAt(winnerRoot.position.x+(portrait?0:.7),1.02,0);
+    }else camera.lookAt(tempVector.x, .94, -1.25);
+    if(!lab&&['title','select'].includes(screen)){
+     const tall=canvas.clientHeight>canvas.clientWidth;
+     camera.position.set(tall?0:-1.65,tall?2.8:2.5,tall?7.2:6.4);camera.lookAt(tall?0:-1.65,1,-1);
+     frameMenuSign(camera,tall);
+    }else frameMarketSign(camera);
+  }
+  fpsFrames++; fpsElapsed += rawDelta;
+  if (fpsElapsed >= .55) {
+    fpsWindow.push(fpsFrames / fpsElapsed); if (fpsWindow.length > 8) fpsWindow.shift();
+    readOnlyState.renderFps = Number((fpsWindow.reduce((a, b) => a + b, 0) / fpsWindow.length).toFixed(1));
+    fpsFrames = 0; fpsElapsed = 0;
+  }
+  if (lab&&readOnlyState.loaded){stateTimer=stateTimer<=0?60:Math.max(0,stateTimer-delta);timerLabel.textContent=String(Math.ceil(stateTimer)).padStart(2,'0');}
+  labRenderAge+=rawDelta;
+  if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='title'||screen==='select'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
+  updateBursts(rawDelta);
+}
+animate();
+
+function showCombo(damage,counter,by){
+ const continuing=readOnlyState.comboOwner===by&&performance.now()<readoutUntil;
+ comboDamage=(continuing?comboDamage:0)+damage;
+ const hits=continuing?(readOnlyState.comboHits||0)+1:1;
+ readOnlyState.comboOwner=by;readOnlyState.comboHits=hits;readOnlyState.comboDamage=comboDamage;
+ readoutUntil=performance.now()+1600;
+ document.querySelector('#combat-readout').textContent=(counter?'COUNTER · ':'')+(by===1?'P1':'P2')+' · '+hits+' Hit Combo / '+Math.round(comboDamage)+' Damage';
+}
+function react(root,attack,counter){
+ const kind=attack==='launch'?'launcher':counter?'counter':'face';
+ const old=reactions.find(r=>r.root===root);if(old){root.rotation.x=0;root.position.y=root.userData.floorY||0;reactions.splice(reactions.indexOf(old),1);}
+ const hip=findBone(root,'Hips');
+ const spine=findBone(root,'Spine2')||findBone(root,'Spine'),head=findBone(root,'Head');
+ reactions.push({root,hip,spine,head,kind,age:0,seconds:kind==='launcher'?.92:.4});
+ readOnlyState.reaction={kind,attack,wall:performance.now()};record('reaction',kind);
+}
+function updateReactions(dt){
+ for(let i=reactions.length-1;i>=0;i--){const r=reactions[i];r.age+=dt;
+  const t=Math.min(1,r.age/r.seconds),wave=Math.sin(t*Math.PI);
+  // Root yaw is always the opponent-facing yaw; local pitch bends along that axis.
+  const side=r.root===actorRoot?facing:Math.sign(actorRoot.position.x-r.root.position.x)||-1;
+  if(r.kind==='launcher'){
+   r.root.position.y=(r.root.userData.floorY||0)+wave*1.12;r.root.rotation.x=-wave*Math.PI*.56;
+   readOnlyState.launchHeight=wave*1.12;readOnlyState.launchPitchDeg=wave*100.8;
+  }else{
+   // The mixer has just sampled the current hit clip. Add this reaction to
+   // that pose, never to a snapshot that may already contain the previous hit.
+   if(r.spine)r.spine.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),wave*(r.kind==='counter'?.78:-.4)));
+   if(r.kind==='face'&&r.head)r.head.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-.4*wave));
+  }
+  if(t===1){r.root.position.y=r.root.userData.floorY||0;r.root.rotation.x=0;reactions.splice(i,1);}
+ }
+}
+function findBone(root,name){let found;root.traverse(o=>{if(o.isBone&&skeletonKey(o.name)===skeletonKey(name))found=o;});return found;}
+function sequenceFor(f){return f.sequence.map((name,i)=>({name,seconds:f.seconds[i]}));}
+function ultimateTone(f){
+ if(!soundEnabled)return;
+ // Each culinary finisher has its own pitch contour and timbre over recorded impacts.
+ const index=roster.indexOf(f),types=['triangle','sawtooth','square','sine','sine','triangle'];
+ for(let i=0;i<4;i++){const o=audioContext.createOscillator(),g=audioContext.createGain(),at=audioContext.currentTime+i*.08;
+ o.type=types[index];o.frequency.setValueAtTime([110,330,220,660,880,65][index]*(1+i*.25),at);o.frequency.exponentialRampToValueAtTime([55,880,110,1320,220,32][index],at+.32);
+ g.gain.setValueAtTime(.035,at);g.gain.exponentialRampToValueAtTime(.001,at+.35);o.connect(g).connect(audioContext.destination);o.start(at);o.stop(at+.36);
+ }
+}
+class Rival {
+ constructor(rig){Object.assign(this,{root:rig.root,mixer:rig.mixer,clips:rig.clips,move:0,guard:false,synergy:0,combo:0,lastImpact:-99,stage:-1,elapsed:0,duration:0,impacted:false,recovery:0,actions:0});this.root.visible=true;this.root.position.set(1.05,this.root.userData.floorY||0,0);this.root.rotation.x=0;this.root.rotation.z=0;this.root.rotation.y=-Math.PI/2;this.play('idle',true);}
+ play(name,loop=false,seconds){this.mixer.stopAllAction();this.name=name;this.active=this.mixer.clipAction(this.clips[name]);this.active.reset().setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);this.active.clampWhenFinished=!loop;this.active.setEffectiveTimeScale(seconds?this.clips[name].duration/seconds:name==='ko'?this.clips[name].duration/1.25:1).play();this.mixer.update(0);}
+ action(name){
+  if(screen!=='fight'||roundEnded||this.stage>=0)return;
+  if(name!=='dash')this.guard=false;
+  if(name==='ult'){
+   if(this.synergy<100&&this.combo<10)return;this.synergy=0;this.combo=0;this.stage=0;ultimateTone(selected[1]);announceVoice('ULTIMATE · '+selected[1].ult);this.startStage();
+  }else {
+   const toward=Math.sign(actorRoot.position.x-this.root.position.x)||-1;
+   const direction=this.move||toward, sidestep=name==='dash'&&this.guard;
+   this.start(name);
+   if(name==='dash'){this.dashDirection=direction;this.stepMode=sidestep;this.stepDirection=this.root.position.z>0?-1:1;this.dashGuard=sidestep||direction===-toward;this.guard=this.dashGuard;}
+  }
+ }
+ start(name,seconds){this.stepMode=false;this.dashGuard=false;this.dashDirection=0;this.elapsed=0;this.impacted=false;this.duration=seconds||({punch:.3,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65}[name]||.4);this.play(name,false,this.duration);this.attacking=true;this.actions++;playSound('whoosh');}
+ startStage(){const q=sequenceFor(selected[1])[this.stage];this.start(q.name,q.seconds);}
+ tick(dt){
+  this.mixer.update(dt);this.root.rotation.y=(actorRoot.position.x>this.root.position.x?1:-1)*Math.PI/2;
+  if(!this.attacking&&!this.guard&&this.recovery<=0){this.root.position.y=(this.root.userData.floorY||0)+Math.sin(gameTime*4.1+.7)*.016;readOnlyState.cpuIdleBobAmplitude=.032;}
+  else if(this.root.userData.floorY!==undefined)this.root.position.y=this.root.userData.floorY;
+  if(this.recovery>0){this.recovery-=dt;if(this.recovery<=0&&!this.attacking)this.play(this.guard?'block':'idle',true);}
+  if(this.attacking){
+   this.elapsed+=dt;const spec=attackSpec[this.name];
+   if(spec&&!this.impacted&&this.elapsed/this.duration>=spec.at){this.impacted=true;this.impact(spec);}
+   if(this.name==='dash'&&this.stepMode)this.root.position.z=THREE.MathUtils.clamp(this.root.position.z+this.stepDirection*dt*2.6,-.55,.55);
+   else if(this.name==='dash')this.root.position.x=THREE.MathUtils.clamp(this.root.position.x+(this.dashDirection||Math.sign(actorRoot.position.x-this.root.position.x))*dt*3.8,-arenaLimit,arenaLimit);
+   if(this.elapsed>=this.duration){
+    if(this.stage>=0&&++this.stage<selected[1].sequence.length)this.startStage();
+    else{this.stage=-1;this.attacking=false;this.dashGuard=false;this.play(this.guard?'block':'idle',true);}
+   }
+  }else if(!this.guard&&this.recovery<=0){
+   if(this.move){this.root.position.x=THREE.MathUtils.clamp(this.root.position.x+this.move*dt*selected[1].speed*1.28,-arenaLimit,arenaLimit);if(this.name!=='walk')this.play('walk',true);}
+   else if(this.name==='walk')this.play('idle',true);
+  }
+  if(this.synergy<100&&this.combo<10&&this.stage<0&&gameTime-this.lastImpact>1.6)this.combo=0;
+ }
+ impact(spec){
+  const final=this.stage===selected[1].sequence.length-1;playSound(spec.sound);
+  if(this.stage<0){this.synergy=Math.min(100,this.synergy+spec.gain);this.combo=gameTime-this.lastImpact<=1.6?this.combo+1:1;this.lastImpact=gameTime;}
+  this.root.updateMatrixWorld(true);const point=findBone(this.root,spec.limb)?.getWorldPosition(new THREE.Vector3())||new THREE.Vector3(this.root.position.x,1,0);
+  bursts.push({point,age:0,fresh:true,fire:final,contact:true,owner:this.root,fighter:selected[1]});
+  if(final){announce('ULTIMATE · '+selected[1].ult,1400,false);cinematic=1;}
+  if(Math.abs(actorRoot.position.z-this.root.position.z)<.42&&Math.abs(actorRoot.position.x-this.root.position.x)<(final?2.5:this.name==='throw'?1.1:1.45)){
+   const blocked=((guardHeld&&!attackSpec[running])||dashGuard)&&this.name!=='throw'&&!(this.name==='frontKick'&&running==='dash');const damage=(final?32:this.name==='throw'?14:spec.damage)*selected[1].power*(mode==='cpu'?.5:1)*(blocked?.18:1);
+   currentHealth=Math.max(0,currentHealth-damage);playerHealth.style.width=100*currentHealth/selected[0].hp+'%';flashRemaining=.11;document.querySelector('#impact-flash').style.opacity='.28';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
+   readOnlyState.lastHit={by:2,blocked,damage};stopRemaining=final?.14:.08;readOnlyState.stoppedAnimationTime=activeAction.time;
+   if(blocked){playSound('block');actorRoot.position.x+=Math.sign(actorRoot.position.x-this.root.position.x)*.2;pendingAttack=null;running='hit';impacted=true;playAnimation('block');activeAction.setLoop(THREE.LoopOnce,1).setEffectiveTimeScale(clips.block.duration/.18);blockEffect(actorRoot);}else if(ultimateStage<0){
+    const counter=!!attackSpec[running];
+    if(currentHealth>0)react(actorRoot,this.name,counter);
+    showCombo(damage,counter,2);running=currentHealth<=0?null:'hit';impacted=true;playAnimation(currentHealth<=0?'ko':'hit');
+    if(currentHealth>0)activeAction.setEffectiveTimeScale(clips.hit.duration/.4);koHold=0;
+   }
+  }
+ }
+}
+function updateOpponent(dt){
+ if(!opponent)return;
+ opponent.tick(dt);
+ const contactGap=opponent.root.position.x-actorRoot.position.x;
+ if(Math.abs(contactGap)<contactDistance){const push=(contactDistance-Math.abs(contactGap))*.5*(Math.sign(contactGap)||facing);actorRoot.position.x-=push;opponent.root.position.x+=push;}
+ if(running==='dash'){
+  if(dashMode==='sidestep')actorRoot.position.z=THREE.MathUtils.clamp(actorRoot.position.z+stepDirection*dt*2.6,-.55,.55);
+  else actorRoot.position.x=THREE.MathUtils.clamp(actorRoot.position.x+dashDirection*dt*(dashMode==='backdash'?3.5:2),-arenaLimit,arenaLimit);
+ }
+ if(running!=='dash')actorRoot.position.z=THREE.MathUtils.damp(actorRoot.position.z,0,3,dt);
+ if(opponent.name!=='dash'||!opponent.attacking)opponent.root.position.z=THREE.MathUtils.damp(opponent.root.position.z,0,3,dt);
+ readOnlyState.spacing=Math.abs(actorRoot.position.x-opponent.root.position.x);
+ readOnlyState.spacingRange={min:Math.min(readOnlyState.spacingRange?.min??Infinity,readOnlyState.spacing),max:Math.max(readOnlyState.spacingRange?.max??0,readOnlyState.spacing)};
+ readOnlyState.timerSeconds=stateTimer;readOnlyState.audioContextState=audioContext?.state;readOnlyState.guard=guardHeld||dashGuard;
+
+ if(mode==='cpu'){
+  aiClock-=dt;
+  const dx=actorRoot.position.x-opponent.root.position.x, gap=Math.abs(dx);
+  // Stop approach at striking distance; never walk through an opponent's body.
+  if(gap<1.65||running==='dash')opponent.move=0;
+  if(!opponent.attacking)opponent.root.position.z+=Math.sign(actorRoot.position.z-opponent.root.position.z)*Math.min(dt*.8,Math.abs(actorRoot.position.z-opponent.root.position.z));
+  if(aiClock<=0&&!opponent.attacking&&opponent.recovery<=0){
+   aiClock=.7+Math.random()*.45;opponent.guard=false;
+   const toward=Math.sign(dx)||-1;
+   // Retreat in two distinct steps, then hold mid-range before committing.
+   if(opponent.retreatSteps>0 && gap<2.9 && Math.abs(opponent.root.position.x)<3.6){
+    opponent.retreatSteps--;opponent.start('dash',.24);opponent.dashDirection=-toward;opponent.dashGuard=true;opponent.move=0;aiClock=.28;record('cpu','backdash');
+   }else if(running&&attackSpec[running]&&impacted&&gap>1.45&&gap<3.1){
+    opponent.move=0;opponent.start('dash',Math.min(.42,(gap-1.25)/3.8));opponent.dashDirection=toward;opponent.punish=true;aiClock=.3;record('cpu','whiff-punish');
+   }else if(opponent.punish&&gap<1.5){opponent.punish=false;opponent.move=0;opponent.action('cross');}
+   else if(gameTime<(opponent.spacingUntil||0)&&gap>2.4&&gap<3.2){opponent.move=0;aiClock=.18;}
+   else if(gap<1.7&&Math.random()<.55&&Math.abs(opponent.root.position.x)<3.2){
+    opponent.retreatSteps=1;opponent.spacingUntil=gameTime+2.6;opponent.move=0;opponent.start('dash',.24);opponent.dashDirection=-toward;opponent.dashGuard=true;aiClock=.28;record('cpu','backdash');
+   }else if(gap>2.6){opponent.move=toward;aiClock=.3;}
+   else if(gap>1.45){
+    if(Math.random()<.4){opponent.move=0;opponent.spacingUntil=gameTime+1.2;aiClock=.3;}
+    else{opponent.move=0;opponent.start('dash',Math.min(.36,(gap-1.25)/3.8));opponent.dashDirection=toward;aiClock=.4;}
+   }else{
+    opponent.move=0;const roll=Math.random();
+    if(roll<.25){opponent.guard=true;opponent.play('block',true);}
+    else if(opponent.synergy>=100||opponent.combo>=10)opponent.action('ult');
+    else opponent.action(['punch','cross','roundhouse','launch','throw'][Math.floor(Math.random()*5)]);
+   }
+  }
+ }
+}
+const p2Actions={Numpad1:'punch',Numpad2:'cross',Numpad3:'roundhouse',Numpad4:'launch',Numpad5:'throw',Numpad6:'jump',Numpad7:'dash',Numpad9:'ult',Digit1:'punch',Digit2:'cross',Digit3:'roundhouse',Digit4:'launch',Digit5:'throw',Digit6:'jump',Digit7:'dash',Digit9:'ult'};
+function p2Key(e,down){
+ const code=e.code||({arrowleft:'ArrowLeft',arrowright:'ArrowRight',arrowdown:'ArrowDown'}[e.key.toLowerCase()]);
+ if(!['ArrowLeft','ArrowRight','ArrowDown','Numpad0','Digit0',...Object.keys(p2Actions)].includes(code))return false;
+ e.preventDefault();if(mode!=='local'||!opponent||screen!=='fight')return true;
+ if(code==='ArrowLeft'||code==='ArrowRight'){opponent.move=down?(code==='ArrowLeft'?-1:1):0;}
+ else if(['ArrowDown','Numpad0','Digit0'].includes(code)){opponent.guard=down;if(!opponent.attacking)opponent.play(down?'block':'idle',true);}
+ else if(down&&!e.repeat)opponent.action(p2Actions[code]);return true;
+}
+function stageMenuFighters(){
+ if(lab||!rigs[0]||!rigs[1])return;
+ rigs.filter(Boolean).forEach(r=>{r.root.visible=false;r.mixer.stopAllAction();});
+ usePlayer(rigs[0]);actorRoot.position.set(-.65,actorRoot.userData.floorY||0,0);actorRoot.rotation.set(0,.55,0);playAnimation('idle',true,true);
+ opponent=new Rival(rigs[1]);opponent.root.position.x=.85;opponent.root.rotation.set(0,-.55,0);
+ readOnlyState.menuDiorama=true;
+}
+function showTitle(){
+ stageMenuFighters();
+ readOnlyState.menuRendered=false;
+ releaseControls();screen='title';readOnlyState.screen=screen;readOnlyState.phase='menu';
+ document.querySelector('#menu').hidden=false;document.querySelector('#title-panel').hidden=false;document.querySelector('#select-panel').hidden=true;document.querySelector('#result-panel').hidden=true;
+ document.body.classList.add('in-menu');clearTimeout(statusTimeout);hideAnnouncement();
+ document.querySelectorAll('.fighter-card').forEach(card=>{card.disabled=false;card.setAttribute('aria-disabled','false');});
+ roundWins.p1=0;roundWins.p2=0;updateRoundPips();
+}
+function showSelect(nextMode){
+ hideAnnouncement();stageMenuFighters();readOnlyState.menuRendered=false;mode=nextMode;picking=0;screen='select';readOnlyState.screen=screen;readOnlyState.phase='menu';
+ readOnlyState.modeRequestedAt=performance.now();
+ document.body.classList.add('in-menu');document.querySelector('#title-panel').hidden=true;document.querySelector('#select-panel').hidden=false;document.querySelector('#result-panel').hidden=true;document.querySelector('#pick-label').textContent='PLAYER 1 · CHOOSE YOUR CHEF';
+ makeCards();
+ if(readOnlyState.modelsReady&&readOnlyState.modeRequestedAt&&readOnlyState.vsCpuToFirstPickableCardMs===null)readOnlyState.vsCpuToFirstPickableCardMs=Math.round(performance.now()-readOnlyState.modeRequestedAt);
+}
+function showLoadingPlaceholder(){
+ const grid=document.querySelector('#fighter-cards');grid.replaceChildren();
+ const placeholder=document.createElement('p');placeholder.dataset.loadingPlaceholder='';placeholder.className='loading-placeholder';placeholder.setAttribute('role','status');placeholder.textContent=`LOADING FIGHTERS… ${readOnlyState.fightersReady||0}/${roster.length}`;grid.append(placeholder);
+}
+const portraitCache=new Map();
+function makeCards(){
+ const grid=document.querySelector('#fighter-cards');
+ grid.replaceChildren();
+ for(const [i,f]of roster.entries()){
+  const b=document.createElement('button');b.className='fighter-card';b.dataset.fighter=f.id;b.style.setProperty('--accent',f.color);
+  if(!modelPortraits[i]){
+   b.classList.add('is-loading');b.disabled=true;b.setAttribute('aria-disabled','true');b.innerHTML=`<span class="card-number">0${i+1} / ${f.role}</span><strong>${f.name}</strong><small>Preparing chef model…</small>`;grid.append(b);continue;
+  }
+  b.innerHTML=`<span class="card-number">0${i+1} / ${f.role}</span><img alt="${f.name} chef portrait"><strong>${f.name}</strong><small>HP ${f.hp} · POWER ${Math.round(f.power*100)} · SPEED ${f.speed.toFixed(2)}</small><em>ULT / ${f.ult}</em>`;
+  if(picking===1&&selected[0]===f){b.disabled=true;b.setAttribute('aria-disabled','true');}
+  grid.append(b);b.addEventListener('click',()=>{
+   if(b.disabled)return;
+   selected[picking]=f;
+    speakAnnouncer(`${f.name}!`);
+   if(picking===0){
+    picking=1;document.querySelector('#pick-label').textContent=mode==='cpu'?'CPU · CHOOSE YOUR RIVAL':'PLAYER 2 · CHOOSE YOUR CHEF';
+    grid.querySelectorAll('.fighter-card:not(.is-loading)').forEach(card=>{card.disabled=card.dataset.fighter===f.id;card.setAttribute('aria-disabled',String(card.disabled));});
+    b.blur();
+   }else startMatch();
+  });
+  if(!portraitCache.has(f.id))portraitCache.set(f.id,modelPortraits[i]);
+  b.querySelector('img').src=portraitCache.get(f.id);
+ }
+ resize();renderer.render(scene,camera);
+ if(readOnlyState.modelsReady>0&&readOnlyState.modeRequestedAt&&readOnlyState.vsCpuToFirstPickableCardMs===null)readOnlyState.vsCpuToFirstPickableCardMs=Math.round(performance.now()-readOnlyState.modeRequestedAt);
+}
+function startMatch(){
+ if(!roundEnded || Math.max(roundWins.p1,roundWins.p2)>=2){roundWins.p1=0;roundWins.p2=0;}
+ updateRoundPips();readOnlyState.matchComplete=false;
+ const roundNumber=Math.min(3,roundWins.p1+roundWins.p2+1);
+ const firstIndex=roster.indexOf(selected[0]),secondIndex=roster.indexOf(selected[1]);
+ if(!rigs[firstIndex]||!rigs[secondIndex]){
+  pendingMatch=true;readOnlyState.phase='loading';document.querySelector('#pick-label').textContent='MATCH READY · PREPARING FIGHTERS';return;
+ }
+ rigs.filter(Boolean).forEach(r=>{r.root.visible=false;r.mixer.stopAllAction();});
+ // Mirror matches need a separate skeleton, never two mixers fighting over one rig.
+ let enemyRig=rigs[roster.indexOf(selected[1])];
+ if(selected[0]===selected[1]){const root=SkeletonUtils.clone(enemyRig.root);scene.add(root);let skin;root.traverse(o=>{if(o.isSkinnedMesh&&!skin)skin=o;});enemyRig={...enemyRig,root,mixer:new THREE.AnimationMixer(skin)};}
+ if(opponent&&!rigs.some(r=>r?.root===opponent.root))scene.remove(opponent.root);
+ usePlayer(rigs[roster.indexOf(selected[0])]);actorRoot.position.set(-1.05,actorRoot.userData.floorY||0,0);actorRoot.rotation.x=0;actorRoot.rotation.z=0;facing=1;turnFrom=Math.PI/2;turnElapsed=.15;
+ opponent=new Rival(enemyRig);ultimateSequence=sequenceFor(selected[0]);
+ delete readOnlyState.result;delete readOnlyState.spacingRange;currentHealth=selected[0].hp;enemyHealth=selected[1].hp;stateTimer=60;roundEnded=false;aiClock=.8;
+ pendingAttack=null;synergy=0;combo=0;comboDamage=0;readoutUntil=0;document.querySelector('#combat-readout').textContent='';ready=false;ultimateStage=-1;running=null;stopRemaining=0;slowRemaining=0;guardHeld=false;dashGuard=false;walkDirection=0;koHold=0;
+ reactions.length=0;bursts.length=0;embers.length=0;playAnimation('idle',true,true);winnerRoot=null;introRemaining=2.2;screen='intro';readOnlyState.phase='play';readOnlyState.screen=screen;readOnlyState.selection=selected.map(f=>f.id);
+ document.querySelector('#menu').hidden=true;document.body.classList.remove('in-menu');
+ document.querySelector('.fighter-left .fighter-name').innerHTML=`<img id="p1-portrait" alt=""><span>${selected[0].name} · PLAYER 1</span>`;
+ document.querySelector('.fighter-right .fighter-name').innerHTML=`<span>${selected[1].name} · ${mode==='cpu'?'CPU / P2':'PLAYER 2'}</span><img id="p2-portrait" alt="">`;
+ setHudPortraits();
+ playerHealth.style.width=rivalHealth.style.width='100%';playerHealth.style.background=selected[0].color;rivalHealth.style.background=selected[1].color;
+ document.querySelector('.round span').textContent='ROUND '+roundNumber;
+
+ document.querySelector('#local-note').hidden=mode!=='local';
+ simulationWall=performance.now();readOnlyState.timerSeconds=60;camera.position.set(0,2.15,canvas.clientHeight>canvas.clientWidth?7.5:5);updateMeter();unlockAudio();announce('ROUND '+roundNumber,2200);
+}
+function endRound(){
+ roundEnded=true;screen='result';hideAnnouncement();readOnlyState.screen=screen;readOnlyState.phase='result';releaseControls();
+ const p=currentHealth/selected[0].hp,e=enemyHealth/selected[1].hp;
+ const winner=p===e?'DRAW':p>e?selected[0].name+' WINS':selected[1].name+' WINS';
+ if(p>e)roundWins.p1++;else if(e>p)roundWins.p2++;updateRoundPips();
+ readOnlyState.result={winner,reason:currentHealth<=0||enemyHealth<=0?'KO':'TIME',seconds:60-stateTimer};
+ if(p>e){playAnimation('victory');if(enemyHealth>0)opponent.play('ko');}else if(e>p){if(currentHealth>0)playAnimation('ko');opponent.play('victory');}
+ document.querySelector('#menu').hidden=false;document.querySelector('#title-panel').hidden=true;document.querySelector('#select-panel').hidden=true;document.querySelector('#result-panel').hidden=false;
+ winnerRoot=p>=e?actorRoot:opponent.root;
+ winnerRoot.rotation.y=0;
+ document.querySelector('#result-title').textContent=p===e?'DRAW':p>e?'YOU WIN':'YOU LOSE';
+ document.querySelector('#rematch').textContent=Math.max(roundWins.p1,roundWins.p2)<2?'NEXT ROUND':'REMATCH';
+ readOnlyState.matchComplete=Math.max(roundWins.p1,roundWins.p2)>=2;
+ const winningHealth=p>e?currentHealth/selected[0].hp:enemyHealth/selected[1].hp;
+ const resultCall=p===e?'DRAW':p>e?(winningHealth>=.999?'Perfect!':winningHealth<=.15?'Great!':'YOU WIN'):'YOU LOSE';
+ announceVoice(resultCall);
+ document.querySelector('#result-panel').dataset.winner=winner;document.querySelector('#result-reason').textContent=readOnlyState.result.reason+' · '+winner;playSound('fall');
+}
+document.querySelectorAll('[data-mode]').forEach(b=>{b.disabled=false;b.addEventListener('click',()=>{unlockAudio();showSelect(b.dataset.mode);});});
+readOnlyState.titleToUsableMs=Math.round(performance.now()-titleShownAt);
+readOnlyState.titleUsableAt=performance.now();
+document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',showTitle));
+document.querySelector('#rematch').addEventListener('click',startMatch);
+function drawUltimateFX(g,b,u,q,w,h,p){
+ const t=b.age,kind=b.fighter.fx;g.globalCompositeOperation='screen';
+ const glow=g.createRadialGradient(0,0,0,0,0,u*2.5);glow.addColorStop(0,b.fighter.color+'88');glow.addColorStop(1,b.fighter.color+'00');g.fillStyle=glow;g.fillRect(-u*3,-u*3,u*6,u*6);
+ g.globalAlpha=q;g.lineCap='round';
+ if(kind==='feast'){
+  // Wok bowl, concentric ground slam, and a fan of triangular tortilla confetti.
+  g.fillStyle='#34242b';g.strokeStyle='#ffcf62';g.lineWidth=5;g.beginPath();g.ellipse(0,0,u*.55,u*.18,0,0,Math.PI);g.fill();g.stroke();
+  for(let k=0;k<3;k++){g.beginPath();g.ellipse(0,u*.25,u*(.5+t*3+k*.2),u*(.12+t*.6+k*.05),0,0,Math.PI*2);g.stroke();}
+  for(let j=0;j<48;j++){const a=j*2.4,r=u*(.2+t*2)*(1+j%4*.15),x=Math.cos(a)*r,y=-Math.abs(Math.sin(a))*r;g.fillStyle=j%2?'#ffe186':'#ff9f32';g.beginPath();g.moveTo(x,y);g.lineTo(x+8,y-13);g.lineTo(x+16,y+3);g.fill();}
+ }else if(kind==='noodles'){
+  // Long noodle ribbons spiral around the fighter, cut by red flame streaks.
+  for(let j=0;j<11;j++){g.strokeStyle=j%3?'#ffe28a':'#ff3a31';g.lineWidth=j%3?3:7;g.beginPath();for(let k=0;k<=70;k++){const a=k*.14+j*.6+t*9,r=u*(.18+k*.011);const x=Math.cos(a)*r,y=Math.sin(a)*r*.45-u*.4+k*u*.006;k?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+ }else if(kind==='skewers'){
+  // A diagonal grill-fire barrage with metal shafts and alternating roasted pieces.
+  for(let j=0;j<9;j++){const x=(j-4)*u*.24+t*u*.7,y=-u*.6+Math.sin(j)*u*.25;g.strokeStyle='#b4f3df';g.lineWidth=3;g.beginPath();g.moveTo(x-u*.5,y+u*.5);g.lineTo(x+u*.4,y-u*.4);g.stroke();for(let k=0;k<4;k++){g.fillStyle=k%2?'#ff973b':'#cf5328';g.fillRect(x+k*u*.13-u*.3,y-k*u*.13+u*.2,u*.1,u*.1);}}
+  g.strokeStyle='#ffca49';g.lineWidth=4;g.beginPath();for(let j=0;j<36;j++)g.lineTo((j/35-.5)*u*3,u*(.3-Math.abs(Math.sin(j*2+t*7))*.5));g.stroke();
+ }else if(kind==='sugar'){
+  // A fountain of whipped cream with six-point ice crystals and pink candy spirals.
+  for(let j=0;j<7;j++){g.strokeStyle=j%2?'#fff8ff':'#ffb5e3';g.lineWidth=u*.07;g.beginPath();g.ellipse(0,-j*u*.1,u*(.7-j*.07+t*.25),u*.11,-t*2,0,Math.PI*2);g.stroke();}
+  for(let j=0;j<30;j++){const a=j*2.4,x=Math.cos(a)*u*(.5+t*1.7),y=Math.sin(a)*u*(.5+t)-u*.5;g.strokeStyle='#eeffff';g.lineWidth=2;for(let k=0;k<3;k++){const a=k*Math.PI/3;g.beginPath();g.moveTo(x-Math.cos(a)*9,y-Math.sin(a)*9);g.lineTo(x+Math.cos(a)*9,y+Math.sin(a)*9);g.stroke();}}
+ }else if(kind==='water'){
+  // Three precise blade arcs followed by narrow cold spray, without fire.
+  for(let j=0;j<3;j++){g.strokeStyle=j===1?'#ffffff':'#8feaff';g.lineWidth=3+j;g.beginPath();g.ellipse(0,-u*.2,u*(1+t+j*.12),u*(.1+j*.05),-.6+j*.5,Math.PI*.9,Math.PI*1.95);g.stroke();}
+  for(let j=0;j<64;j++){const a=j*2.4;g.fillStyle='#a3e5ff';g.beginPath();g.ellipse(Math.cos(a)*u*(.4+t*2),Math.sin(a)*u*(.3+t)-u*.3,2,6,a,0,Math.PI*2);g.fill();}
+ }else{
+  // Heavy dark smoke rolls above red-hot coals; source-over keeps smoke opaque.
+  g.globalCompositeOperation='source-over';
+  for(let j=0;j<24;j++){g.fillStyle=`rgba(${50+j%3*10},${43+j%3*7},${57+j%3*8},${.55*q})`;g.beginPath();g.arc(Math.sin(j*2.4+t)*u*(.25+t*.6),-u*(j%7*.12+t*.5),u*(.17+j%4*.05+t*.1),0,Math.PI*2);g.fill();}
+  g.globalCompositeOperation='screen';for(let j=0;j<70;j++){g.fillStyle=j%2?'#ffba38':'#ff451c';g.fillRect(Math.sin(j*2.4)*u*(.4+t),-u*(j%9*.06+t*(j%3+1)*.3),4,6);}
+ }
+ g.globalAlpha=1;
+}

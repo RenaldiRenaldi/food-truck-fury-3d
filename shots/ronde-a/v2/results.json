@@ -1,0 +1,47 @@
+{
+  "receipts": [
+    {
+      "id": "taco",
+      "clip": "walk",
+      "duration": 0.72,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "dash",
+      "duration": 0.72,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "roundhouse",
+      "duration": 2.4666666984558105,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "frontKick",
+      "duration": 1.5666667222976685,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 25
+    }
+  ],
+  "errors": []
+}

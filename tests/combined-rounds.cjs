@@ -19,7 +19,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
   await page.waitForFunction(()=>window.__og.state.screen==='result');const s=await state();
   assert.equal(s.result.reason,'KO');assert.deepEqual(s.roundWins,index===0?{p1:1,p2:0}:index===1?{p1:1,p2:1}:{p1:2,p2:1});assert.equal(s.matchComplete,index===2);
   assert.equal(await page.locator('#rematch').textContent(),index===2?'REMATCH':'NEXT ROUND');
-  await page.screenshot({path:`${out}/round-${index+1}.png`});rounds.push({round:index+1,winner,strikes,result:s.result,roundWins:s.roundWins,matchComplete:s.matchComplete});
+  await page.screenshot({path:`${out}/round-${index+1}.png`});assert((await state()).cameraDistance>=4.5,'Winner camera must stay pulled back');rounds.push({round:index+1,winner,strikes,result:s.result,roundWins:s.roundWins,matchComplete:s.matchComplete});
   console.log('ROUND PASS',index+1,s.roundWins);await page.locator('#rematch').click();
  }
  await page.waitForFunction(()=>window.__og.state.screen==='fight');assert.deepEqual((await state()).roundWins,{p1:0,p2:0});assert.deepEqual(errors,[]);

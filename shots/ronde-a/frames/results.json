@@ -1,0 +1,137 @@
+{
+  "receipts": [
+    {
+      "id": "taco",
+      "clip": "idle",
+      "duration": 3.2666666507720947,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "walk",
+      "duration": 0.72,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "dash",
+      "duration": 0.72,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "punch",
+      "duration": 1,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "block",
+      "duration": 2.7333333492279053,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "roundhouse",
+      "duration": 2.4666666984558105,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "frontKick",
+      "duration": 1.5666667222976685,
+      "frames": 25
+    },
+    {
+      "id": "taco",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "idle",
+      "duration": 3.2666666507720947,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "walk",
+      "duration": 0.72,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "dash",
+      "duration": 0.72,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "punch",
+      "duration": 1,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "block",
+      "duration": 2.7333333492279053,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "roundhouse",
+      "duration": 2.4666666984558105,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "frontKick",
+      "duration": 1.5666667222976685,
+      "frames": 25
+    },
+    {
+      "id": "ramen",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 25
+    }
+  ],
+  "errors": []
+}

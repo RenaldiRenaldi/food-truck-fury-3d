@@ -1,0 +1,77 @@
+{
+  "receipts": [
+    {
+      "id": "taco",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "taco",
+      "clip": "pairedThrow",
+      "duration": 1.4,
+      "frames": 43
+    },
+    {
+      "id": "ramen",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "ramen",
+      "clip": "pairedThrow",
+      "duration": 1.4,
+      "frames": 43
+    },
+    {
+      "id": "kebab",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "kebab",
+      "clip": "pairedThrow",
+      "duration": 1.4,
+      "frames": 43
+    },
+    {
+      "id": "dessert",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "dessert",
+      "clip": "pairedThrow",
+      "duration": 1.4,
+      "frames": 43
+    },
+    {
+      "id": "sashimi",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "sashimi",
+      "clip": "pairedThrow",
+      "duration": 1.4,
+      "frames": 43
+    },
+    {
+      "id": "smoke",
+      "clip": "jump",
+      "duration": 1.15,
+      "frames": 36
+    },
+    {
+      "id": "smoke",
+      "clip": "pairedThrow",
+      "duration": 1.4,
+      "frames": 43
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,153 @@
+BEGIN 390 844 2026-12-11T17:29:01.110Z
+CAPTURE slice1-390-select.png 2026-12-11T17:29:47.250Z
+CAPTURE slice1-390-fight.png 2026-12-11T17:30:11.239Z
+CAPTURE slice1-390-local.png 2026-12-11T17:31:39.713Z
+SLICE1 390 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-390-facing-right.png 2026-12-11T17:33:36.706Z
+CAPTURE fight-390-facing-left.png 2026-12-11T17:33:51.411Z
+SPAM 390 punch { control: 'punch', completedAfterLast: 1, idleMs: 393.70000000001164 }
+SPAM 390 kick { control: 'kick', completedAfterLast: 1, idleMs: 996.5999999999767 }
+BURST TIMING {
+  width: 390,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1480,
+  acknowledgedMs: 1485,
+  spanMs: 1480.2999999999884,
+  idleMs: 396.8999999999651
+}
+TEN-TAP 390 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1480.2999999999884,
+  idleMs: 396.8999999999651,
+  dispatchedMs: 1480,
+  acknowledgedMs: 1485,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 390,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1492,
+  acknowledgedMs: 1500,
+  spanMs: 1496.2000000000116,
+  idleMs: 428.79999999998836
+}
+TEN-TAP 390 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1496.2000000000116,
+  idleMs: 428.79999999998836,
+  dispatchedMs: 1492,
+  acknowledgedMs: 1500,
+  input: 'CDP touch'
+}
+CAPTURE fight-portrait.png 2026-12-11T17:35:51.910Z
+PASS 390 844 elapsedSeconds 472
+BEGIN 844 390 2026-12-11T17:37:09.272Z
+CAPTURE slice1-844-select.png 2026-12-11T17:37:53.434Z
+CAPTURE slice1-844-fight.png 2026-12-11T17:38:18.717Z
+CAPTURE slice1-844-local.png 2026-12-11T17:39:49.720Z
+SLICE1 844 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-844-facing-right.png 2026-12-11T17:41:57.568Z
+CAPTURE fight-844-facing-left.png 2026-12-11T17:42:10.633Z
+SPAM 844 punch { control: 'punch', completedAfterLast: 1, idleMs: 382.5999999999767 }
+SPAM 844 kick { control: 'kick', completedAfterLast: 1, idleMs: 994.1999999999534 }
+BURST TIMING {
+  width: 844,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1486,
+  acknowledgedMs: 1496,
+  spanMs: 1488.3000000000466,
+  idleMs: 391.69999999995343
+}
+TEN-TAP 844 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1488.3000000000466,
+  idleMs: 391.69999999995343,
+  dispatchedMs: 1486,
+  acknowledgedMs: 1496,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 844,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1498,
+  acknowledgedMs: 1509,
+  spanMs: 1498.1000000000931,
+  idleMs: 489.29999999993015
+}
+TEN-TAP 844 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1498.1000000000931,
+  idleMs: 489.29999999993015,
+  dispatchedMs: 1498,
+  acknowledgedMs: 1509,
+  input: 'CDP touch'
+}
+CAPTURE fight-landscape.png 2026-12-11T17:44:09.335Z
+PASS 844 390 elapsedSeconds 476
+BEGIN 1024 576 2026-12-11T17:45:27.268Z
+CAPTURE slice1-1024-select.png 2026-12-11T17:46:25.002Z
+CAPTURE slice1-1024-fight.png 2026-12-11T17:47:04.410Z
+CAPTURE slice1-1024-local.png 2026-12-11T17:48:42.117Z
+SLICE1 1024 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-1024-facing-right.png 2026-12-11T17:52:02.714Z
+CAPTURE fight-1024-facing-left.png 2026-12-11T17:52:10.655Z
+SPAM 1024 punch { control: 'punch', completedAfterLast: 1, idleMs: 411.5 }
+SPAM 1024 kick { control: 'kick', completedAfterLast: 1, idleMs: 984.8000000000466 }
+BURST TIMING {
+  width: 1024,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1443,
+  acknowledgedMs: 1455,
+  spanMs: 1412.8999999999069,
+  idleMs: 384.30000000004657
+}
+TEN-TAP 1024 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1412.8999999999069,
+  idleMs: 384.30000000004657,
+  dispatchedMs: 1443,
+  acknowledgedMs: 1455,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 1024,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1469,
+  acknowledgedMs: 1483,
+  spanMs: 1408.5,
+  idleMs: 490.5999999998603
+}
+TEN-TAP 1024 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1408.5,
+  idleMs: 490.5999999998603,
+  dispatchedMs: 1469,
+  acknowledgedMs: 1483,
+  input: 'CDP touch'
+}
+CAPTURE fight-desktop.png 2026-12-11T17:56:16.636Z
+PASS 1024 576 elapsedSeconds 747

@@ -1,0 +1,20 @@
+taco [
+  { name: 'idle', leanMax: '17.1', hipMin: '0.90', handDrop: '0.15' },
+  { name: 'walk', leanMax: '16.9', hipMin: '0.91', handDrop: '0.15' },
+  { name: 'block', leanMax: '17.1', hipMin: '0.90', handDrop: '-0.03' },
+  { name: 'dash', leanMax: '16.9', hipMin: '0.91', handDrop: '0.15' },
+  { name: 'punch', leanMax: '13.9', hipMin: '0.99', handDrop: '0.15' },
+  { name: 'cross', leanMax: '21.6', hipMin: '0.99', handDrop: '0.25' },
+  { name: 'launch', leanMax: '10.9', hipMin: '0.99', handDrop: '0.69' },
+  { name: 'hit', leanMax: '19.8', hipMin: '1.00', handDrop: '0.31' }
+]
+ramen [
+  { name: 'idle', leanMax: '17.1', hipMin: '0.87', handDrop: '0.15' },
+  { name: 'walk', leanMax: '16.9', hipMin: '0.87', handDrop: '0.15' },
+  { name: 'block', leanMax: '17.1', hipMin: '0.87', handDrop: '-0.03' },
+  { name: 'dash', leanMax: '16.9', hipMin: '0.87', handDrop: '0.15' },
+  { name: 'punch', leanMax: '13.9', hipMin: '0.96', handDrop: '0.14' },
+  { name: 'cross', leanMax: '21.6', hipMin: '0.96', handDrop: '0.24' },
+  { name: 'launch', leanMax: '10.9', hipMin: '0.96', handDrop: '0.67' },
+  { name: 'hit', leanMax: '19.8', hipMin: '0.97', handDrop: '0.30' }
+]

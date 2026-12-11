@@ -1,0 +1,10 @@
+CAPTURE 1024 title-ready
+CAPTURE 1024 countdown
+CAPTURE 1024 stance
+CAPTURE 1024 walk
+CAPTURE 1024 sidestep
+page.waitForFunction: Timeout 120000ms exceeded.
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ronde-a-public.cjs:26:43 {
+  log: [],
+  name: 'TimeoutError'
+}

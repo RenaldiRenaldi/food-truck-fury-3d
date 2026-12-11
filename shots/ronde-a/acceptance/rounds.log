@@ -1,0 +1,6 @@
+ROUND PASS 1 { p1: 1, p2: 0 }
+page.waitForFunction: Timeout 120000ms exceeded.
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/combined-rounds.cjs:12:44 {
+  log: [],
+  name: 'TimeoutError'
+}

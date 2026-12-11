@@ -1,0 +1,5 @@
+page.waitForFunction: Timeout 120000ms exceeded.
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/ronde-a-contact.cjs:16:92 {
+  log: [],
+  name: 'TimeoutError'
+}

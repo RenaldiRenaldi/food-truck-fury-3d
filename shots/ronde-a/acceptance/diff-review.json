@@ -1,0 +1,27 @@
+{
+  "baseline": "f6bf44d",
+  "sourceSha": "10ffadb4fea1de83523e806b83a696d9b2eb25211397dfc8d05fa9f845bd6355",
+  "review": "Complete uncommitted main.js and combat-review.html diff read. Fixed out-of-scope roundNumber in countdown; no jab/idle clip edits. No gameplay test threshold edits. Loading test now asserts hidden completed bar. Browser suite rerun required after correction.",
+  "personallyOpened": [
+    "sheets/taco-walk.jpg",
+    "sheets/taco-dash.jpg",
+    "sheets/taco-controller-jump.jpg",
+    "sheets/taco-cross.jpg",
+    "sheets/taco-launch.jpg",
+    "sheets/taco-block.jpg",
+    "sheets/taco-stepLeft.jpg",
+    "sheets/taco-roundhouse.jpg",
+    "sheets/taco-frontKick.jpg",
+    "sheets/taco-slam-review.jpg",
+    "sheets/ramen-walk.jpg",
+    "sheets/ramen-launch.jpg",
+    "sheets/ramen-controller-pairedThrow.jpg",
+    "sheets/dessert-walk.jpg",
+    "sheets/dessert-cross.jpg",
+    "sheets/dessert-roundhouse.jpg",
+    "sheets/sashimi-launch.jpg",
+    "sheets/smoke-frontKick.jpg",
+    "sheets/kebab-controller-pairedThrow.jpg"
+  ],
+  "limits": "Frames read in sequence, not watched at speed; nobody listened. Dessert skirt obscures leg motion. Existing tools/face overlaps retained."
+}

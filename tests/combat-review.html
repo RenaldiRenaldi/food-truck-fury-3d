@@ -12,6 +12,7 @@ import {roster} from '/src/roster.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color('#252b35');
 scene.add(new THREE.HemisphereLight('#ffe7bf','#303b61',2));const light=new THREE.DirectionalLight('#ffe0bd',3);light.position.set(-3,6,5);scene.add(light);
 const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#view'),antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshStandardMaterial({color:'#58636c',roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.015;scene.add(floor);scene.add(new THREE.GridHelper(20,40,'#8c999f','#66737c'));
 const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.01,30);camera.position.set(2.9,1.5,3.7);camera.lookAt(0,1,0);
 const text=await(await fetch('/src/main.js')).text();
 const keySource=text.slice(text.indexOf('function skeletonKey('),text.indexOf('function buildRig('));
@@ -22,5 +23,25 @@ const build=Function('THREE','scene','retargetChef','dressChef',specs+keySource+
 const fbx=new FBXLoader(),loader=new GLTFLoader();
 const loaded=await Promise.all(Object.entries(actions).map(async([key,file])=>{const root=await fbx.loadAsync('/assets/models/animations/'+file+'.fbx');root.updateMatrixWorld(true);const bones=[];root.traverse(o=>{if(o.isBone)bones.push(o)});root.skeleton=new THREE.Skeleton(bones);return[key,{root,skeleton:root.skeleton}]}));
 const rigs=new Map();
-window.review={async pose(id,clip,time,close=false){let rig=rigs.get(id);if(!rig){const fighter=roster.find(f=>f.id===id);rig=build(await loader.loadAsync('/assets/models/'+fighter.file+'.glb'),loaded,fighter,null);rigs.set(id,rig);}for(const r of rigs.values())r.root.visible=false;rig.root.visible=true;rig.root.rotation.y=Math.PI/2;rig.mixer.stopAllAction();rig.mixer.clipAction(rig.clips[clip]).reset().setLoop(THREE.LoopOnce,1).play();rig.mixer.setTime(time);rig.root.updateMatrixWorld(true);camera.position.set(0,1.2,4.2);camera.lookAt(0,.95,0);if(close){const hand=rig.skin.skeleton.bones.find(b=>/RightHand$/.test(b.name)).getWorldPosition(new THREE.Vector3());camera.position.copy(hand).add(new THREE.Vector3(.4,.15,.7));camera.lookAt(hand);}document.querySelector('#label').textContent=`OFFLINE GAME-RIG DIAGNOSTIC · ${id} · ${clip} · ${time.toFixed(2)}s`;renderer.render(scene,camera);return {duration:rig.clips[clip].duration};},ready:true};
+window.review={async pose(id,clip,time,close=false){let rig=rigs.get(id);if(!rig){const fighter=roster.find(f=>f.id===id);rig=build(await loader.loadAsync('/assets/models/'+fighter.file+'.glb'),loaded,fighter,null);rigs.set(id,rig);}for(const r of rigs.values())r.root.visible=false;rig.root.visible=true;rig.root.position.set(0,rig.root.userData.floorY,0);rig.root.rotation.set(0,Math.PI/2,0);rig.mixer.stopAllAction();rig.mixer.clipAction(clip==='stepLeft'?rig.root.userData.stepClips[0]:clip==='stepRight'?rig.root.userData.stepClips[1]:rig.clips[clip]).reset().setLoop(THREE.LoopOnce,1).play();rig.mixer.setTime(time);if(clip==='jump'){const p=time/rig.clips.jump.duration;rig.root.position.y+=(p>.14&&p<.86?Math.sin((p-.14)/.72*Math.PI)*.72:0);}rig.root.updateMatrixWorld(true);camera.position.set(0,1.2,4.2);camera.lookAt(0,.95,0);if(clip==='jump'){camera.position.set(0,1.55,5.8);camera.lookAt(0,1.4,0);}if(close){const hand=rig.skin.skeleton.bones.find(b=>/RightHand$/.test(b.name)).getWorldPosition(new THREE.Vector3());camera.position.copy(hand).add(new THREE.Vector3(.4,.15,.7));camera.lookAt(hand);}document.querySelector('#label').textContent=`OFFLINE GAME-RIG DIAGNOSTIC · ${id} · ${clip} · ${time.toFixed(2)}s`;renderer.render(scene,camera);return {duration:(clip==='stepLeft'?rig.root.userData.stepClips[0]:clip==='stepRight'?rig.root.userData.stepClips[1]:rig.clips[clip]).duration};},ready:true};
+// Paired diagnostic samples the shipped reaction functions, without running a match.
+window.review.pair=async function(id,time){
+ const enemy=id==='ramen'?'taco':'ramen';
+ await this.pose(id,'throw',0);await this.pose(enemy,'idle',0);
+ const a=rigs.get(id),b=rigs.get(enemy);a.root.visible=b.root.visible=true;
+ a.root.position.set(-.525,a.root.userData.floorY,0);b.root.position.set(.525,b.root.userData.floorY,0);
+ a.root.rotation.set(0,Math.PI/2,0);b.root.rotation.set(0,-Math.PI/2,0);
+ for(const [rig,clip,t]of [[a,'throw',Math.min(1,time)*a.clips.throw.duration],[b,time>=.62?'hit':'idle',time>=.62?(time-.62)/.72*b.clips.hit.duration:time]]){
+  rig.mixer.stopAllAction();const action=rig.mixer.clipAction(rig.clips[clip]);action.reset().setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();rig.mixer.setTime(Math.min(rig.clips[clip].duration-.00001,t));
+ }
+ if(time>=.62){
+  const reactions=[],state={},findBone=(root,name)=>{let found;root.traverse(o=>{if(o.isBone&&o.name.toLowerCase().endsWith(name.toLowerCase()))found=o;});return found;};
+  const reaction=Function('THREE','readOnlyState','findBone','record','actorRoot','facing','reactions','throwLanding',text.slice(text.indexOf('function react('),text.indexOf('function findBone('))+';return {react,updateReactions};')(THREE,state,findBone,()=>{},a.root,1,reactions,()=>{});
+  reaction.react(b.root,'throw',false);reaction.updateReactions(time-.62);
+ }
+ camera.position.set(0,1.5,4.7);camera.lookAt(0,.95,0);
+ document.querySelector('#label').textContent=`PAIRED PRODUCTION RIG/REACTION DIAGNOSTIC · ${id} · throw · ${time.toFixed(2)}s`;
+ renderer.render(scene,camera);
+};
+
 </script>
