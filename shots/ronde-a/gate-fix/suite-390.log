@@ -1,0 +1,55 @@
+BEGIN 390 844 2026-12-11T20:45:03.074Z
+CAPTURE slice1-390-select.png 2026-12-11T20:45:34.406Z
+CAPTURE slice1-390-fight.png 2026-12-11T20:46:05.880Z
+CAPTURE gate-result-390.png 2026-12-11T20:47:10.921Z
+CAPTURE slice1-390-local.png 2026-12-11T20:47:44.094Z
+SLICE1 390 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-390-facing-right.png 2026-12-11T20:49:19.400Z
+CAPTURE fight-390-facing-left.png 2026-12-11T20:49:34.088Z
+SPAM 390 punch { control: 'punch', completedAfterLast: 1, idleMs: 456.70000000018626 }
+SPAM 390 kick { control: 'kick', completedAfterLast: 1, idleMs: 990.2000000001863 }
+BURST TIMING {
+  width: 390,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1474,
+  acknowledgedMs: 1500,
+  spanMs: 1416.8000000002794,
+  idleMs: 390.89999999990687
+}
+TEN-TAP 390 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1416.8000000002794,
+  idleMs: 390.89999999990687,
+  dispatchedMs: 1474,
+  acknowledgedMs: 1500,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 390,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1466,
+  acknowledgedMs: 1473,
+  spanMs: 1401.8999999999069,
+  idleMs: 424.20000000018626
+}
+TEN-TAP 390 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1401.8999999999069,
+  idleMs: 424.20000000018626,
+  dispatchedMs: 1466,
+  acknowledgedMs: 1473,
+  input: 'CDP touch'
+}
+CAPTURE fight-portrait.png 2026-12-11T20:51:32.588Z
+PASS 390 844 elapsedSeconds 438
+Error: All requested viewport contexts must finish
+    at assert (/home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:4:42)
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:240:2

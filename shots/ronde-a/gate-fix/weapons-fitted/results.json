@@ -1,0 +1,77 @@
+{
+  "receipts": [
+    {
+      "id": "taco",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "taco",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "ramen",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "ramen",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "kebab",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "kebab",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "dessert",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "dessert",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "sashimi",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "sashimi",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    },
+    {
+      "id": "smoke",
+      "clip": "cross",
+      "duration": 2.0999999046325684,
+      "frames": 12
+    },
+    {
+      "id": "smoke",
+      "clip": "launch",
+      "duration": 1.2999999523162842,
+      "frames": 27
+    }
+  ],
+  "errors": []
+}

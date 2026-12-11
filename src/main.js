@@ -339,7 +339,7 @@ function impact() {
  actorRoot.updateMatrixWorld(true);
  readOnlyState.impactFeedback={name:running,stopSeconds:stopRemaining,shake,cinematic};
  const point=bone?bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(actorRoot.position.x+facing*.7,1.2,0);
- spawnBurst(point,finisher);if(playerConnected){bursts.at(-1).point.copy(contactPoint(actorRoot,opponent.root,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;flashRemaining=.11;document.querySelector('#impact-flash').style.opacity='.28';}record('impact',running);updateMeter();
+ spawnBurst(point,finisher);if(playerConnected){bursts.at(-1).point.copy(contactPoint(actorRoot,opponent.root,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;flashRemaining=.18;document.querySelector('#impact-flash').style.opacity='.45';}record('impact',running);updateMeter();
  window.dispatchEvent(new CustomEvent('combat-impact',{detail:{name:running}}));
 }
 function doGuard(on) {
@@ -462,6 +462,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  const mainSkin=skins.reduce((largest,o)=>!largest||o.geometry.attributes.position.count>largest.geometry.attributes.position.count?o:largest,null);
  if(!mainSkin)throw new Error(fighter.name+' has no skin');
  const clips={};
+ actorRoot.userData.neutralSoles=['left','right'].map(side=>{const foot=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'foot'),toe=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'toebase');return {rotation:actorRoot.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(foot.getWorldQuaternion(new THREE.Quaternion())).toArray(),toe:toe?.quaternion.toArray()};});
     const sourceBones = new Map();
     const riggedBones=[];riggedSource?.traverse(o=>{if(o.isBone)riggedBones.push(o);});
     for (const bone of riggedBones) sourceBones.set(skeletonKey(bone.name),bone.name);
@@ -759,7 +760,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  for(const {object,parent}of chefTools)parent.add(object);
  mixer.stopAllAction();
  // Ronde A: contact corrections baked on each actual skeleton. The accepted
- // idle and jab are read-only references; no runtime bone solver or bone scaling.
+ // idle and jab remain read-only; live contact later adjusts ankles/root only.
  const joint=key=>mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===key);
  const world=b=>b.getWorldPosition(new THREE.Vector3());
  const turnBone=(b,from,to)=>{
@@ -841,7 +842,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   for(const side of name==='block'||name==='throw'?['left','right']:[name==='cross'?'right':'left']){
    const arm=joint(side+'arm'),elbow=joint(side+'forearm'),hand=joint(side+'hand'),shoulder=world(arm),fist=world(hand),headP=world(head);
    const length=shoulder.distanceTo(world(elbow))+world(elbow).distanceTo(fist);
-   const target=name==='throw'?new THREE.Vector3(shoulder.x,headP.y-.28,shoulder.z+length*.94):name==='block'?new THREE.Vector3(shoulder.x,headP.y+.025,shoulder.z+.22):name==='cross'?new THREE.Vector3(shoulder.x,headP.y-.1,shoulder.z+length*1.04):new THREE.Vector3(shoulder.x,headP.y+.24,shoulder.z+.27);
+   const target=name==='throw'?new THREE.Vector3(shoulder.x,headP.y-.28,shoulder.z+length*.94):name==='block'?new THREE.Vector3(shoulder.x,headP.y+.12,shoulder.z+.30):name==='cross'?new THREE.Vector3(shoulder.x,headP.y-.1,shoulder.z+length*1.04):new THREE.Vector3(shoulder.x,headP.y+.24,shoulder.z+.27);
    const wrist=hand.getWorldQuaternion(new THREE.Quaternion());
    reach(arm,elbow,hand,fist.lerp(target,weight));
    hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(wrist));actorRoot.updateMatrixWorld(true);
@@ -849,6 +850,63 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  });
  const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:25,fighter,retargetMap:nameMap};
  actorRoot.visible=false;return rig;
+}
+// Finish contact on the actual displayed pose, after every controller/mixer update.
+// Keep accepted idle/jab tracks intact; ankles and root only close floor contact.
+const liveContacts=new WeakMap(),liveContactShadows=[];
+function plantLiveFeet(root,name){
+ let data=liveContacts.get(root);
+ if(!data){
+  const feet=['left','right'].map(side=>{let bone;root.traverse(o=>{if(o.isBone&&skeletonKey(o.name)===side+'foot')bone=o;});return bone;});
+  const surfaces=[];root.traverse(mesh=>{if(!mesh.isSkinnedMesh)return;const g=mesh.geometry;
+   const indices=[[],[]];for(let i=0;i<g.attributes.position.count;i++)for(let side=0;side<2;side++){let weight=0;for(let k=0;k<4;k++){const b=mesh.skeleton.bones[g.attributes.skinIndex.getComponent(i,k)];if(b&&new RegExp('^'+['left','right'][side]+'(foot|toebase)$').test(skeletonKey(b.name)))weight+=g.attributes.skinWeight.getComponent(i,k);}if(weight>.5)indices[side].push(i);}
+   // Keep the lowest surface vertex in each small sole cell. This preserves
+   // the sole outline without skinning the entire boot at every render.
+   for(let side=0;side<2;side++){
+    const cells=new Map(),v=new THREE.Vector3();mesh.skeleton.update();
+    for(const i of indices[side]){v.fromBufferAttribute(g.attributes.position,i);mesh.applyBoneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);const key=Math.round(v.x/.025)+','+Math.round(v.z/.025),old=cells.get(key);if(!old||v.y<old.y)cells.set(key,{i,y:v.y});}
+    indices[side]=[...cells.values()].map(v=>v.i);
+   }
+   surfaces.push({mesh,indices});});
+  const shadows=feet.map(()=>{const shadow=new THREE.Mesh(new THREE.CircleGeometry(.17,20),new THREE.MeshBasicMaterial({color:'#14201b',transparent:true,opacity:.28,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.scale.y=.65;scene.add(shadow);liveContactShadows.push(shadow);return shadow;});
+  data={feet,surfaces,shadows};liveContacts.set(root,data);
+ }
+ const airborne=name==='jump'||name==='ko'||reactions.some(r=>r.root===root&&['launcher','slam'].includes(r.kind));
+ for(const shadow of data.shadows)shadow.visible=false;
+ if(!root.visible||airborne||!root.userData.neutralSoles)return;
+ root.updateMatrixWorld(true);
+ const standing=['idle','block','victory'].includes(name);
+ const heights=data.feet.map(b=>b.getWorldPosition(new THREE.Vector3()).y),low=Math.min(...heights);
+ for(let k=0;k<2;k++)if(standing||heights[k]<low+.10){
+  const foot=data.feet[k],q=new THREE.Quaternion().fromArray(root.userData.neutralSoles[k].rotation).premultiply(root.getWorldQuaternion(new THREE.Quaternion()));
+  foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
+  const toe=foot.children.find(b=>b.isBone&&skeletonKey(b.name).endsWith('toebase'));if(toe&&root.userData.neutralSoles[k].toe)toe.quaternion.fromArray(root.userData.neutralSoles[k].toe);
+ }
+ root.updateMatrixWorld(true);
+ const measure=()=>{const minima=[Infinity,Infinity],v=new THREE.Vector3();
+  for(const {mesh,indices}of data.surfaces){mesh.skeleton.update();for(let k=0;k<2;k++)for(const i of indices[k]){v.fromBufferAttribute(mesh.geometry.attributes.position,i);mesh.applyBoneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);minima[k]=Math.min(minima[k],v.y);}}return minima;};
+ let minima=measure();
+ if(standing){
+  const bottom=Math.min(...minima);
+  for(let k=0;k<2;k++){
+   if(minima[k]-bottom<.002)continue;
+   const foot=data.feet[k],knee=foot.parent,hip=knee.parent;
+   const A=hip.getWorldPosition(new THREE.Vector3()),B=knee.getWorldPosition(new THREE.Vector3()),C=foot.getWorldPosition(new THREE.Vector3()),target=C.clone();
+   target.y-=minima[k]-bottom;
+   const ankleRotation=foot.getWorldQuaternion(new THREE.Quaternion());
+   const l1=A.distanceTo(B),l2=B.distanceTo(C),dir=target.clone().sub(A),d=THREE.MathUtils.clamp(dir.length(),Math.abs(l1-l2)+.001,l1+l2-.001);dir.normalize();
+   const pole=B.clone().sub(A).addScaledVector(dir,-B.clone().sub(A).dot(dir)).normalize();
+   const along=(l1*l1-l2*l2+d*d)/(2*d),joint=A.clone().addScaledVector(dir,along).addScaledVector(pole,Math.sqrt(Math.max(0,l1*l1-along*along)));
+   const turn=(bone,from,to)=>{const q=bone.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(from.normalize(),to.normalize()));bone.quaternion.copy(bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));root.updateMatrixWorld(true);};
+   turn(hip,B.clone().sub(A),joint.sub(A));turn(knee,foot.getWorldPosition(new THREE.Vector3()).sub(knee.getWorldPosition(new THREE.Vector3())),target.sub(knee.getWorldPosition(new THREE.Vector3())));
+   foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(ankleRotation));root.updateMatrixWorld(true);
+  }
+  minima=measure();
+ }
+ const correction=.006-Math.min(...minima);if(!Number.isFinite(correction))return;
+ root.position.y+=correction;root.updateMatrixWorld(true);
+ for(let k=0;k<2;k++){const p=data.feet[k].getWorldPosition(new THREE.Vector3()),gap=minima[k]+correction;const shadow=data.shadows[k];shadow.visible=gap<.09;shadow.position.set(p.x,.009,p.z);}
+ readOnlyState.liveGrounding??={};readOnlyState.liveGrounding[root===actorRoot?'p1':'p2']={animation:name,soleHeights:minima.map(y=>y+correction),correction};
 }
 async function loadEverything(){
  try{
@@ -944,7 +1002,7 @@ function updateBursts(dt) {
  for(let i=embers.length-1;i>=0;i--){const e=embers[i];e.age+=dt;if(e.age>.8){embers.splice(i,1);continue;}const p=screenPoint(e.point);fx.fillStyle=`rgba(255,${130+Math.floor(e.age*200)},36,${.65*(1-e.age/.8)})`;fx.beginPath();fx.arc(p.x,p.y-e.age*unit*.4,unit*.055,0,Math.PI*2);fx.fill();}
  for(let i=bursts.length-1;i>=0;i--) {
   const b=bursts[i];if(b.fresh)b.fresh=false;else b.age+=dt;
-  const life=b.fire?1.1:.16;if(b.age>life){bursts.splice(i,1);continue;}
+  const life=b.fire?1.1:b.contact?.32:.16;if(b.age>life){bursts.splice(i,1);continue;}
   if(!b.fire&&b.limb){b.owner.updateMatrixWorld(true);findBone(b.owner,b.limb)?.getWorldPosition(b.point);}
   const p=screenPoint(b.point),q=1-b.age/life;
   fx.save();fx.translate(p.x,p.y);
@@ -952,7 +1010,7 @@ function updateBursts(dt) {
   else if(!b.fire) {
    // Two narrow, low-opacity curves, <=.36 world units wide vs a 1.78m cook.
    fx.strokeStyle=`rgba(225,235,235,${.32*q})`;fx.lineWidth=1.3;
-   if(b.contact){fx.strokeStyle=b.fighter.color;fx.lineWidth=2;fx.shadowColor=b.fighter.color;fx.shadowBlur=7;for(let j=0;j<8;j++){const a=j*Math.PI/4;fx.beginPath();fx.moveTo(Math.cos(a)*unit*.035,Math.sin(a)*unit*.035);fx.lineTo(Math.cos(a)*unit*(.16+(j%2)*.035),Math.sin(a)*unit*(.16+(j%2)*.035));fx.stroke();}fx.fillStyle='#fff7d6';fx.beginPath();fx.arc(0,0,unit*.035,0,Math.PI*2);fx.fill();fx.shadowBlur=0;fx.strokeStyle=`rgba(225,235,235,${.32*q})`;}
+   if(b.contact){fx.globalAlpha=q;fx.strokeStyle='#ffe07a';fx.lineWidth=4;fx.shadowColor='#ffb52e';fx.shadowBlur=14;for(let j=0;j<8;j++){const a=j*Math.PI/4;fx.beginPath();fx.moveTo(Math.cos(a)*unit*.035,Math.sin(a)*unit*.035);fx.lineTo(Math.cos(a)*unit*(.25+(j%2)*.055),Math.sin(a)*unit*(.25+(j%2)*.055));fx.stroke();}fx.fillStyle='#fff7d6';fx.beginPath();fx.arc(0,0,unit*.065,0,Math.PI*2);fx.fill();fx.shadowBlur=0;fx.strokeStyle=`rgba(225,235,235,${.32*q})`;}
    for(let j=0;j<2;j++){fx.beginPath();fx.ellipse(0,j*unit*.025,unit*.18,unit*.065,-facing*.5,Math.PI*.15,Math.PI*1.15);fx.stroke();}
   } else if(!lab){drawUltimateFX(fx,b,unit,q,w,h,p);} else {
    // Adapted visual construction from drawUltimateFX: layered glow and curved flame tongues.
@@ -1107,8 +1165,13 @@ function animate() {
      camera.lookAt((actorRoot.position.x+opponent.root.position.x)/2,.94,-1.25);
     }else if(!lab&&screen==='result'&&winnerRoot){
      const portrait=canvas.clientHeight>canvas.clientWidth;
-     camera.position.set(winnerRoot.position.x+(portrait?0:.7),1.9,portrait?5.1:4.6);
-     camera.lookAt(winnerRoot.position.x+(portrait?0:.7),1.05,0);
+     // Frame the complete pair, including the fallen body's reach, at any spacing.
+     const center=(actorRoot.position.x+opponent.root.position.x)/2;
+     const short=canvas.clientHeight<500&&!portrait;
+     const distance=Math.max(portrait?5.6:short?8.5:7.2,(separation/2+1.65)/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect)*1.12);
+     // Reserve the top result panel's space, including a raised victory tool.
+     camera.position.set(center,portrait?2.65:3.3,distance);
+     camera.lookAt(center,portrait?.95:short?2.2:2.0,0);
     }else camera.lookAt(tempVector.x, .94, -1.25);
     if(!lab&&['title','select'].includes(screen)){
      const tall=canvas.clientHeight>canvas.clientWidth;
@@ -1125,6 +1188,8 @@ function animate() {
   if (lab&&readOnlyState.loaded){stateTimer=stateTimer<=0?60:Math.max(0,stateTimer-delta);timerLabel.textContent=String(Math.ceil(stateTimer)).padStart(2,'0');}
   labRenderAge+=rawDelta;
   readOnlyState.cameraDistance=camera.position.z;
+  for(const shadow of liveContactShadows)shadow.visible=false;
+  if(mixer){plantLiveFeet(actorRoot,readOnlyState.currentAnimation);if(!lab&&opponent)plantLiveFeet(opponent.root,opponent.name);}
   if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='title'||screen==='select'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='intro'){readOnlyState.introFrames++;readOnlyState.introRenderedCount=readOnlyState.countdown;}if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
   updateBursts(rawDelta);
 }
@@ -1234,12 +1299,12 @@ class Rival {
   const final=this.stage===selected[1].sequence.length-1;playSound(spec.sound);
   if(this.stage<0){this.synergy=Math.min(100,this.synergy+spec.gain);this.combo=gameTime-this.lastImpact<=1.6?this.combo+1:1;this.lastImpact=gameTime;}
   this.root.updateMatrixWorld(true);const point=findBone(this.root,spec.limb)?.getWorldPosition(new THREE.Vector3())||new THREE.Vector3(this.root.position.x,1,0);
-  bursts.push({point,age:0,fresh:true,fire:final,contact:true,owner:this.root,fighter:selected[1]});
+  bursts.push({point,age:0,fresh:true,fire:final,contact:false,owner:this.root,fighter:selected[1]});
   if(final){announce('ULTIMATE · '+selected[1].ult,1400,false);cinematic=1;}
   if(Math.abs(actorRoot.position.z-this.root.position.z)<.42&&Math.abs(actorRoot.position.x-this.root.position.x)<(final?2.5:this.name==='throw'?1.1:1.45)){
    const blocked=((guardHeld&&!attackSpec[running])||dashGuard)&&this.name!=='throw'&&!(this.name==='frontKick'&&running==='dash');const damage=(final?32:this.name==='throw'?14:spec.damage)*selected[1].power*(mode==='cpu'?.5:1)*(blocked?.18:1);
-   currentHealth=Math.max(0,currentHealth-damage);playerHealth.style.width=100*currentHealth/selected[0].hp+'%';flashRemaining=.11;document.querySelector('#impact-flash').style.opacity='.28';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
-   bursts.at(-1).point.copy(contactPoint(this.root,actorRoot,spec.limb));readOnlyState.lastHit={by:2,blocked,damage};stopRemaining=final?.14:.08;readOnlyState.stoppedAnimationTime=activeAction.time;
+   currentHealth=Math.max(0,currentHealth-damage);playerHealth.style.width=100*currentHealth/selected[0].hp+'%';flashRemaining=.18;document.querySelector('#impact-flash').style.opacity='.45';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
+   bursts.at(-1).point.copy(contactPoint(this.root,actorRoot,spec.limb));bursts.at(-1).contact=true;readOnlyState.lastHit={by:2,blocked,damage};stopRemaining=final?.14:.08;readOnlyState.stoppedAnimationTime=activeAction.time;
    if(blocked){playSound('block');actorRoot.position.x+=Math.sign(actorRoot.position.x-this.root.position.x)*.2;pendingAttack=null;running='hit';impacted=true;playAnimation('block');activeAction.setLoop(THREE.LoopOnce,1).setEffectiveTimeScale(clips.block.duration/.18);blockEffect(actorRoot);}else if(ultimateStage<0){
     const counter=!!attackSpec[running];
     if(currentHealth>0)react(actorRoot,this.name,counter);

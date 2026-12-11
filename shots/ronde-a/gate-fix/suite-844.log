@@ -1,0 +1,52 @@
+BEGIN 844 390 2026-12-11T20:53:37.092Z
+CAPTURE slice1-844-select.png 2026-12-11T20:54:09.975Z
+CAPTURE slice1-844-fight.png 2026-12-11T20:54:42.373Z
+CAPTURE gate-result-844.png 2026-12-11T20:55:43.589Z
+CAPTURE slice1-844-local.png 2026-12-11T20:56:26.884Z
+SLICE1 844 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-844-facing-right.png 2026-12-11T20:58:24.681Z
+CAPTURE fight-844-facing-left.png 2026-12-11T20:58:34.073Z
+SPAM 844 punch { control: 'punch', completedAfterLast: 1, idleMs: 391.89999999990687 }
+SPAM 844 kick { control: 'kick', completedAfterLast: 1, idleMs: 988.5 }
+BURST TIMING {
+  width: 844,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1470,
+  acknowledgedMs: 1476,
+  spanMs: 1468.6000000000931,
+  idleMs: 395.79999999981374
+}
+TEN-TAP 844 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1468.6000000000931,
+  idleMs: 395.79999999981374,
+  dispatchedMs: 1470,
+  acknowledgedMs: 1476,
+  input: 'CDP touch'
+}
+BURST TIMING {
+  width: 844,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1482,
+  acknowledgedMs: 1490,
+  spanMs: 1483.2999999998137,
+  idleMs: 494.5
+}
+TEN-TAP 844 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1483.2999999998137,
+  idleMs: 494.5,
+  dispatchedMs: 1482,
+  acknowledgedMs: 1490,
+  input: 'CDP touch'
+}
+CAPTURE fight-landscape.png 2026-12-11T21:00:24.985Z
+PASS 844 390 elapsedSeconds 452

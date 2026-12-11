@@ -61,6 +61,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   await capture(`slice1-${width}-fight.png`);
   await page.waitForFunction(()=>window.__og.state.result,null,{timeout:90000});
   assert(['KO','TIME'].includes((await state()).result.reason),'CPU round must finish naturally');
+  if(process.env.TEST_RESULT_SCREENSHOTS==='1')await capture(`gate-result-${width}.png`);
   await page.locator('#result-panel [data-menu]').click();await page.locator('[data-mode=local]').click();
   await page.locator('[data-fighter=dessert]').click();await page.locator('[data-fighter=smoke]').click();
   await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.opponent?.name==='Smokehouse Sam');

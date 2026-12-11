@@ -1,3 +1,15 @@
+# Ronde A gate-fix — acceptance passed; Pages verification pending
+
+Baseline 716c5f1. Grounding/contact shadows, distinct block, visible contact spark/flash, complete pair result framing, readable synergy/combo meters and compact fixed hand grips for all six chefs implemented. Idle/jab clip hashes preserved. No rounds B/C, OpenGame deploy/submit, 2D or protected video-analysis changes.
+
+Suite PASS 3/3 at 1024×576, 390×844, 844×390; errors []; original 2000/1000ms thresholds unchanged. Ten-tap spans 1401.9–1495.7ms, recovery 390.9–494.5ms, all 10/10 starts. Desktop/390 partial processes correctly rejected incomplete aggregate; final 844 aggregate exited 0. Natural public-key KO all three widths (six throws each), opposite-edge TIME framing spacing 8.4. Evidence: `../ronde-a/gate-fix/suite/phone-results.json`, `accepted-live/results.json`.
+
+Independent actual-skinned live sole/socket audit PASS 936 poses, floating/detached negative controls rejected, minimum tool-floor clearance 0.062709m. All 18 weapon sheets personally opened (558 ordered frames across six chefs/eight props); compact grips follow hand bones, no obvious face/body/floor clipping in reviewed views. Final desktop/landscape fight/result and corrected portrait idle/block + result screenshots personally opened; both fighters/tools visible, meter rows clear. `../ronde-a/gate-fix/REVIEW.md`, `final-visual-review.json`, `weapon-visual-review.json`.
+
+Limits: headless Chromium/SwiftShader viewport emulation, ordered frames only; no physical-phone, at-speed or audio-listening claim. Runtime/evidence commit and push next, then full Pages byte comparison, final receipt and STOP. Older release notes below are historical and superseded by this gate-fix.
+
+---
+
 # Ronde A released — STOP checkpoint
 
 Ronde A runtime/tests/evidence committed and pushed as `963a4a40c1d4b306d38174badd9492a1af448f43` from baseline `f6bf44d`. Final-only session left movement and suite unchanged. Saved suite PASS 3/3, errors [], original 2000/1000ms arrival/recovery thresholds retained; saved intro/contact checks passed. See `../ronde-a/acceptance/suite-audit.json` and `camera-isolation.json` for the affected portrait rerun and telemetry-only source lineage.

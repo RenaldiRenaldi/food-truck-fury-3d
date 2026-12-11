@@ -1,0 +1,205 @@
+{
+  "testedMainSha": "b2605b8de7e22e829703327dbfa6d342f89ecbf1ecc2bc801961e703c37221f5",
+  "finalMainSha": "e8913f7350a0ecfed28ff89c9c59c6bcb951472eb7bf1d4f95e587f769d7b5e0",
+  "lineage": "After this rig pass, only result camera framing changed in main.js; the rig builder/clip code is identical. Wardrobe changes only tool transforms, not clips.",
+  "results": [
+    {
+      "fighter": "taco",
+      "preserved": [
+        {
+          "name": "idle",
+          "baseline": "d2f8aa08423c1570adda568fc0e9a61df1815a3e8007f69682c6f6ff660888e1",
+          "final": "d2f8aa08423c1570adda568fc0e9a61df1815a3e8007f69682c6f6ff660888e1"
+        },
+        {
+          "name": "punch",
+          "baseline": "b3b5180b51eac6842f08cd4069da4c98e1451b3c6bbd80f877717ac1a1694de6",
+          "final": "b3b5180b51eac6842f08cd4069da4c98e1451b3c6bbd80f877717ac1a1694de6"
+        }
+      ],
+      "metrics": {
+        "supportHeights": [
+          -0.0007932406590376306,
+          -0.0007932679796596176,
+          -0.0007932928313352239,
+          -0.0007932934721084361,
+          -0.0008085172035383614
+        ],
+        "jabReach": 0.49115991471316434,
+        "crossReach": 0.830051642360589,
+        "launchFistAboveHead": 0.24327877612985294,
+        "roundhouseKnee": 179.03488127317752,
+        "frontKickKnee": 176.18761345946237,
+        "walkFootYRanges": [
+          0.13312500051040654,
+          0.11367257135829584
+        ]
+      }
+    },
+    {
+      "fighter": "ramen",
+      "preserved": [
+        {
+          "name": "idle",
+          "baseline": "9b5ed99115dcc93ae6ad4a7bec3a0ba1b71cbb39afbcc164f3adadcd5d27b266",
+          "final": "9b5ed99115dcc93ae6ad4a7bec3a0ba1b71cbb39afbcc164f3adadcd5d27b266"
+        },
+        {
+          "name": "punch",
+          "baseline": "f7c1cb404908727bb8d0cbf38c13c0f905a765f08fe7281adf193d527bc2d6db",
+          "final": "f7c1cb404908727bb8d0cbf38c13c0f905a765f08fe7281adf193d527bc2d6db"
+        }
+      ],
+      "metrics": {
+        "supportHeights": [
+          -0.0012299765839667298,
+          -0.0012298517011397614,
+          -0.001229890398004807,
+          -0.0012299709338681186,
+          -0.0012421014063963565
+        ],
+        "jabReach": 0.4740147005892764,
+        "crossReach": 0.8011290561870021,
+        "launchFistAboveHead": 0.2432533987075436,
+        "roundhouseKnee": 179.03488242675235,
+        "frontKickKnee": 176.18761720970224,
+        "walkFootYRanges": [
+          0.12868324763593225,
+          0.11740793174229852
+        ]
+      }
+    },
+    {
+      "fighter": "kebab",
+      "preserved": [
+        {
+          "name": "idle",
+          "baseline": "6af5eed535212434f650e92bc1e51485fa13afeb73221104a0147ff634fd6d53",
+          "final": "6af5eed535212434f650e92bc1e51485fa13afeb73221104a0147ff634fd6d53"
+        },
+        {
+          "name": "punch",
+          "baseline": "3f90260d8bed36ba5bf5006fd17e58c6af15f300f6ae940d5749ab35dfcaaaa3",
+          "final": "3f90260d8bed36ba5bf5006fd17e58c6af15f300f6ae940d5749ab35dfcaaaa3"
+        }
+      ],
+      "metrics": {
+        "supportHeights": [
+          0.0026566252647231003,
+          0.002656740780409672,
+          0.002656654106986567,
+          0.002656643788057522,
+          0.0026432325489897934
+        ],
+        "jabReach": 0.4814223614419335,
+        "crossReach": 0.8136367332043449,
+        "launchFistAboveHead": 0.24326867654928686,
+        "roundhouseKnee": 179.03488284742667,
+        "frontKickKnee": 176.18761913983727,
+        "walkFootYRanges": [
+          0.12693025832786664,
+          0.11948580655500829
+        ]
+      }
+    },
+    {
+      "fighter": "dessert",
+      "preserved": [
+        {
+          "name": "idle",
+          "baseline": "9270d9af1f1f304459b045e710ed424463c6c90dcebe9424a110862556cc71cf",
+          "final": "9270d9af1f1f304459b045e710ed424463c6c90dcebe9424a110862556cc71cf"
+        },
+        {
+          "name": "punch",
+          "baseline": "224aa2549fe90f60c5b112f9e53ea50519e543bdabbb19f7d2b97a43880ede2e",
+          "final": "224aa2549fe90f60c5b112f9e53ea50519e543bdabbb19f7d2b97a43880ede2e"
+        }
+      ],
+      "metrics": {
+        "supportHeights": [
+          0.0036305139411625387,
+          0.003630560766384683,
+          0.00363055013138025,
+          0.0036304937147675354,
+          0.003616903576102448
+        ],
+        "jabReach": 0.4604118263160235,
+        "crossReach": 0.6618237971881799,
+        "launchFistAboveHead": 0.24244624925116232,
+        "roundhouseKnee": 179.03487817424073,
+        "frontKickKnee": 176.18762859704208,
+        "walkFootYRanges": [
+          0.12904942536219188,
+          0.1173655130129303
+        ]
+      }
+    },
+    {
+      "fighter": "sashimi",
+      "preserved": [
+        {
+          "name": "idle",
+          "baseline": "7ab19397e8781f2a138b1122de68db26e4884ff2eb2cfc9ea5fbc82ade21c659",
+          "final": "7ab19397e8781f2a138b1122de68db26e4884ff2eb2cfc9ea5fbc82ade21c659"
+        },
+        {
+          "name": "punch",
+          "baseline": "e7b9bc303f2d3e9572eb5eb486751549b1b26e296bd000b69a5d65e3fa23eaf3",
+          "final": "e7b9bc303f2d3e9572eb5eb486751549b1b26e296bd000b69a5d65e3fa23eaf3"
+        }
+      ],
+      "metrics": {
+        "supportHeights": [
+          -0.0017920540814033714,
+          -0.0017919618860573472,
+          -0.0017920376019919804,
+          -0.0017920015971504277,
+          -0.0017875829429885304
+        ],
+        "jabReach": 0.47690555457896217,
+        "crossReach": 0.8060032084336,
+        "launchFistAboveHead": 0.2432603377318192,
+        "roundhouseKnee": 179.0348822868665,
+        "frontKickKnee": 176.18761608655478,
+        "walkFootYRanges": [
+          0.12707678735750955,
+          0.11904388527642107
+        ]
+      }
+    },
+    {
+      "fighter": "smoke",
+      "preserved": [
+        {
+          "name": "idle",
+          "baseline": "9b5ed99115dcc93ae6ad4a7bec3a0ba1b71cbb39afbcc164f3adadcd5d27b266",
+          "final": "9b5ed99115dcc93ae6ad4a7bec3a0ba1b71cbb39afbcc164f3adadcd5d27b266"
+        },
+        {
+          "name": "punch",
+          "baseline": "f7c1cb404908727bb8d0cbf38c13c0f905a765f08fe7281adf193d527bc2d6db",
+          "final": "f7c1cb404908727bb8d0cbf38c13c0f905a765f08fe7281adf193d527bc2d6db"
+        }
+      ],
+      "metrics": {
+        "supportHeights": [
+          -0.0012109014491568093,
+          -0.0012108869563836056,
+          -0.0012107753819941003,
+          -0.0012108069147915845,
+          -0.001206239142549137
+        ],
+        "jabReach": 0.4666463190509996,
+        "crossReach": 0.7886897450219272,
+        "launchFistAboveHead": 0.24323088117725078,
+        "roundhouseKnee": 179.03488242675235,
+        "frontKickKnee": 176.18761720970215,
+        "walkFootYRanges": [
+          0.12869865904689165,
+          0.11661827031681238
+        ]
+      }
+    }
+  ]
+}

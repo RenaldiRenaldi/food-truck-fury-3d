@@ -34,4 +34,4 @@ for(const fighter of roster){
  results.push({fighter:fighter.id,preserved,metrics,clips:rows});console.log('RIG PASS',fighter.id,metrics);
  scene.remove(old.root,rig.root);globalThis.gc?.();
 }
-fs.mkdirSync('shots/ronde-a/rigs',{recursive:true});fs.writeFileSync('shots/ronde-a/rigs/results.json',JSON.stringify({sourceSha:crypto.createHash('sha256').update(source).digest('hex'),results},null,2));
+const out=process.env.RIG_OUTPUT||'shots/ronde-a/rigs';fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/results.json',JSON.stringify({sourceSha:crypto.createHash('sha256').update(source).digest('hex'),results},null,2));

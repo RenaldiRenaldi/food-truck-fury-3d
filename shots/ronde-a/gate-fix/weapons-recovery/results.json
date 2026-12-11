@@ -1,0 +1,77 @@
+{
+  "receipts": [
+    {
+      "id": "taco",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "taco",
+      "clip": "ult",
+      "duration": 1.600000023841858,
+      "frames": 23
+    },
+    {
+      "id": "ramen",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "ramen",
+      "clip": "ult",
+      "duration": 1.600000023841858,
+      "frames": 23
+    },
+    {
+      "id": "kebab",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "kebab",
+      "clip": "ult",
+      "duration": 1.600000023841858,
+      "frames": 23
+    },
+    {
+      "id": "dessert",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "dessert",
+      "clip": "ult",
+      "duration": 1.600000023841858,
+      "frames": 23
+    },
+    {
+      "id": "sashimi",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "sashimi",
+      "clip": "ult",
+      "duration": 1.600000023841858,
+      "frames": 23
+    },
+    {
+      "id": "smoke",
+      "clip": "throw",
+      "duration": 2.133333206176758,
+      "frames": 31
+    },
+    {
+      "id": "smoke",
+      "clip": "ult",
+      "duration": 1.600000023841858,
+      "frames": 23
+    }
+  ],
+  "errors": []
+}

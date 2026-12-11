@@ -190,6 +190,11 @@ export function dressChef(root, skin, fighter) {
   // Grip lies across the palm, beyond the wrist rather than through the forearm.
   socket.position.copy(hand.worldToLocal(wrist.clone().add(new THREE.Vector3(side==='Right'?-.04:.04,-.018,.035))));
   if(side==='Right')socket.rotateZ(Math.PI);
+  // Compact tools stay outside the cheek through guard/cross recovery.
+  // This fit is fixed in the hand: no independent weapon animation.
+  socket.scale.multiplyScalar(({taco:.72,ramen:.72,kebab:.70,dessert:.82,sashimi:.70,smoke:.80})[fighter.id]);
+  const hold=side==='Left'?(fighter.id==='taco'?[0,-.35]:[0,0]):({taco:[.7,-.7],ramen:[1.05,-.7],kebab:[.7,.35],dessert:[.35,0],sashimi:[1.05,0],smoke:[1.05,-.35]})[fighter.id];
+  socket.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(hold[0],0,hold[1])));
   return socket;
  }
  function part(parent,geo,mat,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;}
@@ -217,6 +222,7 @@ export function dressChef(root, skin, fighter) {
   const profile=[new THREE.Vector2(.012,-.07),new THREE.Vector2(.025,.02),new THREE.Vector2(.064,.18),new THREE.Vector2(.09,.31),new THREE.Vector2(.073,.38),new THREE.Vector2(.022,.41),new THREE.Vector2(.043,.47),new THREE.Vector2(0,.47)];
   part(bag,new THREE.LatheGeometry(profile,24),cloth);part(bag,new THREE.ConeGeometry(.018,.075,12),steel,0,-.10,0).rotation.z=Math.PI;
   part(bag,new THREE.TorusGeometry(.025,.008,8,20),pink,0,.41,0).rotation.x=Math.PI/2;
+  for(const piece of bag.children)piece.position.y-=.12; // Palm squeezes the bag's waist.
  }
  if(fighter.id==='sashimi'){
   const knife=tool('Right','Sashimi yanagiba');grip(knife,.17);blade(knife,[[-.018,.105],[-.017,.61],[-.006,.72],[.026,.62],[.029,.11]],.009);

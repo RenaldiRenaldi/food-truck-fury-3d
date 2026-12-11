@@ -1,0 +1,97 @@
+{
+  "mainSha": "e8913f7350a0ecfed28ff89c9c59c6bcb951472eb7bf1d4f95e587f769d7b5e0",
+  "wardrobeSha": "66a0316f47330f74fd55a616304f123c4736d2c80cda39502e0eaffb79b8aacc",
+  "reviews": [
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-fitted/dessert-review.jpg",
+      "sha256": "0b747c8991e17023876f5076f46a58c9e7f9e00b2d00d2c17ce0a7c6c8f440ae",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-fitted/kebab-review.jpg",
+      "sha256": "b09ecadaf31bbf5a8eb2450dec4c17f4bbda9376fa554f9dc213588fb5ca3d5e",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-fitted/ramen-review.jpg",
+      "sha256": "36f0a6a9a9f000a7b91341b73bb7f94c664db281d05c356e5868b5e3885880db",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-fitted/sashimi-review.jpg",
+      "sha256": "3b8f5b097b5651437f296df8fcc8c81b3debb917509b834dd70fd41c4a23732d",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-fitted/smoke-review.jpg",
+      "sha256": "af9881cbc19e9808da91264b409f9595e155ef236fec2dbc022a98b7b0965797",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-fitted/taco-review.jpg",
+      "sha256": "aea93c830a25a2c2298efc7eeac93e1bec8aa3d9e1a88a2891b21a58225b4b14",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/dessert-throw-sheet.jpg",
+      "sha256": "a0cdbe8af113fd2fcfeeb703bd6b911a9f3cff8d5cca1d0649a88a19e4630d71",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/dessert-ult-sheet.jpg",
+      "sha256": "2e3b59ac39117c6d6b591d713753e2254af0777147f83b9a7f88a1f0f5b652a4",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/kebab-throw-sheet.jpg",
+      "sha256": "82828e897b8db6e38ce803fa1bb6724e7be04ef5864a4d7f3ca0f77c3a5762ac",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/kebab-ult-sheet.jpg",
+      "sha256": "6c1fdfd7a4689d6a64ed7e8d057fae1a9483a9870216fb6ae6b7e4ca7234f664",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/ramen-throw-sheet.jpg",
+      "sha256": "4dd1b5e82100a5c1754a26635485b24d5ab0826fc25af5e12dccb7e9c855b7c8",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/ramen-ult-sheet.jpg",
+      "sha256": "018d5426639ee58b8ed17f02808885af05629f2f3d55e289d967d8e3129ca81c",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/sashimi-throw-sheet.jpg",
+      "sha256": "4be2de936e83ad60c801babc12d0771f9c34a3bcddac0108996767a6f993681f",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/sashimi-ult-sheet.jpg",
+      "sha256": "629fda1eb38cce9a9cb1826b4dfdedec549b62076a8bd365410e10625c952378",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/smoke-throw-sheet.jpg",
+      "sha256": "589aa76e45c0526bd59a9227195fe6f484d785aa614bb64ab26ab2ac98d295b7",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/smoke-ult-sheet.jpg",
+      "sha256": "804ffb338ccc6f10b7a8a665fb25d2d1e6c1abbb44f0479b32d78c178721080f",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/taco-throw-sheet.jpg",
+      "sha256": "13c003f450906668404f4e90042fdccf16c0d519579758940728f0e35c0d4d97",
+      "review": "personally opened; ordered frame review"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/weapons-recovery/taco-ult-sheet.jpg",
+      "sha256": "402d285add205faa8d88bbe7d7f654ca7b9b5074804bdd095cfd92e1dcb13dd9",
+      "review": "personally opened; ordered frame review"
+    }
+  ],
+  "limits": "Exact-builder pose diagnostics; live foot finish verified separately. Frames, not at-speed viewing. No audio listening."
+}

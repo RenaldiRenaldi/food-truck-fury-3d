@@ -1,0 +1,11 @@
+GOTO 844
+LOADED 844
+START MATCH 844
+FIGHT 844
+CAPTURING 844 natural-ko {"p1":{"animation":"victory","soleHeights":[0.006000000000000005,0.006000037515032419],"correction":-0.17748650743615524},"p2":{"animation":"idle","soleHeights":[0.006000100023648917,0.005999999999999998],"correction":-0.0613729618668798}}
+CAPTURE 844 natural-ko
+START MATCH 844
+FIGHT 844
+CAPTURING 844 wide-result {"p1":{"animation":"victory","soleHeights":[0.005999999999999998,0.006000011128983178],"correction":0.026821299682678316},"p2":{"animation":"idle","soleHeights":[0.006,0.006000031744875728],"correction":-0.004841337248420402}}
+CAPTURE 844 wide-result
+LIVE GATE PASS 844

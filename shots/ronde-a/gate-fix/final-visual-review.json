@@ -1,0 +1,43 @@
+{
+  "review": "Personally opened final desktop/landscape fight and results, portrait results and corrected portrait idle/block. Earlier portrait suite fight is superseded by portrait-final. Both fighters visible on results; meters readable; grounded feet/contact shadows; distinct block.",
+  "limits": "Chromium/SwiftShader viewport emulation; ordered frames, no at-speed or audio listening or physical-phone claim.",
+  "files": [
+    {
+      "file": "shots/ronde-a/gate-fix/suite/slice1-1024-fight.png",
+      "sha256": "4ffa622e8149044269a98880f4de09c8b3f2f946a0959adebc1bb0992099faeb"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/suite/gate-result-1024.png",
+      "sha256": "dd8397d2d15bcfee0efec0ff9a019a736a5573511815554c7a3a74452482eee0"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/suite/slice1-390-fight.png",
+      "sha256": "8f7ab1a10dfc268ca6dc1f1f9309c6d12e308eaffd18602db192d521ef7de9e1"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/suite/gate-result-390.png",
+      "sha256": "86c02edf7c1fb1912a5aaf9c6e1b9f2111ec7074c578a1685eef83bd14b22ef7"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/suite/slice1-844-fight.png",
+      "sha256": "f9e2b40fee36d1df3677f65de697f994b2b87971e750fc05ba00b53fa82a1f00"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/suite/gate-result-844.png",
+      "sha256": "4dfdc5d70c40453992e536d5adc9f84a538d264ab98795930f552f2182ac729f"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/portrait-final/390-idle.png",
+      "sha256": "d24b302e2ad695feedb6c732b2aeed6d4a15eedc2a9fa8d88e299a65ca1fbf44"
+    },
+    {
+      "file": "shots/ronde-a/gate-fix/portrait-final/390-block.png",
+      "sha256": "48ea52a73493acf8cb7dd622956bf11cf2fd5983a5d4fac98ba28d000b82554d"
+    }
+  ],
+  "runtime": {
+    "src/main.js": "e8913f7350a0ecfed28ff89c9c59c6bcb951472eb7bf1d4f95e587f769d7b5e0",
+    "src/wardrobe.js": "66a0316f47330f74fd55a616304f123c4736d2c80cda39502e0eaffb79b8aacc",
+    "style.css": "bfd21853754ddc446a5959f0ed600594b060975766c784927e8dc7bdffb339b7"
+  }
+}
