@@ -462,3 +462,17 @@ also missed the CSS-visible moment. Therefore desktop giant-KO pixel proof is
 explicitly incomplete, although DOM styling, natural KO and YOU WIN succeeded.
 No fight change or full-suite rerun was made to work around a capture problem.
 The failed attempts and precise scope remain in FINISH3-REVIEW.md and logs.
+
+### Pages acceptance receipt
+
+Runtime/evidence commit `f4f15aaf62a9808b2e2e5ed5a3aabf35d48574b7` was pushed with local HEAD equal to
+remote main. GitHub Pages run `48715710905` succeeded. After the initial check
+found old index bytes during deployment, `python3 tests/verify-pages.py`
+**exited 0**, matching all **93 files**, **38,967,451 runtime bytes**.
+Receipt: `shots/gap-round2-finish/pages-f4f15aa.json`. This report/evidence-only
+follow-up changes no runtime bytes; final HEAD is pushed and verified again,
+with its exact-HEAD receipt retained at `/tmp/food-truck-finish3-final-pages.json`.
+
+All six current HUD captures and all three YOU WIN captures were personally
+opened. Desktop giant-KO screenshot proof remains incomplete as disclosed
+above; gaps 3/4/5/6 remain partial. No OpenGame deployment/submission.
