@@ -1,3 +1,16 @@
+# Current checkpoint — Stage 2a accepted, Stage 2b next
+
+Baseline Stage 1: 52ab952, already pushed/live; no Stage 1 redo. Stage 2a outfit runtime and capture harness changes accepted after personally opening select + all three fighter-pair fights at 390/844/1024. Evidence: `stage2/2a/accepted-v2/` (390/844) and `stage2/2a/desktop/` (1024). Intermediate rejected attempts retained and explained in stage2/WORKING-NOTES.md. Seven mandatory primary references opened before edits.
+
+2a suite PASS 3/3, zero browser errors, unchanged arrival/recovery 2000/1000ms. Arrival/recovery: 390 1498.2/435.9ms; 844 1472.6/422.9ms; 1024 1482.4/431.9ms. Receipts `stage2/2a/suite/phone-results.json`, log stage2-2a-suite.log. Public-key natural KO/best-of-three PASS: 1–0 → 1–1 → 2–1, rematch pips reset; personally opened round-1 YOU WIN pixels. `stage2/2a/rounds/results.json`. No repeated Stage 1 timer gate or giant KO pixel claim on this tree.
+
+Outfits now use white/mustard Taco + woven straps, white/red-waist Ramen, white/gray-gold Kebab, pale-pink/red-waist Dessert, white/navy wrap Sashimi without apron, charcoal/brown-leather Sam. Shader print uses existing weighted surfaces, no flat apron boards. Select portraits now use same wardrobe; military/construction helmets removed; Kebab goggle components removed without cutting face. No generic added toques on Taco/Kebab/Ramen/Sashimi. Pink hat and black cap fitted close to head.
+
+Honest mesh limits: apron print follows shorts/thigh surfaces rather than new hanging cloth; existing shorts outlines, Kebab vest-shaped shell and Dessert trousers persist. Faces remain source meshes until 2b. Sam and Ramen still share face base at this checkpoint. No changes to gameplay thresholds, menu redesign, 2D repo, fallback assets or video-analysis evidence. No OpenGame deployment/submission. Stage 2b/2c drafts exist as untracked scripts only, NOT applied or accepted. Push/Pages verification follows final Stage 2 checkpoint.
+
+---
+Historical Stage 1 log follows (its old current-session statements are superseded above).
+
 # Combined build status
 
 Stage 1 committed, pushed and Pages byte-verified at 199a425. Stage 2 NOT started.

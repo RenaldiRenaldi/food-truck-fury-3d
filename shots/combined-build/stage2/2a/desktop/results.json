@@ -1,0 +1,59 @@
+[
+  {
+    "width": 1024,
+    "height": 576,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "playerHealth": 110,
+    "rivalHealth": 95,
+    "names": [
+      "Taco Titan",
+      "Ramen Ronin",
+      "Kebab Knight",
+      "Dessert Duchess",
+      "Sashimi Sensei",
+      "Smokehouse Sam"
+    ],
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "height": 576,
+    "selection": [
+      "kebab",
+      "dessert"
+    ],
+    "playerHealth": 105,
+    "rivalHealth": 90,
+    "names": [
+      "Taco Titan",
+      "Ramen Ronin",
+      "Kebab Knight",
+      "Dessert Duchess",
+      "Sashimi Sensei",
+      "Smokehouse Sam"
+    ],
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "height": 576,
+    "selection": [
+      "sashimi",
+      "smoke"
+    ],
+    "playerHealth": 95,
+    "rivalHealth": 120,
+    "names": [
+      "Taco Titan",
+      "Ramen Ronin",
+      "Kebab Knight",
+      "Dessert Duchess",
+      "Sashimi Sensei",
+      "Smokehouse Sam"
+    ],
+    "errors": []
+  }
+]

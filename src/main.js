@@ -764,7 +764,7 @@ async function loadEverything(){
   }));
   const jobs=activeRoster.map(async(f,i)=>{
     const model=await modelJobs[i];
-    modelPortraits[i]=renderStaticPortrait(model.scene);
+    modelPortraits[i]=renderStaticPortrait(model.scene,f);
     readOnlyState.modelsReady+=1;updateLoadingGate();
     if(readOnlyState.modelsReady===1){readOnlyState.firstModelVisibleMs=Math.round(performance.now()-titleShownAt);modeButtons.forEach(button=>{button.disabled=false;});}
     if(screen==='select')makeCards();
@@ -802,15 +802,18 @@ function updateLoadingGate(){
  if(placeholder)placeholder.textContent=message;
  if(screen==='select'&&readOnlyState.modelsReady>0)makeCards();
 }
-function renderStaticPortrait(sourceRoot){
+function renderStaticPortrait(sourceRoot,fighter){
  const portraitScene=new THREE.Scene();portraitScene.background=new THREE.Color('#484458');
  portraitScene.add(new THREE.HemisphereLight('#fff1d1','#9692ab',1.8));const light=new THREE.DirectionalLight('#fff3df',2.6);light.position.set(-2,3,4);portraitScene.add(light);
- const clone=SkeletonUtils.clone(sourceRoot);clone.visible=true;clone.rotation.set(0,-.65,0);
+ const clone=SkeletonUtils.clone(sourceRoot);clone.visible=true;clone.rotation.set(0,0,0);
  // Cloned skins retain stale pose bounds until their bone matrices are updated.
  clone.updateMatrixWorld(true);clone.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox();}});
  const bounds=new THREE.Box3().setFromObject(clone),height=Math.max(.01,bounds.max.y-bounds.min.y);clone.scale.multiplyScalar(1.88/height);clone.updateMatrixWorld(true);
  const fitted=new THREE.Box3().setFromObject(clone),center=fitted.getCenter(new THREE.Vector3());
  clone.position.add(new THREE.Vector3(-center.x,-fitted.min.y,-center.z));portraitScene.add(clone);
+ const skins=[];clone.traverse(o=>{if(o.isSkinnedMesh)skins.push(o)});
+ const skin=skins.reduce((a,b)=>!a||b.geometry.attributes.position.count>a.geometry.attributes.position.count?b:a,null);
+ dressChef(clone,skin,fighter);clone.rotation.y=-.65;clone.updateMatrixWorld(true);
  const cam=new THREE.PerspectiveCamera(32,1,.1,20);cam.position.set(0,1.67,1.22);cam.lookAt(0,1.62,0);
  const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(220,220,false);renderer.render(portraitScene,cam);
  const image=canvas.toDataURL('image/png');resize();renderer.shadowMap.enabled=shadows;portraitScene.clear();return image;

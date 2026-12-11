@@ -11,6 +11,8 @@ export function dressChef(root, skin, fighter) {
    const ms=Array.isArray(o.material)?o.material:[o.material];
    o.material=ms.map(m=>{
     m=m.clone();
+    if(/m002_opacity/.test(m.name)){m.visible=false;}
+
     // Replace Kebab's stunt-costume camouflage trousers with clean chef whites.
     if(fighter.id==='kebab'&&/trousers/i.test(o.name)){
      m.map=null;m.color.set(/trim/i.test(m.name)?'#bd824b':'#e9e0cd');m.roughness=.9;
@@ -19,7 +21,7 @@ export function dressChef(root, skin, fighter) {
     // not a separately named trouser mesh. The fitted chef jacket covers the
     // torso; remove the remaining camouflage from the exposed lower body.
     if(fighter.id==='kebab'&&/sm002_body/i.test(m.name)){
-     m.map=null;m.color.set('#e9e0cd');m.roughness=.9;
+     m.map=null;m.color.set('#24252a');m.roughness=.9;
     }
     const equipment=/helmet|combat_knife|equipment|tools?|vest/i.test(`${m.name} ${o.name}`);
     // Rocketbox military/construction source meshes keep their equipment in
@@ -29,13 +31,31 @@ export function dressChef(root, skin, fighter) {
     m.roughness=/skin|face|head/i.test(m.name)?.64:.86;m.metalness=/trim|button/i.test(m.name)?.18:0;
     // Keep each chef's jacket legible in the small phone fight and portrait views.
     if(/Chef woven jacket/i.test(m.name)){
-      const palette={taco:'#d95a2b',ramen:'#f1eee5',kebab:'#e9e1c8',dessert:'#e783b4',sashimi:'#d9edf2',smoke:'#a95d31'};
+      const palette={taco:'#f4efdf',ramen:'#efede3',kebab:'#e9e6dc',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'};
       m.color.set(palette[fighter.id]||fighter.color);m.emissive.set(palette[fighter.id]||fighter.color);m.emissiveIntensity=.045;
     }
     return m;
    });
    if(!Array.isArray(o.geometry.groups)||ms.length===1)o.material=o.material[0];
    if(o.isSkinnedMesh){
+    o.geometry=o.geometry.clone();
+    if(fighter.id==='kebab'&&ms.some(m=>/sm002_head/.test(m.name))){
+     const geometry=o.geometry,index=geometry.index,position=geometry.attributes.position;
+     const key=i=>[position.getX(i),position.getY(i),position.getZ(i)].map(v=>Math.round(v*10000)).join(',');
+     const adjacency=new Map();
+     for(let i=0;i<index.count;i+=3){const keys=[0,1,2].map(j=>key(index.getX(i+j)));for(const k of keys){if(!adjacency.has(k))adjacency.set(k,new Set());for(const q of keys)adjacency.get(k).add(q);}}
+     const seen=new Set(),keep=new Set();
+     for(const k of adjacency.keys()){
+      if(seen.has(k))continue;const pending=[k],component=[];
+      while(pending.length){const q=pending.pop();if(seen.has(q))continue;seen.add(q);component.push(q);pending.push(...adjacency.get(q));}
+      // The face/scalp is the large connected shell. Small eye shells stay;
+      // separate raised goggle frame, strap and buckle shells are discarded.
+      const ys=component.map(q=>Number(q.split(',')[1])/10000);
+      if(component.length>600||Math.max(...ys)<1.72)for(const q of component)keep.add(q);
+     }
+     const kept=[];for(let i=0;i<index.count;i+=3){const ids=[index.getX(i),index.getX(i+1),index.getX(i+2)];if(ids.every(ix=>keep.has(key(ix))))kept.push(...ids);}
+     geometry.setIndex(kept);
+    }
     o.geometry.computeBoundingBox();
     const coords=[],cloth=[];const position=o.geometry.attributes.position,indices=o.geometry.attributes.skinIndex,weights=o.geometry.attributes.skinWeight;
     for(let i=0;i<position.count;i++){
@@ -46,25 +66,41 @@ export function dressChef(root, skin, fighter) {
     o.geometry.setAttribute('chefCoords',new THREE.Float32BufferAttribute(coords,3));o.geometry.setAttribute('chefCloth',new THREE.Float32BufferAttribute(cloth,1));
     const mats=Array.isArray(o.material)?o.material:[o.material];
     for(const mat of mats){
-     if(/skin|face|head|hair|eye|helmet|equipment|knife/i.test(mat.name))continue;
-     const apron={taco:'#fff1d9',ramen:'#c52c31',kebab:'#ca7b38',dessert:'#fff5f4',sashimi:'#246bb4',smoke:'#eea95c'}[fighter.id];
+     if(/skin|face|head|hair|eye|opacity|helmet|equipment|knife/i.test(mat.name))continue;
+     const apron={taco:'#b88725',ramen:'#9f252c',kebab:'#e4e1d5',dessert:'#ca3353',sashimi:'#1c304f',smoke:'#65432d'}[fighter.id];
      // The print is evaluated in bind coordinates on the existing weighted cloth,
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
-      shader.uniforms.chefColor={value:new THREE.Color({taco:'#d95a2b',ramen:'#f1eee5',kebab:'#e9e1c8',dessert:'#e783b4',sashimi:'#d9edf2',smoke:'#a95d31'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
+      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#efede3',kebab:'#e9e6dc',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
       shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;varying vec3 chefBind;varying float clothMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;');
       shader.fragmentShader='varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-       vec3 c=chefBind;float mask=clothMask*step(.24,c.y)*step(c.y,.80);
-       diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.045,.055,.075),chefColor,step(.52,c.y)),mask);
-       float centre=abs(c.x-.5);
-       float apron=step(.38,c.y)*step(c.y,.64)*step(centre,.16);
-       float strap=step(.62,c.y)*step(c.y,.76)*step(centre,.065);
-       diffuseColor.rgb=mix(diffuseColor.rgb,apronColor,max(apron,strap)*mask*step(.49,c.z));
-       float collar=step(.79,c.y)*step(c.y,.88)*step(centre,.18);
-       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.96,.92,.84),collar*mask);
-       float buttons=step(.82,c.y)*step(c.y,.88)*step(abs(centre-.09),.014);
-       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.12),buttons*mask);`);
-     };mat.customProgramCacheKey=()=>fighter.id+'-chef-print-v5';
+       vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
+       float mask=max(clothMask*step(.25,c.y)*step(c.y,.85),step(c.y,.53));
+       vec3 trousers=vec3(.022,.026,.035);
+       diffuseColor.rgb=mix(diffuseColor.rgb,mix(trousers,chefColor,step(.53,c.y)),mask);
+       // Colour lies on the original weighted garment: no floating apron panel.
+       float waist=step(.36,c.y)*step(c.y,.56)*step(centre,.175);
+       float bib=step(.55,c.y)*step(c.y,.73)*step(centre,.115);
+       float straps=step(.70,c.y)*step(c.y,.82)*step(abs(centre-.105),.018);
+       float belt=step(abs(c.y-.555),.014)*step(centre,.24);
+       float apron=max(waist,max(belt,${['ramen','dessert'].includes(fighter.id)?'0.0':'max(bib,straps)'}))*front*mask;
+       ${fighter.id==='sashimi' ? 'apron=0.0;' : ''}
+       // Fine cloth/leather grain and seam lines, stable in bind coordinates.
+       float weave=sin(c.x*900.0)*sin(c.y*1100.0)*.018;
+       diffuseColor.rgb=mix(diffuseColor.rgb,apronColor*(1.0+weave),apron);
+       float seam=step(abs(centre-.162),.004)*waist+step(abs(c.y-.375),.003)*waist;
+       vec3 trim=${fighter.id==='kebab'?'vec3(.65,.48,.15)':fighter.id==='taco'?'vec3(.65,.13,.08)':'apronColor*.65'};
+       diffuseColor.rgb=mix(diffuseColor.rgb,trim,min(1.0,seam)*front*mask);
+       float pocket=step(centre,.09)*step(.40,c.y)*step(c.y,.49)*front*mask;
+       diffuseColor.rgb=mix(diffuseColor.rgb,apronColor*.86,pocket);
+       float pocketSeam=step(abs(c.y-.49),.003)*step(centre,.09)*front*mask;
+       diffuseColor.rgb=mix(diffuseColor.rgb,trim,pocketSeam);
+       ${fighter.id==='taco'?"float stripe=mod(floor(c.y*240.0),4.0);vec3 woven=stripe<1.0?vec3(.8,.13,.08):stripe<2.0?vec3(.08,.38,.25):stripe<3.0?vec3(.95,.65,.12):vec3(.08,.28,.48);diffuseColor.rgb=mix(diffuseColor.rgb,woven,straps*front*mask);":''}
+       ${fighter.id==='sashimi'?"float wrap=step(abs(centre-(.83-c.y)*.42),.018)*step(.55,c.y)*step(c.y,.83);float sash=step(abs(c.y-.55),.018);diffuseColor.rgb=mix(diffuseColor.rgb,apronColor,max(wrap,sash)*front*mask);":''}
+       float buttons=step(abs(centre-.055),.007)*step(.60,c.y)*step(c.y,.79)*step(.6,cos(c.y*190.0));
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15),buttons*front*mask*(1.0-apron));
+`);
+     };mat.customProgramCacheKey=()=>fighter.id+'-chef-print-stage2a-v1';
     }
    }
   }
@@ -81,15 +117,15 @@ export function dressChef(root, skin, fighter) {
  function detail(parent,geo,color,pos,roughness=.72,metalness=0){return piece(parent,geo,detailMaterial(color,roughness,metalness),pos);}
  const head=bone('Head');
  const p=head.getWorldPosition(new THREE.Vector3());
- // Existing hats remain part of the silhouette; the white toque makes every role culinary.
- const hatY=p.y+.11;
- if(fighter.id==='ramen'){
-  // Ramen's indigo headband is deliberately a different silhouette from Sam.
-  detail(head,new THREE.TorusGeometry(.105,.018,8,20),fighter.color,new THREE.Vector3(p.x,p.y+.12,p.z),.6).rotateX(Math.PI/2);
- } else {
-  // Every hat stays close to the head scale; oversized silhouettes read as props.
-  detail(head,new THREE.CylinderGeometry(.105,.105,.04,12),fighter.color,new THREE.Vector3(p.x,hatY,p.z));
-  detail(head,new THREE.CylinderGeometry(.125,.105,.075,10),fighter.id==='dessert'?'#fff8fb':'#fff3df',new THREE.Vector3(p.x,hatY+.055,p.z),.94);
+ // Only Dessert retains a chef hat. Taco and Kebab are bareheaded in the canon.
+ if(fighter.id==='dessert'){
+  detail(head,new THREE.CylinderGeometry(.092,.096,.035,24),'#eda6c1',new THREE.Vector3(p.x,p.y+.16,p.z));
+  detail(head,new THREE.SphereGeometry(.115,20,12),'#f1bfd1',new THREE.Vector3(p.x,p.y+.18,p.z)).scale.y*=.65;
+ }
+ if(fighter.id==='smoke'){
+  const crown=detail(head,new THREE.SphereGeometry(.103,24,14,0,Math.PI*2,0,Math.PI/2),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z));
+  crown.scale.y*=.75;
+  detail(head,new THREE.SphereGeometry(.085,20,10),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z+.083)).scale.set(.085/.085,.012/.085,.10/.085);
  }
  // Jackets are fitted skinned surfaces authored in Blender, sharing the body weights.
  root.userData.chef=true;

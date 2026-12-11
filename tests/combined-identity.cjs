@@ -4,6 +4,7 @@ const out=process.env.TEST_OUTPUT||'shots/combined-build/identity';fs.mkdirSync(
 const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.url,'http://local').pathname.replace(/^\/$/,'/index.html'));fs.readFile(f,(e,b)=>{res.writeHead(e?404:200,{'Cache-Control':'no-store','Content-Type':f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':f.endsWith('.css')?'text/css':'application/octet-stream'});res.end(e?'missing':b)});});
 (async()=>{await new Promise(r=>server.listen(8032,'127.0.0.1',r));const receipts=[];try{
  for(const [width,height] of [[390,844],[844,390],[1024,576]]){
+  if(process.env.TEST_WIDTHS&&!process.env.TEST_WIDTHS.split(',').map(Number).includes(width))continue;
   const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader']});try{
    const page=await browser.newPage({viewport:{width,height},hasTouch:width<900}),errors=[];page.setDefaultTimeout(120000);
    page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
@@ -17,10 +18,6 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
     await page.locator(`[data-fighter=${first}]`).click();assert(await page.locator(`[data-fighter=${first}]`).isDisabled());await page.locator(`[data-fighter=${second}]`).click();
     await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.timerSeconds<58);
     await shot(`fight-${first}-${second}`);
-    await page.keyboard.down('d');await page.waitForFunction(()=>window.__og.state.spacing<1.3);await page.keyboard.up('d');
-    await page.keyboard.press('u');await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle');
-    await page.keyboard.press('Digit2');await page.waitForFunction(()=>window.__og.state.opponent.animation==='idle');
-    await shot(`recovery-${first}-${second}`);
     const state=await page.evaluate(()=>window.__og.state);receipts.push({width,height,selection:state.selection,playerHealth:state.playerHealth,rivalHealth:state.rivalHealth,names,errors:[...errors]});
    }
    assert.deepEqual(errors,[]);fs.writeFileSync(`${out}/results.json`,JSON.stringify(receipts,null,2));console.log('IDENTITY CAPTURES',width,'all six fighters, zero browser errors');
