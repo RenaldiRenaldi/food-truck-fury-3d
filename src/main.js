@@ -113,6 +113,7 @@ const sfxFiles = { punch: 'punch.ogg', kick: 'kick.ogg', block: 'shield-block.og
 
 function announce(text, ms = 800, speech = true) {
   statusLabel.classList.toggle('inferno',text.includes('NIGHT MARKET INFERNO'));
+  statusLabel.classList.toggle('culinary-ult',text.startsWith('ULTIMATE · '));
   statusLabel.classList.toggle('ko-call',text==='K.O.');
   statusLabel.classList.toggle('round-call',/^(ROUND|FIGHT|K\.O\.|TIME UP)/.test(text));
   statusLabel.textContent = text.toUpperCase(); statusLabel.classList.add('show'); clearTimeout(statusTimeout);
@@ -156,6 +157,11 @@ function contextualHit(by,blocked){
  for(const line of lines)depthLine(...line);
 }
 function tickDepth(){
+ const activeUlt=ultimateStage>=0||opponent?.stage>=0||bursts.some(b=>b.fire);
+ document.querySelector('#stage').classList.toggle('ultimate-playing',activeUlt);
+ const context=document.getElementById('announcer-context');
+ if(context.textContent.startsWith('ULT READY')&&((context.textContent.includes('P1:')&&!ready)||(context.textContent.includes('P2:')&&opponent.synergy<100&&opponent.combo<10))){context.hidden=true;delete depth.until['announcer-context'];}
+ depth.queue=depth.queue.filter(line=>!line.text.startsWith('ULT READY')||(line.text.includes('P1:')?ready:opponent.synergy>=100||opponent.combo>=10));
  for(const [id,until] of Object.entries(depth.until))if(performance.now()>until&&depth.presented[id]>=4){
   const next=id==='announcer-context'?depth.queue.shift():null;
   if(next)showDepthLine(id,next.text,next.voice);else{document.getElementById(id).hidden=true;delete depth.until[id];}
@@ -200,7 +206,7 @@ function announceVoice(text) {
   const phrase = round[text] || ({'FIGHT!':'Fight!','K.O.':'K.O.','TIME UP':'Time Up','YOU WIN':'You Win','YOU LOSE':'You Lose','DRAW':'Draw','Perfect!':'Perfect!','Great!':'Great!'}[text]) || (ult ? `${ult[0]}${ult.slice(1).toLowerCase()}!` : '');
   speakAnnouncer(phrase);
 }
-function hideAnnouncement(){if(screen==='finish'||screen==='intro')return;statusLabel.classList.remove('show');statusLabel.textContent='';statusDeadline=0;}
+function hideAnnouncement(){if(screen==='finish'||screen==='intro')return;if(screen==='fight'&&statusLabel.classList.contains('culinary-ult')&&bursts.some(b=>b.fire))return;statusLabel.classList.remove('show');statusLabel.textContent='';statusDeadline=0;}
 function audioReady() {
   if (!audioContext) audioContext = new AudioContext();
   if (audioContext.state === 'suspended') audioContext.resume();
@@ -338,7 +344,7 @@ function action(name) {
 }
 function startAction(name,instant=false,seconds,forceSidestep=false) {
  if(name==='dash'){
-  dashDirection=walkDirection||-facing;
+  dashDirection=ultimateStage>=0?facing:walkDirection||-facing;
   dashMode=forceSidestep||guardHeld?'sidestep':dashDirection===-facing?'backdash':'forward';
   if(dashMode==='sidestep'){stepDirection=actorRoot.position.z>0?-1:1;actorRoot.userData.stepStartZ=actorRoot.position.z;}
   record('movement',dashMode);readOnlyState.dashMode=dashMode;
@@ -395,7 +401,7 @@ function impact() {
  actorRoot.updateMatrixWorld(true);
  readOnlyState.impactFeedback={name:running,stopSeconds:stopRemaining,shake,cinematic};
  const point=bone?bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(actorRoot.position.x+facing*.7,1.2,0);
-  spawnBurst(point,finisher);if(playerConnected){bursts.at(-1).point.copy(contactPoint(actorRoot,opponent.root,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;flashRemaining=.18;document.querySelector('#impact-flash').style.opacity='.45';if(!readOnlyState.lastHit?.blocked&&(finisher||spec.heavy||spec.damage>=10))triggerCrowdReaction(enemyHealth<=0?'ko':'hit');}record('impact',running);updateMeter();
+  spawnBurst(point,finisher);if(playerConnected){bursts.at(-1).point.copy(contactPoint(actorRoot,opponent.root,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;flashRemaining=.18;document.querySelector('#impact-flash').style.opacity=finisher?'.08':'.45';if(!readOnlyState.lastHit?.blocked&&(finisher||spec.heavy||spec.damage>=10))triggerCrowdReaction(enemyHealth<=0?'ko':'hit');}record('impact',running);updateMeter();
  window.dispatchEvent(new CustomEvent('combat-impact',{detail:{name:running}}));
 }
 function doGuard(on) {
@@ -1041,7 +1047,7 @@ fxCanvas.setAttribute('aria-hidden','true');document.querySelector('#stage').app
 const fx=fxCanvas.getContext('2d'),bursts=[],embers=[];
 function spawnBurst(point,fire) {
  bursts.push({point:point.clone(),limb:attackSpec[running]?.limb,age:0,fire,fresh:true,owner:actorRoot,fighter:selected[0]});
- if(fire)document.querySelector('#impact-flash').style.opacity='.8';
+ if(fire)document.querySelector('#impact-flash').style.opacity=lab?'.8':'.08';
  readOnlyState.burst={ult:fire,kind:fire?'inferno':'wind',point:point.toArray(),opacity:fire?1:.32,width:fire?1.1:.36,lifetime:fire?1.1:.16};
 }
 function screenPoint(point) {
@@ -1381,7 +1387,7 @@ class Rival {
   if(final){announce('ULTIMATE · '+selected[1].ult,1400,false);cinematic=1;}
   if(Math.abs(actorRoot.position.z-this.root.position.z)<.42&&Math.abs(actorRoot.position.x-this.root.position.x)<(final?2.5:this.name==='throw'?1.1:1.45)){
    const blocked=((guardHeld&&!attackSpec[running])||dashGuard)&&this.name!=='throw'&&!(this.name==='frontKick'&&running==='dash');const damage=(final?32:this.name==='throw'?14:spec.damage)*selected[1].power*(mode==='cpu'?.5:1)*(blocked?.18:1);
-   currentHealth=Math.max(0,currentHealth-damage);playerHealth.style.width=100*currentHealth/selected[0].hp+'%';flashRemaining=.18;document.querySelector('#impact-flash').style.opacity='.45';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
+   currentHealth=Math.max(0,currentHealth-damage);playerHealth.style.width=100*currentHealth/selected[0].hp+'%';flashRemaining=.18;document.querySelector('#impact-flash').style.opacity=final?'.08':'.45';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
    bursts.at(-1).point.copy(contactPoint(this.root,actorRoot,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;readOnlyState.lastHit={by:2,blocked,damage};contextualHit(2,blocked);stopRemaining=final?.14:.08;readOnlyState.stoppedAnimationTime=activeAction.time;
    if(!blocked&&(final||spec.heavy||spec.damage>=10))triggerCrowdReaction(currentHealth<=0?'ko':'hit');
    if(blocked){playSound('block');actorRoot.position.x+=Math.sign(actorRoot.position.x-this.root.position.x)*.2;pendingAttack=null;running='hit';impacted=true;playAnimation('block');activeAction.setLoop(THREE.LoopOnce,1).setEffectiveTimeScale(clips.block.duration/.18);blockEffect(actorRoot);}else if(ultimateStage<0){
@@ -1565,34 +1571,87 @@ readOnlyState.titleUsableAt=performance.now();
 document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',showTitle));
 document.querySelector('#rematch').addEventListener('click',startMatch);
 function drawUltimateFX(g,b,u,q,w,h,p){
- const t=b.age,kind=b.fighter.fx;g.globalCompositeOperation='screen';
- const glow=g.createRadialGradient(0,0,0,0,0,u*2.5);glow.addColorStop(0,b.fighter.color+'88');glow.addColorStop(1,b.fighter.color+'00');g.fillStyle=glow;g.fillRect(-u*3,-u*3,u*6,u*6);
- g.globalAlpha=q;g.lineCap='round';
+ const t=b.age,kind=b.fighter.fx;
+ // Culinary impact art stays below the faces; the floor ring uses world space.
+ const ground=screenPoint(new THREE.Vector3(b.point.x,.035,b.point.z));
+ const floorX=ground.x-p.x,floorY=ground.y-p.y;
+ g.globalAlpha=q;g.lineCap='round';g.lineJoin='round';
+ const glow=g.createRadialGradient(0,u*.2,0,0,u*.2,u*1.65);
+ glow.addColorStop(0,b.fighter.color+'55');glow.addColorStop(1,b.fighter.color+'00');
+ g.globalCompositeOperation='screen';g.fillStyle=glow;g.fillRect(-u*2,-u*1.5,u*4,u*4);
+ const ringColor={feast:'#ffc852',noodles:'#ff852e',skewers:'#ffb448',sugar:'#ffade3',water:'#91efff',smoke:'#ff6d28'}[kind];
+ g.strokeStyle=ringColor;g.lineWidth=3;g.shadowColor=ringColor;g.shadowBlur=10;
+ for(let j=0;j<2;j++){g.beginPath();g.ellipse(floorX,floorY,u*(.7+t*1.8+j*.22),u*(.13+t*.27+j*.04),0,0,Math.PI*2);g.stroke();}
+ g.shadowBlur=0;g.globalCompositeOperation='source-over';
+ function outline(fill,width=2){g.fillStyle=fill;g.strokeStyle='#33202b';g.lineWidth=width;g.fill();g.stroke();}
+ function flames(count,width,height){
+  for(let j=0;j<count;j++){
+   const x=floorX+(j/(count-1)-.5)*u*width,y=floorY-u*.06;
+   const rise=u*height*(.65+.35*Math.sin(j*2.3+t*9)**2),s=u*.09;
+   g.beginPath();g.moveTo(x-s,y);g.bezierCurveTo(x-s*2,y-rise*.45,x+s*1.8,y-rise*.6,x+s*.4,y-rise);g.bezierCurveTo(x+s*3,y-rise*.45,x+s*1.5,y-rise*.2,x+s,y);g.closePath();outline(j%2?'#ef5420':'#ff952c',1.5);
+   g.fillStyle='#ffe993';g.beginPath();g.moveTo(x-s*.4,y);g.quadraticCurveTo(x-s,y-rise*.3,x+s*.2,y-rise*.65);g.quadraticCurveTo(x+s,y-rise*.2,x+s*.45,y);g.fill();
+  }
+ }
+ function steam(count){
+  g.strokeStyle='#fff1dc';g.lineWidth=3;g.globalAlpha=q*.55;
+  for(let j=0;j<count;j++){const x=(j-(count-1)/2)*u*.22;g.beginPath();g.moveTo(x,-u*.1);g.bezierCurveTo(x-u*.14,-u*.28,x+u*.18,-u*.36,x,-u*(.5+t*.35));g.stroke();}g.globalAlpha=q;
+ }
  if(kind==='feast'){
-  // Wok bowl, concentric ground slam, and a fan of triangular tortilla confetti.
-  g.fillStyle='#34242b';g.strokeStyle='#ffcf62';g.lineWidth=5;g.beginPath();g.ellipse(0,0,u*.55,u*.18,0,0,Math.PI);g.fill();g.stroke();
-  for(let k=0;k<3;k++){g.beginPath();g.ellipse(0,u*.25,u*(.5+t*3+k*.2),u*(.12+t*.6+k*.05),0,0,Math.PI*2);g.stroke();}
-  for(let j=0;j<48;j++){const a=j*2.4,r=u*(.2+t*2)*(1+j%4*.15),x=Math.cos(a)*r,y=-Math.abs(Math.sin(a))*r;g.fillStyle=j%2?'#ffe186':'#ff9f32';g.beginPath();g.moveTo(x,y);g.lineTo(x+8,y-13);g.lineTo(x+16,y+3);g.fill();}
+  // Filled taco shells, cilantro and salsa in a generous outward wok toss.
+  for(let j=0;j<8;j++){
+   const a=Math.PI*(.12+j*.11),r=u*(.55+t*.8),x=Math.cos(a)*r,y=u*.35-Math.sin(a)*r*.52;
+   g.save();g.translate(x,y);g.rotate((j-3.5)*.24+t*.5);const size=u*.18;
+   g.beginPath();g.arc(0,0,size,0,Math.PI);g.closePath();outline('#e8a638');
+   g.beginPath();g.ellipse(0,0,size,size*.24,0,0,Math.PI*2);outline('#773b25',1.5);
+   for(let k=0;k<5;k++){g.fillStyle=k%2?'#6ab643':'#df4933';g.beginPath();g.arc((k-2)*size*.32,-size*.08,size*.17,0,Math.PI*2);g.fill();}g.restore();
+  }steam(3);
  }else if(kind==='noodles'){
-  // Long noodle ribbons spiral around the fighter, cut by red flame streaks.
-  for(let j=0;j<11;j++){g.strokeStyle=j%3?'#ffe28a':'#ff3a31';g.lineWidth=j%3?3:7;g.beginPath();for(let k=0;k<=70;k++){const a=k*.14+j*.6+t*9,r=u*(.18+k*.011);const x=Math.cos(a)*r,y=Math.sin(a)*r*.45-u*.4+k*u*.006;k?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+  flames(9,2.2,.65);
+  // Five loose ribbons with visible ends, never a stack of closed discs.
+  for(let j=0;j<5;j++){
+   const x=(j-2)*u*.25,y=u*(.12+j*.06);
+   g.beginPath();g.moveTo(x-u*.45,y+u*.28);g.bezierCurveTo(x-u*.9,y-u*.65,x+u*.7,y-u*.52,x+u*.5,y+u*.12);g.bezierCurveTo(x+u*.42,y+u*.4,x-u*.25,y+u*.1,x+u*.05,y-u*.05);
+   g.strokeStyle='#6c301d';g.lineWidth=8;g.stroke();g.strokeStyle='#ffd364';g.lineWidth=4.5;g.stroke();
+  }steam(4);
  }else if(kind==='skewers'){
-  // A diagonal grill-fire barrage with metal shafts and alternating roasted pieces.
-  for(let j=0;j<9;j++){const x=(j-4)*u*.24+t*u*.7,y=-u*.6+Math.sin(j)*u*.25;g.strokeStyle='#b4f3df';g.lineWidth=3;g.beginPath();g.moveTo(x-u*.5,y+u*.5);g.lineTo(x+u*.4,y-u*.4);g.stroke();for(let k=0;k<4;k++){g.fillStyle=k%2?'#ff973b':'#cf5328';g.fillRect(x+k*u*.13-u*.3,y-k*u*.13+u*.2,u*.1,u*.1);}}
-  g.strokeStyle='#ffca49';g.lineWidth=4;g.beginPath();for(let j=0;j<36;j++)g.lineTo((j/35-.5)*u*3,u*(.3-Math.abs(Math.sin(j*2+t*7))*.5));g.stroke();
+  flames(7,2.1,.42);
+  // A coherent fan of grilled skewers, points aimed away from the chef.
+  const direction=b.owner.position.x<=b.point.x?1:-1;
+  for(let j=0;j<7;j++){
+   g.save();g.translate((j-3)*u*.25,u*(.18+Math.sin(j)*.15));g.rotate(direction*(-.5+(j-3)*.07));
+   g.strokeStyle='#352b27';g.lineWidth=6;g.beginPath();g.moveTo(-u*.38,0);g.lineTo(u*.42,0);g.stroke();g.strokeStyle='#e1d5b3';g.lineWidth=2;g.stroke();
+   for(let k=0;k<4;k++){const x=u*(-.24+k*.15);g.beginPath();g.roundRect(x,-u*.065,u*.12,u*.13,u*.025);outline(k%2?'#d87c2d':'#8e4228',1.5);g.strokeStyle='#51291e';g.lineWidth=2;g.beginPath();g.moveTo(x+u*.03,-u*.04);g.lineTo(x+u*.06,u*.04);g.stroke();}
+   g.fillStyle='#eee2c9';g.beginPath();g.moveTo(u*.42,-3);g.lineTo(u*.51,0);g.lineTo(u*.42,3);g.fill();g.restore();
+  }
  }else if(kind==='sugar'){
-  // A fountain of whipped cream with six-point ice crystals and pink candy spirals.
-  for(let j=0;j<7;j++){g.strokeStyle=j%2?'#fff8ff':'#ffb5e3';g.lineWidth=u*.07;g.beginPath();g.ellipse(0,-j*u*.1,u*(.7-j*.07+t*.25),u*.11,-t*2,0,Math.PI*2);g.stroke();}
-  for(let j=0;j<30;j++){const a=j*2.4,x=Math.cos(a)*u*(.5+t*1.7),y=Math.sin(a)*u*(.5+t)-u*.5;g.strokeStyle='#eeffff';g.lineWidth=2;for(let k=0;k<3;k++){const a=k*Math.PI/3;g.beginPath();g.moveTo(x-Math.cos(a)*9,y-Math.sin(a)*9);g.lineTo(x+Math.cos(a)*9,y+Math.sin(a)*9);g.stroke();}}
+  // Piped cream spirals and wrapped sweets, with crisp frost stars.
+  for(let j=0;j<5;j++){
+   g.beginPath();g.ellipse(0,u*(.42-j*.12),u*(.63-j*.09),u*.09,-.12,0,Math.PI*1.85);
+   g.strokeStyle='#79385d';g.lineWidth=u*.09+3;g.stroke();g.strokeStyle=j%2?'#ffb4da':'#fff6e9';g.lineWidth=u*.09;g.stroke();
+  }
+  for(let j=0;j<12;j++){
+   const a=j*2.4,x=Math.cos(a)*u*(.75+t*.5),y=u*.14+Math.sin(a)*u*.6;
+   g.save();g.translate(x,y);g.rotate(a+t);g.fillStyle=j%2?'#6ee0e8':'#f66ba7';g.strokeStyle='#713454';g.lineWidth=1.5;
+   g.beginPath();g.moveTo(-13,-7);g.lineTo(-5,-3);g.lineTo(-5,3);g.lineTo(-13,7);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(13,-7);g.lineTo(5,-3);g.lineTo(5,3);g.lineTo(13,7);g.closePath();g.fill();g.stroke();g.beginPath();g.ellipse(0,0,7,6,0,0,Math.PI*2);g.fill();g.stroke();g.restore();
+  }
  }else if(kind==='water'){
-  // Three precise blade arcs followed by narrow cold spray, without fire.
-  for(let j=0;j<3;j++){g.strokeStyle=j===1?'#ffffff':'#8feaff';g.lineWidth=3+j;g.beginPath();g.ellipse(0,-u*.2,u*(1+t+j*.12),u*(.1+j*.05),-.6+j*.5,Math.PI*.9,Math.PI*1.95);g.stroke();}
-  for(let j=0;j<64;j++){const a=j*2.4;g.fillStyle='#a3e5ff';g.beginPath();g.ellipse(Math.cos(a)*u*(.4+t*2),Math.sin(a)*u*(.3+t)-u*.3,2,6,a,0,Math.PI*2);g.fill();}
+  // Clean yanagiba cuts with salmon slices: a precision omakase flourish.
+  for(let j=0;j<3;j++){
+   g.strokeStyle=j===1?'#f2ffff':'#4bc9e6';g.lineWidth=3+j;g.beginPath();g.ellipse(0,u*.13,u*(.85+t*.5+j*.1),u*(.12+j*.07),-.55+j*.55,Math.PI*.85,Math.PI*1.9);g.stroke();
+  }
+  for(let j=0;j<7;j++){
+   const a=j*2.4,x=Math.cos(a)*u*(.55+t*.55),y=u*.15+Math.sin(a)*u*.42;
+   g.save();g.translate(x,y);g.rotate(-.4+j*.19);g.beginPath();g.roundRect(-u*.11,-u*.055,u*.22,u*.11,u*.03);outline('#f28b72');
+   g.strokeStyle='#ffe8d1';g.lineWidth=2;for(let k=0;k<3;k++){g.beginPath();g.moveTo(u*(-.07+k*.06),-u*.04);g.lineTo(u*(-.03+k*.06),u*.04);g.stroke();}g.restore();
+  }
  }else{
-  // Heavy dark smoke rolls above red-hot coals; source-over keeps smoke opaque.
-  g.globalCompositeOperation='source-over';
-  for(let j=0;j<24;j++){g.fillStyle=`rgba(${50+j%3*10},${43+j%3*7},${57+j%3*8},${.55*q})`;g.beginPath();g.arc(Math.sin(j*2.4+t)*u*(.25+t*.6),-u*(j%7*.12+t*.5),u*(.17+j%4*.05+t*.1),0,Math.PI*2);g.fill();}
-  g.globalCompositeOperation='screen';for(let j=0;j<70;j++){g.fillStyle=j%2?'#ffba38':'#ff451c';g.fillRect(Math.sin(j*2.4)*u*(.4+t),-u*(j%9*.06+t*(j%3+1)*.3),4,6);}
+  // Grill fire at street level; smoke stays above the coals, below faces.
+  flames(11,2.35,.95);
+  for(let j=0;j<9;j++){
+   const x=floorX+Math.sin(j*2.4+t)*u*.8,y=floorY-u*(.45+j%3*.15+t*.2);
+   g.globalAlpha=q*.22;g.fillStyle='#4f424b';g.beginPath();g.ellipse(x,y,u*.22,u*.15,0,0,Math.PI*2);g.fill();
+  }g.globalAlpha=q;
+  for(let j=0;j<28;j++){const x=floorX+Math.sin(j*2.4)*u*(.9+t*.4),y=floorY-u*(.2+(j%7)*.12+t*.5);g.fillStyle=j%2?'#ffc55c':'#f65c28';g.beginPath();g.ellipse(x,y,2,4,-.3,0,Math.PI*2);g.fill();}
  }
  g.globalAlpha=1;
 }

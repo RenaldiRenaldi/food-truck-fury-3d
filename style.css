@@ -206,3 +206,5 @@ body:not(.in-menu) #p2-meter{bottom:8px}
 #depth-rail #cpu-read{border-color:#6ce8f2;color:#a9f7ff}
 body.in-menu #depth-rail{display:none}
 body.touch #depth-rail{bottom:35%}
+#status.culinary-ult{top:25%;width:max-content;max-width:94%;padding:9px 22px;background:#151823e8;border-top:2px solid #ffd17b;border-bottom:2px solid #ffd17b;color:#fff1ce;font-size:clamp(17px,2.3vw,26px);letter-spacing:.08em;text-shadow:0 2px 3px #000;pointer-events:none}
+.ultimate-playing #depth-rail,.ultimate-playing #combat-readout{visibility:hidden}
