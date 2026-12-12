@@ -242,7 +242,7 @@ export function dressChef(root, skin, fighter) {
 // Close wrist articulation on the displayed pose. The socket and palm grip never
 // move apart; only the hand rotates, as it does when carrying a tool past a face.
 const clearanceCache=new WeakMap();
-export function clearChefTools(root){
+export function clearChefTools(root,camera){
  if(!root.visible||!root.userData.chefTools?.length)return;
  root.updateMatrixWorld(true);
  let data=clearanceCache.get(root);
@@ -251,14 +251,17 @@ export function clearChefTools(root){
   data={head,chest,hips,tools:root.userData.chefTools.map(tool=>{
    const hand=tool.parent,inverse=hand.matrixWorld.clone().invert(),points=[];
    tool.traverse(m=>{const a=m.geometry?.attributes.position;if(!a)return;for(let i=0;i<a.count;i+=Math.max(1,Math.floor(a.count/100)))points.push(new THREE.Vector3().fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld).applyMatrix4(inverse));});
-   return {hand,points,ladle:tool.name.startsWith('Ramen'),silhouette:tool.name.startsWith('Taco wok')||tool.name.startsWith('Sam ')};
+   return {hand,points,sam:tool.name.startsWith('Sam '),ladle:tool.name.startsWith('Ramen'),silhouette:tool.name.startsWith('Taco wok')||tool.name.startsWith('Sam ')};
   })};clearanceCache.set(root,data);
  }
  const head=data.head?.getWorldPosition(new THREE.Vector3());if(!head)return;head.y+=.07;
  const chest=data.chest.getWorldPosition(new THREE.Vector3()),hips=data.hips.getWorldPosition(new THREE.Vector3()),axis=chest.clone().sub(hips);
- for(const {hand,points,ladle,silhouette}of data.tools){
+ // Sam's rear blade must clear the projected cheek in either facing, including
+ // the camera's downward pitch and perspective (world X/Y alone misses the jaw).
+ const view=camera?.matrixWorldInverse,headView=view?head.clone().applyMatrix4(view):null;
+ for(const {hand,points,ladle,silhouette,sam}of data.tools){
   const origin=hand.getWorldPosition(new THREE.Vector3()),base=hand.getWorldQuaternion(new THREE.Quaternion()),scale=hand.getWorldScale(new THREE.Vector3());
-  const cost=q=>{let score=0;for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=ladle&&p.distanceTo(origin)>.10&&p.y>head.y-.12?1-Math.sqrt((d.x/.25)**2+(d.y/.42)**2):0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;score+=Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*120;}return score;};
+  const cost=q=>{let score=0;for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=ladle&&p.distanceTo(origin)>.10&&p.y>head.y-.12?1-Math.sqrt((d.x/.25)**2+(d.y/.42)**2):0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=sam&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;score+=Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*120;}return score;};
   let best=base,bestCost=cost(base);if(bestCost<.00001)continue;
   for(const angle of [.4,-.4,.8,-.8,1.2,-1.2,1.6,-1.6,2,-2,2.6,-2.6,Math.PI])for(const axis of [new THREE.Vector3(1,0,0),new THREE.Vector3(0,0,1),new THREE.Vector3(0,1,0)]){
    const q=base.clone().premultiply(new THREE.Quaternion().setFromAxisAngle(axis,angle)),c=cost(q)+Math.abs(angle)*.000001;
