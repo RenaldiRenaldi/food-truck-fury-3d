@@ -56,7 +56,13 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
    await page.keyboard.press('Escape');await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
    await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.timerSeconds<59.9);
    await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<1.3);}finally{await page.keyboard.up('d');}
-   for(let i=0;i<6;i++){await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle');await page.keyboard.press('o');await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle'||window.__og.state.screen!=='fight');}
+   for(let i=0;i<12;i++){
+    await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle'||window.__og.state.screen!=='fight');
+    if(await page.evaluate(()=>window.__og.state.screen!=='fight'))break;
+    const s=await page.evaluate(()=>window.__og.state);
+    if(s.spacing>=1.1){const key=s.position.x<s.opponent.x?'d':'a';await page.keyboard.down(key);try{await page.waitForFunction(()=>window.__og.state.spacing<1.095);}finally{await page.keyboard.up(key);}}
+    await page.keyboard.press('o');
+   }
    await page.waitForFunction(()=>window.__og.state.screen==='result');report.naturalKO=await page.evaluate(()=>window.__og.state);
    assert.equal(report.naturalKO.result.reason,'KO');assert.equal(report.naturalKO.rivalHealth,0);assert(report.naturalKO.result.seconds<60);
    const result=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(out+'/1024-natural-ko.png',Buffer.from(result.data,'base64'));console.log('PASS natural KO',report.naturalKO.result.seconds);
