@@ -11,21 +11,21 @@ const stringBulbs = [];
 const marketMood = {
  senja: {
   background: '#35213b', fog: '#4b3047', fogDensity: .027,
-  sky: '#ffd7b7', ground: '#39334c', hemi: .84,
+  sky: '#ffd7b7', ground: '#a596a5', hemi: 1.12,
   key: '#ffd0a2', keyPower: 3.05, teal: '#55dfd0', tealPower: 66,
   warm: '#ff8c61', warmPower: 65, floor: '#353944', roughness: .78, metalness: .02,
   lantern: '#f27935', lanternPower: 1.25, bulbs: ['#ffbf69', '#ff699e', '#7effe7']
  },
  hujan: {
   background: '#111d32', fog: '#1b3048', fogDensity: .041,
-  sky: '#a8c6e9', ground: '#27344a', hemi: .72,
+  sky: '#a8c6e9', ground: '#8d9cb0', hemi: 1.08,
   key: '#9ab7e4', keyPower: 2.65, teal: '#62e7f2', tealPower: 78,
   warm: '#e78d79', warmPower: 49, floor: '#303a48', roughness: .26, metalness: .14,
   lantern: '#ea7a45', lanternPower: 1.05, bulbs: ['#9ceaff', '#74f3d8', '#ffb46e']
  },
  festival: {
   background: '#241139', fog: '#38204e', fogDensity: .022,
-  sky: '#ffebce', ground: '#393152', hemi: .94,
+  sky: '#ffebce', ground: '#a595ad', hemi: 1.15,
   key: '#ffe2ae', keyPower: 3.4, teal: '#62f1d2', tealPower: 92,
   warm: '#ff9a55', warmPower: 84, floor: '#373744', roughness: .7, metalness: .06,
   lantern: '#ff8738', lanternPower: 1.65, bulbs: ['#ffcf65', '#ff5d9d', '#69f7ec']

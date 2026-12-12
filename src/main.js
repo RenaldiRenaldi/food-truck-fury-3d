@@ -29,7 +29,7 @@ const soundButton = document.querySelector('#sound');
 const clock = new THREE.Clock();
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = false;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -45,7 +45,7 @@ const hemi = new THREE.HemisphereLight('#ffe7bf', '#303b61', .85);
 scene.add(hemi);
 const keyLight = new THREE.DirectionalLight('#ffe0bd', 3.4);
 keyLight.position.set(-3.5, 7, 4.5);
-keyLight.castShadow = true;
+keyLight.castShadow = false;
 keyLight.shadow.mapSize.set(1024, 1024);
 keyLight.shadow.camera.left = -5; keyLight.shadow.camera.right = 5;
 keyLight.shadow.camera.top = 7; keyLight.shadow.camera.bottom = -3;
@@ -1009,7 +1009,7 @@ function plantLiveFeet(root,name){
  }
  const correction=.006-Math.min(...minima);if(!Number.isFinite(correction))return;
  root.position.y+=correction;root.updateMatrixWorld(true);
- for(let k=0;k<2;k++){const p=data.feet[k].getWorldPosition(new THREE.Vector3()),gap=minima[k]+correction;const shadow=data.shadows[k];shadow.visible=gap<.09;shadow.position.set(p.x,.016,p.z);}
+ for(let k=0;k<2;k++){const p=data.feet[k].getWorldPosition(new THREE.Vector3()),gap=minima[k]+correction;const shadow=data.shadows[k];shadow.visible=false;shadow.position.set(p.x,.016,p.z);}
  readOnlyState.liveGrounding??={};readOnlyState.liveGrounding[root===actorRoot?'p1':'p2']={animation:name,soleHeights:minima.map(y=>y+correction),correction};
 }
 async function loadEverything(){

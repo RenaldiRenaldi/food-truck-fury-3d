@@ -21,7 +21,7 @@ export function dressChef(root, skin, fighter) {
     // not a separately named trouser mesh. The fitted chef jacket covers the
     // torso; remove the remaining camouflage from the exposed lower body.
     if(fighter.id==='kebab'&&/sm002_body/i.test(m.name)){
-     m.map=null;m.color.set('#24252a');m.roughness=.9;
+     m.map=null;m.color.set('#8e694e');m.roughness=.9;
     }
     const equipment=/helmet|combat_knife|equipment|tools?|vest/i.test(`${m.name} ${o.name}`);
     // Rocketbox military/construction source meshes keep their equipment in
@@ -76,7 +76,7 @@ export function dressChef(root, skin, fighter) {
       shader.fragmentShader='varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
        vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
        float mask=max(clothMask*step(.25,c.y)*step(c.y,.85),step(c.y,.53));
-       vec3 trousers=vec3(.022,.026,.035);
+       vec3 trousers=${fighter.id==='ramen'?'vec3(.48,.10,.12)':fighter.id==='dessert'?'vec3(.75,.36,.47)':fighter.id==='sashimi'?'vec3(.12,.21,.34)':fighter.id==='kebab'?'vec3(.33,.21,.13)':'vec3(.30,.19,.12)'};
        diffuseColor.rgb=mix(diffuseColor.rgb,mix(trousers,chefColor,step(.53,c.y)),mask);
        // Colour lies on the original weighted garment: no floating apron panel.
        float waist=step(.36,c.y)*step(c.y,.56)*step(centre,.175);
