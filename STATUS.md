@@ -34,3 +34,8 @@ Pending: weapon checkpoint; cloudy dusk sky checkpoint; original suite 3/3 with 
 - Removed every ULT flame renderer, including diagnostic fire and Sam's boot flames. All six now use weapon/foot trails, culinary ribbons, impact sparks, banner, crowd and camera feedback; `fireVisible` is false.
 - Personally opened all six fresh 1024×576 peaks in `shots/no-fire-ult-final/`; every prescribed sequence and contact-damage assertion passed without browser errors. Updated peak capture to observe ultimate bursts rather than fire. Rejected earlier approach timeout; reachable spacing capture still requires real damage.
 - Runtime suite `tests/phone-check.cjs` and its 2000ms arrival / 1000ms recovery thresholds are unchanged. Final suite/KO/Pages receipt pending.
+
+## Rey 22:11 — visible senja sky checkpoint
+
+- Enlarged and raised dusk-lit cloud banks and both mountain ridges into the desktop fight camera's visible panorama band. Dark blue ridges contrast with the pink horizon; clouds have purple shade and peach-lit lower edges.
+- Approved reference and fresh `shots/senja-visible/senja-fight.png` personally opened at 1024×576. Clouds and mountain silhouette clearly visible behind street/shops; fight remains readable. Public menu route, zero page errors; source hashes in adjacent results.
