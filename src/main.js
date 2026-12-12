@@ -1054,8 +1054,32 @@ function renderStaticPortrait(sourceRoot,fighter){
  clone.position.add(new THREE.Vector3(-center.x,-fitted.min.y,-center.z));portraitScene.add(clone);
  const skins=[];clone.traverse(o=>{if(o.isSkinnedMesh)skins.push(o)});
  const skin=skins.reduce((a,b)=>!a||b.geometry.attributes.position.count>a.geometry.attributes.position.count?b:a,null);
- dressChef(clone,skin,fighter);clone.rotation.y=-.65;clone.updateMatrixWorld(true);
- const cam=new THREE.PerspectiveCamera(32,1,.1,20);cam.position.set(0,1.67,1.22);cam.lookAt(0,1.62,0);
+ dressChef(clone,skin,fighter);
+ // Present the carried tools beside the torso instead of cropping them below
+ // a headshot. These arm turns belong only to the static select portrait.
+ const portraitBone=suffix=>{let found;clone.traverse(o=>{if(o.isBone&&o.name.endsWith(suffix))found=o;});return found;};
+ const aimBone=(joint,child,direction)=>{
+  clone.updateMatrixWorld(true);
+  const from=child.getWorldPosition(new THREE.Vector3()).sub(joint.getWorldPosition(new THREE.Vector3())).normalize();
+  const world=joint.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(from,direction.clone().normalize()));
+  joint.quaternion.copy(joint.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+  clone.updateMatrixWorld(true);
+ };
+ for(const side of ['Right','Left']){
+  const arm=portraitBone(side+'Arm'),forearm=portraitBone(side+'ForeArm'),hand=portraitBone(side+'Hand'),sign=side==='Right'?-1:1;
+  if(!arm||!forearm||!hand)continue;
+  aimBone(arm,forearm,new THREE.Vector3(sign*.8,-.6,0));
+  aimBone(forearm,hand,new THREE.Vector3(sign*.15,.9,.4));
+ }
+ clone.rotation.y=-.20;clone.updateMatrixWorld(true);
+ // Turn each wrist so the tool's long axis is upright and its blade faces
+ // the viewer; keep the grip attached to the palm.
+ for(const tool of clone.userData.chefTools){
+  const hand=tool.parent,world=new THREE.Quaternion().setFromEuler(new THREE.Euler(.10,0,tool.name.startsWith('Sam Left')?.25:-.18));
+  hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world).multiply(tool.quaternion.clone().invert()));
+  clone.updateMatrixWorld(true);
+ }
+ const cam=new THREE.PerspectiveCamera(32,1,.1,20);cam.position.set(0,1.45,3.45);cam.lookAt(0,1.36,0);
  const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(220,220,false);renderer.render(portraitScene,cam);
  const image=canvas.toDataURL('image/png');resize();renderer.shadowMap.enabled=shadows;portraitScene.clear();return image;
 }

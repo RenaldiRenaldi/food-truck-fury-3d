@@ -1,0 +1,6 @@
+BEGIN 1024 576 2026-12-12T22:08:53.541Z
+page.waitForFunction: Timeout 120000ms exceeded.
+    at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:55:14 {
+  log: [],
+  name: 'TimeoutError'
+}

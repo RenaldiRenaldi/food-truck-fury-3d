@@ -225,7 +225,7 @@ export function dressChef(root, skin, fighter) {
   if(side==='Right')socket.rotateZ(Math.PI);
   // Compact tools stay outside the cheek through guard/cross recovery.
   // This fit is fixed in the hand: no independent weapon animation.
-  socket.scale.multiplyScalar(({taco:.56,ramen:.62,kebab:.60,dessert:.82,sashimi:.70,smoke:.68})[fighter.id]);
+  socket.scale.multiplyScalar(({taco:.90,ramen:.78,kebab:.78,dessert:.82,sashimi:.85,smoke:.82})[fighter.id]);
   const hold=side==='Left'?(fighter.id==='taco'?[0,-.35]:[0,0]):({taco:[1.4,-1.05],ramen:[1.55,-1.1],kebab:[1.4,.7],dessert:[.35,0],sashimi:[1.05,0],smoke:[1.4,-.7]})[fighter.id];
   socket.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(hold[0],0,hold[1])));
   return socket;
@@ -240,10 +240,10 @@ export function dressChef(root, skin, fighter) {
  }
  if(fighter.id==='taco'){
   const spatula=tool('Right','Taco spatula');grip(spatula);part(spatula,new THREE.CylinderGeometry(.009,.009,.26,10),steel,0,.20,0);
-  blade(spatula,[[-.032,.32],[-.065,.48],[-.06,.53],[.06,.53],[.065,.48],[.032,.32]],.012);
+  blade(spatula,[[-.045,.30],[-.115,.48],[-.105,.62],[.105,.62],[.115,.48],[.045,.30]],.018);
  }
  if(fighter.id==='ramen'){
-  const spoon=tool('Right','Ramen long ladle');grip(spoon,.20);part(spoon,new THREE.CylinderGeometry(.014,.014,.78,8),steel,0,.46,0);bowl(spoon,.16,.09,.90,steel);
+  const spoon=tool('Right','Ramen long ladle');grip(spoon,.20);part(spoon,new THREE.CylinderGeometry(.014,.014,.78,8),steel,0,.46,0);bowl(spoon,.24,.14,.90,steel);
  }
  if(fighter.id==='kebab'){
   const skewer=tool('Right','Kebab flat skewer');grip(skewer,.19);blade(skewer,[[-.016,.12],[-.016,.87],[0,.99],[.016,.87],[.016,.12]],.009);
@@ -277,7 +277,7 @@ export function clearChefTools(root,camera){
    const hand=tool.parent,inverse=hand.matrixWorld.clone().invert(),points=[];
    tool.traverse(m=>{const a=m.geometry?.attributes.position;if(!a)return;for(let i=0;i<a.count;i+=Math.max(1,Math.floor(a.count/100)))points.push(new THREE.Vector3().fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld).applyMatrix4(inverse));});
    const useAxis=/Kebab flat skewer|Sashimi yanagiba|Dessert piping bag/.test(tool.name)?new THREE.Vector3(0,tool.name==='Dessert piping bag'?-1:1,0).applyQuaternion(tool.quaternion).normalize():null;
-   return {hand,points,useAxis,wok:tool.name==='Taco wok',sam:tool.name.startsWith('Sam '),ladle:tool.name.startsWith('Ramen'),silhouette:tool.name.startsWith('Taco wok')||tool.name.startsWith('Sam ')};
+   return {hand,points,useAxis,wok:tool.name==='Taco wok',sam:tool.name.startsWith('Sam '),ladle:tool.name.startsWith('Ramen'),silhouette:tool.name.startsWith('Taco ')||tool.name.startsWith('Sam ')};
   })};clearanceCache.set(root,data);
  }
  const head=data.head?.getWorldPosition(new THREE.Vector3());if(!head)return;head.y+=.07;
@@ -289,7 +289,7 @@ export function clearChefTools(root,camera){
   const origin=hand.getWorldPosition(new THREE.Vector3()),base=hand.getWorldQuaternion(new THREE.Quaternion()),scale=hand.getWorldScale(new THREE.Vector3());
   const forward=origin.clone().sub(hand.parent.getWorldPosition(new THREE.Vector3())).normalize();
   const toolUp=points.reduce((sum,p)=>sum.add(p),new THREE.Vector3()).normalize();
-  const cost=q=>{let score=(sam?Math.max(0,.75-toolUp.clone().applyQuaternion(q).y)**2*20:0)+(useAxis?(1-useAxis.clone().applyQuaternion(q).dot(forward))*.04:0);for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=sam&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;const hanging=wok&&p.distanceTo(origin)>.12?Math.max(0,origin.y-.035-p.y):0;score+=hanging*hanging*8+Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*120;}return score;};
+  const cost=q=>{let score=(sam?Math.max(0,.75-toolUp.clone().applyQuaternion(q).y)**2*20:0)+(useAxis?(1-useAxis.clone().applyQuaternion(q).dot(forward))*.04:0);for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=silhouette&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;const hanging=wok&&p.distanceTo(origin)>.12?Math.max(0,origin.y-.035-p.y):0;score+=hanging*hanging*8+Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*120;}return score;};
   let best=base,bestCost=cost(base);
   // Thrusting blades and the piping nozzle continue the forearm's line. The
   // palm/socket stays fixed; clearance may still turn the wrist off that line.

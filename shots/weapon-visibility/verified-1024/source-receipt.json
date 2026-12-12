@@ -1,0 +1,11 @@
+{
+  "files": {
+    "src/main.js": "c59409d102104cea22cafc24201e1b18a5c93bd5a1fdedd3d4c91fffd89e7c0b",
+    "src/wardrobe.js": "e1edc53b94da035c40ce46e56657968b5eaa311dc8bc131ebc4099c6c0a93cfa",
+    "tests/phone-check.cjs": "9cc6ccb73b4e9c2d2105a91be4fbb5b6edae5cd8aeddaff79f52dee6c40a389e"
+  },
+  "command": "TEST_VIEWPORTS=1024 TEST_OUTPUT=shots/weapon-visibility/verified-1024 THREE_MIRROR=/tmp/food-truck-three-0160 CHROME_PATH=/home/hatch/.cache/ms-playwright/chromium-1169/chrome-linux/chrome node tests/phone-check.cjs",
+  "exitCode": 0,
+  "threeVersion": "0.160.0",
+  "initialAttempt": "CDN browser load timeout; not a passing run"
+}
