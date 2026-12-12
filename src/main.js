@@ -148,12 +148,12 @@ function contextualHit(by,blocked){
  if(lab||currentHealth<=0||enemyHealth<=0)return;
  const hp=[currentHealth/selected[0].hp,enemyHealth/selected[1].hp],i=by-1;
  const lines=[];
- if(!blocked&&!depth.first){depth.first=true;lines.push(['first-blood',`FIRST BLOOD · P${by} membuka serangan!`,'First blood!']);}
+ if(!blocked&&!depth.first){depth.first=true;lines.push(['first-blood',`FIRST BLOOD · P${by} lands the opening hit!`,'First blood!']);}
  for(let n=0;n<2;n++){
   if(hp[n]<hp[1-n]-.25)depth.behind[n]=true;
-  if(hp[n]<=.25&&!depth.low[n]){depth.low[n]=true;lines.push(['low-health',`LOW HEALTH · P${n+1} di ujung tanduk!`,`Player ${n+1}, low health!`]);}
+  if(hp[n]<=.25&&!depth.low[n]){depth.low[n]=true;lines.push(['low-health',`LOW HEALTH · P${n+1} is on the brink!`,`Player ${n+1}, low health!`]);}
  }
- if(depth.behind[i]&&!depth.comeback[i]&&hp[i]>hp[1-i]){depth.comeback[i]=true;lines.push(['comeback',`COMEBACK · P${by} berbalik unggul!`,'What a comeback!']);}
+ if(depth.behind[i]&&!depth.comeback[i]&&hp[i]>hp[1-i]){depth.comeback[i]=true;lines.push(['comeback',`COMEBACK · P${by} takes the lead!`,'What a comeback!']);}
  for(const line of lines)depthLine(...line);
 }
 function tickDepth(){
@@ -188,7 +188,7 @@ function adaptCPU(gap,toward){
  // Throws beat guard: step out of their short reach, then punish the recovery.
  if(favorite==='throw'){opponent.start('dash',.24);opponent.dashDirection=-toward;opponent.dashGuard=true;}
  readOnlyState.cpuRead={attack:favorite,count:counts[favorite],sample:depth.history.length,at:gameTime,response:favorite==='throw'?'backdash':'guard'};
- depthLine('cpu-read','CPU membaca: '+attackNames[favorite]);record('cpu-read',favorite);return true;
+ depthLine('cpu-read','CPU READS: '+attackNames[favorite]);record('cpu-read',favorite);return true;
 }
 function speakAnnouncer(phrase) {
   if (!soundEnabled || !phrase || !('speechSynthesis' in window)) return;
@@ -1551,7 +1551,7 @@ function startMatch(){
  delete readOnlyState.result;delete readOnlyState.spacingRange;currentHealth=selected[0].hp;enemyHealth=selected[1].hp;stateTimer=60;roundEnded=false;aiClock=.8;
  pendingAttack=null;synergy=0;combo=0;comboDamage=0;readoutUntil=0;document.querySelector('#combat-readout').textContent='';ready=false;ultimateStage=-1;running=null;stopRemaining=0;slowRemaining=0;guardHeld=false;dashGuard=false;walkDirection=0;koHold=0;
  reactions.length=0;bursts.length=0;playAnimation('idle',true,true);winnerRoot=null;introRemaining=1;readOnlyState.countdown=3;readOnlyState.introRenderedCount=null;readOnlyState.introFrames=0;screen='intro';readOnlyState.phase='play';readOnlyState.screen=screen;readOnlyState.selection=selected.map(f=>f.id);
- if(Math.max(roundWins.p1,roundWins.p2)===1)depthLine('round-point',`ROUND POINT · ${roundWins.p1===1&&roundWins.p2===1?'Kedua chef':roundWins.p1===1?'P1':'P2'} tinggal satu kemenangan!`,'Round point!');
+ if(Math.max(roundWins.p1,roundWins.p2)===1)depthLine('round-point',`ROUND POINT · ${roundWins.p1===1&&roundWins.p2===1?'BOTH CHEFS':roundWins.p1===1?'P1':'P2'} needs one more win!`,'Round point!');
  document.querySelector('#menu').hidden=true;document.querySelector('#result-panel').hidden=true;document.body.classList.remove('in-menu');
  document.querySelector('.fighter-left .fighter-name').innerHTML=`<img id="p1-portrait" alt=""><span>${selected[0].name} · PLAYER 1</span>`;
  document.querySelector('.fighter-right .fighter-name').innerHTML=`<span>${selected[1].name} · ${mode==='cpu'?'CPU / P2':'PLAYER 2'}</span><img id="p2-portrait" alt="">`;
