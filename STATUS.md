@@ -28,3 +28,9 @@ Pending: weapon checkpoint; cloudy dusk sky checkpoint; original suite 3/3 with 
 - All six peak frames were opened at 1024×576 from `shots/ult-origin/`. Read-only peak receipts identify each emitter: Taco wok, Ramen spoon, Kebab skewer, Dessert piping bag, Sashimi yanagiba, Sam LeftFoot. Sam's orange flame ribbons visibly trail from the lifted kicking foot. Removed public detached ground flames/rings and food rows; each culinary effect is drawn outward from its live weapon emitter.
 - `tests/ult-peak-review.cjs` used real keyboard/menu route and produced all six prescribed sequences, no browser errors, damage confirmed, plus natural KO with 7.83 seconds elapsed. Source and roster hashes are recorded in `shots/ult-origin/results.json`.
 - Pending before final stop: original `tests/phone-check.cjs` 3/3 thresholds unchanged, final standalone natural-KO run if needed, final Pages runtime-byte verification after push, and final STATUS receipt.
+
+## Rey 22:25 — no-fire ULT checkpoint
+
+- Removed every ULT flame renderer, including diagnostic fire and Sam's boot flames. All six now use weapon/foot trails, culinary ribbons, impact sparks, banner, crowd and camera feedback; `fireVisible` is false.
+- Personally opened all six fresh 1024×576 peaks in `shots/no-fire-ult-final/`; every prescribed sequence and contact-damage assertion passed without browser errors. Updated peak capture to observe ultimate bursts rather than fire. Rejected earlier approach timeout; reachable spacing capture still requires real damage.
+- Runtime suite `tests/phone-check.cjs` and its 2000ms arrival / 1000ms recovery thresholds are unchanged. Final suite/KO/Pages receipt pending.

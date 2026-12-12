@@ -28,8 +28,8 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
    }
    console.log('CHARGED',f.id);const before=await page.evaluate(()=>window.__og.state);assert(before.ultReady);assert(before.playerHealth>0&&before.rivalHealth>0);
    // Move into actual contact range; ULT must connect with the opponent.
-   await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<1.1);}finally{await page.keyboard.up('d');}
-   await page.evaluate(()=>{const observe=()=>{if(window.__og.state.fireVisible){
+   await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<1.3);}finally{await page.keyboard.up('d');}
+   await page.evaluate(()=>{const observe=()=>{if(window.__og.state.ultimateBurstVisible){
     const stage=document.querySelector('#stage'),clone=stage.cloneNode(true);
     for(const original of stage.querySelectorAll('canvas')){
      const copy=clone.querySelector('#'+original.id),img=document.createElement('img');
@@ -40,12 +40,12 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
    }else requestAnimationFrame(observe);};requestAnimationFrame(observe);});
    console.log('ULT INPUT',f.id);await page.keyboard.press('q');
    await page.waitForFunction(()=>window.__peakEvidence);
-   const peak=await page.evaluate(()=>window.__peakEvidence);
+   const peak=await page.evaluate(()=>window.__peakEvidence);assert.equal(peak.fireVisible,false);assert(!peak.finisherEffects.includes('fire'));
    const screenshot=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});
    fs.writeFileSync(`${out}/1024-${f.id}-peak.png`,Buffer.from(screenshot.data,'base64'));
    await page.evaluate(()=>{document.querySelector('#peak-evidence').remove();delete window.__peakEvidence;});
    await page.waitForFunction(()=>!window.__og.state.ultimateActive);
-   await page.waitForFunction(()=>!window.__og.state.fireVisible);await page.waitForTimeout(200);
+   await page.waitForFunction(()=>!window.__og.state.ultimateBurstVisible);await page.waitForTimeout(200);
    const after=await page.evaluate(()=>window.__og.state),stages=after.events.filter(e=>e.id>before.events.at(-1).id&&e.type==='ultimate-stage').map(e=>e.name);
    assert.deepEqual(stages,f.sequence);if(!process.env.TEST_REVISION)assert(after.rivalHealth<before.rivalHealth);assert.deepEqual(report.errors,[]);
    report.rows.push({chef:f.id,ult:f.ult,before,peak,after,stages});
@@ -55,7 +55,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
   if(!process.env.TEST_REVISION&&!process.env.TEST_CHEFS){
    await page.keyboard.press('Escape');await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
    await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.timerSeconds<59.9);
-   await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<1.1);}finally{await page.keyboard.up('d');}
+   await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<1.3);}finally{await page.keyboard.up('d');}
    for(let i=0;i<6;i++){await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle');await page.keyboard.press('o');await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle'||window.__og.state.screen!=='fight');}
    await page.waitForFunction(()=>window.__og.state.screen==='result');report.naturalKO=await page.evaluate(()=>window.__og.state);
    assert.equal(report.naturalKO.result.reason,'KO');assert.equal(report.naturalKO.rivalHealth,0);assert(report.naturalKO.result.seconds<60);
