@@ -1,0 +1,261 @@
+BOOT {
+  screen: undefined,
+  loaded: false,
+  text: 'PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'PLAYER 2\n' +
+    'P1 SYNERGY\n' +
+    'P1 COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'LOADING ARENA…\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'MARKET MOOD\n'
+}
+BOOT {
+  screen: undefined,
+  loaded: false,
+  text: 'PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'PLAYER 2\n' +
+    'P1 SYNERGY\n' +
+    'P1 COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'LOADING ARENA…\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'MARKET MOOD\n'
+}
+BOOT {
+  screen: undefined,
+  loaded: false,
+  text: 'PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'PLAYER 2\n' +
+    'P1 SYNERGY\n' +
+    'P1 COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'LOADING ARENA…\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'MARKET MOOD\n'
+}
+BOOT {
+  screen: 'title',
+  loaded: true,
+  text: 'SOUND ON\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'MARKET MOOD\n' +
+    'SENJA\n' +
+    'HUJAN\n' +
+    'FESTIVAL\n' +
+    'VS CPU\n' +
+    '01 / TAKE ON THE MARKET →\n' +
+    'LOCAL 2P\n' +
+    '02 / SHARE A KEYBOARD →'
+}
+BOOT {
+  screen: 'title',
+  loaded: true,
+  text: 'SOUND ON\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'MARKET MOOD\n' +
+    'SENJA\n' +
+    'HUJAN\n' +
+    'FESTIVAL\n' +
+    'VS CPU\n' +
+    '01 / TAKE ON THE MARKET →\n' +
+    'LOCAL 2P\n' +
+    '02 / SHARE A KEYBOARD →'
+}
+BOOT {
+  screen: 'intro',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'Ramen Ronin · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'ROUND 1 · 2\n' +
+    'SOUND ON\n' +
+    'MENU'
+}
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '48\n' +
+    'ROUND 1\n' +
+    'Ramen Ronin · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU'
+}
+FRESH PASS hujan
+BOOT {
+  screen: undefined,
+  loaded: false,
+  text: 'PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'PLAYER 2\n' +
+    'P1 SYNERGY\n' +
+    'P1 COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'LOADING ARENA…\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'MARKET MOOD\n'
+}
+BOOT {
+  screen: undefined,
+  loaded: false,
+  text: 'PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'PLAYER 2\n' +
+    'P1 SYNERGY\n' +
+    'P1 COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'LOADING ARENA…\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'MARKET MOOD\n'
+}
+BOOT {
+  screen: 'title',
+  loaded: true,
+  text: 'SOUND ON\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'MARKET MOOD\n' +
+    'SENJA\n' +
+    'HUJAN\n' +
+    'FESTIVAL\n' +
+    'VS CPU\n' +
+    '01 / TAKE ON THE MARKET →\n' +
+    'LOCAL 2P\n' +
+    '02 / SHARE A KEYBOARD →'
+}
+BOOT {
+  screen: 'title',
+  loaded: true,
+  text: 'SOUND ON\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'MARKET MOOD\n' +
+    'SENJA\n' +
+    'HUJAN\n' +
+    'FESTIVAL\n' +
+    'VS CPU\n' +
+    '01 / TAKE ON THE MARKET →\n' +
+    'LOCAL 2P\n' +
+    '02 / SHARE A KEYBOARD →'
+}
+BOOT {
+  screen: 'select',
+  loaded: true,
+  text: 'SOUND ON\n' +
+    '\n' +
+    'THE NIGHT MARKET ROSTER\n' +
+    '\n' +
+    'PLAYER 1 · CHOOSE YOUR CHEF\n' +
+    '01 / GRAPPLER\n' +
+    'Taco Titan\n' +
+    'HP 110 · POWER 120 · SPEED 0.92\n' +
+    'ULT / EL GRANDE FEAST\n' +
+    '02 / RUSHDOWN\n' +
+    'Ramen Ronin\n' +
+    'HP 95 · POWER 92 · SPEED 1.42\n' +
+    'UL'
+}
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'Ramen Ronin · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'FIGHT!\n' +
+    'SOUND ON\n' +
+    'MENU'
+}
+FRESH PASS festival

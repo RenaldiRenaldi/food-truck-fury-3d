@@ -1,0 +1,471 @@
+{
+  "head": "446265389d25361e14740d9ada715c0d8fd48141",
+  "runtimeBytes": 39030813,
+  "matches": [
+    {
+      "file": "index.html",
+      "bytes": 5128,
+      "sha256": "cfb1223774f194b53461da7be82dc9f93211dd968d664a326c4d2c7d11e3ae86"
+    },
+    {
+      "file": "style.css",
+      "bytes": 26821,
+      "sha256": "570565b6cb866eb0d5836d194858f690dac8c977e39992a8adddf617fe681b7f"
+    },
+    {
+      "file": "src/roster.js",
+      "bytes": 1830,
+      "sha256": "37fdcbc53d118ce05d8c683b72b9fe13046f9885ef65f9cb84ce9988bc5af1af"
+    },
+    {
+      "file": "src/market.js",
+      "bytes": 14880,
+      "sha256": "d5ddc7cf670548f772210f87e6e87c30005c8eb1896ccea9cd501d7348210299"
+    },
+    {
+      "file": "src/wardrobe.js",
+      "bytes": 23183,
+      "sha256": "2e20b3d5b4474bb9e790803aefc23415f610955f61451ef335fbc312694a29c0"
+    },
+    {
+      "file": "src/retarget.js",
+      "bytes": 3200,
+      "sha256": "e554164a39b7d01b34d32442599e753321ea4d985dbf05ec2d1c4ad94bdb4dc9"
+    },
+    {
+      "file": "src/main.js",
+      "bytes": 119151,
+      "sha256": "691d0852d99ceabe338504d667a52d4127b9c620e7eaa8c9fc96b02cfa57a104"
+    },
+    {
+      "file": "assets/models/night-market-cook.glb",
+      "bytes": 368028,
+      "sha256": "bafcc3c75c1b52c1ef8cf237fe17b72c3302e760d0d2df6504aefb60fdc8b7db"
+    },
+    {
+      "file": "assets/models/1dt-kitchen-home-cook.glb",
+      "bytes": 612232,
+      "sha256": "1dad9b3374e9ba2adca59f19347b8de280401df38a4ce340f4dfd667bfc3b182"
+    },
+    {
+      "file": "assets/models/1dt-day-of-the-dead-baker.glb",
+      "bytes": 332780,
+      "sha256": "f437c0a81b8705b515a6fbd4af1c2c5dae59f7ee68343dcb8953bba5e565b46c"
+    },
+    {
+      "file": "assets/models/1dt-arcade-champion.glb",
+      "bytes": 487540,
+      "sha256": "3ac538879af184780e4faf52993a7c7f66adf7adfabc9ee7273aa0e16b46b6a1"
+    },
+    {
+      "file": "assets/models/1dt-film-studio-stunt-performer.glb",
+      "bytes": 544776,
+      "sha256": "3cd1745623b650bd016f96896c3fbb7e1b781551d01eab96aede0df46a68ba76"
+    },
+    {
+      "file": "assets/models/1dt-cossack-dancer.glb",
+      "bytes": 1368716,
+      "sha256": "df8d62eaeb18ef90fce7ef17afdc760bd8c60d019d1dc9476eeb36a53ff0d43a"
+    },
+    {
+      "file": "assets/models/rocketbox-sports-male-01.glb",
+      "bytes": 2933216,
+      "sha256": "79f04f402549b6e138206a99a6a0631828876066f91f8274e8af8adeae02e554"
+    },
+    {
+      "file": "assets/models/rocketbox-male-adult-01.glb",
+      "bytes": 3005400,
+      "sha256": "246de5966446597ec1d0a9d73ef2960308a091ad0e36e792ae9acb0be01cfcf5"
+    },
+    {
+      "file": "assets/models/rocketbox-military-male-01.glb",
+      "bytes": 4785424,
+      "sha256": "36352e7e3b99edf8fbf3298a743c34b68c9bd6ffebea6c4bb2d0c3a13a144031"
+    },
+    {
+      "file": "assets/models/rocketbox-chef-female-01.glb",
+      "bytes": 2465088,
+      "sha256": "a860c750a97b6a05eaec52b8029c14ceec8c8f197b3e456e25f43a37168de76f"
+    },
+    {
+      "file": "assets/models/rocketbox-construction-male-01.glb",
+      "bytes": 3753940,
+      "sha256": "e0cfb69208b0a3f58118007cfa2b1bb1924115ed533861775c7065392a993f27"
+    },
+    {
+      "file": "assets/models/rocketbox-male-adult-01-smoke.glb",
+      "bytes": 3005404,
+      "sha256": "fe21e0057c2cc4926534fa285b5913e7a2a09c0e431101db5c0ffa9cd1c28487"
+    },
+    {
+      "file": "assets/audio/fight_looped.ogg",
+      "bytes": 217082,
+      "sha256": "21f9052750000f52c17738b50f3a1a414ddf8e2cd0a28ff0b405ba2872c577d7"
+    },
+    {
+      "file": "assets/models/animations/Dying.fbx",
+      "bytes": 563104,
+      "sha256": "9696a930700a4daa3670c37fbf3ad51577a87c7b0cbf49025e8c1d90e29515ef"
+    },
+    {
+      "file": "assets/models/animations/Fighting_Idle.fbx",
+      "bytes": 529712,
+      "sha256": "ad4391b9c781f43efc7e02a1be1d1a4da13eeee535fa107c32096f43928ce646"
+    },
+    {
+      "file": "assets/models/animations/Hit_Reaction.fbx",
+      "bytes": 385280,
+      "sha256": "9368c40fa5437109123d030e5de11a7f9eef0aecb88da4b051f261fa09c73a83"
+    },
+    {
+      "file": "assets/models/animations/Kicking.fbx",
+      "bytes": 392016,
+      "sha256": "931485d3c4f6993197b47dc2493ac1b3ac5a103f3dc0823c36d17fbea5f3ea1c"
+    },
+    {
+      "file": "assets/models/animations/Punching.fbx",
+      "bytes": 345008,
+      "sha256": "bd72249cd1abd63e5756e7596be8957720993275255a36990f04bdfce7507678"
+    },
+    {
+      "file": "assets/models/animations/Roundhouse_Kick.fbx",
+      "bytes": 545920,
+      "sha256": "830127a71579c6481b50c4c4a9f92086eaf61cd082327c6a485c6d0c45c6f675"
+    },
+    {
+      "file": "assets/models/animations/Standing_Block_Idle.fbx",
+      "bytes": 534320,
+      "sha256": "0d79e425dc6757a1042261863458f120de995d4e6ed6104479e27e6951e53f07"
+    },
+    {
+      "file": "assets/models/animations/Taunt.fbx",
+      "bytes": 392960,
+      "sha256": "86ac69e918b9693afecb38ba9b0d4090c7d4f380563e8aefc396554a430bd836"
+    },
+    {
+      "file": "assets/models/animations/Victory.fbx",
+      "bytes": 548800,
+      "sha256": "c2ecfbab5cd96e3c263d47ef0e2299372b2677e7f42207337d4ad787fce41647"
+    },
+    {
+      "file": "assets/models/animations/Walking.fbx",
+      "bytes": 366208,
+      "sha256": "fb60dd99df0d6d288fe41b5da86ebc4e31f86dd164922977664c080e9630d4f2"
+    },
+    {
+      "file": "assets/models/animations/Uppercut.fbx",
+      "bytes": 397776,
+      "sha256": "722de07da50b464096d6dba047b844b80017a4d7d3dc5308bcbc7ead7ce41aeb"
+    },
+    {
+      "file": "assets/models/animations/Jumping.fbx",
+      "bytes": 457360,
+      "sha256": "74f96d7bd372180bc00991fb52b5f2d2c93cdadc5aadab74676719ffb55e7707"
+    },
+    {
+      "file": "assets/models/animations/Dodging_Right.fbx",
+      "bytes": 380064,
+      "sha256": "ddb37874eb8d12ae51fb5f9bbf778f51900a8722fe3e974115e5d2fb58d3ff38"
+    },
+    {
+      "file": "assets/models/animations/Back_Hand_Cross.fbx",
+      "bytes": 435216,
+      "sha256": "8b225e7d62d693a70728f658adfd7ff7622d6682e6a194c480af3407b1614f82"
+    },
+    {
+      "file": "assets/models/animations/Armada.fbx",
+      "bytes": 448320,
+      "sha256": "2e62eb7ebe6b86f0e6afb8309662f6bd9715b8dc041dd8bcc89538894152764e"
+    },
+    {
+      "file": "assets/models/animations/Shoulder_Throw_Aggressor.fbx",
+      "bytes": 860944,
+      "sha256": "e9b115143d843ffb1d8027cb17ca239230daac00f03b9891df0cceada74cfd9a"
+    },
+    {
+      "file": "assets/models/tier1-fallback/1dt-arcade-champion.glb",
+      "bytes": 487540,
+      "sha256": "3ac538879af184780e4faf52993a7c7f66adf7adfabc9ee7273aa0e16b46b6a1"
+    },
+    {
+      "file": "assets/models/tier1-fallback/1dt-cossack-dancer.glb",
+      "bytes": 1368716,
+      "sha256": "df8d62eaeb18ef90fce7ef17afdc760bd8c60d019d1dc9476eeb36a53ff0d43a"
+    },
+    {
+      "file": "assets/models/tier1-fallback/1dt-day-of-the-dead-baker.glb",
+      "bytes": 332780,
+      "sha256": "f437c0a81b8705b515a6fbd4af1c2c5dae59f7ee68343dcb8953bba5e565b46c"
+    },
+    {
+      "file": "assets/models/tier1-fallback/1dt-film-studio-stunt-performer.glb",
+      "bytes": 544776,
+      "sha256": "3cd1745623b650bd016f96896c3fbb7e1b781551d01eab96aede0df46a68ba76"
+    },
+    {
+      "file": "assets/models/tier1-fallback/1dt-kitchen-home-cook.glb",
+      "bytes": 612232,
+      "sha256": "1dad9b3374e9ba2adca59f19347b8de280401df38a4ce340f4dfd667bfc3b182"
+    },
+    {
+      "file": "assets/models/tier1-fallback/night-market-cook.glb",
+      "bytes": 368028,
+      "sha256": "bafcc3c75c1b52c1ef8cf237fe17b72c3302e760d0d2df6504aefb60fdc8b7db"
+    },
+    {
+      "file": "assets/models/rigged/rocketbox-chef-female-01-mixamo.fbx",
+      "bytes": 615232,
+      "sha256": "f05bfd65d8abf0aa9d501a5c24d0d1284ee0f711575125ac5f1d7a586fbe06a6"
+    },
+    {
+      "file": "assets/models/rigged/rocketbox-construction-male-01-mixamo.fbx",
+      "bytes": 689280,
+      "sha256": "4cfe8171d43fb0d6f17fa0af0a38db51157d1594877b768276cbbbbe1152caa2"
+    },
+    {
+      "file": "assets/models/rigged/rocketbox-male-adult-01-mixamo.fbx",
+      "bytes": 667856,
+      "sha256": "e88043ed390b58a568b6c0924353554424637a8ea6be80bd9d4e3addb3fec927"
+    },
+    {
+      "file": "assets/models/rigged/rocketbox-military-male-01-mixamo.fbx",
+      "bytes": 1004176,
+      "sha256": "fd5389736c8417761ebdffb1c15143bbb5830ca2c5e4278cf4729804c5af87ef"
+    },
+    {
+      "file": "assets/models/rigged/rocketbox-sports-male-01-mixamo.fbx",
+      "bytes": 644864,
+      "sha256": "957ce083de18200cf4e5e6680d54a118c21fafee0291425c6a4d8351319dc30d"
+    },
+    {
+      "file": "assets/audio/sfx/punch.ogg",
+      "bytes": 6001,
+      "sha256": "c60cececfdf13bcd6a3e91722d300f8f4d90d870ee162fa93ea225b50949fb4e"
+    },
+    {
+      "file": "assets/audio/sfx/kick.ogg",
+      "bytes": 6128,
+      "sha256": "abca4cfaf90a2f525c2f2884988c551d43d4dc2ceb4091ca510e4816a3ae23dd"
+    },
+    {
+      "file": "assets/audio/sfx/shield-block.ogg",
+      "bytes": 6329,
+      "sha256": "47b5934da7f9d96584e2f11a7270abf71c635094ac1a37771efaee5880b6131e"
+    },
+    {
+      "file": "assets/audio/sfx/body-fall.ogg",
+      "bytes": 11273,
+      "sha256": "5923adafe7d66d04de465113fa14efddfee63f98763c6b75ee2c92ef56c5e627"
+    },
+    {
+      "file": "assets/audio/sfx/LICENSE.txt",
+      "bytes": 496,
+      "sha256": "c3a207a4af1da48ca93ee30d6e7faa4d96e75ba41974a83d9fe4d3c88b36fba5"
+    },
+    {
+      "file": "assets/audio/sfx/sword-swing.ogg",
+      "bytes": 8279,
+      "sha256": "8f0c16302b7afa5ffa97cd4546e32a66340891f3c680d1162941bbb676093b72"
+    },
+    {
+      "file": "shots/fight-390-facing-right.png",
+      "bytes": 157003,
+      "sha256": "49de2419ea04ec3d2491fa3d9e8452c4565c845e78a66d708372aff0fd80fd52"
+    },
+    {
+      "file": "shots/fight-390-facing-left.png",
+      "bytes": 161340,
+      "sha256": "3340385a1e7317630484c6c41b200127ce0bfbddd79f7a568e100b50289687fc"
+    },
+    {
+      "file": "shots/fight-390-ult.png",
+      "bytes": 359147,
+      "sha256": "ef33e1258a8b43c397d88ffe1c08c92906f234f5180361dbfb96eec37db030e3"
+    },
+    {
+      "file": "shots/fight-390-impact.png",
+      "bytes": 327255,
+      "sha256": "1735e56b296b290a188101eb1752b91f9a2976631939da93bf2b7379778466a6"
+    },
+    {
+      "file": "shots/fight-portrait.png",
+      "bytes": 151648,
+      "sha256": "c6fdaa91abaa402a550b8d0cb5f75f88a5c76d8d423cf369e88999d6b5feb6be"
+    },
+    {
+      "file": "shots/fight-844-facing-right.png",
+      "bytes": 186291,
+      "sha256": "746d86fc3c4134f5e22d0dd7fecdf2d85b912eee9dc0b1614d46de72ac7aaf0b"
+    },
+    {
+      "file": "shots/fight-844-facing-left.png",
+      "bytes": 192476,
+      "sha256": "0b0dbbf556f6361a3033bbbe7aa4438643fea5ffd95ca57e0b967d9d5a8d268a"
+    },
+    {
+      "file": "shots/fight-844-ult.png",
+      "bytes": 255148,
+      "sha256": "e00af43f61d39d51677cb238fbab03d9893f796d94bcc57fa21959ff4ca618e9"
+    },
+    {
+      "file": "shots/fight-844-impact.png",
+      "bytes": 203323,
+      "sha256": "142983932577c16c0e9d5663eae223ac133e0315df8b6288aec508c1956c137c"
+    },
+    {
+      "file": "shots/fight-landscape.png",
+      "bytes": 177536,
+      "sha256": "ceec24216839c404c365cf4549d39c2b421d04961b47c0fc875b4a5d13cca25b"
+    },
+    {
+      "file": "shots/fight-1024-facing-right.png",
+      "bytes": 279773,
+      "sha256": "0d679c5393a4415368a9f849230e09949087d5c043a0dbb31a21118e6a1ecd82"
+    },
+    {
+      "file": "shots/fight-1024-facing-left.png",
+      "bytes": 288849,
+      "sha256": "48394729e3d1156de4f088b2de2800293b2cb0152d01d7e16cd86dfb445986a0"
+    },
+    {
+      "file": "shots/fight-1024-ult.png",
+      "bytes": 197760,
+      "sha256": "100daf0e7a1812f89ef8536072896ff18cad33a7ea27b4468f74b310c502b7cb"
+    },
+    {
+      "file": "shots/fight-1024-impact.png",
+      "bytes": 189502,
+      "sha256": "c021ffaaaa29e0a18e6ef79f662742ea118b1a3cfb67dc36f395817551175ff2"
+    },
+    {
+      "file": "shots/fight-desktop-1024.png",
+      "bytes": 191519,
+      "sha256": "71d62b5b6a1224876cc3b95eeba5de70b8a3fa11f893ddd9dbac1f16f1f92e9f"
+    },
+    {
+      "file": "shots/fight-390-action-punch.png",
+      "bytes": 110023,
+      "sha256": "eb996fd62213008aff5b58f9ee7791e87ab7696313c4be9e0fda59aa76494120"
+    },
+    {
+      "file": "shots/fight-390-action-cross.png",
+      "bytes": 218888,
+      "sha256": "0c33d9109c8305b84f5987eba596ec3fd6990548a06c7526eca1c05479adafb8"
+    },
+    {
+      "file": "shots/fight-390-action-launch.png",
+      "bytes": 105933,
+      "sha256": "8085c7b16576b97be432ab4e60931970121a9c4fd26da5125ebeefb00c43a470"
+    },
+    {
+      "file": "shots/fight-390-action-throw.png",
+      "bytes": 216004,
+      "sha256": "a8d8fac1bbefdb7bb11dce1b0f2f0520af8aef73f47245e270a4b5c2190401fb"
+    },
+    {
+      "file": "shots/fight-390-action-jump.png",
+      "bytes": 108827,
+      "sha256": "dbabf811403002d82e17d870e7c9a35971400ba6ac4e810f2b5f923bbec8fe5b"
+    },
+    {
+      "file": "shots/fight-390-action-kick.png",
+      "bytes": 215894,
+      "sha256": "a61c15e66fa55b950b5ab968ec2160b2f286321f030aace27daa05ade5464693"
+    },
+    {
+      "file": "shots/fight-390-action-dash.png",
+      "bytes": 103726,
+      "sha256": "68a810aefc351a352512eec43a6e26405db09dfcfba9f6409feb6a4f92169efd"
+    },
+    {
+      "file": "shots/fight-844-action-punch.png",
+      "bytes": 132753,
+      "sha256": "36d158284e2193fb9b963f97febf6351bf01dcb19616f90fbbe02d7d754a7c53"
+    },
+    {
+      "file": "shots/fight-844-action-cross.png",
+      "bytes": 134494,
+      "sha256": "d3b7f511454a25f655db16bd1f029ee1e6802c33323839c7b4f41f6062f19781"
+    },
+    {
+      "file": "shots/fight-844-action-launch.png",
+      "bytes": 220176,
+      "sha256": "af0866bfd75f86912caf969d02206a6a24aea1f1c1fb5d2adf966c3375a7a0aa"
+    },
+    {
+      "file": "shots/fight-844-action-throw.png",
+      "bytes": 217273,
+      "sha256": "3b71cb5e7039079b05332eb4b51ac72284333c59c338d20083351cc9b29156d8"
+    },
+    {
+      "file": "shots/fight-844-action-jump.png",
+      "bytes": 132037,
+      "sha256": "b15d4d7ea328569eb0e151bfe0301fe30880718f4995eb698ef2d200d2a01d74"
+    },
+    {
+      "file": "shots/fight-390-wind.png",
+      "bytes": 157033,
+      "sha256": "72f6b53ccc35e9dae079dd806c2a68a08c5bfcf52b353663a4b912e27b59a66e"
+    },
+    {
+      "file": "shots/fight-390-ult-middle.png",
+      "bytes": 138239,
+      "sha256": "a359ff702bc6daaad656e59ec9612cac85ccdddb66aa99c0acb921815c436546"
+    },
+    {
+      "file": "shots/fight-390-ult-fire.png",
+      "bytes": 206616,
+      "sha256": "bd439634e8c136523869027cba2f20cc95fcd3497815417aa00c13a2572b1002"
+    },
+    {
+      "file": "shots/fight-844-wind.png",
+      "bytes": 181763,
+      "sha256": "61a5e13ff1ef6ca5b561ff771d5c36abc99b98b2d47f09da580a02abfa0bb770"
+    },
+    {
+      "file": "shots/fight-844-ult-middle.png",
+      "bytes": 164614,
+      "sha256": "1b290fdda3bac952cda6890b9a57ec0af8bb72789f3a660d3e60948722a9f5ba"
+    },
+    {
+      "file": "shots/fight-844-ult-fire.png",
+      "bytes": 275152,
+      "sha256": "4bcd2bbda538063bc1c18ad63785dd88c1bc5e5a93de34354698cd3af183d3bf"
+    },
+    {
+      "file": "shots/fight-1024-wind.png",
+      "bytes": 282386,
+      "sha256": "ed65a9a892cc2dc6bff19679310731a11072046bd5ad5d330bed80a39a30ec66"
+    },
+    {
+      "file": "shots/fight-1024-ult-middle.png",
+      "bytes": 266272,
+      "sha256": "d389d02aaae367ef331f5587a9bee013141724b5d59ccde7e87ecfc750fc0eb8"
+    },
+    {
+      "file": "shots/fight-1024-ult-fire.png",
+      "bytes": 281145,
+      "sha256": "7cf3654a575cedfe63dda7ebae30a9d6332995c37603450288494946c6948897"
+    },
+    {
+      "file": "shots/fight-390-spam-1.png",
+      "bytes": 177516,
+      "sha256": "6b16d84c52dbd000d1ee79479aafefff60e7d9a7d7956a54cb2d398f9b0ff098"
+    },
+    {
+      "file": "shots/fight-390-spam-2.png",
+      "bytes": 177558,
+      "sha256": "52d280bd061078cc40d64e0377d87a01822a18f25ea74cb5ea07e041089e8cc3"
+    },
+    {
+      "file": "shots/fight-desktop.png",
+      "bytes": 283769,
+      "sha256": "54b912710b9137e092d851ae3d61a4ab0ec2b12bed99519a9e00dce97dcfec95"
+    },
+    {
+      "file": "PROTOTYPE-3D.md",
+      "bytes": 22665,
+      "sha256": "6a85355a17d4a193c4e370b484bcecb16d267e46f1c3af21575acc311a434827"
+    }
+  ]
+}

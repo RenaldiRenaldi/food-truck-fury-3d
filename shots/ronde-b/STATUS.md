@@ -1,13 +1,23 @@
-# Ronde B — living night market
+# Ronde B — complete
 
-Baseline: `082d7c4` (accepted Ronde A). Scope: crowd, stall life, senja/hujan/festival lighting, sign-safe HUD, whole-pair winner framing. Ronde C is out of scope.
+Baseline: `082d7c4` (accepted Ronde A). Runtime: `446265389d25361e14740d9ada715c0d8fd48141`. Scope stops at Ronde B.
 
-Runtime changes:
-- 27 simple market people: rear spectators and side spectators, including two stall attendants. Idle sway becomes raised-arm bouncing after unblocked heavy hits; KO gets a longer reaction. Instanced bodies, heads, hair, arms and side trouser legs add no shadow maps or lights.
-- Stall attendants serve at the windows; steam rises above the counters and existing bulbs/lanterns pulse gently.
-- Title controls choose SENJA, HUJAN or FESTIVAL. Hujan adds rain and cooler lighting/wetter floor; all moods reuse the existing light set.
-- Accepted Ronde A HUD rail and result framing retained. Finish camera now pulls back rather than pushing in. Fighter motion, wardrobe/tool clearance and original suite thresholds unchanged.
+## Changes
 
-Verification in progress. Local diagnostic captures under `local/` establish desktop title, crowd, compact spark and natural KO with both fighters in frame. They predate the final attendant visibility/side-leg correction and are not final hosted evidence. The delayed diagnostic screenshot missed the brief cheering interval; final harness retains four rendered canvas frames tied to reaction state as well as full DOM screenshots.
+- 27 instanced market people: rear/side spectators and two visible stall attendants. Idle sway, outward raised-arm heavy-hit reaction, longer overhead KO cheer; side spectators have trouser legs.
+- Attendants serve at the windows; counter steam rises and existing bulbs/lanterns pulse.
+- SENJA / HUJAN / FESTIVAL title controls reuse existing lights. Hujan adds rain and cooler lighting/wetter floor.
+- Accepted sign-safe HUD rail and whole-pair result framing retained; finish camera pulls back. Ronde A motion, wardrobe/tool clearance, contact sparks and shadows preserved. `src/wardrobe.js`, `src/retarget.js` and `tests/phone-check.cjs` are unchanged from the accepted baseline.
 
-Required before completion: original suite 3/3, hosted review at 1024×576 / 390×844 / 844×390, natural KO, browser-loaded source hashes, Pages byte receipt. No OpenGame deploy/submit. No edits to the 2D repository or shots/video-analysis-20261211/.
+## Verification
+
+- Original suite: **PASS 3/3**, 390×844, 844×390, 1024×576; zero errors. Receipt: `suite/phone-results.json`, log: `suite.log`. All six ten-tap cases delivered 10/10: arrival 1396.2–1480.4 ms, recovery 386.4–490.0 ms. Original limits remain 2000 ms / 1000 ms.
+- Hosted player route: **PASS**, three moods, crowd count 27, zero browser errors. Browser-loaded SHA-256 matches checkout for index, main, market, wardrobe and CSS (`live/live-results.json`). Natural KO used real keys: one roundhouse plus five throws; Taco Titan wins; result camera distance 7.2.
+- Parent personally opened hosted captures at all three required sizes: desktop title/idle, hit cheer, overhead KO cheer, complete winner+loser result; portrait and landscape title/fight; rainy and festival fresh fight captures. Independent reviewer also opened desktop and mobile captures. HUD/neon clearance, stall attendants/steam and full fighter framing pass.
+- One actual rendered WebGL frame per reaction is retained with its read-only state (`desktop-hit-crowd-0.png`, `desktop-ko-crowd-0.png` and matching state JSON). These intentionally omit DOM overlays; full-page idle/result captures establish HUD framing.
+- Earlier hujan/festival screenshots contained stale spark shapes and are rejected. Accepted variants are `desktop-hujan-fight-fresh.png` and `desktop-festival-fight-fresh.png`: four fresh compositor frames each; raw combat-fx canvas has zero alpha pixels before/after and burstVisible=false. Receipt: `live/fresh-variants.json`.
+- Pages runtime receipt: `pages-runtime.json`, **93 files byte-identical**, runtime bytes 39,030,813, deployed runtime commit `4462653`. Final evidence commit changes no runtime files; re-run `python3 tests/verify-pages.py` after its push for the final HEAD receipt.
+
+Transport limitation: Chromium direct HTTPS navigation fails with ERR_TUNNEL_CONNECTION_FAILED in this VM. Live captures use the existing curl HTTPS forwarding shim to serve actual hosted bytes into Chromium; CDN Three is mirrored locally. This verifies hosted content, browser rendering and real menu/key input, not direct Chromium network transport or physical phones.
+
+No OpenGame deploy/submit. No changes to the 2D repository or `shots/video-analysis-20261211/`. Preexisting Ronde A status edits and unrelated untracked work remain outside this commit. STOP; no Ronde C work.

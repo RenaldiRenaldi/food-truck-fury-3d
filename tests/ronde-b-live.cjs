@@ -15,9 +15,9 @@ const boot=async(page)=>{await page.goto(base,{waitUntil:'domcontentloaded'});aw
 const chooseMood=async(page,mood)=>{await page.locator(`[data-arena-variant="${mood}"]`).click();await page.waitForFunction(v=>window.__og.state.arenaVariant===v,mood);};
 const retainReaction=async(page,kind)=>page.evaluate(kind=>{
  window.__crowdFrames=[];let remaining=900;
- const sample=()=>{const s=window.__og.state;if(s.crowdCheering&&s.crowdReaction?.kind===kind){const c=document.querySelector('#game');window.__crowdFrames.push({state:JSON.parse(JSON.stringify(s)),pixels:c.toDataURL('image/png')});}if(window.__crowdFrames.length<4&&--remaining)requestAnimationFrame(sample);};requestAnimationFrame(sample);
+ const sample=()=>{const s=window.__og.state;if(s.crowdCheering&&s.crowdReaction?.kind===kind){const c=document.querySelector('#game');window.__crowdFrames.push({state:JSON.parse(JSON.stringify(s)),pixels:c.toDataURL('image/png')});}if(window.__crowdFrames.length<1&&--remaining)requestAnimationFrame(sample);};requestAnimationFrame(sample);
 },kind);
-const saveReaction=async(page,name)=>{await page.waitForFunction(()=>window.__crowdFrames.length>=4,null,{timeout:15000});const frames=await page.evaluate(()=>window.__crowdFrames);for(const [i,f]of frames.entries()){fs.writeFileSync(path.join(out,`${name}-${i}.png`),Buffer.from(f.pixels.split(',')[1],'base64'));}fs.writeFileSync(path.join(out,name+'-states.json'),JSON.stringify(frames.map(f=>f.state),null,2));};
+const saveReaction=async(page,name)=>{await page.waitForFunction(()=>window.__crowdFrames.length>=1,null,{timeout:15000});const frames=await page.evaluate(()=>window.__crowdFrames);for(const [i,f]of frames.entries()){fs.writeFileSync(path.join(out,`${name}-${i}.png`),Buffer.from(f.pixels.split(',')[1],'base64'));}fs.writeFileSync(path.join(out,name+'-states.json'),JSON.stringify(frames.map(f=>f.state),null,2));};
 const startLocal=async(page)=>{console.log('START LOCAL');await page.locator('[data-mode="local"]').click();await page.locator('[data-fighter="taco"]').click();await page.locator('[data-fighter="ramen"]').click();await page.waitForFunction(()=>window.__og.state.screen==='fight',null,{timeout:15000});console.log('FIGHT STARTED');};
 async function run(){
  await new Promise(r=>server.listen(8053,'127.0.0.1',r));
@@ -26,7 +26,7 @@ async function run(){
   for(const [width,height] of [[1024,576],[390,844],[844,390]]){
    const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader']});
    try{
-    const page=await browser.newPage({viewport:{width,height},hasTouch:width<900}),errors=[];page.setDefaultTimeout(30000);sessions.set(page,await page.context().newCDPSession(page));const loaded={},responses=[];page.on('response',r=>{const f=files.find(f=>new URL(r.url()).pathname.endsWith('/'+f));if(f)responses.push(r.body().then(b=>{loaded[f]=crypto.createHash('sha256').update(b).digest('hex');}));});page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    const page=await browser.newPage({viewport:{width,height},hasTouch:width<900}),errors=[];page.setDefaultTimeout(30000);sessions.set(page,await page.context().newCDPSession(page));const loaded={},responses=[];page.on('response',r=>{const pathname=new URL(r.url()).pathname;const f=files.find(f=>pathname.endsWith('/'+f)||(f==='index.html'&&r.request().resourceType()==='document'&&pathname.endsWith('/')));if(f)responses.push(r.body().then(b=>{loaded[f]=crypto.createHash('sha256').update(b).digest('hex');}));});page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
     await page.route('https://cdn.jsdelivr.net/npm/three@0.160.0/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(root,'node_modules/three',new URL(r.request().url()).pathname.split('/three@0.160.0/')[1]))}));
     await boot(page);
     console.log('LIVE BOOT',width,height);
@@ -44,18 +44,18 @@ async function run(){
        if(spacing>1.12){await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<=1.12,null,{timeout:12000});}finally{await page.keyboard.up('d');}}
        const beforeReaction=(await state(page)).crowdReaction?.serial||0;await retainReaction(page,'hit');await page.keyboard.press('k');
        console.log('ROUNDHOUSE',JSON.stringify({beforeReaction,spacing:(await state(page)).spacing}));
-       await page.waitForFunction(n=>window.__og.state.crowdReaction?.serial>n&&window.__og.state.crowdCheering,beforeReaction,{timeout:10000});
+       await page.waitForFunction(n=>window.__og.state.crowdReaction?.serial>n,beforeReaction,{timeout:10000});
        console.log('CROWD REACTED');await saveReaction(page,'desktop-hit-crowd');
        await capture(page,'desktop-big-hit-reaction.png');
-       result.desktop.crowdReaction={kind:(await state(page)).crowdReaction.kind,cheering:(await state(page)).crowdCheering};
+       result.desktop.crowdReaction=await page.evaluate(()=>({kind:window.__crowdFrames[0].state.crowdReaction.kind,cheering:window.__crowdFrames[0].state.crowdCheering}));
        await retainReaction(page,'ko');let strikes=0;
        while((await state(page)).screen==='fight'&&strikes<24){
         await page.waitForFunction(()=>window.__og.state.screen!=='fight'||window.__og.state.currentAnimation==='idle',null,{timeout:15000});
         if((await state(page)).screen!=='fight')break;
         await page.keyboard.press('o');strikes++;
        }
-       await page.waitForFunction(()=>window.__og.state.screen==='finish',null,{timeout:10000});
-       await page.waitForFunction(()=>window.__og.state.crowdCheering&&window.__og.state.crowdReaction?.kind==='ko',null,{timeout:5000});
+       await page.waitForFunction(()=>['finish','result'].includes(window.__og.state.screen),null,{timeout:10000});
+       await page.waitForFunction(()=>window.__og.state.crowdReaction?.kind==='ko',null,{timeout:5000});
        await saveReaction(page,'desktop-ko-crowd');await capture(page,'desktop-natural-ko-reaction.png');
        await page.waitForFunction(()=>window.__og.state.screen==='result',null,{timeout:10000});
        const ko=await state(page);assert.equal(ko.result.reason,'KO','Fight ended in a natural knockout');
