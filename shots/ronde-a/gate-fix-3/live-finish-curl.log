@@ -1,0 +1,569 @@
+BOOT {
+  screen: undefined,
+  loaded: false,
+  text: 'PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'PLAYER 2\n' +
+    'P1 SYNERGY\n' +
+    'P1 COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'LOADING ARENA…\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'LOADING FIGH'
+}
+BOOT {
+  screen: undefined,
+  loaded: false,
+  text: 'PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'PLAYER 2\n' +
+    'P1 SYNERGY\n' +
+    'P1 COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'LOADING ARENA…\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'LOADING FIGH'
+}
+BOOT {
+  screen: undefined,
+  loaded: false,
+  text: 'PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'PLAYER 2\n' +
+    'P1 SYNERGY\n' +
+    'P1 COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'LOADING ARENA…\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'LOADING FIGH'
+}
+BOOT {
+  screen: undefined,
+  loaded: false,
+  text: 'PLAYER 1\n' +
+    '60\n' +
+    'ROUND 1\n' +
+    'PLAYER 2\n' +
+    'P1 SYNERGY\n' +
+    'P1 COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'LOADING ARENA…\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'LOADING FIGH'
+}
+BOOT {
+  screen: 'title',
+  loaded: true,
+  text: 'SOUND ON\n' +
+    '\n' +
+    'SIX CHEFS. ONE STREET. NO RESERVATIONS.\n' +
+    '\n' +
+    'FOOD-TRUCK\n' +
+    'FURY\n' +
+    '\n' +
+    'SIX CHEFS. ONE PRIME STALL SPOT.\n' +
+    '\n' +
+    'VS CPU\n' +
+    '01 / TAKE ON THE MARKET →\n' +
+    'LOCAL 2P\n' +
+    '02 / SHARE A KEYBOARD →\n' +
+    '\n' +
+    'HOW TO PLAY\n' +
+    'A / D move · J jab '
+}
+LOADED 844
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Smokehouse Sam · PLAYER 1\n' +
+    '58\n' +
+    'ROUND 1\n' +
+    'Taco Titan · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BAC'
+}
+STATE 844 fight idle 2.1 false false
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Smokehouse Sam · PLAYER 1\n' +
+    '43\n' +
+    'ROUND 1\n' +
+    'Taco Titan · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BAC'
+}
+STATE 844 fight idle 2.1 false false
+CAPTURE 844 sam-idle-taco-left
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Smokehouse Sam · PLAYER 1\n' +
+    '28\n' +
+    'ROUND 1\n' +
+    'Taco Titan · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BAC'
+}
+STATE 844 fight block 2.1 true false
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Smokehouse Sam · PLAYER 1\n' +
+    '13\n' +
+    'ROUND 1\n' +
+    'Taco Titan · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BAC'
+}
+STATE 844 fight block 2.1 true false
+CAPTURE 844 block-held
+BOOT {
+  screen: 'select',
+  loaded: true,
+  text: 'SOUND ON\n' +
+    '\n' +
+    'THE NIGHT MARKET ROSTER\n' +
+    '\n' +
+    'PLAYER 2 · CHOOSE YOUR CHEF\n' +
+    '01 / GRAPPLER\n' +
+    'Taco Titan\n' +
+    'HP 110 · POWER 120 · SPEED 0.92\n' +
+    'ULT / EL GRANDE FEAST\n' +
+    '02 / RUSHDOWN\n' +
+    'Ramen Ronin\n' +
+    'HP 95 · POWER 92 · SPEED 1.42\n' +
+    'UL'
+}
+STATE 844 fight idle 2.1 false false
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '51\n' +
+    'ROUND 1\n' +
+    'Smokehouse Sam · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BAC'
+}
+STATE 844 fight idle 2.1 false false
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '36\n' +
+    'ROUND 1\n' +
+    'Smokehouse Sam · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BAC'
+}
+CAPTURE 844 taco-right-sam-left
+AT CONTACT RANGE 844
+STATE 844 fight idle 1.08 false true
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '14\n' +
+    'ROUND 1\n' +
+    'Smokehouse Sam · PLAYER 2\n' +
+    'P1 SYNERGY 12%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 5% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BA'
+}
+STATE 844 fight idle 1.08 false true
+RETAINED 844 contact 5
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '06\n' +
+    'ROUND 1\n' +
+    'Smokehouse Sam · PLAYER 2\n' +
+    'P1 SYNERGY 12%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 5% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BA'
+}
+STATE 844 intro idle 1.08 false false
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '56\n' +
+    'ROUND 1\n' +
+    'Smokehouse Sam · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BAC'
+}
+STATE 844 fight idle 1.08 false true
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '47\n' +
+    'ROUND 1\n' +
+    'Smokehouse Sam · PLAYER 2\n' +
+    'P1 SYNERGY 44%\n' +
+    'COMBO x1\n' +
+    'P1 ULT LOCKED\n' +
+    'P1 · 1 Hit Combo / 8 Damage\n' +
+    'P2 SYNERGY 10% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'T'
+}
+STATE 844 fight launch 1.08 false true
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Taco Titan · PLAYER 1\n' +
+    '26\n' +
+    'ROUND 1\n' +
+    'Smokehouse Sam · PLAYER 2\n' +
+    'P1 SYNERGY 44%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 10% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'B'
+}
+RETAINED 844 launched 2
+STATE 844 fight idle 1.08 false true
+BOOT {
+  screen: 'select',
+  loaded: true,
+  text: 'SOUND ON\n' +
+    '\n' +
+    'THE NIGHT MARKET ROSTER\n' +
+    '\n' +
+    'PLAYER 2 · CHOOSE YOUR CHEF\n' +
+    '01 / GRAPPLER\n' +
+    'Taco Titan\n' +
+    'HP 110 · POWER 120 · SPEED 0.92\n' +
+    'ULT / EL GRANDE FEAST\n' +
+    '02 / RUSHDOWN\n' +
+    'Ramen Ronin\n' +
+    'HP 95 · POWER 92 · SPEED 1.42\n' +
+    'UL'
+}
+STATE 844 intro idle 1.08 false false
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Smokehouse Sam · PLAYER 1\n' +
+    '59\n' +
+    'ROUND 1\n' +
+    'Taco Titan · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BAC'
+}
+STATE 844 fight idle 1.08 false true
+BOOT {
+  screen: 'finish',
+  loaded: true,
+  text: 'Smokehouse Sam · PLAYER 1\n' +
+    '44\n' +
+    'ROUND 1\n' +
+    'Taco Titan · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x1\n' +
+    'P1 ULT LOCKED\n' +
+    'P1 · 1 Hit Combo / 18 Damage\n' +
+    'P2 SYNERGY 35% · COMBO x0 · ULT LOCKED\n' +
+    'K.O.\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAU'
+}
+STATE 844 finish throw 1.08 false true
+BOOT {
+  screen: 'finish',
+  loaded: true,
+  text: 'Smokehouse Sam · PLAYER 1\n' +
+    '44\n' +
+    'ROUND 1\n' +
+    'Taco Titan · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x1\n' +
+    'P1 ULT LOCKED\n' +
+    'P1 · 1 Hit Combo / 18 Damage\n' +
+    'P2 SYNERGY 35% · COMBO x0 · ULT LOCKED\n' +
+    'K.O.\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAU'
+}
+STATE 844 finish throw 1.08 false true
+RETAINED 844 ko-transition 5
+BOOT {
+  screen: 'result',
+  loaded: true,
+  text: 'SOUND ON\nMENU\n\nKO · Smokehouse Sam WINS\n\nYOU WIN\nNEXT ROUNDMAIN MENU'
+}
+STATE 844 result victory 1.08 false false
+CAPTURE 844 natural-ko
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Smokehouse Sam · PLAYER 1\n' +
+    '60\n' +
+    'ROUND 2\n' +
+    'Taco Titan · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'FIGHT!\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BL'
+}
+STATE 844 fight idle 2.1 false false
+BOOT {
+  screen: 'fight',
+  loaded: true,
+  text: 'Smokehouse Sam · PLAYER 1\n' +
+    '45\n' +
+    'ROUND 2\n' +
+    'Taco Titan · PLAYER 2\n' +
+    'P1 SYNERGY 0%\n' +
+    'COMBO x0\n' +
+    'P1 ULT LOCKED\n' +
+    'P2 SYNERGY 0% · COMBO x0 · ULT LOCKED\n' +
+    'SOUND ON\n' +
+    'MENU\n' +
+    '◀\n' +
+    '▶\n' +
+    'JAB\n' +
+    'CROSS\n' +
+    'LAUNCH\n' +
+    'THROW\n' +
+    'JUMP\n' +
+    'KICK\n' +
+    'ROUND\n' +
+    'BLOCK\n' +
+    'BAC'
+}
+STATE 844 fight idle 2.1 false false
+CAPTURE 844 rematch
+LIVE PASS 844

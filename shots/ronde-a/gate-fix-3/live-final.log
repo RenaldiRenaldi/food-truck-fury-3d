@@ -1,0 +1,60 @@
+LOADED 1024
+STATE 1024 intro idle undefined undefined false
+STATE 1024 fight idle 2.1 false false
+CAPTURE 1024 sam-idle-taco-left
+STATE 1024 fight block 2.1 true false
+CAPTURE 1024 block-held
+STATE 1024 select idle 2.1 true false
+STATE 1024 intro idle 2.1 true false
+STATE 1024 fight idle 2.1 false false
+CAPTURE 1024 taco-right-sam-left
+AT CONTACT RANGE 1024
+STATE 1024 fight idle 1.08 false true
+STATE 1024 fight idle 1.08 false true
+RETAINED 1024 contact 5
+STATE 1024 select idle 1.08 false false
+STATE 1024 fight idle 2.1 false false
+STATE 1024 fight idle 1.08 false true
+STATE 1024 fight idle 1.08 false true
+RETAINED 1024 launched 2
+STATE 1024 title idle 1.08 false true
+STATE 1024 fight idle 2.1 false false
+STATE 1024 fight throw 1.08 false true
+STATE 1024 fight throw 1.08 false true
+STATE 1024 finish idle 1.08 false true
+RETAINED 1024 ko-transition 1
+STATE 1024 result victory 1.08 false true
+CAPTURE 1024 natural-ko
+STATE 1024 result victory 1.08 false false
+STATE 1024 fight idle 2.1 false false
+CAPTURE 1024 rematch
+STATE 1024 select idle 2.1 false false
+STATE 1024 fight walk 1.3087705600017547 false false
+STATE 1024 fight idle 1.08 false true
+STATE 1024 fight idle 1.08 false true
+STATE 1024 finish throw 1.08 false true
+RETAINED 1024 sam-ko-transition 3
+STATE 1024 result victory 1.08 false false
+CAPTURE 1024 sam-natural-ko
+LIVE PASS 1024
+LOADED 390
+STATE 390 fight idle 2.1 false false
+CAPTURE 390 sam-idle-taco-left
+STATE 390 fight block 2.1 true false
+CAPTURE 390 block-held
+STATE 390 fight idle 2.1 false false
+CAPTURE 390 taco-right-sam-left
+AT CONTACT RANGE 390
+STATE 390 fight punch 1.08 false true
+RETAINED 390 contact 4
+STATE 390 select idle 1.08 false false
+STATE 390 fight launch 1.08 false true
+RETAINED 390 launched 1
+STATE 390 intro idle 1.08 false true
+STATE 390 fight idle 1.08 false true
+STATE 390 finish throw 1.08 false true
+RETAINED 390 ko-transition 2
+STATE 390 result victory 1.08 false false
+CAPTURE 390 natural-ko
+CAPTURE 390 rematch
+LIVE PASS 390
