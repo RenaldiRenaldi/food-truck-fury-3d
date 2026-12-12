@@ -123,7 +123,7 @@ export function setMarketVariant(name, targets) {
 export function createMarketLife(scene) {
  // The raised rear walkway hides lower bodies; two side spectators serve the stalls.
  const places=[];
- for(let i=0;i<15;i++)places.push({x:-6.7+i*.96,z:-5.72,y:1.68,scale:.82+(i%4)*.055,phase:i*1.71});
+ for(let i=0;i<15;i++)places.push({x:-6.7+i*.96,z:-5.72,y:1.57+(i%3)*.025,scale:.82+(i%4)*.055,phase:i*1.71});
  for(const side of [-1,1])for(let i=0;i<6;i++)places.push({x:side*5.78,z:-4.65+i*.72,y:.03,scale:.84+(i%3)*.07,phase:(i+15+(side>0?6:0))*1.31});
  for(const [index,side]of [[15,-1],[21,1]])Object.assign(places[index],{x:side*4.1,z:-2.30,y:.7,scale:.84,vendor:true});
  const standing=places.filter(p=>p.y===.03);
@@ -146,11 +146,17 @@ export function createMarketLife(scene) {
  for(let i=0;i<places.length;i++){body.setColorAt(i,new THREE.Color(places[i].vendor?'#fff1d5':jackets[i%jackets.length]));head.setColorAt(i,new THREE.Color(skins[(i*3)%skins.length]));hair.setColorAt(i,new THREE.Color(places[i].vendor?'#fff1d5':i%3?'#302432':'#78513a'));}
  body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);head.instanceMatrix.setUsage(THREE.DynamicDrawUsage);armL.instanceMatrix.setUsage(THREE.DynamicDrawUsage);armR.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 
+ // Feathered alpha eliminates the square points of the previous steam.
+ const steamCanvas=document.createElement('canvas');steamCanvas.width=steamCanvas.height=64;
+ const steamContext=steamCanvas.getContext('2d'),gradient=steamContext.createRadialGradient(32,32,0,32,32,32);
+ gradient.addColorStop(0,'rgba(255,255,255,.65)');gradient.addColorStop(.4,'rgba(255,255,255,.32)');gradient.addColorStop(1,'rgba(255,255,255,0)');
+ steamContext.fillStyle=gradient;steamContext.fillRect(0,0,64,64);
+ const steamMap=new THREE.CanvasTexture(steamCanvas);
  const puffs=[];
  for(const x of [-4.08,4.08]){
   const count=24,geometry=new THREE.BufferGeometry(),positions=new Float32Array(count*3);
   geometry.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));
-  const points=new THREE.Points(geometry,new THREE.PointsMaterial({color:'#f6e8dc',size:.16,transparent:true,opacity:.25,depthWrite:false,sizeAttenuation:true}));
+  const points=new THREE.Points(geometry,new THREE.PointsMaterial({color:'#f6e8dc',map:steamMap,size:.43,transparent:true,opacity:.38,depthWrite:false,sizeAttenuation:true}));
   points.name='market-stall-steam';points.frustumCulled=false;scene.add(points);puffs.push({points,positions,x});
  }
  const dropCount=112,dropGeometry=new THREE.BufferGeometry(),dropPositions=new Float32Array(dropCount*2*3);
@@ -164,7 +170,7 @@ export function createMarketLife(scene) {
 
 export function reactMarketCrowd(kind='hit') {
  if(!crowd)return null;
- const now=performance.now(),duration=kind==='ko'?5200:1800;
+ const now=performance.now(),duration=kind==='victory'?6500:kind==='ko'?6000:2600;
  crowdUntil=now+duration;crowdReaction=kind;crowd.serial=++crowdSerial;
  return {kind,serial:crowdSerial,until:crowdUntil};
 }
@@ -173,22 +179,26 @@ export function marketMoodState() {
  return {variant:activeMarketVariant,crowdCount:crowd?.places.length||0,crowdCheering:!!crowd&&crowd.strength>.15,crowdReaction,crowdReactionSerial:crowdSerial,rain:activeMarketVariant==='hujan'};
 }
 
-export function updateMarketAtmosphere(timeSeconds) {
+export function updateMarketAtmosphere(timeSeconds, celebrating=false) {
  if(!crowd)return;
  const now=performance.now();if(now-lastAtmosphereUpdate<33)return;lastAtmosphereUpdate=now;
  const time=timeSeconds||0,p=marketMood[activeMarketVariant];
- const remaining=Math.max(0,crowdUntil-now);crowd.strength=THREE.MathUtils.clamp(remaining/(crowdReaction==='ko'?950:520),0,1);
+ const remaining=Math.max(0,crowdUntil-now);crowd.strength=celebrating?1:THREE.MathUtils.clamp(remaining/(crowdReaction==='hit'?800:1200),0,1);
  const dummy=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),direction=new THREE.Vector3();
  for(let i=0;i<crowd.places.length;i++){
   const person=crowd.places[i],phase=person.phase,cheer=crowd.strength;
-  const bob=Math.sin(time*2.4+phase)*.018+Math.abs(Math.sin(time*11+phase))*cheer*.12;
-  dummy.position.set(person.x,person.y+.24*person.scale+bob,person.z);dummy.rotation.set(0,0,0);dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.body.setMatrixAt(i,dummy.matrix);
-  dummy.position.y=person.y+.63*person.scale+bob;dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.head.setMatrixAt(i,dummy.matrix);
+  const tempo=1.6+(i%5)*.29,sway=Math.sin(time*tempo+phase)*(.055+(i%3)*.018);
+  const bob=Math.sin(time*(tempo*1.27)+phase)*(.026+(i%4)*.009)+Math.abs(Math.sin(time*(7.5+i%4)+phase))*cheer*.15;
+  const lean=Math.sin(time*tempo+phase)*(.09+(i%3)*.025),px=person.x+sway;
+  dummy.position.set(px,person.y+.24*person.scale+bob,person.z);dummy.rotation.set(0,0,lean);dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.body.setMatrixAt(i,dummy.matrix);
+  dummy.position.set(px-lean*.36,person.y+.63*person.scale+bob,person.z);dummy.updateMatrix();crowd.head.setMatrixAt(i,dummy.matrix);
   dummy.position.y+=.025*person.scale;dummy.updateMatrix();crowd.hair.setMatrixAt(i,dummy.matrix);
   for(let armIndex=0;armIndex<2;armIndex++){
    const side=armIndex===0?-1:1,mesh=armIndex===0?crowd.armL:crowd.armR;
-   const rise=person.vendor?-.22+Math.sin(time*3.6+phase+armIndex)*.2:THREE.MathUtils.lerp(-.83,.92,cheer),spread=THREE.MathUtils.lerp(.42,.36,cheer);
-   direction.set(side*spread,rise,.015).normalize();dummy.position.set(person.x+side*.14*person.scale+direction.x*.17*person.scale,person.y+.45*person.scale+bob+direction.y*.17*person.scale,person.z);
+   const wave=Math.sin(time*(tempo+1.1)+phase+armIndex*1.9);
+   const idleRise=person.vendor?-.22+wave*.2:-.64+wave*.32;
+   const rise=THREE.MathUtils.lerp(idleRise,1.0+wave*.18,cheer),spread=THREE.MathUtils.lerp(.5+wave*.22,.45+wave*.2,cheer);
+   direction.set(side*spread,rise,.09*wave).normalize();dummy.position.set(px+side*.14*person.scale-lean*.18+direction.x*.17*person.scale,person.y+.45*person.scale+bob+direction.y*.17*person.scale,person.z+direction.z*.17);
    dummy.quaternion.setFromUnitVectors(up,direction);dummy.scale.setScalar(person.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
   }
  }

@@ -79,8 +79,10 @@ box('stall-top', [10.4, .15, .76], [0, 1.6, -4.25], '#a75535');
 for (const x of [-4.9, -3.3, 3.25, 4.95]) box('stall-post', [.095, 2.45, .1], [x, 1.22, -3.73], '#d3a26b', { metalness: .1 });
 const stallLanterns=[];
 for (const x of [-3.65, 0, 3.65]) {
-  const lantern = new THREE.Mesh(new THREE.BoxGeometry(.29, .48, .29), new THREE.MeshStandardMaterial({ color: '#fbac58', emissive: '#e96822', emissiveIntensity: 1.45, roughness: .45 }));
+  const lantern = new THREE.Mesh(new THREE.BoxGeometry(.34, .55, .34), new THREE.MeshStandardMaterial({ color: '#fbac58', emissive: '#e96822', emissiveIntensity: 1.45, roughness: .45 }));
   lantern.position.set(x, 2.0, -3.76); lantern.castShadow = true; scene.add(lantern);stallLanterns.push(lantern);
+  for(const y of [1.72,2.28])box('lantern-cap',[.39,.045,.39],[x,y,-3.76],'#59372e');
+  for(const y of [1.84,1.98,2.12])box('lantern-rib',[.345,.018,.345],[x,y,-3.76],'#b57643');
   // Emissive lanterns keep the arena inexpensive; only the two large practical fills light the character.
 }
 box('backdrop-shadow', [18, 5, .2], [0, 2.1, -6.0], '#27312d');
@@ -875,7 +877,7 @@ function plantLiveFeet(root,name){
     indices[side]=[...cells.values()].map(v=>v.i);
    }
    surfaces.push({mesh,indices});});
-  const shadows=feet.map(()=>{const shadow=new THREE.Mesh(new THREE.CircleGeometry(.22,32),new THREE.MeshBasicMaterial({color:'#111326',transparent:true,opacity:.58,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));shadow.rotation.x=-Math.PI/2;shadow.scale.y=.8;scene.add(shadow);liveContactShadows.push(shadow);return shadow;});
+  const shadows=feet.map(()=>{const shadow=new THREE.Mesh(new THREE.CircleGeometry(.22,32),new THREE.MeshBasicMaterial({color:'#111326',transparent:true,opacity:.76,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));shadow.rotation.x=-Math.PI/2;shadow.scale.y=.8;scene.add(shadow);liveContactShadows.push(shadow);return shadow;});
   data={feet,surfaces,shadows};liveContacts.set(root,data);
  }
  const airborne=name==='jump'||name==='ko'||reactions.some(r=>r.root===root&&['launcher','slam'].includes(r.kind));
@@ -1161,7 +1163,7 @@ function animate() {
   if(statusDeadline&&performance.now()>=statusDeadline)hideAnnouncement();
   const rawDelta = clock.getDelta();
   const delta = document.hidden ? 0 : Math.min(rawDelta, .5);
-  updateMarketAtmosphere(performance.now()/1000);
+  updateMarketAtmosphere(performance.now()/1000,screen==='result');
   readOnlyState.crowdCheering=marketMoodState().crowdCheering;
   if (mixer) {
     tempVector.set(actorRoot.position.x * .17, 1.04, 0);
@@ -1476,7 +1478,7 @@ function startMatch(){
  simulationWall=performance.now();readOnlyState.timerSeconds=60;readOnlyState.playerHealth=currentHealth;readOnlyState.rivalHealth=enemyHealth;delete readOnlyState.lastHit;camera.position.set(0,2.15,canvas.clientHeight>canvas.clientWidth?7.5:5);updateMeter();unlockAudio();announce('ROUND '+roundNumber+' · 3',1200,false);
 }
 function endRound(){
- roundEnded=true;screen='result';hideAnnouncement();readOnlyState.screen=screen;readOnlyState.phase='result';releaseControls();
+ roundEnded=true;screen='result';triggerCrowdReaction('victory');hideAnnouncement();readOnlyState.screen=screen;readOnlyState.phase='result';releaseControls();
  const p=currentHealth/selected[0].hp,e=enemyHealth/selected[1].hp;
  const winner=p===e?'DRAW':p>e?selected[0].name+' WINS':selected[1].name+' WINS';
  if(p>e)roundWins.p1++;else if(e>p)roundWins.p2++;updateRoundPips();
