@@ -1571,6 +1571,7 @@ document.querySelector('#rematch').addEventListener('click',startMatch);
 // use this path, so every burst follows its own performing limb, in either facing.
 function ultimateEmitter(root,fighter){
  root.updateMatrixWorld(true);
+ if(fighter.id==='taco'){const hand=findBone(root,'LeftHand');return {point:hand.getWorldPosition(new THREE.Vector3()),name:'LeftHand'};}
  if(fighter.fx==='smoke'){
   const foot=findBone(root,'LeftFoot');
   return {point:foot.getWorldPosition(new THREE.Vector3()),name:'LeftFoot'};
@@ -1605,12 +1606,9 @@ function drawUltimateFX(g,b,u,q,w,h,p){
    g.quadraticCurveTo(-direction*reach*.5,-u*(.10+j*.07),-direction*reach,u*(.14-j*.06));g.stroke();
   }
  }else if(kind==='sugar'){
-  // A pressurised cream jet, continuously connected to the piping nozzle.
-  for(let j=0;j<3;j++){
-   g.strokeStyle=j===1?'#ffb4da':'#fff5e7';g.lineWidth=u*(.055-j*.01);g.beginPath();g.moveTo(0,0);
-   g.bezierCurveTo(direction*reach*.3,-u*.06,direction*reach*.7,(j-1)*u*.18,direction*reach,(j-1)*u*.25+u*.08);g.stroke();
-  }
-  for(let j=0;j<15;j++){const f=(j+1)/15,x=direction*reach*f,y=Math.sin(j*2.4+b.age*8)*u*.19*f;g.fillStyle=j%3?'#fff5e7':'#ff88bc';g.beginPath();g.arc(x,y,u*(.012+.018*f),0,Math.PI*2);g.fill();}
+  // Short speed arcs remain attached to the striking bare fist.
+  g.shadowBlur=0;g.strokeStyle='#ffd5e8';g.lineWidth=2;
+  for(let j=0;j<3;j++){g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-direction*reach*.4,-u*(.06+j*.04),-direction*reach*.65,u*(j-1)*.08);g.stroke();}
  }else if(kind==='water'){
   // Yanagiba edge glints fan out from the blade, with no floating food props.
   for(let j=0;j<3;j++){g.strokeStyle=j===1?'#f2ffff':'#63d5ef';g.lineWidth=2+j;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-direction*reach*.45,-u*(.16+j*.10),-direction*reach,u*(.1-j*.09));g.stroke();}
@@ -1619,9 +1617,8 @@ function drawUltimateFX(g,b,u,q,w,h,p){
  }else if(kind==='skewers'){
   for(let j=0;j<5;j++){g.strokeStyle=j%2?'#fff0a4':'#f89432';g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(-direction*reach,u*(j-2)*.085);g.stroke();}
  }else{
-  // Wok toss: ingredients travel outward from the bowl, never a fixed row.
-  g.strokeStyle='#ffc852';g.lineWidth=3;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(direction*reach*.4,-u*.25,direction*reach,-u*.08);g.stroke();
-  for(let j=0;j<11;j++){const f=(j+1)/11,x=direction*reach*f,y=-Math.sin(f*Math.PI)*u*.28+Math.sin(j*2.4)*u*.08*f;g.fillStyle=['#ffc65a','#6ebf53','#ed6140'][j%3];g.beginPath();g.ellipse(x,y,u*.035,u*.018,j,0,Math.PI*2);g.fill();}
+  // Spatula combo ends with a bare-fist speed trail.
+  g.strokeStyle='#ffe1a0';g.lineWidth=3;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-direction*reach*.4,-u*.12,-direction*reach,u*.06);g.stroke();
  }
  g.shadowBlur=0;g.globalAlpha=1;
 }
