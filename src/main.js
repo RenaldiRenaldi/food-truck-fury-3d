@@ -814,10 +814,10 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  const mixer=new THREE.AnimationMixer(mainSkin);
  mixer.clipAction(clips.idle).play();mixer.update(.25);actorRoot.updateMatrixWorld(true);
  for(const mesh of skins)mesh.computeBoundingBox();
- const posed=new THREE.Box3().setFromObject(actorRoot),posedHeight=posed.max.y-posed.min.y;
+ const posed=new THREE.Box3();for(const mesh of skins)posed.union(mesh.boundingBox.clone().applyMatrix4(mesh.matrixWorld));const posedHeight=posed.max.y-posed.min.y;
  actorRoot.scale.multiplyScalar(1.88/posedHeight);actorRoot.updateMatrixWorld(true);
  for(const mesh of skins)mesh.computeBoundingBox();
- const floorY=-new THREE.Box3().setFromObject(actorRoot).min.y;
+ const bodyFloor=new THREE.Box3();for(const mesh of skins)bodyFloor.union(mesh.boundingBox.clone().applyMatrix4(mesh.matrixWorld));const floorY=-bodyFloor.min.y;
  actorRoot.position.y+=floorY;actorRoot.userData.floorY=actorRoot.position.y;
  for(const {object,parent}of chefTools)parent.add(object);
  mixer.stopAllAction();
@@ -909,6 +909,22 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    reach(arm,elbow,hand,fist.lerp(target,weight));
    hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(wrist));actorRoot.updateMatrixWorld(true);
   }
+ });
+ if(fighter.id==='smoke')bake('idle',clips.idle,clips.idle.duration,p=>{
+  for(const side of ['left','right']){
+   const shoulder=world(joint(side+'arm')),headP=world(head);
+   reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.22:-.22),headP.y-.43,shoulder.z+.40));
+  }
+ });
+ if(fighter.id==='ramen')bake('idle',clips.idle,clips.idle.duration,p=>{
+  const hand=joint('righthand'),shoulder=world(joint('rightarm'));
+  reach(joint('rightarm'),joint('rightforearm'),hand,shoulder.clone().add(new THREE.Vector3(-.25,.10,.16)));
+  const tool=actorRoot.userData.chefTools[0];
+  const localAxis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion);
+  const axis=localAxis.clone().applyQuaternion(hand.getWorldQuaternion(new THREE.Quaternion()));
+  const desired=new THREE.Vector3(-.8,.4,-.25).normalize();
+  const q=hand.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired));
+  hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
  });
  const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:25,fighter,retargetMap:nameMap};
  actorRoot.visible=false;return rig;
@@ -1554,6 +1570,7 @@ function ultimateEmitter(root,fighter){
   return {point:foot.getWorldPosition(new THREE.Vector3()),name:'LeftFoot'};
  }
  const tool=root.userData.chefTools[0];
+ if(!tool){const hand=findBone(root,'RightHand');return {point:hand.getWorldPosition(new THREE.Vector3()),name:'RightHand'};}
  const tip={feast:.39,noodles:.43,skewers:.99,sugar:-.2575,water:.72}[fighter.fx];
  return {point:tool.localToWorld(new THREE.Vector3(0,tip,0)),name:tool.name};
 }

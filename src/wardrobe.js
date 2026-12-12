@@ -31,7 +31,7 @@ export function dressChef(root, skin, fighter) {
     m.roughness=/skin|face|head/i.test(m.name)?.64:.86;m.metalness=/trim|button/i.test(m.name)?.18:0;
     // Keep each chef's jacket legible in the small phone fight and portrait views.
     if(/Chef woven jacket/i.test(m.name)){
-      const palette={taco:'#f4efdf',ramen:'#efede3',kebab:'#e9e6dc',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'};
+      const palette={taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'};
       m.color.set(palette[fighter.id]||fighter.color);m.emissive.set(palette[fighter.id]||fighter.color);m.emissiveIntensity=.045;
     }
     return m;
@@ -67,11 +67,11 @@ export function dressChef(root, skin, fighter) {
     const mats=Array.isArray(o.material)?o.material:[o.material];
     for(const mat of mats){
      if(/skin|face|head|hair|eye|opacity|helmet|equipment|knife/i.test(mat.name))continue;
-     const apron={taco:'#b88725',ramen:'#9f252c',kebab:'#e4e1d5',dessert:'#ca3353',sashimi:'#1c304f',smoke:'#65432d'}[fighter.id];
+     const apron={taco:'#f5bf32',ramen:'#2457a3',kebab:'#946237',dessert:'#fff0e9',sashimi:'#1c304f',smoke:'#65432d'}[fighter.id];
      // The print is evaluated in bind coordinates on the existing weighted cloth,
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
-      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#efede3',kebab:'#e9e6dc',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
+      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
       shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;varying vec3 chefBind;varying float clothMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;');
       shader.fragmentShader='varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
        vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
@@ -113,11 +113,15 @@ export function dressChef(root, skin, fighter) {
   parent.updateWorldMatrix(true,false);const q=new THREE.Quaternion(),s=new THREE.Vector3();parent.matrixWorld.decompose(new THREE.Vector3(),q,s);
   m.position.copy(parent.worldToLocal(worldPosition.clone()));m.quaternion.copy(q.invert());m.scale.set(1/s.x,1/s.y,1/s.z);return m;
  }
- function detailMaterial(color, roughness=.72, metalness=0){return new THREE.MeshStandardMaterial({color,roughness,metalness});}
+ function detailMaterial(color, roughness=.72, metalness=0){return new THREE.MeshStandardMaterial({color,roughness,metalness,flatShading:true});}
  function detail(parent,geo,color,pos,roughness=.72,metalness=0){return piece(parent,geo,detailMaterial(color,roughness,metalness),pos);}
  const head=bone('Head');
  const p=head.getWorldPosition(new THREE.Vector3());
- // Only Dessert retains a chef hat. Taco and Kebab are bareheaded in the canon.
+ // White toques and Sam's cap follow Rey's low-poly canon.
+ if(['taco','kebab'].includes(fighter.id)){
+  detail(head,new THREE.CylinderGeometry(.093,.098,.09,8),'#fff1d6',new THREE.Vector3(p.x,p.y+.18,p.z));
+  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;detail(head,new THREE.IcosahedronGeometry(.071,0),'#fff5df',new THREE.Vector3(p.x+Math.cos(a)*.06,p.y+.245,p.z+Math.sin(a)*.055));}
+ }
  if(fighter.id==='dessert'){
   detail(head,new THREE.CylinderGeometry(.092,.096,.035,24),'#eda6c1',new THREE.Vector3(p.x,p.y+.16,p.z));
   detail(head,new THREE.SphereGeometry(.115,20,12),'#f1bfd1',new THREE.Vector3(p.x,p.y+.18,p.z)).scale.y*=.65;
@@ -180,6 +184,20 @@ export function dressChef(root, skin, fighter) {
   faceSurface('Sam short gray beard','#8b8f88','f.z>.05 && ((sq(f.x/.075)+sq((f.y-.009)/.044)<1.0 && f.y<.019-.14*x)||(x>.050 && x<.079 && f.y<.055-x*.15 && f.y>-.002)||(sq(f.x/.040)+sq((f.y-.045)/.007)<1.0))');
   oval(0,-.021,.092,.043,.021,.020,'#8a8e87');
  }
+ // Reference outfit signatures sit on the existing bones, preserving hit volumes.
+ const chest=bone('Spine2')||bone('Spine'),hip=bone('Hips')||bone('Pelvis');
+ const cp=chest.getWorldPosition(new THREE.Vector3()),hp=hip.getWorldPosition(new THREE.Vector3());
+ if(fighter.id==='smoke'){
+  const belt=detail(hip,new THREE.BoxGeometry(.34,.075,.025),'#bd8930',new THREE.Vector3(hp.x,hp.y+.015,hp.z+.145),.38,.5);
+  detail(hip,new THREE.CylinderGeometry(.064,.064,.022,8),'#ffd66c',new THREE.Vector3(hp.x,hp.y+.015,hp.z+.165),.3,.65).rotation.x=Math.PI/2;
+  for(const side of [-1,1])detail(chest,new THREE.BoxGeometry(.012,.29,.012),'#f7a04a',new THREE.Vector3(cp.x+side*.11,cp.y-.06,cp.z+.147));
+ }
+ if(fighter.id==='ramen'){
+  detail(chest,new THREE.TorusGeometry(.034,.004,5,12),'#f7ead1',new THREE.Vector3(cp.x-.085,cp.y-.025,cp.z+.135));
+  for(let i=0;i<3;i++)detail(chest,new THREE.BoxGeometry(.035,.004,.004),'#f7ead1',new THREE.Vector3(cp.x-.085,cp.y-.015+i*.012,cp.z+.14));
+ }
+ // Faceted expressive brows retain the original face and measured head size.
+ for(const side of [-1,1]){const brow=oval(side*.038,.113,.100,.023,.005,.006,'#372923');brow.rotation.z=side*.18;}
  // Culinary tools are closed profiled meshes, with the grip at the socket.
  // Socket axes are fitted once in the native rest pose; animation owns the hand.
  const chefTools=[];root.userData.chefTools=chefTools;
@@ -206,23 +224,15 @@ export function dressChef(root, skin, fighter) {
   const m=part(parent,new THREE.LatheGeometry(profile,40),mat,0,y,0);m.rotation.x=Math.PI/2;return m;
  }
  if(fighter.id==='taco'){
-  const wok=tool('Right','Taco wok');grip(wok,.23);part(wok,new THREE.CylinderGeometry(.013,.014,.15,10),steel,0,.19,0);bowl(wok,.19,.085,.39,dark);
-  const spatula=tool('Left','Taco spatula');grip(spatula);part(spatula,new THREE.CylinderGeometry(.009,.009,.26,10),steel,0,.20,0);
+  const spatula=tool('Right','Taco spatula');grip(spatula);part(spatula,new THREE.CylinderGeometry(.009,.009,.26,10),steel,0,.20,0);
   blade(spatula,[[-.032,.32],[-.065,.48],[-.06,.53],[.06,.53],[.065,.48],[.032,.32]],.012);
  }
  if(fighter.id==='ramen'){
-  const spoon=tool('Right','Ramen oversized spoon');grip(spoon,.20);part(spoon,new THREE.CylinderGeometry(.015,.018,.27,12),steel,0,.22,0);bowl(spoon,.11,.06,.43,steel).scale.z=1.35;
+  const spoon=tool('Right','Ramen long ladle');grip(spoon,.20);part(spoon,new THREE.CylinderGeometry(.014,.014,.78,8),steel,0,.46,0);bowl(spoon,.16,.09,.90,steel);
  }
  if(fighter.id==='kebab'){
   const skewer=tool('Right','Kebab flat skewer');grip(skewer,.19);blade(skewer,[[-.016,.12],[-.016,.87],[0,.99],[.016,.87],[.016,.12]],.009);
   part(skewer,new THREE.TorusGeometry(.031,.006,8,16),steel,0,-.11,0);
- }
- if(fighter.id==='dessert'){
-  const bag=tool('Right','Dessert piping bag'),cloth=detailMaterial('#f1eadf',.84),pink=detailMaterial('#d883a9');
-  const profile=[new THREE.Vector2(.012,-.07),new THREE.Vector2(.025,.02),new THREE.Vector2(.064,.18),new THREE.Vector2(.09,.31),new THREE.Vector2(.073,.38),new THREE.Vector2(.022,.41),new THREE.Vector2(.043,.47),new THREE.Vector2(0,.47)];
-  part(bag,new THREE.LatheGeometry(profile,24),cloth);part(bag,new THREE.ConeGeometry(.018,.075,12),steel,0,-.10,0).rotation.z=Math.PI;
-  part(bag,new THREE.TorusGeometry(.025,.008,8,20),pink,0,.41,0).rotation.x=Math.PI/2;
-  for(const piece of bag.children)piece.position.y-=.12; // Palm squeezes the bag's waist.
  }
  if(fighter.id==='sashimi'){
   const knife=tool('Right','Sashimi yanagiba');grip(knife,.17);blade(knife,[[-.018,.105],[-.017,.61],[-.006,.72],[.026,.62],[.029,.11]],.009);
@@ -263,7 +273,8 @@ export function clearChefTools(root,camera){
  for(const {hand,points,useAxis,wok,ladle,silhouette,sam}of data.tools){
   const origin=hand.getWorldPosition(new THREE.Vector3()),base=hand.getWorldQuaternion(new THREE.Quaternion()),scale=hand.getWorldScale(new THREE.Vector3());
   const forward=origin.clone().sub(hand.parent.getWorldPosition(new THREE.Vector3())).normalize();
-  const cost=q=>{let score=useAxis?(1-useAxis.clone().applyQuaternion(q).dot(forward))*.04:0;for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=ladle&&p.distanceTo(origin)>.10&&p.y>head.y-.12?1-Math.sqrt((d.x/.25)**2+(d.y/.42)**2):0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=sam&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;const hanging=wok&&p.distanceTo(origin)>.12?Math.max(0,origin.y-.035-p.y):0;score+=hanging*hanging*8+Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*120;}return score;};
+  const toolUp=points.reduce((sum,p)=>sum.add(p),new THREE.Vector3()).normalize();
+  const cost=q=>{let score=(sam?Math.max(0,.75-toolUp.clone().applyQuaternion(q).y)**2*20:0)+(useAxis?(1-useAxis.clone().applyQuaternion(q).dot(forward))*.04:0);for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=sam&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;const hanging=wok&&p.distanceTo(origin)>.12?Math.max(0,origin.y-.035-p.y):0;score+=hanging*hanging*8+Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*120;}return score;};
   let best=base,bestCost=cost(base);
   // Thrusting blades and the piping nozzle continue the forearm's line. The
   // palm/socket stays fixed; clearance may still turn the wrist off that line.
@@ -276,9 +287,16 @@ export function clearChefTools(root,camera){
   // The wok is presented at fist height, rather than dangling from its handle.
   // Also test compound wrist turns, so long tools can clear both a face and floor.
   const tip=useAxis?useAxis.clone().applyQuaternion(base):points.reduce((a,b)=>a.lengthSq()>b.lengthSq()?a:b).clone().multiply(scale).applyQuaternion(base).normalize();
-  const directions=[...(useAxis?[forward]:[]),origin.clone().sub(head).normalize()];
+  const directions=[...(sam?[new THREE.Vector3(0,1,0)]:[]),...(useAxis?[forward]:[]),origin.clone().sub(head).normalize()];
   for(const x of [-1,0,1])for(const y of [0,.7,1.5])for(const z of [-1,0,1])if(x||y||z)directions.push(new THREE.Vector3(x,y,z).normalize());
   for(const direction of directions){const turn=new THREE.Quaternion().setFromUnitVectors(tip,direction),q=base.clone().premultiply(turn),c=cost(q)+base.angleTo(q)*.000001;if(c<bestCost){best=q;bestCost=c;}}
   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(best));root.updateMatrixWorld(true);
+  if(sam){
+   const tool=hand.children.find(o=>root.userData.chefTools.includes(o));
+   const axis=tool.localToWorld(new THREE.Vector3(0,.35,0)).sub(tool.getWorldPosition(new THREE.Vector3())).normalize();
+   const q=hand.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(axis,new THREE.Vector3(0,1,0)));
+   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));root.updateMatrixWorld(true);
+  }
+
  }
 }
