@@ -57,25 +57,25 @@ export function dressChef(root, skin, fighter) {
      geometry.setIndex(kept);
     }
     o.geometry.computeBoundingBox();
-    const coords=[],cloth=[];const position=o.geometry.attributes.position,indices=o.geometry.attributes.skinIndex,weights=o.geometry.attributes.skinWeight;
+    const coords=[],cloth=[],legs=[];const position=o.geometry.attributes.position,indices=o.geometry.attributes.skinIndex,weights=o.geometry.attributes.skinWeight;
     for(let i=0;i<position.count;i++){
      const v=o.applyBoneTransform(i,new THREE.Vector3().fromBufferAttribute(position,i)).applyMatrix4(o.matrixWorld).sub(bodyBounds.min).divide(bodySize);coords.push(v.x,v.y,v.z);
      let w=0;for(let j=0;j<4;j++){const b=o.skeleton.bones[indices.getComponent(i,j)];if(b&&/Spine|Arm|Shoulder|Clavicle|Hips/i.test(b.name)&&!/Hand|Finger/i.test(b.name))w+=weights.getComponent(i,j);}
-     cloth.push(w>.8?1:0);
+     cloth.push(w>.8?1:0);let legWeight=0;for(let j=0;j<4;j++){const b=o.skeleton.bones[indices.getComponent(i,j)];if(b&&/Leg|Thigh|Calf/i.test(b.name))legWeight+=weights.getComponent(i,j);}legs.push(legWeight);
     }
-    o.geometry.setAttribute('chefCoords',new THREE.Float32BufferAttribute(coords,3));o.geometry.setAttribute('chefCloth',new THREE.Float32BufferAttribute(cloth,1));
+    o.geometry.setAttribute('chefCoords',new THREE.Float32BufferAttribute(coords,3));o.geometry.setAttribute('chefCloth',new THREE.Float32BufferAttribute(cloth,1));o.geometry.setAttribute('chefLeg',new THREE.Float32BufferAttribute(legs,1));
     const mats=Array.isArray(o.material)?o.material:[o.material];
     for(const mat of mats){
-     if(/skin|face|head|hair|eye|opacity|helmet|equipment|knife/i.test(mat.name))continue;
+     if(/face|head|hair|eye|opacity|helmet|equipment|knife/i.test(mat.name))continue;
      const apron={taco:'#f5bf32',ramen:'#2457a3',kebab:'#946237',dessert:'#fff0e9',sashimi:'#1c304f',smoke:'#65432d'}[fighter.id];
      // The print is evaluated in bind coordinates on the existing weighted cloth,
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
       shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
-      shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;varying vec3 chefBind;varying float clothMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;');
-      shader.fragmentShader='varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;attribute float chefLeg;varying float legMask;varying vec3 chefBind;varying float clothMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;legMask=chefLeg;');
+      shader.fragmentShader='varying float legMask;varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
        vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
-       float mask=max(clothMask*step(.25,c.y)*step(c.y,.85),step(c.y,.53));
+       float mask=${/skin/i.test(mat.name)?'step(.35,legMask)*step(c.y,.53)':'max(clothMask*step(.25,c.y)*step(c.y,.85),step(c.y,.53))'};
        vec3 trousers=${fighter.id==='ramen'?'vec3(.48,.10,.12)':fighter.id==='dessert'?'vec3(.75,.36,.47)':fighter.id==='sashimi'?'vec3(.12,.21,.34)':fighter.id==='kebab'?'vec3(.33,.21,.13)':'vec3(.30,.19,.12)'};
        diffuseColor.rgb=mix(diffuseColor.rgb,mix(trousers,chefColor,step(.53,c.y)),mask);
        // Colour lies on the original weighted garment: no floating apron panel.
@@ -100,7 +100,7 @@ export function dressChef(root, skin, fighter) {
        float buttons=step(abs(centre-.055),.007)*step(.60,c.y)*step(c.y,.79)*step(.6,cos(c.y*190.0));
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15),buttons*front*mask*(1.0-apron));
 `);
-     };mat.customProgramCacheKey=()=>fighter.id+'-chef-print-stage2a-v1';
+     };mat.customProgramCacheKey=()=>fighter.id+'-chef-full-trousers-v2-'+/skin/i.test(mat.name);
     }
    }
   }
@@ -115,6 +115,21 @@ export function dressChef(root, skin, fighter) {
  }
  function detailMaterial(color, roughness=.72, metalness=0){return new THREE.MeshStandardMaterial({color,roughness,metalness,flatShading:true});}
  function detail(parent,geo,color,pos,roughness=.72,metalness=0){return piece(parent,geo,detailMaterial(color,roughness,metalness),pos);}
+ // Tailored trouser legs follow the thigh and calf independently, preserving knees.
+ const pantColors={taco:'#e6bc68',ramen:'#973e43',kebab:'#96734f',dessert:'#bd708b',sashimi:'#536c89',smoke:'#8c674b'};
+ for(const side of ['Left','Right']){
+  const hip=bone(side+'UpLeg'),knee=bone(side+'Leg'),ankle=bone(side+'Foot');
+  if(!hip||!knee||!ankle)continue;
+  const hp=hip.getWorldPosition(new THREE.Vector3()),kp=knee.getWorldPosition(new THREE.Vector3()),ap=ankle.getWorldPosition(new THREE.Vector3());
+  const radius=bodySize.y*(fighter.id==='smoke'?.060:fighter.id==='taco'?.055:.044);
+  const joint=detail(knee,new THREE.SphereGeometry(radius*.87,12,8),pantColors[fighter.id],kp,.94);joint.name='Trouser knee seam';
+  for(const [parent,start,end,top,bottom] of [[hip,hp,kp,radius,radius*.82],[knee,kp,ap,radius*.84,radius*.69]]){
+   const length=start.distanceTo(end),mid=start.clone().add(end).multiplyScalar(.5);
+   const garment=detail(parent,new THREE.CylinderGeometry(top,bottom,length*1.12,12),pantColors[fighter.id],mid,.94);
+   const worldQ=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),start.clone().sub(end).normalize());
+   garment.quaternion.copy(parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(worldQ));garment.name='Tailored full-length trousers';
+  }
+ }
  const head=bone('Head');
  const p=head.getWorldPosition(new THREE.Vector3());
  // White toques and Sam's cap follow Rey's low-poly canon.
