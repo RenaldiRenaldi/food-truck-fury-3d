@@ -1,0 +1,4824 @@
+{
+  "rows": [
+    {
+      "id": "taco",
+      "clip": "cross",
+      "delay": 70,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "cross",
+        "animationTime": 1.012,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 110,
+        "rivalHealth": 95,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 3.1,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 2025,
+        "vsCpuToFirstPickableCardMs": 99,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": false,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 3368.7000000001863,
+        "firstModelVisibleMs": 79647,
+        "firstFighterReadyMs": 80391,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 0,
+        "combo": 0,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 1.2762999999998124,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "cross",
+            "time": 1.112,
+            "wall": 118370.80000000075
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "cross",
+            "time": 1.112,
+            "wall": 118437.70000000019
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 0.4423333492279037,
+        "liveGrounding": {
+          "p1": {
+            "animation": "cross",
+            "soleHeights": [
+              0.006000000000000005,
+              0.015284779938410598
+            ],
+            "correction": -0.0643616369152461
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.006000074662734223,
+              0.006000000000000005
+            ],
+            "correction": -0.06763345688224487
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 101671.20000000019,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "cross"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 3,
+        "selection": [
+          "taco",
+          "ramen"
+        ],
+        "timerSeconds": 58.88759999999958,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        },
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 2.0999999046325684,
+        "renderFrames": 102,
+        "triangles": 86518,
+        "opponent": {
+          "name": "Ramen Ronin",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 2.7846000476833437,
+          "hp": 95,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 1
+        },
+        "sfxCount": 1,
+        "lastSfx": "whoosh",
+        "instantStart": {
+          "name": "cross",
+          "time": 0,
+          "wall": 118438.10000000056,
+          "weight": 1,
+          "playingActions": 1
+        }
+      }
+    },
+    {
+      "id": "taco",
+      "clip": "cross",
+      "delay": 170,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "cross",
+        "animationTime": 1.069,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 110,
+        "rivalHealth": 95,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 2.3,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 2025,
+        "vsCpuToFirstPickableCardMs": 99,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.255229905861632,
+        "burstVisible": true,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 3368.7000000001863,
+        "firstModelVisibleMs": 79647,
+        "firstFighterReadyMs": 80391,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 28,
+        "combo": 1,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 56.69696666666629,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "cross",
+            "time": 1.112,
+            "wall": 118370.80000000075
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "cross",
+            "time": 1.112,
+            "wall": 118437.70000000019
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "cross",
+            "time": 1.285,
+            "wall": 171385.90000000037
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "cross",
+            "time": 1.46,
+            "wall": 171388.2000000002
+          },
+          {
+            "id": 5,
+            "type": "input",
+            "name": "cross",
+            "time": 56.524,
+            "wall": 173865.60000000056
+          },
+          {
+            "id": 6,
+            "type": "start",
+            "name": "cross",
+            "time": 56.524,
+            "wall": 173865.80000000075
+          },
+          {
+            "id": 7,
+            "type": "impact",
+            "name": "cross",
+            "time": 56.697,
+            "wall": 174038.80000000075
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0.08,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 0.4423333492279037,
+        "liveGrounding": {
+          "p1": {
+            "animation": "cross",
+            "soleHeights": [
+              0.006000000000000005,
+              0.018504395221149328
+            ],
+            "correction": -0.06432949679617361
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.00600006321453616,
+              0.005999999999999998
+            ],
+            "correction": -0.05668984060678207
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 101671.20000000019,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "cross",
+          "cross"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 3,
+        "selection": [
+          "taco",
+          "ramen"
+        ],
+        "timerSeconds": 3.222900000000326,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        },
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 2.0999999046325684,
+        "renderFrames": 113,
+        "triangles": 86518,
+        "opponent": {
+          "name": "Ramen Ronin",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 2.671933651226609,
+          "hp": 95,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 2,
+          "punch": 2
+        },
+        "sfxCount": 4,
+        "lastSfx": "punch",
+        "instantStart": {
+          "name": "cross",
+          "time": 0,
+          "wall": 173865.90000000037,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 1.0691470102679859,
+        "impactFeedback": {
+          "name": "cross",
+          "stopSeconds": 0.08,
+          "shake": 0,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.23637859811117828,
+            1.5778990477637138,
+            0.0315718075017465
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 10,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.08333333333333333,
+        "idleAt": 171388.2000000002
+      }
+    },
+    {
+      "id": "taco",
+      "clip": "launch",
+      "delay": 400,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "launch",
+        "animationTime": 0.621,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 110,
+        "rivalHealth": 95,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 4.1,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": false,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 0,
+        "combo": 0,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 3.9321000000005535,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 2.6146333492277174,
+        "liveGrounding": {
+          "p1": {
+            "animation": "launch",
+            "soleHeights": [
+              0.006002840308802049,
+              0.006000000000000005
+            ],
+            "correction": -0.06437157729089105
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.006000132746332598,
+              0.006000000000000005
+            ],
+            "correction": -0.09249775904701563
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 101687.90000000037,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "launch"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 4,
+        "selection": [
+          "taco",
+          "ramen"
+        ],
+        "timerSeconds": 56.07589999999915,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        },
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 1.2999999523162842,
+        "renderFrames": 107,
+        "triangles": 86518,
+        "opponent": {
+          "name": "Ramen Ronin",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 0.04366674614044954,
+          "hp": 95,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 1
+        },
+        "sfxCount": 1,
+        "lastSfx": "whoosh",
+        "instantStart": {
+          "name": "launch",
+          "time": 0,
+          "wall": 124315.40000000037,
+          "weight": 1,
+          "playingActions": 1
+        }
+      }
+    },
+    {
+      "id": "ramen",
+      "clip": "cross",
+      "delay": 170,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "cross",
+        "animationTime": 1.082,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 95,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 0.4,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": true,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 14,
+        "combo": 1,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 63.60936666666666,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0.08,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 1.7433666984597234,
+        "liveGrounding": {
+          "p1": {
+            "animation": "cross",
+            "soleHeights": [
+              0.006000000000000005,
+              0.019980527050328933
+            ],
+            "correction": -0.06254612009976923
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.006000011526339222,
+              0.006000000000000005
+            ],
+            "correction": -0.10034426685739162
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 185388.7999999998,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "cross"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 4,
+        "selection": [
+          "ramen",
+          "taco"
+        ],
+        "timerSeconds": 58.49729999999974,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 2.0999999046325684,
+        "renderFrames": 142,
+        "triangles": 86518,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 0.758666746139526,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 2,
+          "punch": 3,
+          "fall": 1
+        },
+        "sfxCount": 6,
+        "lastSfx": "punch",
+        "instantStart": {
+          "name": "cross",
+          "time": 0,
+          "wall": 214521.7000000002,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 1.0821175979176973,
+        "impactFeedback": {
+          "name": "cross",
+          "stopSeconds": 0.08,
+          "shake": 0,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.24467899416753786,
+            1.555786165051068,
+            0.03191321490142363
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 10,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.08333333333333333,
+        "idleAt": 182974.7000000002,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 1,
+          "until": 190414.59999999963
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    },
+    {
+      "id": "ramen",
+      "clip": "launch",
+      "delay": 400,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "launch",
+        "animationTime": 0.619,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 95,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 0.4,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": false,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 0,
+        "combo": 0,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 129.27703333338602,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          },
+          {
+            "id": 9,
+            "type": "complete",
+            "name": "cross",
+            "time": 63.776,
+            "wall": 277544.7000000002
+          },
+          {
+            "id": 10,
+            "type": "round",
+            "name": "ko",
+            "time": 126.373,
+            "wall": 279084.7000000002
+          },
+          {
+            "id": 11,
+            "type": "input",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313811.7000000002
+          },
+          {
+            "id": 12,
+            "type": "start",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313812.0999999996
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 1.449933396912177,
+        "liveGrounding": {
+          "p1": {
+            "animation": "launch",
+            "soleHeights": [
+              0.006000250883693048,
+              0.006000000000000005
+            ],
+            "correction": -0.06257022348715446
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.006000000000000005,
+              0.006000075719238218
+            ],
+            "correction": -0.09270446691409007
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 280287.5999999996,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "launch"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 4,
+        "selection": [
+          "ramen",
+          "taco"
+        ],
+        "timerSeconds": 57.104299999999654,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 1.2999999523162842,
+        "renderFrames": 180,
+        "triangles": 86518,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 1.3636667461395213,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 3,
+          "punch": 4,
+          "fall": 2
+        },
+        "sfxCount": 9,
+        "lastSfx": "whoosh",
+        "instantStart": {
+          "name": "launch",
+          "time": 0,
+          "wall": 313812.2000000002,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 1.0821175979176973,
+        "impactFeedback": {
+          "name": "cross",
+          "stopSeconds": 0.08,
+          "shake": 0,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.24467899416753786,
+            1.555786165051068,
+            0.03191321490142363
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 20,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.16666666666666666,
+        "idleAt": 277544.7000000002,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 2,
+          "until": 285084.7000000002
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    },
+    {
+      "id": "kebab",
+      "clip": "cross",
+      "delay": 170,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "cross",
+        "animationTime": 1.09,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 105,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 4.4,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": true,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 14,
+        "combo": 1,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 190.3780000000002,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          },
+          {
+            "id": 9,
+            "type": "complete",
+            "name": "cross",
+            "time": 63.776,
+            "wall": 277544.7000000002
+          },
+          {
+            "id": 10,
+            "type": "round",
+            "name": "ko",
+            "time": 126.373,
+            "wall": 279084.7000000002
+          },
+          {
+            "id": 11,
+            "type": "input",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313811.7000000002
+          },
+          {
+            "id": 12,
+            "type": "start",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313812.0999999996
+          },
+          {
+            "id": 13,
+            "type": "impact",
+            "name": "launch",
+            "time": 129.285,
+            "wall": 373995.0999999996
+          },
+          {
+            "id": 14,
+            "type": "complete",
+            "name": "launch",
+            "time": 129.727,
+            "wall": 373999.7000000002
+          },
+          {
+            "id": 15,
+            "type": "round",
+            "name": "ko",
+            "time": 188.971,
+            "wall": 374912.2000000002
+          },
+          {
+            "id": 16,
+            "type": "input",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.2999999998
+          },
+          {
+            "id": 17,
+            "type": "start",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.7000000002
+          },
+          {
+            "id": 18,
+            "type": "impact",
+            "name": "cross",
+            "time": 190.378,
+            "wall": 409000.7000000002
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0.08,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 0.31113334922678737,
+        "liveGrounding": {
+          "p1": {
+            "animation": "cross",
+            "soleHeights": [
+              0.005999999999999998,
+              0.02021192906359625
+            ],
+            "correction": -0.05674350216535296
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.006000057555465614,
+              0.005999999999999998
+            ],
+            "correction": -0.06151489030031499
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 376092.4000000004,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "cross"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 4,
+        "selection": [
+          "kebab",
+          "taco"
+        ],
+        "timerSeconds": 58.600200000000136,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 2.0999999046325684,
+        "renderFrames": 213,
+        "triangles": 103112,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 0.14796679382305433,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 4,
+          "punch": 7,
+          "fall": 3
+        },
+        "sfxCount": 14,
+        "lastSfx": "punch",
+        "instantStart": {
+          "name": "cross",
+          "time": 0,
+          "wall": 408824.7000000002,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 1.0895293622823867,
+        "impactFeedback": {
+          "name": "cross",
+          "stopSeconds": 0.08,
+          "shake": 0,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.23934965554596482,
+            1.5600049652972725,
+            0.03239251350934783
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 30,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.24999999999999997,
+        "idleAt": 373999.7000000002,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 3,
+          "until": 380912.2000000002
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    },
+    {
+      "id": "kebab",
+      "clip": "launch",
+      "delay": 400,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "launch",
+        "animationTime": 0.62,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 105,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 0.7,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": false,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 0,
+        "combo": 0,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 249.72366666661787,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          },
+          {
+            "id": 9,
+            "type": "complete",
+            "name": "cross",
+            "time": 63.776,
+            "wall": 277544.7000000002
+          },
+          {
+            "id": 10,
+            "type": "round",
+            "name": "ko",
+            "time": 126.373,
+            "wall": 279084.7000000002
+          },
+          {
+            "id": 11,
+            "type": "input",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313811.7000000002
+          },
+          {
+            "id": 12,
+            "type": "start",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313812.0999999996
+          },
+          {
+            "id": 13,
+            "type": "impact",
+            "name": "launch",
+            "time": 129.285,
+            "wall": 373995.0999999996
+          },
+          {
+            "id": 14,
+            "type": "complete",
+            "name": "launch",
+            "time": 129.727,
+            "wall": 373999.7000000002
+          },
+          {
+            "id": 15,
+            "type": "round",
+            "name": "ko",
+            "time": 188.971,
+            "wall": 374912.2000000002
+          },
+          {
+            "id": 16,
+            "type": "input",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.2999999998
+          },
+          {
+            "id": 17,
+            "type": "start",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.7000000002
+          },
+          {
+            "id": 18,
+            "type": "impact",
+            "name": "cross",
+            "time": 190.378,
+            "wall": 409000.7000000002
+          },
+          {
+            "id": 19,
+            "type": "complete",
+            "name": "cross",
+            "time": 190.545,
+            "wall": 459097.4000000004
+          },
+          {
+            "id": 20,
+            "type": "input",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.0999999996
+          },
+          {
+            "id": 21,
+            "type": "start",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.5
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 0.564266698456365,
+        "liveGrounding": {
+          "p1": {
+            "animation": "launch",
+            "soleHeights": [
+              0.006001709793754355,
+              0.005999999999999998
+            ],
+            "correction": -0.05683409653684524
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.006000000000000005,
+              0.006000043868901517
+            ],
+            "correction": -0.08343643867117068
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 468197.7999999998,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "launch"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 5,
+        "selection": [
+          "kebab",
+          "taco"
+        ],
+        "timerSeconds": 53.40819999999983,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 1.2999999523162842,
+        "renderFrames": 247,
+        "triangles": 103112,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 2.3333333969116077,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 5,
+          "punch": 7,
+          "fall": 3
+        },
+        "sfxCount": 15,
+        "lastSfx": "whoosh",
+        "instantStart": {
+          "name": "launch",
+          "time": 0,
+          "wall": 492300.5999999996,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 1.0895293622823867,
+        "impactFeedback": {
+          "name": "cross",
+          "stopSeconds": 0.08,
+          "shake": 0,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.23934965554596482,
+            1.5600049652972725,
+            0.03239251350934783
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 40,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.33333333333333354,
+        "idleAt": 459097.4000000004,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 3,
+          "until": 380912.2000000002
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    },
+    {
+      "id": "dessert",
+      "clip": "cross",
+      "delay": 170,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "cross",
+        "animationTime": 1.096,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 90,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 3.7,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": true,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 14,
+        "combo": 1,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 316.63913333322483,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          },
+          {
+            "id": 9,
+            "type": "complete",
+            "name": "cross",
+            "time": 63.776,
+            "wall": 277544.7000000002
+          },
+          {
+            "id": 10,
+            "type": "round",
+            "name": "ko",
+            "time": 126.373,
+            "wall": 279084.7000000002
+          },
+          {
+            "id": 11,
+            "type": "input",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313811.7000000002
+          },
+          {
+            "id": 12,
+            "type": "start",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313812.0999999996
+          },
+          {
+            "id": 13,
+            "type": "impact",
+            "name": "launch",
+            "time": 129.285,
+            "wall": 373995.0999999996
+          },
+          {
+            "id": 14,
+            "type": "complete",
+            "name": "launch",
+            "time": 129.727,
+            "wall": 373999.7000000002
+          },
+          {
+            "id": 15,
+            "type": "round",
+            "name": "ko",
+            "time": 188.971,
+            "wall": 374912.2000000002
+          },
+          {
+            "id": 16,
+            "type": "input",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.2999999998
+          },
+          {
+            "id": 17,
+            "type": "start",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.7000000002
+          },
+          {
+            "id": 18,
+            "type": "impact",
+            "name": "cross",
+            "time": 190.378,
+            "wall": 409000.7000000002
+          },
+          {
+            "id": 19,
+            "type": "complete",
+            "name": "cross",
+            "time": 190.545,
+            "wall": 459097.4000000004
+          },
+          {
+            "id": 20,
+            "type": "input",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.0999999996
+          },
+          {
+            "id": 21,
+            "type": "start",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.5
+          },
+          {
+            "id": 22,
+            "type": "impact",
+            "name": "launch",
+            "time": 249.732,
+            "wall": 558134
+          },
+          {
+            "id": 23,
+            "type": "complete",
+            "name": "launch",
+            "time": 250.174,
+            "wall": 558152.0999999996
+          },
+          {
+            "id": 24,
+            "type": "round",
+            "name": "ko",
+            "time": 315.062,
+            "wall": 559296.4000000004
+          },
+          {
+            "id": 25,
+            "type": "input",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.5
+          },
+          {
+            "id": 26,
+            "type": "start",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.9000000004
+          },
+          {
+            "id": 27,
+            "type": "impact",
+            "name": "cross",
+            "time": 316.639,
+            "wall": 601985.9000000004
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0.057400000000372514,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 0.2512333492329324,
+        "liveGrounding": {
+          "p1": {
+            "animation": "cross",
+            "soleHeights": [
+              0.006000000000000005,
+              0.01369116597270481
+            ],
+            "correction": -0.06534700620029976
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.0060000496023746575,
+              0.006000000000000005
+            ],
+            "correction": -0.06378815556008521
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 560303,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "cross"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 5,
+        "selection": [
+          "dessert",
+          "taco"
+        ],
+        "timerSeconds": 58.47299999999986,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 2.0999999046325684,
+        "renderFrames": 283,
+        "triangles": 82417,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 2.7565001430511447,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 6,
+          "punch": 10,
+          "fall": 4
+        },
+        "sfxCount": 20,
+        "lastSfx": "punch",
+        "instantStart": {
+          "name": "cross",
+          "time": 0,
+          "wall": 601785.9000000004,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 1.095705832595882,
+        "impactFeedback": {
+          "name": "cross",
+          "stopSeconds": 0.08,
+          "shake": 0,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.3858269164509559,
+            1.5322612346425484,
+            0.05175505803694375
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 53,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.43926666666629466,
+        "idleAt": 558152.0999999996,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 4,
+          "until": 565296.4000000004
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    },
+    {
+      "id": "dessert",
+      "clip": "launch",
+      "delay": 400,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "launch",
+        "animationTime": 0.614,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 90,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 0.9,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": false,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 0,
+        "combo": 0,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 373.48659999984187,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          },
+          {
+            "id": 9,
+            "type": "complete",
+            "name": "cross",
+            "time": 63.776,
+            "wall": 277544.7000000002
+          },
+          {
+            "id": 10,
+            "type": "round",
+            "name": "ko",
+            "time": 126.373,
+            "wall": 279084.7000000002
+          },
+          {
+            "id": 11,
+            "type": "input",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313811.7000000002
+          },
+          {
+            "id": 12,
+            "type": "start",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313812.0999999996
+          },
+          {
+            "id": 13,
+            "type": "impact",
+            "name": "launch",
+            "time": 129.285,
+            "wall": 373995.0999999996
+          },
+          {
+            "id": 14,
+            "type": "complete",
+            "name": "launch",
+            "time": 129.727,
+            "wall": 373999.7000000002
+          },
+          {
+            "id": 15,
+            "type": "round",
+            "name": "ko",
+            "time": 188.971,
+            "wall": 374912.2000000002
+          },
+          {
+            "id": 16,
+            "type": "input",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.2999999998
+          },
+          {
+            "id": 17,
+            "type": "start",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.7000000002
+          },
+          {
+            "id": 18,
+            "type": "impact",
+            "name": "cross",
+            "time": 190.378,
+            "wall": 409000.7000000002
+          },
+          {
+            "id": 19,
+            "type": "complete",
+            "name": "cross",
+            "time": 190.545,
+            "wall": 459097.4000000004
+          },
+          {
+            "id": 20,
+            "type": "input",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.0999999996
+          },
+          {
+            "id": 21,
+            "type": "start",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.5
+          },
+          {
+            "id": 22,
+            "type": "impact",
+            "name": "launch",
+            "time": 249.732,
+            "wall": 558134
+          },
+          {
+            "id": 23,
+            "type": "complete",
+            "name": "launch",
+            "time": 250.174,
+            "wall": 558152.0999999996
+          },
+          {
+            "id": 24,
+            "type": "round",
+            "name": "ko",
+            "time": 315.062,
+            "wall": 559296.4000000004
+          },
+          {
+            "id": 25,
+            "type": "input",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.5
+          },
+          {
+            "id": 26,
+            "type": "start",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.9000000004
+          },
+          {
+            "id": 27,
+            "type": "impact",
+            "name": "cross",
+            "time": 316.639,
+            "wall": 601985.9000000004
+          },
+          {
+            "id": 28,
+            "type": "complete",
+            "name": "cross",
+            "time": 316.806,
+            "wall": 651741.5
+          },
+          {
+            "id": 29,
+            "type": "input",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682198.7999999998
+          },
+          {
+            "id": 30,
+            "type": "start",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682293.7000000002
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 0.026800047689114967,
+        "liveGrounding": {
+          "p1": {
+            "animation": "launch",
+            "soleHeights": [
+              0.006000000000000005,
+              0.006000292993634027
+            ],
+            "correction": -0.0654276921576108
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.00600003398609239,
+              0.006000000000000005
+            ],
+            "correction": -0.0748747063113061
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 653892.5999999996,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "launch"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 3,
+        "selection": [
+          "dessert",
+          "taco"
+        ],
+        "timerSeconds": 54.68339999999914,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 1.2999999523162842,
+        "renderFrames": 315,
+        "triangles": 82417,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 1.1257667461400727,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 7,
+          "punch": 10,
+          "fall": 4
+        },
+        "sfxCount": 21,
+        "lastSfx": "whoosh",
+        "instantStart": {
+          "name": "launch",
+          "time": 0,
+          "wall": 682293.9000000004,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 1.095705832595882,
+        "impactFeedback": {
+          "name": "cross",
+          "stopSeconds": 0.08,
+          "shake": 0,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.3858269164509559,
+            1.5322612346425484,
+            0.05175505803694375
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 60,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.4975999999996282,
+        "idleAt": 651741.5,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 4,
+          "until": 565296.4000000004
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    },
+    {
+      "id": "sashimi",
+      "clip": "cross",
+      "delay": 170,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "cross",
+        "animationTime": 1.055,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 95,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 3.2,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": true,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 14,
+        "combo": 1,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 429.305599999793,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          },
+          {
+            "id": 9,
+            "type": "complete",
+            "name": "cross",
+            "time": 63.776,
+            "wall": 277544.7000000002
+          },
+          {
+            "id": 10,
+            "type": "round",
+            "name": "ko",
+            "time": 126.373,
+            "wall": 279084.7000000002
+          },
+          {
+            "id": 11,
+            "type": "input",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313811.7000000002
+          },
+          {
+            "id": 12,
+            "type": "start",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313812.0999999996
+          },
+          {
+            "id": 13,
+            "type": "impact",
+            "name": "launch",
+            "time": 129.285,
+            "wall": 373995.0999999996
+          },
+          {
+            "id": 14,
+            "type": "complete",
+            "name": "launch",
+            "time": 129.727,
+            "wall": 373999.7000000002
+          },
+          {
+            "id": 15,
+            "type": "round",
+            "name": "ko",
+            "time": 188.971,
+            "wall": 374912.2000000002
+          },
+          {
+            "id": 16,
+            "type": "input",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.2999999998
+          },
+          {
+            "id": 17,
+            "type": "start",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.7000000002
+          },
+          {
+            "id": 18,
+            "type": "impact",
+            "name": "cross",
+            "time": 190.378,
+            "wall": 409000.7000000002
+          },
+          {
+            "id": 19,
+            "type": "complete",
+            "name": "cross",
+            "time": 190.545,
+            "wall": 459097.4000000004
+          },
+          {
+            "id": 20,
+            "type": "input",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.0999999996
+          },
+          {
+            "id": 21,
+            "type": "start",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.5
+          },
+          {
+            "id": 22,
+            "type": "impact",
+            "name": "launch",
+            "time": 249.732,
+            "wall": 558134
+          },
+          {
+            "id": 23,
+            "type": "complete",
+            "name": "launch",
+            "time": 250.174,
+            "wall": 558152.0999999996
+          },
+          {
+            "id": 24,
+            "type": "round",
+            "name": "ko",
+            "time": 315.062,
+            "wall": 559296.4000000004
+          },
+          {
+            "id": 25,
+            "type": "input",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.5
+          },
+          {
+            "id": 26,
+            "type": "start",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.9000000004
+          },
+          {
+            "id": 27,
+            "type": "impact",
+            "name": "cross",
+            "time": 316.639,
+            "wall": 601985.9000000004
+          },
+          {
+            "id": 28,
+            "type": "complete",
+            "name": "cross",
+            "time": 316.806,
+            "wall": 651741.5
+          },
+          {
+            "id": 29,
+            "type": "input",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682198.7999999998
+          },
+          {
+            "id": 30,
+            "type": "start",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682293.7000000002
+          },
+          {
+            "id": 31,
+            "type": "impact",
+            "name": "launch",
+            "time": 373.495,
+            "wall": 735232.0999999996
+          },
+          {
+            "id": 32,
+            "type": "complete",
+            "name": "launch",
+            "time": 373.937,
+            "wall": 735288.9000000004
+          },
+          {
+            "id": 33,
+            "type": "input",
+            "name": "cross",
+            "time": 429.135,
+            "wall": 770903.9000000004
+          },
+          {
+            "id": 34,
+            "type": "start",
+            "name": "cross",
+            "time": 429.135,
+            "wall": 770904.2000000002
+          },
+          {
+            "id": 35,
+            "type": "impact",
+            "name": "cross",
+            "time": 429.306,
+            "wall": 771085.7000000002
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0.06973333333370585,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 1.1724333492303252,
+        "liveGrounding": {
+          "p1": {
+            "animation": "cross",
+            "soleHeights": [
+              0.006000000000000005,
+              0.017901701732044528
+            ],
+            "correction": -0.06557810235163686
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.006000068053232166,
+              0.006000000000000005
+            ],
+            "correction": -0.06848327389845354
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 737422.9000000004,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "cross"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 4,
+        "selection": [
+          "sashimi",
+          "taco"
+        ],
+        "timerSeconds": 58.4887999999997,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 2.0999999046325684,
+        "renderFrames": 349,
+        "triangles": 102476,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 1.7280001271565752,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 8,
+          "punch": 12,
+          "fall": 4
+        },
+        "sfxCount": 24,
+        "lastSfx": "punch",
+        "instantStart": {
+          "name": "cross",
+          "time": 0,
+          "wall": 770904.2999999998,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 1.0551470109060697,
+        "impactFeedback": {
+          "name": "cross",
+          "stopSeconds": 0.08,
+          "shake": 0,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.24295621809294654,
+            1.5744914458681,
+            0.03583938932534076
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 72,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.5911999999992554,
+        "idleAt": 735288.9000000004,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 4,
+          "until": 565296.4000000004
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    },
+    {
+      "id": "sashimi",
+      "clip": "launch",
+      "delay": 400,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "launch",
+        "animationTime": 0.626,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 95,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 0.8,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": true,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 22,
+        "combo": 1,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 487.4810666664093,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          },
+          {
+            "id": 9,
+            "type": "complete",
+            "name": "cross",
+            "time": 63.776,
+            "wall": 277544.7000000002
+          },
+          {
+            "id": 10,
+            "type": "round",
+            "name": "ko",
+            "time": 126.373,
+            "wall": 279084.7000000002
+          },
+          {
+            "id": 11,
+            "type": "input",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313811.7000000002
+          },
+          {
+            "id": 12,
+            "type": "start",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313812.0999999996
+          },
+          {
+            "id": 13,
+            "type": "impact",
+            "name": "launch",
+            "time": 129.285,
+            "wall": 373995.0999999996
+          },
+          {
+            "id": 14,
+            "type": "complete",
+            "name": "launch",
+            "time": 129.727,
+            "wall": 373999.7000000002
+          },
+          {
+            "id": 15,
+            "type": "round",
+            "name": "ko",
+            "time": 188.971,
+            "wall": 374912.2000000002
+          },
+          {
+            "id": 16,
+            "type": "input",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.2999999998
+          },
+          {
+            "id": 17,
+            "type": "start",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.7000000002
+          },
+          {
+            "id": 18,
+            "type": "impact",
+            "name": "cross",
+            "time": 190.378,
+            "wall": 409000.7000000002
+          },
+          {
+            "id": 19,
+            "type": "complete",
+            "name": "cross",
+            "time": 190.545,
+            "wall": 459097.4000000004
+          },
+          {
+            "id": 20,
+            "type": "input",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.0999999996
+          },
+          {
+            "id": 21,
+            "type": "start",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.5
+          },
+          {
+            "id": 22,
+            "type": "impact",
+            "name": "launch",
+            "time": 249.732,
+            "wall": 558134
+          },
+          {
+            "id": 23,
+            "type": "complete",
+            "name": "launch",
+            "time": 250.174,
+            "wall": 558152.0999999996
+          },
+          {
+            "id": 24,
+            "type": "round",
+            "name": "ko",
+            "time": 315.062,
+            "wall": 559296.4000000004
+          },
+          {
+            "id": 25,
+            "type": "input",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.5
+          },
+          {
+            "id": 26,
+            "type": "start",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.9000000004
+          },
+          {
+            "id": 27,
+            "type": "impact",
+            "name": "cross",
+            "time": 316.639,
+            "wall": 601985.9000000004
+          },
+          {
+            "id": 28,
+            "type": "complete",
+            "name": "cross",
+            "time": 316.806,
+            "wall": 651741.5
+          },
+          {
+            "id": 29,
+            "type": "input",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682198.7999999998
+          },
+          {
+            "id": 30,
+            "type": "start",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682293.7000000002
+          },
+          {
+            "id": 31,
+            "type": "impact",
+            "name": "launch",
+            "time": 373.495,
+            "wall": 735232.0999999996
+          },
+          {
+            "id": 32,
+            "type": "complete",
+            "name": "launch",
+            "time": 373.937,
+            "wall": 735288.9000000004
+          },
+          {
+            "id": 33,
+            "type": "input",
+            "name": "cross",
+            "time": 429.135,
+            "wall": 770903.9000000004
+          },
+          {
+            "id": 34,
+            "type": "start",
+            "name": "cross",
+            "time": 429.135,
+            "wall": 770904.2000000002
+          },
+          {
+            "id": 35,
+            "type": "impact",
+            "name": "cross",
+            "time": 429.306,
+            "wall": 771085.7000000002
+          },
+          {
+            "id": 36,
+            "type": "complete",
+            "name": "cross",
+            "time": 429.481,
+            "wall": 822056.7999999998
+          },
+          {
+            "id": 37,
+            "type": "input",
+            "name": "launch",
+            "time": 487.072,
+            "wall": 854024
+          },
+          {
+            "id": 38,
+            "type": "start",
+            "name": "launch",
+            "time": 487.072,
+            "wall": 854025.5
+          },
+          {
+            "id": 39,
+            "type": "impact",
+            "name": "launch",
+            "time": 487.481,
+            "wall": 854488.7000000002
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0.028266666667225455,
+        "cinematic": 0,
+        "shake": 0.065,
+        "menuAnimationTime": 2.412566698455248,
+        "liveGrounding": {
+          "p1": {
+            "animation": "launch",
+            "soleHeights": [
+              0.006002565120136194,
+              0.006000000000000005
+            ],
+            "correction": -0.06559656397073255
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.006000041404995542,
+              0.005999999999999998
+            ],
+            "correction": -0.057836903506775734
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 824796.9000000004,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "launch"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 4,
+        "selection": [
+          "sashimi",
+          "taco"
+        ],
+        "timerSeconds": 54.68009999999932,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 1.2999999523162842,
+        "renderFrames": 384,
+        "triangles": 102476,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 2.6804334128067397,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 9,
+          "punch": 13,
+          "fall": 4
+        },
+        "sfxCount": 26,
+        "lastSfx": "punch",
+        "instantStart": {
+          "name": "launch",
+          "time": 0,
+          "wall": 854025.5999999996,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 0.6259372319435735,
+        "impactFeedback": {
+          "name": "launch",
+          "stopSeconds": 0.08,
+          "shake": 0.065,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.8149229753151288,
+            1.9469402272563758,
+            -0.2885875190617622
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 88,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.7179333333320296,
+        "idleAt": 822056.7999999998,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 4,
+          "until": 565296.4000000004
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    },
+    {
+      "id": "smoke",
+      "clip": "cross",
+      "delay": 170,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "cross",
+        "animationTime": 1.035,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 120,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 5.2,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": false,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 0,
+        "combo": 0,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 547.9958333330279,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          },
+          {
+            "id": 9,
+            "type": "complete",
+            "name": "cross",
+            "time": 63.776,
+            "wall": 277544.7000000002
+          },
+          {
+            "id": 10,
+            "type": "round",
+            "name": "ko",
+            "time": 126.373,
+            "wall": 279084.7000000002
+          },
+          {
+            "id": 11,
+            "type": "input",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313811.7000000002
+          },
+          {
+            "id": 12,
+            "type": "start",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313812.0999999996
+          },
+          {
+            "id": 13,
+            "type": "impact",
+            "name": "launch",
+            "time": 129.285,
+            "wall": 373995.0999999996
+          },
+          {
+            "id": 14,
+            "type": "complete",
+            "name": "launch",
+            "time": 129.727,
+            "wall": 373999.7000000002
+          },
+          {
+            "id": 15,
+            "type": "round",
+            "name": "ko",
+            "time": 188.971,
+            "wall": 374912.2000000002
+          },
+          {
+            "id": 16,
+            "type": "input",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.2999999998
+          },
+          {
+            "id": 17,
+            "type": "start",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.7000000002
+          },
+          {
+            "id": 18,
+            "type": "impact",
+            "name": "cross",
+            "time": 190.378,
+            "wall": 409000.7000000002
+          },
+          {
+            "id": 19,
+            "type": "complete",
+            "name": "cross",
+            "time": 190.545,
+            "wall": 459097.4000000004
+          },
+          {
+            "id": 20,
+            "type": "input",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.0999999996
+          },
+          {
+            "id": 21,
+            "type": "start",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.5
+          },
+          {
+            "id": 22,
+            "type": "impact",
+            "name": "launch",
+            "time": 249.732,
+            "wall": 558134
+          },
+          {
+            "id": 23,
+            "type": "complete",
+            "name": "launch",
+            "time": 250.174,
+            "wall": 558152.0999999996
+          },
+          {
+            "id": 24,
+            "type": "round",
+            "name": "ko",
+            "time": 315.062,
+            "wall": 559296.4000000004
+          },
+          {
+            "id": 25,
+            "type": "input",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.5
+          },
+          {
+            "id": 26,
+            "type": "start",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.9000000004
+          },
+          {
+            "id": 27,
+            "type": "impact",
+            "name": "cross",
+            "time": 316.639,
+            "wall": 601985.9000000004
+          },
+          {
+            "id": 28,
+            "type": "complete",
+            "name": "cross",
+            "time": 316.806,
+            "wall": 651741.5
+          },
+          {
+            "id": 29,
+            "type": "input",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682198.7999999998
+          },
+          {
+            "id": 30,
+            "type": "start",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682293.7000000002
+          },
+          {
+            "id": 31,
+            "type": "impact",
+            "name": "launch",
+            "time": 373.495,
+            "wall": 735232.0999999996
+          },
+          {
+            "id": 32,
+            "type": "complete",
+            "name": "launch",
+            "time": 373.937,
+            "wall": 735288.9000000004
+          },
+          {
+            "id": 33,
+            "type": "input",
+            "name": "cross",
+            "time": 429.135,
+            "wall": 770903.9000000004
+          },
+          {
+            "id": 34,
+            "type": "start",
+            "name": "cross",
+            "time": 429.135,
+            "wall": 770904.2000000002
+          },
+          {
+            "id": 35,
+            "type": "impact",
+            "name": "cross",
+            "time": 429.306,
+            "wall": 771085.7000000002
+          },
+          {
+            "id": 36,
+            "type": "complete",
+            "name": "cross",
+            "time": 429.481,
+            "wall": 822056.7999999998
+          },
+          {
+            "id": 37,
+            "type": "input",
+            "name": "launch",
+            "time": 487.072,
+            "wall": 854024
+          },
+          {
+            "id": 38,
+            "type": "start",
+            "name": "launch",
+            "time": 487.072,
+            "wall": 854025.5
+          },
+          {
+            "id": 39,
+            "type": "impact",
+            "name": "launch",
+            "time": 487.481,
+            "wall": 854488.7000000002
+          },
+          {
+            "id": 40,
+            "type": "complete",
+            "name": "launch",
+            "time": 487.923,
+            "wall": 913087.7000000002
+          },
+          {
+            "id": 41,
+            "type": "round",
+            "name": "ko",
+            "time": 546.017,
+            "wall": 914502.0999999996
+          },
+          {
+            "id": 42,
+            "type": "input",
+            "name": "cross",
+            "time": 547.828,
+            "wall": 954717.5999999996
+          },
+          {
+            "id": 43,
+            "type": "start",
+            "name": "cross",
+            "time": 547.828,
+            "wall": 954789.7000000002
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 0.597166698457672,
+        "liveGrounding": {
+          "p1": {
+            "animation": "cross",
+            "soleHeights": [
+              0.005999999999999998,
+              0.017978488747528158
+            ],
+            "correction": -0.06095112728919106
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.006000043334765448,
+              0.006000000000000005
+            ],
+            "correction": -0.07947006176392135
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 916186.2999999998,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "cross"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 4,
+        "selection": [
+          "smoke",
+          "taco"
+        ],
+        "timerSeconds": 58.18859999999946,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 2.0999999046325684,
+        "renderFrames": 422,
+        "triangles": 85343,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 1.1638001430509584,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 10,
+          "punch": 14,
+          "fall": 5
+        },
+        "sfxCount": 29,
+        "lastSfx": "whoosh",
+        "instantStart": {
+          "name": "cross",
+          "time": 0,
+          "wall": 954790,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 0.6259372319435735,
+        "impactFeedback": {
+          "name": "launch",
+          "stopSeconds": 0.08,
+          "shake": 0.065,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.8149229753151288,
+            1.9469402272563758,
+            -0.2885875190617622
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 92,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.7512666666653628,
+        "idleAt": 913087.7000000002,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 5,
+          "until": 920502.0999999996
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    },
+    {
+      "id": "smoke",
+      "clip": "launch",
+      "delay": 400,
+      "state": {
+        "loaded": true,
+        "phase": "play",
+        "currentAnimation": "launch",
+        "animationTime": 0.605,
+        "fightersReady": 6,
+        "modelsReady": 6,
+        "position": {
+          "x": -1.05,
+          "z": 0
+        },
+        "playerHealth": 120,
+        "rivalHealth": 110,
+        "loadedAnimations": [
+          "idle",
+          "walk",
+          "punch",
+          "roundhouse",
+          "frontKick",
+          "block",
+          "hit",
+          "ko",
+          "victory",
+          "taunt",
+          "cross",
+          "launch",
+          "jump",
+          "dash",
+          "ult",
+          "throw"
+        ],
+        "boneCount": 25,
+        "renderFps": 1.3,
+        "audio": "on",
+        "animationDurations": {},
+        "titleToUsableMs": 1821,
+        "vsCpuToFirstPickableCardMs": 103,
+        "roundWins": {
+          "p1": 0,
+          "p2": 0
+        },
+        "arenaVariant": "senja",
+        "crowdCount": 27,
+        "crowdCheering": false,
+        "rain": false,
+        "cameraDistance": 4.479274110823179,
+        "burstVisible": false,
+        "fireVisible": false,
+        "finisherEffects": [],
+        "titleUsableAt": 2814.2000000001863,
+        "firstModelVisibleMs": 75880,
+        "firstFighterReadyMs": 77164,
+        "roster": [
+          {
+            "id": "taco",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "ramen",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "kebab",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "dessert",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "sashimi",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          },
+          {
+            "id": "smoke",
+            "bones": 25,
+            "clips": 16,
+            "chef": true
+          }
+        ],
+        "menuDiorama": true,
+        "menuRendered": true,
+        "screen": "fight",
+        "synergy": 0,
+        "combo": 0,
+        "ultReady": false,
+        "queueLength": 0,
+        "ultimateStage": -1,
+        "ultimateActive": false,
+        "gameTime": 609.0138999996458,
+        "events": [
+          {
+            "id": 1,
+            "type": "input",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124314.40000000037
+          },
+          {
+            "id": 2,
+            "type": "start",
+            "name": "launch",
+            "time": 3.526,
+            "wall": 124315.09999999963
+          },
+          {
+            "id": 3,
+            "type": "impact",
+            "name": "launch",
+            "time": 3.94,
+            "wall": 182971.59999999963
+          },
+          {
+            "id": 4,
+            "type": "complete",
+            "name": "launch",
+            "time": 4.382,
+            "wall": 182974.7000000002
+          },
+          {
+            "id": 5,
+            "type": "round",
+            "name": "ko",
+            "time": 62.099,
+            "wall": 184414.5
+          },
+          {
+            "id": 6,
+            "type": "input",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.2999999998
+          },
+          {
+            "id": 7,
+            "type": "start",
+            "name": "cross",
+            "time": 63.434,
+            "wall": 214521.7000000002
+          },
+          {
+            "id": 8,
+            "type": "impact",
+            "name": "cross",
+            "time": 63.609,
+            "wall": 214696.7999999998
+          },
+          {
+            "id": 9,
+            "type": "complete",
+            "name": "cross",
+            "time": 63.776,
+            "wall": 277544.7000000002
+          },
+          {
+            "id": 10,
+            "type": "round",
+            "name": "ko",
+            "time": 126.373,
+            "wall": 279084.7000000002
+          },
+          {
+            "id": 11,
+            "type": "input",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313811.7000000002
+          },
+          {
+            "id": 12,
+            "type": "start",
+            "name": "launch",
+            "time": 128.872,
+            "wall": 313812.0999999996
+          },
+          {
+            "id": 13,
+            "type": "impact",
+            "name": "launch",
+            "time": 129.285,
+            "wall": 373995.0999999996
+          },
+          {
+            "id": 14,
+            "type": "complete",
+            "name": "launch",
+            "time": 129.727,
+            "wall": 373999.7000000002
+          },
+          {
+            "id": 15,
+            "type": "round",
+            "name": "ko",
+            "time": 188.971,
+            "wall": 374912.2000000002
+          },
+          {
+            "id": 16,
+            "type": "input",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.2999999998
+          },
+          {
+            "id": 17,
+            "type": "start",
+            "name": "cross",
+            "time": 190.202,
+            "wall": 408824.7000000002
+          },
+          {
+            "id": 18,
+            "type": "impact",
+            "name": "cross",
+            "time": 190.378,
+            "wall": 409000.7000000002
+          },
+          {
+            "id": 19,
+            "type": "complete",
+            "name": "cross",
+            "time": 190.545,
+            "wall": 459097.4000000004
+          },
+          {
+            "id": 20,
+            "type": "input",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.0999999996
+          },
+          {
+            "id": 21,
+            "type": "start",
+            "name": "launch",
+            "time": 249.318,
+            "wall": 492300.5
+          },
+          {
+            "id": 22,
+            "type": "impact",
+            "name": "launch",
+            "time": 249.732,
+            "wall": 558134
+          },
+          {
+            "id": 23,
+            "type": "complete",
+            "name": "launch",
+            "time": 250.174,
+            "wall": 558152.0999999996
+          },
+          {
+            "id": 24,
+            "type": "round",
+            "name": "ko",
+            "time": 315.062,
+            "wall": 559296.4000000004
+          },
+          {
+            "id": 25,
+            "type": "input",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.5
+          },
+          {
+            "id": 26,
+            "type": "start",
+            "name": "cross",
+            "time": 316.462,
+            "wall": 601785.9000000004
+          },
+          {
+            "id": 27,
+            "type": "impact",
+            "name": "cross",
+            "time": 316.639,
+            "wall": 601985.9000000004
+          },
+          {
+            "id": 28,
+            "type": "complete",
+            "name": "cross",
+            "time": 316.806,
+            "wall": 651741.5
+          },
+          {
+            "id": 29,
+            "type": "input",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682198.7999999998
+          },
+          {
+            "id": 30,
+            "type": "start",
+            "name": "launch",
+            "time": 373.085,
+            "wall": 682293.7000000002
+          },
+          {
+            "id": 31,
+            "type": "impact",
+            "name": "launch",
+            "time": 373.495,
+            "wall": 735232.0999999996
+          },
+          {
+            "id": 32,
+            "type": "complete",
+            "name": "launch",
+            "time": 373.937,
+            "wall": 735288.9000000004
+          },
+          {
+            "id": 33,
+            "type": "input",
+            "name": "cross",
+            "time": 429.135,
+            "wall": 770903.9000000004
+          },
+          {
+            "id": 34,
+            "type": "start",
+            "name": "cross",
+            "time": 429.135,
+            "wall": 770904.2000000002
+          },
+          {
+            "id": 35,
+            "type": "impact",
+            "name": "cross",
+            "time": 429.306,
+            "wall": 771085.7000000002
+          },
+          {
+            "id": 36,
+            "type": "complete",
+            "name": "cross",
+            "time": 429.481,
+            "wall": 822056.7999999998
+          },
+          {
+            "id": 37,
+            "type": "input",
+            "name": "launch",
+            "time": 487.072,
+            "wall": 854024
+          },
+          {
+            "id": 38,
+            "type": "start",
+            "name": "launch",
+            "time": 487.072,
+            "wall": 854025.5
+          },
+          {
+            "id": 39,
+            "type": "impact",
+            "name": "launch",
+            "time": 487.481,
+            "wall": 854488.7000000002
+          },
+          {
+            "id": 40,
+            "type": "complete",
+            "name": "launch",
+            "time": 487.923,
+            "wall": 913087.7000000002
+          },
+          {
+            "id": 41,
+            "type": "round",
+            "name": "ko",
+            "time": 546.017,
+            "wall": 914502.0999999996
+          },
+          {
+            "id": 42,
+            "type": "input",
+            "name": "cross",
+            "time": 547.828,
+            "wall": 954717.5999999996
+          },
+          {
+            "id": 43,
+            "type": "start",
+            "name": "cross",
+            "time": 547.828,
+            "wall": 954789.7000000002
+          },
+          {
+            "id": 44,
+            "type": "impact",
+            "name": "cross",
+            "time": 548.004,
+            "wall": 1014019.0999999996
+          },
+          {
+            "id": 45,
+            "type": "complete",
+            "name": "cross",
+            "time": 548.171,
+            "wall": 1014031.2000000002
+          },
+          {
+            "id": 46,
+            "type": "round",
+            "name": "ko",
+            "time": 606.918,
+            "wall": 1015025.7999999998
+          },
+          {
+            "id": 47,
+            "type": "input",
+            "name": "launch",
+            "time": 608.618,
+            "wall": 1046316.5
+          },
+          {
+            "id": 48,
+            "type": "start",
+            "name": "launch",
+            "time": 608.618,
+            "wall": 1046392.7999999998
+          }
+        ],
+        "facing": 1,
+        "yaw": 1.5707963267948966,
+        "hitStop": 0,
+        "cinematic": 0,
+        "shake": 0,
+        "menuAnimationTime": 2.0327333492273465,
+        "liveGrounding": {
+          "p1": {
+            "animation": "launch",
+            "soleHeights": [
+              0.006001298806021509,
+              0.005999999999999998
+            ],
+            "correction": -0.06095914869906461
+          },
+          "p2": {
+            "animation": "idle",
+            "soleHeights": [
+              0.00600003826593043,
+              0.006000000000000005
+            ],
+            "correction": -0.1013504676980782
+          }
+        },
+        "crowd": "soft filtered crowd ambience",
+        "modeRequestedAt": 1016592.4000000004,
+        "matchComplete": false,
+        "cpuRead": null,
+        "contextEvents": [],
+        "attackHistory": [
+          "launch"
+        ],
+        "countdown": 1,
+        "introRenderedCount": 1,
+        "introFrames": 4,
+        "selection": [
+          "smoke",
+          "taco"
+        ],
+        "timerSeconds": 57.9122999999997,
+        "simulationScale": 1,
+        "clipFinished": false,
+        "idleBobAmplitude": 0,
+        "idleBob": 0,
+        "cpuIdleBobAmplitude": 0,
+        "spacing": 2.1,
+        "audioContextState": "running",
+        "guard": false,
+        "animationDuration": 1.2999999523162842,
+        "renderFrames": 457,
+        "triangles": 85343,
+        "opponent": {
+          "name": "Taco Titan",
+          "x": 1.05,
+          "z": 0,
+          "guard": false,
+          "animation": "idle",
+          "time": 0.8391334445960824,
+          "hp": 110,
+          "synergy": 0,
+          "combo": 0,
+          "ultReady": false
+        },
+        "mode": "local",
+        "sfxCounts": {
+          "whoosh": 11,
+          "punch": 16,
+          "fall": 6
+        },
+        "sfxCount": 33,
+        "lastSfx": "whoosh",
+        "instantStart": {
+          "name": "launch",
+          "time": 0,
+          "wall": 1046393.0999999996,
+          "weight": 1,
+          "playingActions": 1
+        },
+        "stoppedAnimationTime": 1.0866470094732572,
+        "impactFeedback": {
+          "name": "cross",
+          "stopSeconds": 0.08,
+          "shake": 0,
+          "cinematic": 0
+        },
+        "burst": {
+          "ult": false,
+          "kind": "wind",
+          "point": [
+            -0.25696479027934277,
+            1.5287745529928078,
+            0.03159255896263348
+          ],
+          "opacity": 0.32,
+          "width": 0.36,
+          "lifetime": 0.16
+        },
+        "stopSamples": 102,
+        "stopTimeDrift": 0,
+        "stoppedSeconds": 0.8345999999986958,
+        "idleAt": 1014031.2000000002,
+        "crowdReaction": {
+          "kind": "ko",
+          "serial": 6,
+          "until": 1021026
+        },
+        "spacingRange": {
+          "min": 2.1,
+          "max": 2.1
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "hashes": {
+    "src/main.js": "4d296e18243ff2fc34cf015aaae3cd71448797477609ad7bdd1a1a1fc567bef7",
+    "src/wardrobe.js": "aabc0bcf3bea2ae224869fbbc2df7f68be4d69742de924e85020af035fb5f7d4",
+    "src/market.js": "0d4076fd07521e12dbed4ce1a533a57d05cd275863146437f556591ccfebab4a"
+  },
+  "capture": "1024x576 real public menu/key route; next presentation callback gated, independent simulation continues on original wall clock; raster retention; not performance evidence"
+}

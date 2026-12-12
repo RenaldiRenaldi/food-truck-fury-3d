@@ -10,3 +10,15 @@ Scope: Rey's latest ULT, six-chef weapon grip/use and approved cloudy dusk-sky o
 - Confirmed task-2 issue visually: Taco's hand-attached wok points downward at his hip. Fix and all-six attack-frame review next.
 
 Pending: weapon checkpoint; cloudy dusk sky checkpoint; original suite 3/3 with unchanged arrival 2000ms/recovery 1000ms thresholds; natural KO; final Pages byte verification and stop.
+
+## Weapon / sky finish in progress
+
+- Existing 1,092-pose audit matches the current wardrobe SHA-256; all six chefs and both facings pass tool socket, head/floor clearance and use-direction checks, including detached/floating negative controls.
+- Personally opened both-facing cross/launch diagnostic sheets for all six chefs. Public arena capture attempts that retained no attack frames are rejected; presentation-retained arena run pending.
+- Approved sky reference personally opened before implementation. Target: orange-pink horizon, blue-purple upper sky, dusk-lit clouds, stars and crescent; rain overcast and festival darker. Sky implementation remains unaccepted until desktop menu/fight captures are opened.
+
+## Checkpoint 2 — weapons and sky accepted (12 Dec finish)
+
+- Personally opened all twelve desktop 1024 cross/launch arena frames in `shots/weapon-check/arena-synced/`. Their main/wardrobe hashes match this weapon build; arena used the prior sky. Existing exact-rig audit passes 1,092 poses, both facings, with floating/detached negative controls.
+- Personally opened fresh 1024 title/fight captures for senja, hujan and festival in `shots/sky-check/`. Approved reference opened. Warm cloudy dusk, grey rainy overcast and darker festival sky; sky mesh stays inside the camera far plane. Rejected reflection-mapped attempt stalled software rendering; replaced with one unlit world-space panorama mesh.
+- No runtime test thresholds changed. Remaining: Rey 20:08 ULT origin rule supersedes checkpoint 1 ground rings/fire/food arrangements; fix all six, inspect peaks, then suite 3/3, natural KO and Pages byte receipt.
