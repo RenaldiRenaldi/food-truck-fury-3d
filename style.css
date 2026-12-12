@@ -187,6 +187,13 @@ body:not(.in-menu) #p2-meter{bottom:8px}
  body:not(.in-menu) #p2-meter{top:162px;bottom:auto;font-size:13px;padding:7px 8px}
  body:not(.in-menu) #back-menu,body:not(.in-menu) #sound{top:205px}
 }
+
+/* The title screen owns the lighting picker; gameplay HUDs stay off the signs. */
+#arena-moods{display:flex;align-items:center;gap:6px;margin:8px 0 10px}
+#arena-moods>span{margin-right:2px;color:#f1d7a8;font-size:8px;font-weight:900;letter-spacing:.14em;white-space:nowrap}
+#arena-moods button{min-height:28px;padding:5px 9px;border:1px solid #ffe4a966;background:#171722cc;color:#f7e7c8;font-size:8px;font-weight:900;letter-spacing:.08em}
+#arena-moods button[aria-pressed="true"]{background:#ffd17b;color:#271a2d;border-color:#ffe7ad;box-shadow:0 0 12px #ffcf7355}
+@media(orientation:portrait){#arena-moods{justify-content:center;flex-wrap:wrap}}
 @media(orientation:landscape) and (max-height:500px){
  body:not(.in-menu) #combat-hud{bottom:113px;font-size:14px;padding:5px 8px}
  body:not(.in-menu) #p2-meter{bottom:79px;font-size:14px;padding:5px 8px}

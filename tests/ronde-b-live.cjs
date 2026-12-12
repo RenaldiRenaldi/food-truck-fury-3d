@@ -1,0 +1,85 @@
+// Real browser-path checks and review captures for the Ronde B market pass.
+const {chromium}=require('playwright');
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
+const crypto=require('node:crypto');
+const base=process.env.TEST_URL||'http://127.0.0.1:8053/';
+const files=['index.html','src/main.js','src/market.js','src/wardrobe.js','style.css'];
+const hashes=Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));
+const root=path.resolve('.'),out=path.resolve(process.env.TEST_OUTPUT||'shots/ronde-b/local');fs.mkdirSync(out,{recursive:true});
+const sessions=new WeakMap();
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.ogg':'audio/ogg'};
+const server=http.createServer((req,res)=>{const url=new URL(req.url,'http://localhost'),pathname=url.pathname==='/'?'/index.html':decodeURIComponent(url.pathname),file=path.resolve(root,'.'+pathname);if(!file.startsWith(root)){res.writeHead(403);return res.end();}fs.readFile(file,(err,bytes)=>{res.writeHead(err?404:200,{'content-type':mime[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(err?'missing':bytes);});});
+const state=page=>page.evaluate(()=>window.__og.state);
+const capture=async(page,name)=>{await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const shot=await sessions.get(page).send('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(out,name),Buffer.from(shot.data,'base64'));};
+const boot=async(page)=>{await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__og?.state.loaded,null,{timeout:120000});await page.waitForFunction(()=>document.querySelector('.load-progress').hidden,null,{timeout:30000});};
+const chooseMood=async(page,mood)=>{await page.locator(`[data-arena-variant="${mood}"]`).click();await page.waitForFunction(v=>window.__og.state.arenaVariant===v,mood);};
+const retainReaction=async(page,kind)=>page.evaluate(kind=>{
+ window.__crowdFrames=[];let remaining=900;
+ const sample=()=>{const s=window.__og.state;if(s.crowdCheering&&s.crowdReaction?.kind===kind){const c=document.querySelector('#game');window.__crowdFrames.push({state:JSON.parse(JSON.stringify(s)),pixels:c.toDataURL('image/png')});}if(window.__crowdFrames.length<4&&--remaining)requestAnimationFrame(sample);};requestAnimationFrame(sample);
+},kind);
+const saveReaction=async(page,name)=>{await page.waitForFunction(()=>window.__crowdFrames.length>=4,null,{timeout:15000});const frames=await page.evaluate(()=>window.__crowdFrames);for(const [i,f]of frames.entries()){fs.writeFileSync(path.join(out,`${name}-${i}.png`),Buffer.from(f.pixels.split(',')[1],'base64'));}fs.writeFileSync(path.join(out,name+'-states.json'),JSON.stringify(frames.map(f=>f.state),null,2));};
+const startLocal=async(page)=>{console.log('START LOCAL');await page.locator('[data-mode="local"]').click();await page.locator('[data-fighter="taco"]').click();await page.locator('[data-fighter="ramen"]').click();await page.waitForFunction(()=>window.__og.state.screen==='fight',null,{timeout:15000});console.log('FIGHT STARTED');};
+async function run(){
+ await new Promise(r=>server.listen(8053,'127.0.0.1',r));
+ const result={url:base,hashes,viewports:[],desktop:{variants:[],crowdReaction:null,naturalKO:null},errors:[]};
+ try{
+  for(const [width,height] of [[1024,576],[390,844],[844,390]]){
+   const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader']});
+   try{
+    const page=await browser.newPage({viewport:{width,height},hasTouch:width<900}),errors=[];page.setDefaultTimeout(30000);sessions.set(page,await page.context().newCDPSession(page));const loaded={},responses=[];page.on('response',r=>{const f=files.find(f=>new URL(r.url()).pathname.endsWith('/'+f));if(f)responses.push(r.body().then(b=>{loaded[f]=crypto.createHash('sha256').update(b).digest('hex');}));});page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    await page.route('https://cdn.jsdelivr.net/npm/three@0.160.0/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(root,'node_modules/three',new URL(r.request().url()).pathname.split('/three@0.160.0/')[1]))}));
+    await boot(page);
+    console.log('LIVE BOOT',width,height);
+    const initial=await state(page);assert.equal(initial.crowdCount,27,'Market crowd is part of the rendered scene');
+    if(width===1024){
+     for(const mood of ['senja','hujan','festival']){
+      console.log('MOOD',mood);await chooseMood(page,mood);await page.waitForTimeout(350);
+      const variantState=await state(page);assert.equal(variantState.arenaVariant,mood);assert.equal(variantState.rain,mood==='hujan');
+      await capture(page,`desktop-${mood}-title.png`);
+      result.desktop.variants.push({mood,crowd:variantState.crowdCount,rain:variantState.rain});
+      if(mood==='senja'){
+       await startLocal(page);await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.currentAnimation==='idle',null,{timeout:30000});
+       await capture(page,'desktop-crowd-idle.png');
+       const spacing=(await state(page)).spacing;
+       if(spacing>1.12){await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<=1.12,null,{timeout:12000});}finally{await page.keyboard.up('d');}}
+       const beforeReaction=(await state(page)).crowdReaction?.serial||0;await retainReaction(page,'hit');await page.keyboard.press('k');
+       console.log('ROUNDHOUSE',JSON.stringify({beforeReaction,spacing:(await state(page)).spacing}));
+       await page.waitForFunction(n=>window.__og.state.crowdReaction?.serial>n&&window.__og.state.crowdCheering,beforeReaction,{timeout:10000});
+       console.log('CROWD REACTED');await saveReaction(page,'desktop-hit-crowd');
+       await capture(page,'desktop-big-hit-reaction.png');
+       result.desktop.crowdReaction={kind:(await state(page)).crowdReaction.kind,cheering:(await state(page)).crowdCheering};
+       await retainReaction(page,'ko');let strikes=0;
+       while((await state(page)).screen==='fight'&&strikes<24){
+        await page.waitForFunction(()=>window.__og.state.screen!=='fight'||window.__og.state.currentAnimation==='idle',null,{timeout:15000});
+        if((await state(page)).screen!=='fight')break;
+        await page.keyboard.press('o');strikes++;
+       }
+       await page.waitForFunction(()=>window.__og.state.screen==='finish',null,{timeout:10000});
+       await page.waitForFunction(()=>window.__og.state.crowdCheering&&window.__og.state.crowdReaction?.kind==='ko',null,{timeout:5000});
+       await saveReaction(page,'desktop-ko-crowd');await capture(page,'desktop-natural-ko-reaction.png');
+       await page.waitForFunction(()=>window.__og.state.screen==='result',null,{timeout:10000});
+       const ko=await state(page);assert.equal(ko.result.reason,'KO','Fight ended in a natural knockout');
+       await capture(page,'desktop-natural-ko-both-fighters.png');result.desktop.naturalKO={reason:ko.result.reason,winner:ko.result.winner,cameraDistance:ko.cameraDistance,strikes};
+       await page.locator('#result-panel [data-menu]').click();await page.waitForFunction(()=>window.__og.state.screen==='title');
+      }else{
+       await startLocal(page);await page.waitForFunction(()=>window.__og.state.screen==='fight',null,{timeout:15000});
+       await page.waitForTimeout(500);await capture(page,`desktop-${mood}-fight.png`);
+       await page.locator('#back-menu').click();await page.waitForFunction(()=>window.__og.state.screen==='title');
+      }
+     }
+    }else{
+     await capture(page,`viewport-${width}x${height}-title.png`);
+     await startLocal(page);await page.waitForFunction(()=>window.__og.state.screen==='fight',null,{timeout:15000});
+     await page.waitForTimeout(500);await capture(page,`viewport-${width}x${height}-fight.png`);
+     const s=await state(page);result.viewports.push({width,height,variant:s.arenaVariant,crowd:s.crowdCount,errors});
+    }
+    await Promise.all(responses);assert.deepEqual(loaded,hashes,'Browser-loaded runtime matches checkout');
+    assert.deepEqual(errors,[],`No browser errors at ${width}x${height}`);if(width===1024)result.desktop.errors=errors;
+    await browser.close();
+   }catch(e){await browser.close();throw e;}
+  }
+  assert.equal(result.desktop.variants.length,3);assert.equal(result.desktop.crowdReaction?.cheering,true);assert.equal(result.desktop.naturalKO?.reason,'KO');
+  fs.writeFileSync(path.join(out,'live-results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
+ }finally{server.close();}
+}
+run().catch(e=>{console.error(e);server.close();process.exitCode=1;});

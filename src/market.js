@@ -1,5 +1,36 @@
 import * as THREE from 'three';
 let marketSign;
+let marketLighting = null;
+let crowd = null;
+let activeMarketVariant = 'senja';
+let crowdUntil = 0;
+let crowdReaction = 'idle';
+let crowdSerial = 0;
+let lastAtmosphereUpdate = 0;
+const stringBulbs = [];
+const marketMood = {
+ senja: {
+  background: '#35213b', fog: '#4b3047', fogDensity: .027,
+  sky: '#ffd7b7', ground: '#39334c', hemi: .84,
+  key: '#ffd0a2', keyPower: 3.05, teal: '#55dfd0', tealPower: 66,
+  warm: '#ff8c61', warmPower: 65, floor: '#4b3741', roughness: .78, metalness: .02,
+  lantern: '#f27935', lanternPower: 1.25, bulbs: ['#ffbf69', '#ff699e', '#7effe7']
+ },
+ hujan: {
+  background: '#111d32', fog: '#1b3048', fogDensity: .041,
+  sky: '#a8c6e9', ground: '#27344a', hemi: .72,
+  key: '#9ab7e4', keyPower: 2.65, teal: '#62e7f2', tealPower: 78,
+  warm: '#e78d79', warmPower: 49, floor: '#3a414f', roughness: .26, metalness: .14,
+  lantern: '#ea7a45', lanternPower: 1.05, bulbs: ['#9ceaff', '#74f3d8', '#ffb46e']
+ },
+ festival: {
+  background: '#241139', fog: '#38204e', fogDensity: .022,
+  sky: '#ffebce', ground: '#393152', hemi: .94,
+  key: '#ffe2ae', keyPower: 3.4, teal: '#62f1d2', tealPower: 92,
+  warm: '#ff9a55', warmPower: 84, floor: '#493447', roughness: .7, metalness: .06,
+  lantern: '#ff8738', lanternPower: 1.65, bulbs: ['#ffcf65', '#ff5d9d', '#69f7ec']
+ }
+};
 // Keep the decorative background placard inside the camera's safe horizontal
 // frame as the fight travels. This changes scenery only, never the fight camera.
 export function frameMarketSign(camera){
@@ -58,20 +89,134 @@ export function upgradeMarket(scene,box) {
  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:'#574357'})));
  for(let i=0;i<17;i++){
   const x=-6.8+i*.85,y=3.7-.5*(1-(x/7)**2);
-  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),new THREE.MeshBasicMaterial({color:i%2?'#ffce6a':'#ff6e9b'}));bulb.position.set(x,y-.08,-3.5);scene.add(bulb);
+  const mat=new THREE.MeshBasicMaterial({color:i%2?'#ffce6a':'#ff6e9b',toneMapped:false});
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),mat);bulb.position.set(x,y-.08,-3.5);scene.add(bulb);
+  stringBulbs.push({material:mat,index:i});
  }
  // Jointed pavers and brass inlays ground the fighters without painted ellipse shadows.
  for(let i=-8;i<=8;i++)box('paver-seam',[.012,.003,5],[i*.65,-.018,-.1],'#242536');
  for(let i=-3;i<=3;i++)box('paver-seam',[11,.003,.012],[0,-.017,i*.65],'#242536');
  for(const z of [-1.35,1.35])box('brass-ring-line',[7,.007,.018],[0,-.009,z],'#b58a5a',{roughness:.35,metalness:.5});
- // Background vendors stay behind the counters, leaving the combat lane clear.
- for(let i=0;i<9;i++){
-  const x=-5.2+i*1.3;
-  box('vendor-jacket',[.28,.5,.2],[x,1.55,-4.45],['#885455','#536c8f','#bc894d'][i%3]);
-  const h=new THREE.Mesh(new THREE.SphereGeometry(.13,8,6),new THREE.MeshStandardMaterial({color:'#d7aa82',roughness:.8}));h.position.set(x,1.94,-4.45);scene.add(h);
- }
  const envScene=new THREE.Scene();envScene.background=new THREE.Color('#696275');
  // A soft studio card reflection for cookware; no claim of baked indirect illumination.
  const card=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshBasicMaterial({color:'#fff0d1'}));card.position.set(-3,5,2);card.lookAt(0,0,0);envScene.add(card);
  return envScene;
+}
+
+export function setMarketVariant(name, targets) {
+ if(targets)marketLighting=targets;
+ if(!marketMood[name]||!marketLighting)return activeMarketVariant;
+ activeMarketVariant=name;
+ const p=marketMood[name],{scene,hemi,keyLight,tealLight,warmLight,floorMaterial}=marketLighting;
+ scene.background.set(p.background);scene.fog.color.set(p.fog);scene.fog.density=p.fogDensity;
+ hemi.color.set(p.sky);hemi.groundColor.set(p.ground);hemi.intensity=p.hemi;
+ keyLight.color.set(p.key);keyLight.intensity=p.keyPower;
+ tealLight.color.set(p.teal);tealLight.intensity=p.tealPower;
+ warmLight.color.set(p.warm);warmLight.intensity=p.warmPower;
+ floorMaterial.color.set(p.floor);floorMaterial.roughness=p.roughness;floorMaterial.metalness=p.metalness;
+ for(const light of marketLighting.lanterns||[]){light.material.emissive.set(p.lantern);light.userData.basePower=p.lanternPower;}
+ p.bulbColors=p.bulbs.map(c=>new THREE.Color(c));
+ if(crowd)crowd.rain.visible=name==='hujan';
+ return activeMarketVariant;
+}
+
+export function createMarketLife(scene) {
+ // The raised rear walkway hides lower bodies; two side spectators serve the stalls.
+ const places=[];
+ for(let i=0;i<15;i++)places.push({x:-6.7+i*.96,z:-5.72,y:1.68,scale:.82+(i%4)*.055,phase:i*1.71});
+ for(const side of [-1,1])for(let i=0;i<6;i++)places.push({x:side*5.78,z:-4.65+i*.72,y:.03,scale:.84+(i%3)*.07,phase:(i+15+(side>0?6:0))*1.31});
+ for(const [index,side]of [[15,-1],[21,1]])Object.assign(places[index],{x:side*4.1,z:-2.30,y:.7,scale:.84,vendor:true});
+ const standing=places.filter(p=>p.y===.03);
+ for(const person of standing)person.y+=.42*person.scale;
+ const legs=new THREE.InstancedMesh(new THREE.CylinderGeometry(.065,.055,.42,6),new THREE.MeshStandardMaterial({color:'#283044',roughness:.9}),standing.length*2);
+ legs.name='market-crowd-trousers';legs.castShadow=false;legs.receiveShadow=false;
+ const legPose=new THREE.Object3D();
+ standing.forEach((person,i)=>{for(let side=0;side<2;side++){legPose.position.set(person.x+(side?1:-1)*.085*person.scale,.03+.21*person.scale,person.z);legPose.scale.setScalar(person.scale);legPose.updateMatrix();legs.setMatrixAt(i*2+side,legPose.matrix);}});
+ scene.add(legs);
+ const body=new THREE.InstancedMesh(new THREE.CylinderGeometry(.14,.18,.48,7),new THREE.MeshStandardMaterial({color:'#d57f55',roughness:.82}),places.length);
+ const head=new THREE.InstancedMesh(new THREE.SphereGeometry(.13,9,7),new THREE.MeshStandardMaterial({color:'#d8ac86',roughness:.88}),places.length);
+ const armL=new THREE.InstancedMesh(new THREE.CylinderGeometry(.045,.06,.36,6),new THREE.MeshStandardMaterial({color:'#e7bd83',roughness:.84}),places.length);
+ const armR=new THREE.InstancedMesh(new THREE.CylinderGeometry(.045,.06,.36,6),armL.material,places.length);
+ const hair=new THREE.InstancedMesh(new THREE.SphereGeometry(.134,9,6,0,Math.PI*2,0,Math.PI*.48),new THREE.MeshStandardMaterial({color:'#302432',roughness:.95}),places.length);
+ for(const [mesh,name]of [[body,'market-crowd-body'],[head,'market-crowd-head'],[armL,'market-crowd-left-arm'],[armR,'market-crowd-right-arm'],[hair,'market-crowd-hair']]){
+  mesh.name=name;mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=false;scene.add(mesh);
+ }
+ const jackets=['#ce684f','#557b9f','#c99a4f','#7864a0','#3b9d92','#b15e79'];
+ const skins=['#dca77f','#f0c5a0','#a86e52','#f1cbb1'];
+ for(let i=0;i<places.length;i++){body.setColorAt(i,new THREE.Color(places[i].vendor?'#fff1d5':jackets[i%jackets.length]));head.setColorAt(i,new THREE.Color(skins[(i*3)%skins.length]));hair.setColorAt(i,new THREE.Color(places[i].vendor?'#fff1d5':i%3?'#302432':'#78513a'));}
+ body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);head.instanceMatrix.setUsage(THREE.DynamicDrawUsage);armL.instanceMatrix.setUsage(THREE.DynamicDrawUsage);armR.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+
+ const puffs=[];
+ for(const x of [-4.08,4.08]){
+  const count=24,geometry=new THREE.BufferGeometry(),positions=new Float32Array(count*3);
+  geometry.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));
+  const points=new THREE.Points(geometry,new THREE.PointsMaterial({color:'#f6e8dc',size:.16,transparent:true,opacity:.25,depthWrite:false,sizeAttenuation:true}));
+  points.name='market-stall-steam';points.frustumCulled=false;scene.add(points);puffs.push({points,positions,x});
+ }
+ const dropCount=112,dropGeometry=new THREE.BufferGeometry(),dropPositions=new Float32Array(dropCount*2*3);
+ dropGeometry.setAttribute('position',new THREE.BufferAttribute(dropPositions,3).setUsage(THREE.DynamicDrawUsage));
+ const rain=new THREE.LineSegments(dropGeometry,new THREE.LineBasicMaterial({color:'#a9d7ed',transparent:true,opacity:.28,depthWrite:false}));
+ rain.name='market-rain';rain.frustumCulled=false;rain.visible=false;scene.add(rain);
+ hair.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ crowd={places,body,head,armL,armR,hair,puffs,rain,dropPositions,strength:0,serial:0};
+ return crowd;
+}
+
+export function reactMarketCrowd(kind='hit') {
+ if(!crowd)return null;
+ const now=performance.now(),duration=kind==='ko'?5200:1800;
+ crowdUntil=now+duration;crowdReaction=kind;crowd.serial=++crowdSerial;
+ return {kind,serial:crowdSerial,until:crowdUntil};
+}
+
+export function marketMoodState() {
+ return {variant:activeMarketVariant,crowdCount:crowd?.places.length||0,crowdCheering:!!crowd&&crowd.strength>.15,crowdReaction,crowdReactionSerial:crowdSerial,rain:activeMarketVariant==='hujan'};
+}
+
+export function updateMarketAtmosphere(timeSeconds) {
+ if(!crowd)return;
+ const now=performance.now();if(now-lastAtmosphereUpdate<33)return;lastAtmosphereUpdate=now;
+ const time=timeSeconds||0,p=marketMood[activeMarketVariant];
+ const remaining=Math.max(0,crowdUntil-now);crowd.strength=THREE.MathUtils.clamp(remaining/(crowdReaction==='ko'?950:520),0,1);
+ const dummy=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),direction=new THREE.Vector3();
+ for(let i=0;i<crowd.places.length;i++){
+  const person=crowd.places[i],phase=person.phase,cheer=crowd.strength;
+  const bob=Math.sin(time*2.4+phase)*.018+Math.abs(Math.sin(time*11+phase))*cheer*.12;
+  dummy.position.set(person.x,person.y+.24*person.scale+bob,person.z);dummy.rotation.set(0,0,0);dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.body.setMatrixAt(i,dummy.matrix);
+  dummy.position.y=person.y+.63*person.scale+bob;dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.head.setMatrixAt(i,dummy.matrix);
+  dummy.position.y+=.025*person.scale;dummy.updateMatrix();crowd.hair.setMatrixAt(i,dummy.matrix);
+  for(let armIndex=0;armIndex<2;armIndex++){
+   const side=armIndex===0?-1:1,mesh=armIndex===0?crowd.armL:crowd.armR;
+   const rise=person.vendor?-.22+Math.sin(time*3.6+phase+armIndex)*.2:THREE.MathUtils.lerp(-.83,.92,cheer),spread=THREE.MathUtils.lerp(.42,.36,cheer);
+   direction.set(side*spread,rise,.015).normalize();dummy.position.set(person.x+side*.14*person.scale+direction.x*.17*person.scale,person.y+.45*person.scale+bob+direction.y*.17*person.scale,person.z);
+   dummy.quaternion.setFromUnitVectors(up,direction);dummy.scale.setScalar(person.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+  }
+ }
+ crowd.body.instanceMatrix.needsUpdate=true;crowd.head.instanceMatrix.needsUpdate=true;crowd.armL.instanceMatrix.needsUpdate=true;crowd.armR.instanceMatrix.needsUpdate=true;crowd.hair.instanceMatrix.needsUpdate=true;
+ for(const puff of crowd.puffs){
+  for(let i=0;i<24;i++){
+   const phase=(time*.32+i/24)%1,angle=i*2.399+time*.7;
+   puff.positions[i*3]=puff.x+Math.cos(angle)*(.035+phase*.12);
+   puff.positions[i*3+1]=1.76+phase*1.05;
+   puff.positions[i*3+2]=-2.23+Math.sin(angle)*(.025+phase*.08);
+  }
+  puff.points.geometry.attributes.position.needsUpdate=true;
+ }
+ if(activeMarketVariant==='hujan'){
+  const a=crowd.rain.geometry.attributes.position,array=a.array;
+  for(let i=0;i<112;i++){
+   const baseX=((i*37)%113)/112*16-8,baseZ=((i*53)%109)/109*8-5;
+   const y=1.35+((((i*47)%101)/101*5.8-(time*7.8)%5.8)+5.8)%5.8;
+   const n=i*6,slant=.11;
+   array[n]=baseX;array[n+1]=y;array[n+2]=baseZ;
+   array[n+3]=baseX+slant;array[n+4]=y-.24;array[n+5]=baseZ;
+  }
+  a.needsUpdate=true;
+ }
+ const bulbs=marketMood[activeMarketVariant].bulbColors||p.bulbs.map(c=>new THREE.Color(c));
+ for(const bulb of stringBulbs){
+  const color=bulbs[bulb.index%bulbs.length],pulse=.83+.17*Math.sin(time*2.1+bulb.index*1.7);
+  bulb.material.color.copy(color).multiplyScalar(pulse);
+ }
+ for(let i=0;i<(marketLighting.lanterns||[]).length;i++)marketLighting.lanterns[i].material.emissiveIntensity=p.lanternPower*(.92+.08*Math.sin(time*1.7+i*1.6));
 }
