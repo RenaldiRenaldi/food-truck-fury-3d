@@ -39,3 +39,13 @@ Pending: weapon checkpoint; cloudy dusk sky checkpoint; original suite 3/3 with 
 
 - Enlarged and raised dusk-lit cloud banks and both mountain ridges into the desktop fight camera's visible panorama band. Dark blue ridges contrast with the pink horizon; clouds have purple shade and peach-lit lower edges.
 - Approved reference and fresh `shots/senja-visible/senja-fight.png` personally opened at 1024×576. Clouds and mountain silhouette clearly visible behind street/shops; fight remains readable. Public menu route, zero page errors; source hashes in adjacent results.
+
+
+## Verification finish — 13 Dec 2026 (6543277 + Kebab coverage correction)
+
+- Personally opened the four outstanding desktop ULT peaks: Kebab, Dessert, Sashimi and Sam (`shots/final-rey/ults-rest/`). Prescribed stages, real contact damage and no-fire assertions passed with zero browser errors. Rechecked Taco/Ramen and rainy crown title captures too.
+- Found Kebab's original knees showing through the too-narrow tailored trousers. Increased only his trouser radius; personally opened the corrected live ULT peak in `shots/final-rey/kebab-trousers/`. Continuous cloth now covers both knees. Other chefs and gameplay thresholds unchanged.
+- Fresh complete `tests/phone-check.cjs` suite passed **3/3** at 390×844, 844×390 and 1024×576 using Chromium 1169, including public CPU rounds, local P2 movement/damage, ULTs, input cadence and combo gates. Original arrival **2000 ms** / recovery **1000 ms** limits unchanged. Zero browser errors. Maximum observed kick recovery 995.3 ms: passes with a narrow margin. Evidence: `shots/final-rey/suite-final/phone-results.json` and `suite-final.log`.
+- Standalone public PLAY → LOCAL 2P → fight → natural KO passed through real keys and six throws: Taco wins by KO at 34.1212 seconds, rival HP zero, crowd cheering, zero browser errors. Personally opened `shots/final-rey/natural-ko/single-spark-ko.png`. Updated this harness for the PLAY menu and included wardrobe in source receipts; ULT approach follows the opponent's actual side.
+- Source hashes and review scope: `shots/final-rey/verification-receipt.json`. Images read as still frames, not watched at speed; nobody listened to audio. Small viewports are browser layout checks, not real phones; product remains desktop-only.
+- Final Pages byte receipt is written to `shots/final-rey/pages-finish.json` after push; compare all 94 runtime/document/capture files with the exact working bytes, and require local/remote HEAD equality. No OpenGame deploy or submit. 2D repository and `shots/video-analysis-20261211/` untouched. Stop after final receipt.

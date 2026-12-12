@@ -28,7 +28,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
    }
    console.log('CHARGED',f.id);const before=await page.evaluate(()=>window.__og.state);assert(before.ultReady);assert(before.playerHealth>0&&before.rivalHealth>0);
    // Move into actual contact range; ULT must connect with the opponent.
-   await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<1.3);}finally{await page.keyboard.up('d');}
+   const approach=await page.evaluate(()=>window.__og.state.position.x<window.__og.state.opponent.x?'d':'a');await page.keyboard.down(approach);try{await page.waitForFunction(()=>window.__og.state.spacing<1.3);}finally{await page.keyboard.up(approach);}
    await page.evaluate(()=>{const observe=()=>{if(window.__og.state.ultimateBurstVisible){
     const stage=document.querySelector('#stage'),clone=stage.cloneNode(true);
     for(const original of stage.querySelectorAll('canvas')){
@@ -51,11 +51,11 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
    report.rows.push({chef:f.id,ult:f.ult,before,peak,after,stages});
    fs.writeFileSync(out+'/results.json',JSON.stringify(report,null,2));console.log('PASS',f.id,stages.join(' → '));
   }
-  for(const file of ['src/main.js','src/roster.js','src/market.js','style.css'])report.hashes[file]=crypto.createHash('sha256').update(process.env.TEST_REVISION?require('node:child_process').execFileSync('git',['show',process.env.TEST_REVISION+':'+file]):fs.readFileSync(file)).digest('hex');
+  for(const file of ['src/main.js','src/roster.js','src/market.js','src/wardrobe.js','style.css'])report.hashes[file]=crypto.createHash('sha256').update(process.env.TEST_REVISION?require('node:child_process').execFileSync('git',['show',process.env.TEST_REVISION+':'+file]):fs.readFileSync(file)).digest('hex');
   if(!process.env.TEST_REVISION&&!process.env.TEST_CHEFS){
    await page.keyboard.press('Escape');await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
    await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.timerSeconds<59.9);
-   await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<1.3);}finally{await page.keyboard.up('d');}
+   const approach=await page.evaluate(()=>window.__og.state.position.x<window.__og.state.opponent.x?'d':'a');await page.keyboard.down(approach);try{await page.waitForFunction(()=>window.__og.state.spacing<1.3);}finally{await page.keyboard.up(approach);}
    for(let i=0;i<12;i++){
     await page.waitForFunction(()=>window.__og.state.currentAnimation==='idle'||window.__og.state.screen!=='fight');
     if(await page.evaluate(()=>window.__og.state.screen!=='fight'))break;

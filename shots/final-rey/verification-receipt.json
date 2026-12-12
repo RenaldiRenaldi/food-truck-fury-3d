@@ -1,0 +1,26 @@
+{
+  "sourceHead": "6543277f80a16a25f45ed7bf6886509cbffddf24",
+  "changes": "Kebab trouser fit only; tests unchanged thresholds",
+  "hashes": {
+    "index.html": "e50f416adb3ffabd906026ec0054cc957a6c0502dab8a88ff81e3af80143f6da",
+    "style.css": "187208b27146f470fcd6dc0246fc924112ffdcff635e48b5ac3cc69aa80cf4f7",
+    "src/roster.js": "c53d7b2c08acf9ad39d895b160dff1131a35ef6f8dc4d9cb01c56c3203083e11",
+    "src/wardrobe.js": "d8d4661fe213791bb18cb207e08373e6a8bfe36877c61af4e191d34719dac426",
+    "src/retarget.js": "e554164a39b7d01b34d32442599e753321ea4d985dbf05ec2d1c4ad94bdb4dc9",
+    "src/main.js": "9eb44573cea843cfa7a795f5e55c7f4916212a55e517a02b10de281dcaafb9c7",
+    "src/market.js": "e5f212e99c3c779632da0f8a8e10c3808ae9114d1c801eb2b5ce92d740e1cc8f"
+  },
+  "suite": "suite-final/phone-results.json",
+  "thresholds": {
+    "arrivalMs": 2000,
+    "recoveryMs": 1000
+  },
+  "personallyOpenedULTs": [
+    "ults-rest/1024-kebab-peak.png (rejected knee coverage)",
+    "ults-rest/1024-dessert-peak.png",
+    "ults-rest/1024-sashimi-peak.png",
+    "ults-rest/1024-smoke-peak.png",
+    "kebab-trousers/1024-kebab-peak.png (accepted correction)"
+  ],
+  "limitations": "Read from still frames, not watched at speed. Nobody listened to audio. Viewports are desktop browser sizes, not real phones."
+}

@@ -11,7 +11,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve('.'+new URL(r
   page.setDefaultTimeout(120000);page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.route('https://cdn.jsdelivr.net/npm/three@0.160.0/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join('node_modules/three',new URL(r.request().url()).pathname.split('/three@0.160.0/')[1]))}));
   await page.goto('http://127.0.0.1:8054/');await page.waitForFunction(()=>window.__og?.state.loaded);
-  await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();await page.waitForFunction(()=>window.__og.state.screen==='fight');
+  await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();await page.waitForFunction(()=>window.__og.state.screen==='fight');
   await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<1.095);}finally{await page.keyboard.up('d');}
   await page.evaluate(()=>{
    const sample=()=>{const s=window.__og.state;if(s.screen==='finish'&&s.crowdReaction?.kind==='ko'){
@@ -31,7 +31,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve('.'+new URL(r
   fs.writeFileSync(out+'/single-spark-ko.png',Buffer.from(frame.pixels.split(',')[1],'base64'));
   await page.waitForFunction(()=>window.__og.state.screen==='result');const result=await page.evaluate(()=>window.__og.state);
   assert.equal(result.result.reason,'KO');assert.equal(result.result.winner,'Taco Titan WINS');assert.equal(result.crowdCheering,true);assert.deepEqual(errors,[]);
-  const hashes=Object.fromEntries(['src/main.js','src/market.js'].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));
+  const hashes=Object.fromEntries(['src/main.js','src/market.js','src/wardrobe.js'].map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));
   fs.writeFileSync(out+'/results.json',JSON.stringify({capturedAt:new Date().toISOString(),url:'http://127.0.0.1:8054/',hashes,strikes,finish:frame.state,result,errors},null,2));
   console.log('PASS natural KO',JSON.stringify({strikes,remaining:frame.state.timerSeconds,result:result.result,errors}));
  }finally{if(browser)await browser.close();server.close();}

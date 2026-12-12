@@ -121,7 +121,7 @@ export function dressChef(root, skin, fighter) {
   const hip=bone(side+'UpLeg'),knee=bone(side+'Leg'),ankle=bone(side+'Foot');
   if(!hip||!knee||!ankle)continue;
   const hp=hip.getWorldPosition(new THREE.Vector3()),kp=knee.getWorldPosition(new THREE.Vector3()),ap=ankle.getWorldPosition(new THREE.Vector3());
-  const radius=bodySize.y*(fighter.id==='smoke'?.060:fighter.id==='taco'?.055:.044);
+  const radius=bodySize.y*(fighter.id==='kebab'?.065:fighter.id==='smoke'?.060:fighter.id==='taco'?.055:.044);
   const joint=detail(knee,new THREE.SphereGeometry(radius*.87,12,8),pantColors[fighter.id],kp,.94);joint.name='Trouser knee seam';
   for(const [parent,start,end,top,bottom] of [[hip,hp,kp,radius,radius*.82],[knee,kp,ap,radius*.84,radius*.69]]){
    const length=start.distanceTo(end),mid=start.clone().add(end).multiplyScalar(.5);
