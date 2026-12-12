@@ -1020,7 +1020,7 @@ function updateBursts(dt) {
   else if(!b.fire) {
    // Two narrow, low-opacity curves, <=.36 world units wide vs a 1.78m cook.
    fx.strokeStyle=`rgba(225,235,235,${.32*q})`;fx.lineWidth=1.3;
-   if(b.contact&&!b.knockout){fx.globalAlpha=q;fx.strokeStyle='#ffe07a';fx.lineWidth=4.5;fx.shadowColor='#ff8a12';fx.shadowBlur=15;for(let j=0;j<12;j++){const a=j*Math.PI/6;const radius=Math.max(27,unit*(.345+(j%2)*.09));fx.beginPath();fx.moveTo(Math.cos(a)*7,Math.sin(a)*7);fx.lineTo(Math.cos(a)*radius,Math.sin(a)*radius);fx.stroke();}fx.fillStyle='#fff7d6';fx.beginPath();fx.arc(0,0,Math.max(7,unit*.095),0,Math.PI*2);fx.fill();fx.shadowBlur=0;fx.strokeStyle=`rgba(225,235,235,${.32*q})`;}
+   if(b.contact&&!b.knockout){fx.globalAlpha=q;fx.strokeStyle='#ffe07a';fx.lineWidth=4.5;fx.shadowColor='#ff8a12';fx.shadowBlur=15;for(let j=0;j<12;j++){const a=j*Math.PI/6;const radius=Math.max(22,unit*(.24+(j%2)*.06));fx.beginPath();fx.moveTo(Math.cos(a)*7,Math.sin(a)*7);fx.lineTo(Math.cos(a)*radius,Math.sin(a)*radius);fx.stroke();}fx.fillStyle='#fff7d6';fx.beginPath();fx.arc(0,0,Math.max(6,unit*.065),0,Math.PI*2);fx.fill();fx.shadowBlur=0;fx.strokeStyle=`rgba(225,235,235,${.32*q})`;}
    for(let j=0;j<2;j++){fx.beginPath();fx.ellipse(0,j*unit*.025,unit*.18,unit*.065,-facing*.5,Math.PI*.15,Math.PI*1.15);fx.stroke();}
   } else if(!lab){drawUltimateFX(fx,b,unit,q,w,h,p);} else {
    // Adapted visual construction from drawUltimateFX: layered glow and curved flame tongues.
