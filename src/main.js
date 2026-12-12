@@ -428,7 +428,7 @@ function beginKo() {
 }
 function handleKeyDown(event) {
   const key = event.key.toLowerCase();
-  if(!lab){if(key==='escape'){showTitle();return;}if(screen!=='fight')return;if(p2Key(event,true))return;}
+  if(!lab){if(key==='escape'){if(document.querySelector('#help-dialog').open){document.querySelector('#help-dialog').close();return;}showTitle();return;}if(screen!=='fight')return;if(p2Key(event,true))return;}
   if (['arrowleft', 'arrowright', ' '].includes(key)) event.preventDefault();
   if (event.repeat && !['a','d','arrowleft','arrowright','s'].includes(key)) return;
   unlockAudio(); if (soundEnabled) audioReady();
@@ -494,6 +494,7 @@ resize();
 const rigs=[];
 const modelPortraits=[];
 let pendingMatch=false;
+let menuLineup=[];
 let introRemaining=0, winnerRoot=null, finishFrames=0;
 let screen='loading',mode='cpu',picking=0,selected=[roster[0],roster[1]],opponent,aiClock=0,roundEnded=false,finishRemaining=0;
 const roundWins={p1:0,p2:0};
@@ -1118,7 +1119,7 @@ function updateSimulation(delta) {
   }return;
  }
  if(!lab&&screen==='finish'){mixer.update(delta);opponent.mixer.update(delta);finishRemaining-=delta;if(finishRemaining<=0&&finishFrames>=3)endRound();return;}
- if(!lab&&screen!=='fight'){mixer.update(Math.min(delta,.05));if(screen==='title'||screen==='select')readOnlyState.menuAnimationTime=activeAction?.time||0;if((screen==='result'||screen==='title'||screen==='select')&&opponent)opponent.mixer.update(Math.min(delta,.05));return;}
+ if(!lab&&screen!=='fight'){if(['title','select'].includes(screen)){for(const rig of menuLineup)rig.mixer.update(Math.min(delta,.05));readOnlyState.menuAnimationTime=(readOnlyState.menuAnimationTime||0)+delta;return;}mixer.update(Math.min(delta,.05));if(screen==='title'||screen==='select')readOnlyState.menuAnimationTime=activeAction?.time||0;if((screen==='result'||screen==='title'||screen==='select')&&opponent)opponent.mixer.update(Math.min(delta,.05));return;}
  if(!lab&&roundEnded)return;
     if (koHold > 0) { koHold -= delta; if (koHold <= 0) { currentHealth = 100; playerHealth.style.width = '100%'; readOnlyState.phase = 'play'; playAnimation('idle', true); announce('STANCE RESET'); } }
     let simDelta=0;
@@ -1240,7 +1241,7 @@ function animate() {
     }else camera.lookAt(tempVector.x, .94, -1.25);
     if(!lab&&['title','select'].includes(screen)){
      const tall=canvas.clientHeight>canvas.clientWidth;
-     camera.position.set(tall?0:-1.65,tall?2.8:2.5,tall?7.2:6.4);camera.lookAt(tall?0:-1.65,1,-1);
+     camera.position.set(0,tall?2.5:2.15,tall?10:5.7);camera.lookAt(0,tall?1.05:1.12,0);
      frameMenuSign(camera,tall);
     }else frameMarketSign(camera);
   }
@@ -1254,6 +1255,7 @@ function animate() {
   labRenderAge+=rawDelta;
   readOnlyState.cameraDistance=camera.position.z;
   for(const shadow of liveContactShadows)shadow.visible=false;
+  if(!lab&&['title','select'].includes(screen))for(const rig of menuLineup){plantLiveFeet(rig.root,'idle');clearChefTools(rig.root,camera);}
   if(mixer){plantLiveFeet(actorRoot,readOnlyState.currentAnimation);clearChefTools(actorRoot,camera);if(!lab&&opponent){plantLiveFeet(opponent.root,opponent.name);clearChefTools(opponent.root,camera);}}
   if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='title'||screen==='select'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='intro'){readOnlyState.introFrames++;readOnlyState.introRenderedCount=readOnlyState.countdown;}if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
   // Keep a short caption on screen for actual game frames, even when a slow
@@ -1451,8 +1453,10 @@ function stageMenuFighters(){
  depthRail.hidden=true;
  if(lab||!rigs[0]||!rigs[1])return;
  rigs.filter(Boolean).forEach(r=>{r.root.visible=false;r.mixer.stopAllAction();});
- usePlayer(rigs[0]);actorRoot.position.set(-.65,actorRoot.userData.floorY||0,0);actorRoot.rotation.set(0,.55,0);playAnimation('idle',true,true);
- opponent=new Rival(rigs[1]);opponent.root.position.x=.85;opponent.root.rotation.set(0,-.55,0);
+ usePlayer(rigs[0]);opponent=new Rival(rigs[1]);
+ const order=[5,0,1,2,3,4];
+ menuLineup=order.map((slot,i)=>{const rig=rigs[slot];rig.root.visible=true;rig.root.position.set((i-2.5)*.69,rig.root.userData.floorY||0,(i===0||i===5)?.12:0);rig.root.rotation.set(0,(2.5-i)*.065,0);rig.mixer.stopAllAction();rig.mixer.clipAction(rig.clips.idle).reset().play();return rig;});
+ readOnlyState.menuLineup=menuLineup.map(r=>r.fighter.id);
  readOnlyState.menuDiorama=true;
 }
 function showTitle(){
@@ -1560,6 +1564,8 @@ for(const button of document.querySelectorAll('[data-arena-variant]'))button.add
 readOnlyState.titleToUsableMs=Math.round(performance.now()-titleShownAt);
 readOnlyState.titleUsableAt=performance.now();
 document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',showTitle));
+document.querySelector('#how-to-play').addEventListener('click',()=>document.querySelector('#help-dialog').showModal());
+document.querySelector('#close-help').addEventListener('click',()=>document.querySelector('#help-dialog').close());
 document.querySelector('#rematch').addEventListener('click',startMatch);
 // Read actual displayed sockets after foot planting and wrist clearance. Both players
 // use this path, so every burst follows its own performing limb, in either facing.

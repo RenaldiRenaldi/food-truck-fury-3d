@@ -208,3 +208,25 @@ body.in-menu #depth-rail{display:none}
 body.touch #depth-rail{bottom:35%}
 #status.culinary-ult{top:25%;width:max-content;max-width:94%;padding:9px 22px;background:#151823e8;border-top:2px solid #ffd17b;border-bottom:2px solid #ffd17b;color:#fff1ce;font-size:clamp(17px,2.3vw,26px);letter-spacing:.08em;text-shadow:0 2px 3px #000;pointer-events:none}
 .ultimate-playing #depth-rail,.ultimate-playing #combat-readout{visibility:hidden}
+
+/* Rey's six-chef poster composition. */
+body.in-menu #menu{background:linear-gradient(#0d18386b 0%,transparent 37%,transparent 70%,#101830c9 100%);padding:0;place-items:stretch}
+#title-panel{position:absolute;inset:0;width:100%;text-align:center;pointer-events:none}
+#title-panel h1{position:absolute;top:5%;left:3%;width:94%;margin:0;font-size:clamp(32px,6.2vw,90px);line-height:1.05;letter-spacing:-.035em;font-weight:1000;color:#ffd34d;background:linear-gradient(#fff5b1 0%,#ffd845 40%,#ffab21 67%,#ffdc68 90%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #884719) drop-shadow(0 0 12px #ffbb4255)}
+#title-panel h1 span{font-size:1em}
+#title-panel .eyebrow{position:absolute;top:1.5%;width:100%;font-size:8px;color:#ffeac3;letter-spacing:.2em}
+#arena-moods{position:absolute;top:22%;left:50%;transform:translateX(-50%);justify-content:center;white-space:nowrap;pointer-events:auto}
+#title-panel .mode-buttons{position:absolute;bottom:7%;left:14%;width:72%;display:flex;gap:16px;margin:0;pointer-events:auto}
+#title-panel .mode-buttons button{width:auto;flex:1;text-align:center;font-size:clamp(13px,2.6vw,28px);min-height:55px;border:2px solid #a9ecff;border-radius:10px;background:linear-gradient(#1c99bf,#126c96);color:#fff6d7;box-shadow:0 5px 0 #083b60,0 0 16px #4dd7ff33;padding:10px}
+#title-panel .mode-buttons button:nth-child(2){background:linear-gradient(#ffbd50,#c97322);border-color:#ffe1a0;box-shadow:0 5px 0 #74441e}
+#title-panel .mode-buttons button:nth-child(3){font-size:clamp(11px,2vw,22px)}
+#title-panel .menu-footnote{position:absolute;bottom:1%;width:100%;font-weight:bold;font-size:9px;letter-spacing:.18em;color:#ffe8b3}
+#title-panel #loading-gate{position:absolute;top:27%;width:100%;font-size:10px}
+#title-panel .load-progress{position:absolute;top:32%;left:50%;transform:translateX(-50%)}
+#help-dialog{max-width:min(640px,85vw);background:#102238;color:#fff2d4;border:2px solid #ffc44b;border-radius:12px;padding:25px;line-height:1.8;z-index:100}
+#help-dialog::backdrop{background:#060b18d9}#help-dialog h2{color:#ffcf56}#help-dialog button{padding:12px 30px;background:#197e9c;color:white;border:1px solid #9ce9ff;border-radius:6px}
+#select-panel{margin:auto 4%;width:92%}
+@media(orientation:portrait){#title-panel h1{top:9%;font-size:9vw}#arena-moods{top:22%}#title-panel .mode-buttons{left:5%;width:90%;gap:7px;bottom:12%}#title-panel .mode-buttons button{font-size:14px;padding:8px;min-height:52px}#title-panel .menu-footnote{bottom:7%}}
+#title-panel{height:100%;align-self:stretch;display:block;top:0;bottom:auto}
+#title-panel h1{text-shadow:none;transform:skew(-3deg)}
+#title-panel .mode-buttons{top:auto}
