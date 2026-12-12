@@ -192,21 +192,22 @@ function marketSky(mood) {
  const g=c.getContext('2d'),rain=mood==='hujan',night=mood==='festival';
  let seed=47219;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
  const gradient=g.createLinearGradient(0,0,0,1024);
- for(const [stop,color]of (rain?[[0,'#101e38'],[.32,'#273750'],[.5,'#657082'],[.64,'#887d85'],[1,'#343448']]:night?[[0,'#101a3c'],[.28,'#28335f'],[.46,'#665078'],[.57,'#bc7885'],[.67,'#d99384'],[1,'#443148']]:[[0,'#152447'],[.25,'#374369'],[.43,'#8b6486'],[.52,'#da8c99'],[.62,'#ffbc8d'],[.72,'#efab80'],[1,'#60415c']])){gradient.addColorStop(stop,color);}
+ for(const [stop,color]of (rain?[[0,'#101e38'],[.42,'#273750'],[.49,'#657082'],[.54,'#887d85'],[1,'#343448']]:night?[[0,'#101a3c'],[.43,'#202e59'],[.48,'#51466c'],[.53,'#a86a80'],[.57,'#d99384'],[1,'#443148']]:[[0,'#152447'],[.42,'#374369'],[.465,'#8b6486'],[.50,'#da8c99'],[.535,'#ffbc8d'],[.58,'#efab80'],[1,'#60415c']])){gradient.addColorStop(stop,color);}
  g.fillStyle=gradient;g.fillRect(0,0,c.width,c.height);
  // Stars sit behind clouds; rain intentionally hides the celestial layer.
  if(!rain)for(let i=0;i<(night?460:235);i++){
-  const x=random()*2048,y=80+random()*420,r=.55+random()*.9;
-  g.fillStyle=`rgba(255,240,214,${(.25+random()*.55)*(1-y/650)})`;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+  const x=random()*2048,y=360+random()*140,r=.35+random()*.45;
+  g.fillStyle=`rgba(255,240,214,${(.25+random()*.55)*(1-(y-360)/250)})`;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
  }
- // Layered scalloped cloud silhouettes with warm undersides, not a noise veil.
- for(let i=0;i<(rain?54:32);i++){
-  const x=random()*2248-100,y=290+random()*310,w=90+random()*230,h=12+random()*34;
+ // Concentrate low cloud banks at 3–12 degrees elevation: the fight camera
+ // sees this narrow panorama band above the street, not the zenith.
+ for(let i=0;i<(rain?68:48);i++){
+  const x=i<4?[1390,1480,1610,1690][i]:random()*2248-100,y=i<4?[481,468,487,474][i]:458+random()*51,w=i<4?95:38+random()*95,h=i<4?9:3+random()*8;
   const cloud=g.createLinearGradient(0,y-h,0,y+h);
   cloud.addColorStop(0,rain?'#354359':night?'#424267':'#715f83');
   cloud.addColorStop(.65,rain?'#596478':night?'#685578':'#b37d99');
   cloud.addColorStop(1,rain?'#79808d':night?'#a47991':'#f5ac9c');
-  g.globalAlpha=rain?.82:.67;g.fillStyle=cloud;g.beginPath();g.moveTo(x-w/2,y+h*.3);
+  g.globalAlpha=.9;g.fillStyle=cloud;g.beginPath();g.moveTo(x-w/2,y+h*.3);
   g.bezierCurveTo(x-w*.6,y-h*.1,x-w*.3,y-h*.4,x-w*.26,y-h*.25);
   g.bezierCurveTo(x-w*.24,y-h*1.4,x-w*.02,y-h*1.5,x+w*.06,y-h*.65);
   g.bezierCurveTo(x+w*.22,y-h*1.15,x+w*.34,y-h*.5,x+w*.32,y-h*.12);
@@ -219,7 +220,18 @@ function marketSky(mood) {
   const moon=document.createElement('canvas');moon.width=moon.height=100;const m=moon.getContext('2d');
   m.fillStyle='#fff1c8';m.beginPath();m.arc(48,50,25,0,Math.PI*2);m.fill();
   m.globalCompositeOperation='destination-out';m.beginPath();m.arc(38,42,24,0,Math.PI*2);m.fill();
-  g.shadowColor='#ffdbaf';g.shadowBlur=12;g.drawImage(moon,510,418);g.shadowBlur=0;
+  g.shadowColor='#ffdbaf';g.shadowBlur=12;g.drawImage(moon,1465,448,32,32);g.shadowBlur=0;
+ }
+ // Two continuous ridges sit behind the distant street and shophouses.
+ // Seeded asymmetric peaks avoid a repetitive sawtooth horizon.
+ for(let layer=0;layer<2;layer++){
+  g.fillStyle=rain?(layer?'#34394b':'#54596b'):night?(layer?'#292c46':'#4c4563'):(layer?'#494052':'#77617a');
+  g.beginPath();g.moveTo(0,610);
+  for(let x=0;x<=2048;x+=16){
+   const y=522+layer*9-22*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-12*Math.pow(.5+.5*Math.sin(x*.037+1),5);
+   g.lineTo(x,y);
+  }
+  g.lineTo(2048,650);g.lineTo(0,650);g.closePath();g.fill();
  }
  const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;
  marketSkies.set(mood,texture);return texture;
