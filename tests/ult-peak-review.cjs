@@ -47,7 +47,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
    await page.waitForFunction(()=>!window.__og.state.ultimateActive);
    await page.waitForFunction(()=>!window.__og.state.ultimateBurstVisible);await page.waitForTimeout(200);
    const after=await page.evaluate(()=>window.__og.state),stages=after.events.filter(e=>e.id>before.events.at(-1).id&&e.type==='ultimate-stage').map(e=>e.name);
-   assert.deepEqual(stages,f.sequence);if(!process.env.TEST_REVISION)assert(after.rivalHealth<before.rivalHealth);assert.deepEqual(report.errors,[]);
+   assert.deepEqual(stages,f.sequence);if(!process.env.TEST_REVISION){assert(after.rivalHealth<before.rivalHealth);assert(after.bloodHits>0,'Landed hits produce blood');assert(after.woundCount>0,'Landed hits retain visible wound marks');}assert.deepEqual(report.errors,[]);
    report.rows.push({chef:f.id,ult:f.ult,before,peak,after,stages});
    fs.writeFileSync(out+'/results.json',JSON.stringify(report,null,2));console.log('PASS',f.id,stages.join(' → '));
   }

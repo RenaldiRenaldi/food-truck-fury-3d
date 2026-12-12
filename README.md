@@ -34,7 +34,7 @@ Each fighter has a distinct ULT movement sequence and effect treatment. Select o
 | P2 | Numpad 1 / 2 / 3 | Jab / cross / roundhouse |
 | P2 | Numpad 4 / 5 / 6 / 7 / 9 | Launch / throw / jump / dash / ULT |
 
-Top-row digits 1–7 and 9 also work for P2 actions when no numpad is available. P2 movement and guard remain on the arrow keys. Touch controls operate P1. The SOUND button turns the audio on or off.
+Top-row digits 1–7 and 9 also work for P2 actions when no numpad is available. P2 movement and guard remain on the arrow keys. This game uses a desktop keyboard; on-screen touch controls are removed. The SOUND button turns the audio on or off.
 
 ## Evidence and limits
 

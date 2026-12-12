@@ -41,7 +41,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   const state=()=>page.evaluate(()=>window.__og.state);
   const idle=()=>page.waitForFunction(()=>window.__og.state.currentAnimation==='idle'&&!window.__og.state.ultimateActive,null,{timeout:30000});
   let cdp=await context.newCDPSession(page);
-  const keys={left:'a',right:'d',punch:'j',cross:'u',launch:'i',throw:'o',jump:' ',kick:'k',block:'s',dash:'e',ult:'q',frontKick:'l',taunt:'t',victory:'v',hit:'h'};
+  const keys={left:'a',right:'d',punch:'j',cross:'u',launch:'i',throw:'o',jump:' ',kick:'k',block:'s',dash:'e',ult:'q',frontKick:'l',taunt:'t',victory:'v',hit:'h',sidestep:'c'};
   async function press(control,hold=false){if(touch){const rect=touchRects[control];const down=cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+rect.width/2,y:rect.y+rect.height/2,id:1}]});if(hold)await down;else if(control==='ult'){await down;await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}else await Promise.all([down,cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})]);}else{await page.keyboard.down(keys[control]);if(!hold)await page.keyboard.up(keys[control]);}}
   const release=async control=>{if(touch)await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});else await page.keyboard.up(keys[control]);};
   async function capture(name){console.log('CAPTURE',name,new Date().toISOString());const r=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(path.join(out,name),Buffer.from(r.data,'base64'));}
@@ -194,7 +194,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   assert(afterUlt.impactFeedback.stopSeconds===.14,'Finisher heavy stop retained');
   const dir=path.join(out,`.capture-${width}-inferno`);fs.mkdirSync(dir,{recursive:true});frames.forEach((data,i)=>fs.writeFileSync(path.join(dir,i+'.png'),Buffer.from(data,'base64')));
   check.ultimate={stages:stages.map(e=>e.name),seconds:end.time-start.time};
-  if(!touch){for(const control of ['frontKick','taunt','victory','hit']){await press(control);await idle();}await page.keyboard.press('r');await page.waitForFunction(()=>window.__og.state.phase==='ko');await idle();}
+  if(!touch){for(const control of ['frontKick','sidestep','taunt','victory','hit']){await press(control);await idle();}await page.keyboard.press('r');await page.waitForFunction(()=>window.__og.state.phase==='ko');await idle();}
   await capture(file);
   // Independent meter-rule check uses real keyboard input in every viewport.
   // All phone actions above use touch. CDP touch dispatch waits on compositor
