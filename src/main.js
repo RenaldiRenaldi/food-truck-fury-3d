@@ -9,13 +9,6 @@ import { dressChef, clearChefTools } from './wardrobe.js';
 import { upgradeMarket, frameMarketSign, frameMenuSign, createMarketLife, setMarketVariant, updateMarketAtmosphere, marketMoodState, reactMarketCrowd } from './market.js';
 import { retargetChef } from './retarget.js';
 const lab = new URLSearchParams(location.search).has('lab');
-const coarsePointer = matchMedia('(pointer: coarse)');
-function detectTouch() {
-  const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || coarsePointer.matches;
-  document.body.classList.toggle('touch', touch);
-}
-detectTouch();
-coarsePointer.addEventListener('change', detectTouch);
 const canvas = document.querySelector('#game');
 const statusLabel = document.querySelector('#status');
 const loadingGate = document.querySelector('#loading-gate');
@@ -347,8 +340,6 @@ function updateMeter() {
  document.querySelector('#synergy').style.width=synergy+'%';
  document.querySelector('#combat-hud > span').textContent='P1 SYNERGY '+Math.round(synergy)+'%';
  document.querySelector('#combo').textContent='COMBO x'+combo;
- const button=document.querySelector('[data-control=ult]');
- button.disabled=!ready; button.classList.toggle('ready',ready);
  document.querySelector('#ult-ready').textContent=ready?'P1 ULT READY':'P1 ULT LOCKED';
  Object.assign(readOnlyState,{synergy,combo,ultReady:ready,queueLength:pendingAttack?1:0,ultimateStage,ultimateActive:ultimateStage>=0,gameTime,events:events.map(e=>({...e})),facing,yaw:actorRoot?.rotation.y,hitStop:stopRemaining,cinematic,shake,cameraDistance:camera.position.z});
 }
@@ -492,17 +483,6 @@ function releaseControls() {
 window.addEventListener('blur', releaseControls);
 window.addEventListener('touchcancel', releaseControls);
 document.addEventListener('visibilitychange', () => { if (document.hidden) releaseControls(); });
-
-document.querySelectorAll('[data-control]').forEach(button => {
-  const keyFor = { left: 'a', right: 'd', punch: 'j', kick: 'k', block: 's', cross:'u', launch:'i', throw:'o', jump:' ', dash:'e', sidestep:'c', ult:'q' }[button.dataset.control];
-  button.addEventListener('pointerdown', event => {
-    event.preventDefault(); button.setPointerCapture(event.pointerId);
-    const down = new KeyboardEvent('keydown', { key: keyFor, bubbles: true, cancelable: true }); window.dispatchEvent(down);
-  });
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(type, event => {
-    event.preventDefault(); window.dispatchEvent(new KeyboardEvent('keyup', { key: keyFor, bubbles: true }));
-  });
-});
 
 function resize() {
   const bounds = canvas.getBoundingClientRect();

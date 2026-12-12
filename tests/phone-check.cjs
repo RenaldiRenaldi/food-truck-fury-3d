@@ -21,7 +21,8 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   try{const old=JSON.parse(fs.readFileSync(path.join(out,'phone-results.json'),'utf8'));results.checks=old.checks.filter(c=>!requested.includes(c.width));results.errors=old.errors||[];}catch{}
  }
  try {
- for(const [width,height,touch,file]of cases){
+ for(const [width,height,_legacyTouch,file]of cases){
+  const touch=false; // Desktop-only product: keyboard at every viewport.
   const legacyOnly=String(width)===process.env.TEST_LEGACY_ONLY;
   const started=Date.now();console.log('BEGIN',width,height,new Date().toISOString());
   // HARNESS mitigation, not a game fix: long-used Chromium/SwiftShader GPU
@@ -111,7 +112,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   await page.exposeBinding('evidenceFrame',(_,label)=>{const job=cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true}).then(r=>fs.writeFileSync(path.join(out,`fight-${width}-${label}.png`),Buffer.from(r.data,'base64')));pendingShots.push(job);});
   };
   await openLegacy();
-  await boot();const check={width,height,touch,spam:[],controls:[],publicRoute:legacyOnly?{status:'PASS',reused:true,proof:'prior phone-check run completed roster, CPU, P2 and two ULTs'}:undefined};
+  await boot();assert(await page.locator('[data-control]').count()===0,'Desktop-only build has no touch controls');const check={width,height,touch,spam:[],controls:[],publicRoute:legacyOnly?{status:'PASS',reused:true,proof:'prior phone-check run completed roster, CPU, P2 and two ULTs'}:undefined};
   assert((await state()).loadedAnimations.length===16,'All 16 clips must load');assert(!(await state()).ultReady,'ULT locked at boot');await page.keyboard.press('q');assert(!(await state()).ultimateActive,'Locked ULT rejects input');
   if(touch)for(const control of ['left','right','punch','cross','launch','throw','jump','kick','block','dash','ult']){const r=await page.locator(`[data-control=${control}]`).boundingBox();assert(r&&r.width>=48&&r.height>=48&&r.x>=0&&r.y>=0&&r.x+r.width<=width&&r.y+r.height<=height,control+' target must fit >=48px');check.controls.push({control,rect:r});}
   if(touch)for(const control of ['left','right','punch','cross','launch','throw','jump','kick','block','dash','ult']){const reaches=await page.locator('[data-control='+control+']').evaluate(el=>{const r=el.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit===el||el.contains(hit)});assert(reaches,control+' touch target center must reach its own button');}
@@ -126,34 +127,24 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    check.spam.push({control,completedAfterLast:completed.length,idleMs:after.idleAt-last.wall});
    console.log('SPAM',width,control,check.spam.at(-1));
   }
-  // Pipeline real CDP touches on host deadlines; do not wait for compositor round trips.
-  // Use touch even on desktop via CDP emulation, then restore its non-touch layout.
-  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
-  if(!touch){
-   if(process.env.TEST_FRESH_DESKTOP_LAB!=='0'){
-    // SwiftShader lifecycle isolation, explicitly recorded in the receipt.
-    // End the captured WebGL process before timing native pointer delivery.
-    // Set TEST_FRESH_DESKTOP_LAB=0 only to reproduce the original lifecycle.
-    await legacyContext.close();await legacyBrowser.close();legacyBrowsers.delete(legacyBrowser);
-    await openLegacy();await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
-   }
-   await boot();
-   // A fresh GPU process must finish its initial shader/render work before
-   // timing input. loaded means assets ready, not that SwiftShader has drawn.
-   // Observe eight actual game renders; no screenshot, clock/state writes,
-   // input retries or relaxed delivery/recovery gates are used.
-   const readyFrame=(await state()).renderFrames;
-   await page.waitForFunction(n=>window.__og.state.renderFrames>=n+8,readyFrame,{timeout:60000});
+  // Test native keyboard delivery at the unchanged host cadence and thresholds.
+  if(process.env.TEST_FRESH_DESKTOP_LAB!=='0'){
+   await legacyContext.close();await legacyBrowser.close();legacyBrowsers.delete(legacyBrowser);
+   await openLegacy();await boot();
   }
+  const readyFrame=(await state()).renderFrames;
+  await page.waitForFunction(n=>window.__og.state.renderFrames>=n+8,readyFrame,{timeout:60000});
   for(const control of ['punch','cross']){
    await idle();const before=(await state()).events.at(-1)?.id||0;
-   const rect=touchRects[control],jobs=[],sentAt=Date.now();
+   const jobs=[],sentAt=Date.now();
    for(let i=0;i<10;i++){
     const delay=sentAt+i*160-Date.now();if(delay>0)await new Promise(r=>setTimeout(r,delay));
     // CDP's high-level touch compositor can defer a burst while SwiftShader
     // is rendering. Mouse dispatch with pointerType=touch still produces the
     // browser's real PointerEvent touch path, but lands each tap immediately.
-    {jobs.push(cdp.send('Input.dispatchMouseEvent',{type:'mousePressed',x:rect.x+rect.width/2,y:rect.y+rect.height/2,button:'left',clickCount:1,pointerType:'touch'}));jobs.push(cdp.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:rect.x+rect.width/2,y:rect.y+rect.height/2,button:'left',clickCount:1,pointerType:'touch'}));}
+    const key=keys[control],code='Key'+key.toUpperCase();
+    jobs.push(cdp.send('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:key.toUpperCase().charCodeAt(0)}));
+    jobs.push(cdp.send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:key.toUpperCase().charCodeAt(0)}));
 
    }
    const dispatchedMs=Date.now()-sentAt;await Promise.all(jobs);const acknowledgedMs=Date.now()-sentAt;await idle();const after=await state(),inputs=after.events.filter(e=>e.id>before&&e.type==='input'&&e.name===control),starts=after.events.filter(e=>e.id>before&&e.type==='start'&&e.name===control);
@@ -162,7 +153,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    assert(inputs.length===10&&starts.length===10,control+' ten taps must produce exactly ten punch-starts');
    const span=inputs.at(-1).wall-inputs[0].wall,recovery=after.idleAt-inputs.at(-1).wall;
    assert(span<=2000,control+' ten taps must arrive within 2 seconds');assert(recovery<=1000,control+' idle within 1 second');assert(after.queueLength===0,'No spam queue');
-   check.spam.push({control,taps:10,starts:starts.length,spanMs:span,idleMs:recovery,dispatchedMs,acknowledgedMs,input:'CDP touch'});
+   check.spam.push({control,taps:10,starts:starts.length,spanMs:span,idleMs:recovery,dispatchedMs,acknowledgedMs,input:'CDP keyboard'});
    console.log('TEN-TAP',width,check.spam.at(-1));
   }
   await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:touch,maxTouchPoints:1});
