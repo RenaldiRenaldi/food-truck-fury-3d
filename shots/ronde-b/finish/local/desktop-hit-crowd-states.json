@@ -1,0 +1,258 @@
+[
+  {
+    "loaded": true,
+    "phase": "play",
+    "currentAnimation": "idle",
+    "animationTime": 1.224,
+    "fightersReady": 6,
+    "modelsReady": 6,
+    "position": {
+      "x": 0.933,
+      "z": 0
+    },
+    "playerHealth": 110,
+    "rivalHealth": 80.6,
+    "loadedAnimations": [
+      "idle",
+      "walk",
+      "punch",
+      "roundhouse",
+      "frontKick",
+      "block",
+      "hit",
+      "ko",
+      "victory",
+      "taunt",
+      "cross",
+      "launch",
+      "jump",
+      "dash",
+      "ult",
+      "throw"
+    ],
+    "boneCount": 25,
+    "renderFps": 0.7,
+    "audio": "on",
+    "animationDurations": {},
+    "titleToUsableMs": 1694,
+    "vsCpuToFirstPickableCardMs": 109,
+    "roundWins": {
+      "p1": 0,
+      "p2": 0
+    },
+    "arenaVariant": "senja",
+    "crowdCount": 27,
+    "crowdCheering": true,
+    "rain": false,
+    "cameraDistance": 4.289841866368838,
+    "burstVisible": true,
+    "fireVisible": false,
+    "finisherEffects": [],
+    "titleUsableAt": 2691.7999999998137,
+    "firstModelVisibleMs": 75669,
+    "firstFighterReadyMs": 76611,
+    "roster": [
+      {
+        "id": "taco",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "ramen",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "kebab",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "dessert",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "sashimi",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      },
+      {
+        "id": "smoke",
+        "bones": 25,
+        "clips": 16,
+        "chef": true
+      }
+    ],
+    "menuDiorama": true,
+    "menuRendered": true,
+    "screen": "fight",
+    "synergy": 16,
+    "combo": 0,
+    "ultReady": false,
+    "queueLength": 0,
+    "ultimateStage": -1,
+    "ultimateActive": false,
+    "gameTime": 53.24836666666507,
+    "events": [
+      {
+        "id": 1,
+        "type": "input",
+        "name": "roundhouse",
+        "time": 51.12,
+        "wall": 253173.90000000037
+      },
+      {
+        "id": 2,
+        "type": "start",
+        "name": "roundhouse",
+        "time": 51.12,
+        "wall": 253174.5
+      },
+      {
+        "id": 3,
+        "type": "reaction",
+        "name": "face",
+        "time": 51.498,
+        "wall": 253553.7000000002
+      },
+      {
+        "id": 4,
+        "type": "impact",
+        "name": "roundhouse",
+        "time": 51.498,
+        "wall": 253554.90000000037
+      },
+      {
+        "id": 5,
+        "type": "complete",
+        "name": "roundhouse",
+        "time": 52.024,
+        "wall": 254165
+      }
+    ],
+    "facing": 1,
+    "yaw": 1.5707963267948966,
+    "hitStop": 0,
+    "cinematic": 0,
+    "shake": 0.065,
+    "menuAnimationTime": 1.8882333492198946,
+    "liveGrounding": {
+      "p1": {
+        "animation": "idle",
+        "soleHeights": [
+          0.006000000000000005,
+          0.006000091727577095
+        ],
+        "correction": -0.09767921824623582
+      },
+      "p2": {
+        "animation": "idle",
+        "soleHeights": [
+          0.006000000000000005,
+          0.006000022647001169
+        ],
+        "correction": -0.10276818105976171
+      }
+    },
+    "crowd": "soft filtered crowd ambience",
+    "modeRequestedAt": 236177.7999999998,
+    "matchComplete": false,
+    "countdown": 1,
+    "introRenderedCount": 1,
+    "introFrames": 3,
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "timerSeconds": 53.0711999999998,
+    "simulationScale": 1,
+    "clipFinished": false,
+    "idleBobAmplitude": 0,
+    "idleBob": 0,
+    "cpuIdleBobAmplitude": 0,
+    "spacing": 1.08,
+    "audioContextState": "running",
+    "guard": false,
+    "animationDuration": 3.2666666507720947,
+    "renderFrames": 152,
+    "triangles": 85350,
+    "opponent": {
+      "name": "Ramen Ronin",
+      "x": 2.012647679999781,
+      "z": 0,
+      "guard": false,
+      "animation": "idle",
+      "time": 1.3275666666670387,
+      "hp": 80.6,
+      "synergy": 5,
+      "combo": 0,
+      "ultReady": false
+    },
+    "mode": "local",
+    "spacingRange": {
+      "min": 1.08,
+      "max": 2.1
+    },
+    "walkSteps": 3,
+    "lastStepAt": 50.640033333331715,
+    "sfxCounts": {
+      "whoosh": 1,
+      "kick": 1
+    },
+    "sfxCount": 2,
+    "lastSfx": "kick",
+    "instantStart": {
+      "name": "roundhouse",
+      "time": 0,
+      "wall": 253174.7000000002,
+      "weight": 1,
+      "playingActions": 1
+    },
+    "reaction": {
+      "kind": "face",
+      "attack": "roundhouse",
+      "wall": 253553.7000000002
+    },
+    "comboOwner": 1,
+    "comboHits": 1,
+    "comboDamage": 14.399999999999999,
+    "lastHit": {
+      "by": 1,
+      "damage": 14.399999999999999
+    },
+    "stoppedAnimationTime": 1.0361827294016468,
+    "impactFeedback": {
+      "name": "roundhouse",
+      "stopSeconds": 0.08,
+      "shake": 0.065,
+      "cinematic": 0
+    },
+    "burst": {
+      "ult": false,
+      "kind": "wind",
+      "point": [
+        1.3397286968133517,
+        1.1514616521593717,
+        -0.17865269368663023
+      ],
+      "opacity": 0.32,
+      "width": 0.36,
+      "lifetime": 0.16
+    },
+    "crowdReaction": {
+      "kind": "hit",
+      "serial": 1,
+      "until": 256154.90000000037
+    },
+    "stopSamples": 12,
+    "stopTimeDrift": 0,
+    "stoppedSeconds": 0.08733333333333335,
+    "idleAt": 254165
+  }
+]

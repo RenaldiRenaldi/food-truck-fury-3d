@@ -1,0 +1,91 @@
+LIVE BOOT 1024 576
+MOOD senja
+CAPTURE desktop-senja-title.png fresh frames 4
+START LOCAL
+FIGHT STARTED
+CAPTURE desktop-senja-fight.png fresh frames 4
+START LOCAL
+FIGHT STARTED
+ROUNDHOUSE {"beforeReaction":0,"spacing":1.08}
+CROWD REACTED
+START LOCAL
+FIGHT STARTED
+CAPTURE desktop-natural-ko-reaction.png fresh frames 4
+CAPTURE desktop-natural-ko-both-fighters.png fresh frames 4
+MOOD hujan
+CAPTURE desktop-hujan-title.png fresh frames 4
+START LOCAL
+FIGHT STARTED
+CAPTURE desktop-hujan-fight.png fresh frames 4
+MOOD festival
+CAPTURE desktop-festival-title.png fresh frames 4
+START LOCAL
+FIGHT STARTED
+CAPTURE desktop-festival-fight.png fresh frames 4
+LIVE BOOT 390 844
+CAPTURE viewport-390x844-title.png fresh frames 4
+START LOCAL
+FIGHT STARTED
+CAPTURE viewport-390x844-fight.png fresh frames 4
+LIVE BOOT 844 390
+CAPTURE viewport-844x390-title.png fresh frames 4
+START LOCAL
+FIGHT STARTED
+CAPTURE viewport-844x390-fight.png fresh frames 4
+{
+  "url": "http://127.0.0.1:8053/",
+  "hashes": {
+    "index.html": "cfb1223774f194b53461da7be82dc9f93211dd968d664a326c4d2c7d11e3ae86",
+    "src/main.js": "0f3a6223b4c765119b13484441bfb2bd67a1fa684154646e65057226b81b4d9f",
+    "src/market.js": "16cae495e29b8b20cb11b7336b9be68dcb02b8081928cfc9909f68902c272e21",
+    "src/wardrobe.js": "2e20b3d5b4474bb9e790803aefc23415f610955f61451ef335fbc312694a29c0",
+    "style.css": "570565b6cb866eb0d5836d194858f690dac8c977e39992a8adddf617fe681b7f"
+  },
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "variant": "senja",
+      "crowd": 27,
+      "errors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "variant": "senja",
+      "crowd": 27,
+      "errors": []
+    }
+  ],
+  "desktop": {
+    "variants": [
+      {
+        "mood": "senja",
+        "crowd": 27,
+        "rain": false
+      },
+      {
+        "mood": "hujan",
+        "crowd": 27,
+        "rain": true
+      },
+      {
+        "mood": "festival",
+        "crowd": 27,
+        "rain": false
+      }
+    ],
+    "crowdReaction": {
+      "kind": "hit",
+      "cheering": true
+    },
+    "naturalKO": {
+      "reason": "KO",
+      "winner": "Taco Titan WINS",
+      "cameraDistance": 7.2,
+      "strikes": 6
+    },
+    "errors": []
+  },
+  "errors": []
+}

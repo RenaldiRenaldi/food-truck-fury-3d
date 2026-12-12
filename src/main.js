@@ -65,36 +65,18 @@ function box(name, size, position, color, opts = {}) {
   mesh.name = name; mesh.position.set(...position); mesh.castShadow = true; mesh.receiveShadow = true;
   scene.add(mesh); return mesh;
 }
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 18), material('#343632'));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 48), material('#343632'));
 floor.name = 'night-market-asphalt'; floor.rotation.x = -Math.PI / 2; floor.position.y = -.025; floor.receiveShadow = true; scene.add(floor);
-const floorMark = new THREE.Mesh(new THREE.PlaneGeometry(10, 5.5), new THREE.MeshStandardMaterial({ color: '#675448', roughness: 1, transparent: true, opacity: .35 }));
-floorMark.rotation.x = -Math.PI / 2; floorMark.position.set(0, .003, 0); scene.add(floorMark);
-// Keep the foreground clear around the fighter; stalls and lanterns frame a compact night-market stage.
-box('rear-stall', [10, 1.4, .42], [0, .7, -4.3], '#394340');
-box('stall-counter-left', [2.6, .95, 1.0], [-4.1, .48, -2.75], '#654734');
-box('stall-counter-right', [2.3, .95, 1.0], [4.1, .48, -2.75], '#4c4939');
-box('awning-left', [2.9, .18, 1.45], [-4.1, 1.55, -3.0], '#b94d35');
-box('awning-right', [2.65, .18, 1.45], [4.1, 1.55, -3.0], '#2b8b80');
-box('stall-top', [10.4, .15, .76], [0, 1.6, -4.25], '#a75535');
-for (const x of [-4.9, -3.3, 3.25, 4.95]) box('stall-post', [.095, 2.45, .1], [x, 1.22, -3.73], '#d3a26b', { metalness: .1 });
 const stallLanterns=[];
-for (const x of [-3.65, 0, 3.65]) {
-  const lantern = new THREE.Mesh(new THREE.BoxGeometry(.34, .55, .34), new THREE.MeshStandardMaterial({ color: '#fbac58', emissive: '#e96822', emissiveIntensity: 1.45, roughness: .45 }));
-  lantern.position.set(x, 2.0, -3.76); lantern.castShadow = true; scene.add(lantern);stallLanterns.push(lantern);
-  for(const y of [1.72,2.28])box('lantern-cap',[.39,.045,.39],[x,y,-3.76],'#59372e');
-  for(const y of [1.84,1.98,2.12])box('lantern-rib',[.345,.018,.345],[x,y,-3.76],'#b57643');
-  // Emissive lanterns keep the arena inexpensive; only the two large practical fills light the character.
-}
-box('backdrop-shadow', [18, 5, .2], [0, 2.1, -6.0], '#27312d');
 const groundGlow = new THREE.Mesh(new THREE.CircleGeometry(2.1, 48), new THREE.MeshBasicMaterial({ color: '#d28a4c', transparent: true, opacity: .095, depthWrite: false }));
 const contactShadow = new THREE.Mesh(new THREE.CircleGeometry(.48, 32), new THREE.MeshBasicMaterial({color:'#101814', transparent:true,opacity:.33,depthWrite:false}));
 contactShadow.rotation.x = -Math.PI/2; contactShadow.scale.y=.55; contactShadow.position.y=.012; // Real mesh shadows replace the prototype contact ellipse.
 groundGlow.rotation.x = -Math.PI / 2; groundGlow.position.y = .008; scene.add(groundGlow);
 
-const marketEnvironment=upgradeMarket(scene,box);
+const marketEnvironment=upgradeMarket(scene,box,stallLanterns);
 // Batch static stalls/pavers by material; skinned fighters remain independent.
 const batches=new Map();scene.updateMatrixWorld(true);
-for(const mesh of [...scene.children])if(mesh.isMesh&&!Array.isArray(mesh.material)&&!mesh.material.map){
+for(const mesh of [...scene.children])if(mesh.isMesh&&mesh!==floor&&!Array.isArray(mesh.material)&&!mesh.material.map){
  const m=mesh.material,key=[m.type,m.color?.getHex(),m.roughness,m.metalness,m.emissive?.getHex(),m.emissiveIntensity,m.opacity,m.transparent].join(':');
  if(!batches.has(key))batches.set(key,{material:m,geometries:[]});const geometry=mesh.geometry.clone();geometry.applyMatrix4(mesh.matrixWorld);batches.get(key).geometries.push(geometry);scene.remove(mesh);
 }
@@ -1028,7 +1010,7 @@ function updateBursts(dt) {
   else if(!b.fire) {
    // Two narrow, low-opacity curves, <=.36 world units wide vs a 1.78m cook.
    fx.strokeStyle=`rgba(225,235,235,${.32*q})`;fx.lineWidth=1.3;
-   if(b.contact&&!b.knockout){fx.globalAlpha=q;fx.strokeStyle='#ffe07a';fx.lineWidth=4.5;fx.shadowColor='#ff8a12';fx.shadowBlur=15;for(let j=0;j<12;j++){const a=j*Math.PI/6;const radius=Math.max(22,unit*(.24+(j%2)*.06));fx.beginPath();fx.moveTo(Math.cos(a)*7,Math.sin(a)*7);fx.lineTo(Math.cos(a)*radius,Math.sin(a)*radius);fx.stroke();}fx.fillStyle='#fff7d6';fx.beginPath();fx.arc(0,0,Math.max(6,unit*.065),0,Math.PI*2);fx.fill();fx.shadowBlur=0;fx.strokeStyle=`rgba(225,235,235,${.32*q})`;}
+   if(b.contact){fx.globalAlpha=q;fx.strokeStyle='#ffe07a';fx.lineWidth=2.5;fx.shadowColor='#ff8a12';fx.shadowBlur=5;for(let j=0;j<8;j++){const a=j*Math.PI/4;const radius=Math.max(10,unit*(.12+(j%2)*.03));fx.beginPath();fx.moveTo(Math.cos(a)*3,Math.sin(a)*3);fx.lineTo(Math.cos(a)*radius,Math.sin(a)*radius);fx.stroke();}fx.fillStyle='#fff7d6';fx.beginPath();fx.arc(0,0,Math.max(3,unit*.035),0,Math.PI*2);fx.fill();fx.shadowBlur=0;fx.strokeStyle=`rgba(225,235,235,${.32*q})`;}
    for(let j=0;j<2;j++){fx.beginPath();fx.ellipse(0,j*unit*.025,unit*.18,unit*.065,-facing*.5,Math.PI*.15,Math.PI*1.15);fx.stroke();}
   } else if(!lab){drawUltimateFX(fx,b,unit,q,w,h,p);} else {
    // Adapted visual construction from drawUltimateFX: layered glow and curved flame tongues.
@@ -1144,7 +1126,7 @@ function updateSimulation(delta) {
      readOnlyState.opponent={name:selected[1].name,x:opponent.root.position.x,z:opponent.root.position.z,guard:opponent.guard,animation:opponent.name,time:opponent.active.time,hp:enemyHealth,synergy:opponent.synergy,combo:opponent.combo,ultReady:opponent.synergy>=100||opponent.combo>=10};
      readOnlyState.mode=mode;readOnlyState.screen=screen;
      document.querySelector('#p2-meter').textContent=`P2 SYNERGY ${Math.round(opponent.synergy)}% · COMBO x${opponent.combo} · ${opponent.synergy>=100||opponent.combo>=10?'ULT READY':'ULT LOCKED'}`;
-     if((currentHealth<=0||enemyHealth<=0||stateTimer<=0)&&ultimateStage<0&&opponent.stage<0){screen='finish';readOnlyState.screen=screen;finishFrames=0;finishRemaining=4.2;releaseControls();announce(stateTimer<=0?'TIME UP':'K.O.',4100);record('round','ko');triggerCrowdReaction('ko');const loser=currentHealth<=0?actorRoot:opponent.root;for(let j=0;j<12;j++){const point=new THREE.Vector3(loser.position.x+Math.sin(j*2.4)*.38,.08+Math.abs(Math.cos(j))*.35,loser.position.z+Math.cos(j*2.4)*.2);bursts.push({point,age:0,fresh:true,contact:true,knockout:true,owner:loser,fighter:loser===actorRoot?selected[0]:selected[1]});}playSound('punch');playSound('fall');if(currentHealth<=0)playAnimation('ko');if(enemyHealth<=0)opponent.play('ko');}
+     if((currentHealth<=0||enemyHealth<=0||stateTimer<=0)&&ultimateStage<0&&opponent.stage<0){screen='finish';readOnlyState.screen=screen;finishFrames=0;finishRemaining=4.2;releaseControls();announce(stateTimer<=0?'TIME UP':'K.O.',4100);record('round','ko');triggerCrowdReaction('ko');const loser=currentHealth<=0?actorRoot:opponent.root;bursts.length=0;const point=new THREE.Vector3(loser.position.x,.3,loser.position.z);bursts.push({point,age:0,fresh:true,contact:true,knockout:true,owner:loser,fighter:loser===actorRoot?selected[0]:selected[1]});playSound('punch');playSound('fall');if(currentHealth<=0)playAnimation('ko');if(enemyHealth<=0)opponent.play('ko');}
     }
     readOnlyState.playerHealth = currentHealth; readOnlyState.rivalHealth = enemyHealth;
 }

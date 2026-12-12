@@ -13,21 +13,21 @@ const marketMood = {
   background: '#35213b', fog: '#4b3047', fogDensity: .027,
   sky: '#ffd7b7', ground: '#39334c', hemi: .84,
   key: '#ffd0a2', keyPower: 3.05, teal: '#55dfd0', tealPower: 66,
-  warm: '#ff8c61', warmPower: 65, floor: '#4b3741', roughness: .78, metalness: .02,
+  warm: '#ff8c61', warmPower: 65, floor: '#353944', roughness: .78, metalness: .02,
   lantern: '#f27935', lanternPower: 1.25, bulbs: ['#ffbf69', '#ff699e', '#7effe7']
  },
  hujan: {
   background: '#111d32', fog: '#1b3048', fogDensity: .041,
   sky: '#a8c6e9', ground: '#27344a', hemi: .72,
   key: '#9ab7e4', keyPower: 2.65, teal: '#62e7f2', tealPower: 78,
-  warm: '#e78d79', warmPower: 49, floor: '#3a414f', roughness: .26, metalness: .14,
+  warm: '#e78d79', warmPower: 49, floor: '#303a48', roughness: .26, metalness: .14,
   lantern: '#ea7a45', lanternPower: 1.05, bulbs: ['#9ceaff', '#74f3d8', '#ffb46e']
  },
  festival: {
   background: '#241139', fog: '#38204e', fogDensity: .022,
   sky: '#ffebce', ground: '#393152', hemi: .94,
   key: '#ffe2ae', keyPower: 3.4, teal: '#62f1d2', tealPower: 92,
-  warm: '#ff9a55', warmPower: 84, floor: '#493447', roughness: .7, metalness: .06,
+  warm: '#ff9a55', warmPower: 84, floor: '#373744', roughness: .7, metalness: .06,
   lantern: '#ff8738', lanternPower: 1.65, bulbs: ['#ffcf65', '#ff5d9d', '#69f7ec']
  }
 };
@@ -55,50 +55,130 @@ export function frameMenuSign(camera,tall){
  marketSign.position.copy(camera.position).addScaledVector(ray,t);
  marketSign.scale.setScalar(tall?1.32:1.5);
 }
-export function upgradeMarket(scene,box) {
- scene.background=new THREE.Color('#1a1033');scene.fog=new THREE.FogExp2('#271b39',.027);
+// World units are metres: adults 1.55–1.75, counters .95, stools .43,
+// canopies 2.35, paper lanterns .40, road 11.8 across, shophouse storeys 2.8.
+export function upgradeMarket(scene,box,lanterns=[]) {
  const sign=(text,x,y,z,color,w=2.5)=>{
   const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');
-  g.fillStyle='#131725';g.fillRect(0,0,1024,256);g.strokeStyle=color;g.lineWidth=12;g.strokeRect(15,15,994,226);
-  // One crisp glyph layer: a blurred copy behind small neon lettering reads
-  // like overlapping text after the canvas is minified on a phone.
+  g.fillStyle='#18202b';g.fillRect(0,0,1024,256);g.strokeStyle=color;g.lineWidth=9;g.strokeRect(15,15,994,226);
   g.fillStyle=color;g.font='900 76px sans-serif';g.textAlign='center';g.fillText(text,512,153);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);scene.add(m);return m;
  };
- marketSign=sign('NEON NIGHT MARKET',0,2.05,-3.4,'#ff4ca0',2.1);
- sign('TACO • GRILL',-4.1,2,-2.6,'#ffb340',2.3);sign('RAMEN • 24H',4.1,2,-2.6,'#43ffe0',2.1);
- // Corrugated truck panels, wheel wells, service windows, counters and readable menus.
- for(const side of [-1,1]){
-  const x=side*4.1;
-  box('food-truck-body',[2.8,1.4,1.3],[x,.78,-3.1],side<0?'#b94a2a':'#216975',{roughness:.48,metalness:.25});
-  box('service-window',[2,.62,.06],[x,1.18,-2.4],'#101d29',{roughness:.36,metalness:.3});
-  box('polished-counter',[2.95,.09,.8],[x,.88,-2.2],'#a5b6b9',{roughness:.28,metalness:.65});
-  for(const wx of [-.9,.9]){
-   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.2,16),new THREE.MeshStandardMaterial({color:'#171621',roughness:.95}));wheel.rotation.x=Math.PI/2;wheel.position.set(x+wx,.28,-2.48);scene.add(wheel);
-   box('truck-wheel-hub',[.13,.13,.05],[x+wx,.28,-2.36],'#87959d',{metalness:.6});
-  }
-  for(let i=0;i<7;i++)box('awning-stripe',[.39,.025,1.4],[x-1.17+i*.39,1.68,-3],i%2?'#fff1ce':side<0?'#df6745':'#36a69e');
-  for(let i=0;i<4;i++){
-   const bowl=new THREE.Mesh(new THREE.SphereGeometry(.12,12,6,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:'#efe1c2',roughness:.4}));bowl.rotation.x=Math.PI;bowl.position.set(x-.7+i*.45,1.03,-2.15);scene.add(bowl);
-  }
-  sign('FRESH  /  HOT',x,.52,-2.39,'#ffe4a1',1.3);
+ marketSign=sign('PASAR MALAM',0,2.05,-3.4,'#ffbc79',2.1);
+ sign('FESTIVAL KULINER',-4.6,2.68,-8.2,'#e5cba0',2.4);
+ // Fine aggregate is baked once, with no visible paver grid or arena ring.
+ const asphalt=document.createElement('canvas');asphalt.width=asphalt.height=512;
+ const ctx=asphalt.getContext('2d');ctx.fillStyle='#90959b';ctx.fillRect(0,0,512,512);
+ let seed=711;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<32000;i++){const v=110+Math.floor(random()*65);ctx.fillStyle=`rgb(${v},${v},${v})`;ctx.fillRect(random()*512,random()*512,1+random(),1+random());}
+ const roadTexture=new THREE.CanvasTexture(asphalt);roadTexture.colorSpace=THREE.SRGBColorSpace;roadTexture.wrapS=roadTexture.wrapT=THREE.RepeatWrapping;roadTexture.repeat.set(10,7.5);roadTexture.anisotropy=4;
+ const floor=scene.getObjectByName('night-market-asphalt');floor.material.map=roadTexture;floor.material.needsUpdate=true;
+ for(const x of [-5.9,5.9]){
+  box('concrete-pavement',[2.5,.14,34],[x+(x<0?-1.3:1.3),.045,-8],'#77787d');
+  box('raised-curb',[.16,.17,34],[x,.06,-8],'#a0a19d');
+  box('road-edge-paint',[.09,.006,34],[x+(x<0?.28:-.28),-.015,-8],'#dbd5b6');
  }
- // String lights in a catenary silhouette, with bulbs rather than extra dynamic lights.
- const points=[];for(let i=0;i<=32;i++){const x=-7+i*14/32;points.push(new THREE.Vector3(x,3.7-.5*(1-(x/7)**2),-3.5));}
- scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:'#574357'})));
- for(let i=0;i<17;i++){
-  const x=-6.8+i*.85,y=3.7-.5*(1-(x/7)**2);
-  const mat=new THREE.MeshBasicMaterial({color:i%2?'#ffce6a':'#ff6e9b',toneMapped:false});
-  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.055,8,6),mat);bulb.position.set(x,y-.08,-3.5);scene.add(bulb);
-  stringBulbs.push({material:mat,index:i});
+ for(let z=-22;z<8;z+=3.2)box('worn-centre-dash',[.12,.006,1.55],[0,-.014,z],'#d4c6a1');
+ for(const x of [-5.2,5.2]){
+  box('drain-grate',[.65,.012,.28],[x,.139,-3.73],'#353f48');
+  for(let j=0;j<7;j++)box('drain-slot',[.035,.014,.24],[x-.25+j*.08,.148,-3.73],'#161d26');
  }
- // Jointed pavers and brass inlays ground the fighters without painted ellipse shadows.
- for(let i=-8;i<=8;i++)box('paver-seam',[.012,.003,5],[i*.65,-.018,-.1],'#242536');
- for(let i=-3;i<=3;i++)box('paver-seam',[11,.003,.012],[0,-.017,i*.65],'#242536');
- for(const z of [-1.35,1.35])box('brass-ring-line',[7,.007,.018],[0,-.009,z],'#b58a5a',{roughness:.35,metalness:.5});
+ const cylinder=(name,r,h,x,y,z,color,segments=12)=>{
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,segments),new THREE.MeshStandardMaterial({color,roughness:.68}));m.name=name;m.position.set(x,y,z);scene.add(m);return m;
+ };
+ const wire=(name,points,color='#242b38')=>{const m=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color}));m.name=name;scene.add(m);};
+ // Separate narrow shophouses leave the sky visible above an irregular roofline.
+ const facades=['#5b7479','#896c61','#717c69','#6b6681','#8a795e','#496b70'];
+ for(const side of [-1,1])for(let i=0;i<5;i++){
+  const x=side*(7.6+i*.12),z=-5.8-i*3.8,h=5.6+(i%3)*.32;
+  box('shophouse',[3.35,h,3.65],[x,h/2,z],facades[(i+(side>0?2:0))%6]);
+  box('roof-coping',[3.5,.14,3.8],[x,h+.07,z],'#a09a90');
+  box('shop-roller-shutter',[2.6,2,.06],[x,1.15,z+1.85],'#39464c');
+  for(let j=0;j<8;j++)box('shutter-slat',[2.58,.025,.04],[x,.35+j*.23,z+1.89],'#657076');
+  for(const wx of [-.83,.83])for(const y of [3.1,4.65]){
+   box('window-frame',[.98,1.10,.10],[x+wx,y,z+1.86],'#253544');
+   box('window-glass',[.78,.92,.04],[x+wx,y,z+1.93],(i+Math.floor(y))%3?'#b19b6b':'#405b70');
+   box('window-mullion',[.045,.94,.05],[x+wx,y,z+1.96],'#34414a');
+  }
+  box('balcony-slab',[3.15,.12,.55],[x,2.48,z+2.05],'#a69c87');
+  box('balcony-rail',[3.1,.055,.055],[x,2.94,z+2.28],'#283d49');
+  for(let j=0;j<8;j++)box('balcony-picket',[.035,.46,.035],[x-1.4+j*.4,2.71,z+2.28],'#283d49');
+  for(const y of [3.1,4.65])for(const dz of [-1.05,1.05]){
+   box('street-facing-window-frame',[.10,1.10,.98],[x-side*1.71,y,z+dz],'#253544');
+   box('street-facing-window-glass',[.04,.92,.78],[x-side*1.78,y,z+dz],i%3?'#b19b6b':'#405b70');
+   box('street-facing-window-mullion',[.05,.94,.045],[x-side*1.81,y,z+dz],'#34414a');
+  }
+  box('street-facing-floor-band',[.12,.12,3.65],[x-side*1.73,2.5,z],'#a69c87');
+  sign(['WARUNG SARI','KEDAI KOPI','TOKO MAJU','DAPUR MALAM'][i%4],x,2.05,z+1.98,'#e3c28a',2.7);
+ }
+ const cart=(x,z,index)=>{
+  const red=index%2===0,color=red?'#b9553d':'#287f7c';
+  box('street-cart-body',[2.15,.70,.94],[x,.65,z],color,{roughness:.6});
+  box('cart-counter',[2.35,.09,1.12],[x,1.02,z+.05],'#acb9b5',{metalness:.6,roughness:.34});
+  box('cart-service-interior',[1.92,.65,.08],[x,1.43,z-.40],'#233340');
+  for(const dx of [-.82,.82]){
+   const wheel=cylinder('cart-wheel',.21,.13,x+dx,.27,z+.46,'#252735');wheel.rotation.x=Math.PI/2;
+   cylinder('tent-upright',.032,2.28,x+dx,1.29,z-.35,'#c1b395');
+  }
+  // Two sloping fabric roof halves form a real tent silhouette.
+  for(const dz of [-1,1]){
+   const roof=box('fabric-canopy',[2.65,.055,.87],[x,2.40,z+dz*.38],color);roof.rotation.x=dz*.26;
+   box('striped-valance',[2.65,.18,.05],[x,2.19,z+dz*.80],color);
+   for(let j=0;j<9;j++)box('canopy-trim',[.14,.18,.057],[x-1.16+j*.29,2.19,z+dz*.80],'#e8dbb5');
+  }
+  sign(['SATE AYAM','MIE PANAS','TAKO BAKAR','ES SEGAR'][index%4],x,1.84,z+.50,'#ffe2a6',1.85);
+  for(let j=0;j<3;j++){
+   cylinder('food-bowl',.105,.09,x-.57+j*.43,1.105,z+.28,'#efe1bf');
+   cylinder('bowl-food',.083,.016,x-.57+j*.43,1.16,z+.28,'#c28b45');
+  }
+  cylinder('stock-pot',.20,.26,x+.70,1.20,z-.08,'#a3acb0');
+  cylinder('pot-lid',.22,.035,x+.70,1.35,z-.08,'#bdc7c9');
+  // Ribbed round paper lantern, 38 cm tall, dark caps and tassel.
+  const lx=x-1.02,ly=1.88,lz=z+.69;
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.20,14,12),new THREE.MeshStandardMaterial({color:'#ed9e52',emissive:'#f27935',emissiveIntensity:1.25,roughness:.7}));lamp.scale.set(1,1.12,1);lamp.position.set(lx,ly,lz);lamp.name='paper-lantern';scene.add(lamp);lanterns.push(lamp);
+  for(const dy of [-.21,.21])cylinder('lantern-cap',.075,.04,lx,ly+dy,lz,'#533f36');
+  for(const dy of [-.12,0,.12]){const r=Math.sqrt(.20**2-(dy/1.12)**2);const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.009,4,20),new THREE.MeshStandardMaterial({color:'#9a5c39',roughness:.8}));ring.rotation.x=Math.PI/2;ring.position.set(lx,ly+dy,lz);scene.add(ring);}
+  wire('lantern-hanger',[new THREE.Vector3(lx,2.22,lz),new THREE.Vector3(lx,ly+.23,lz)]);
+  cylinder('lantern-tassel',.014,.14,lx,ly-.31,lz,'#b65835',6);
+ };
+ // Rows on both flanks, turning away along the street rather than one rear wall.
+ for(const side of [-1,1])for(let i=0;i<5;i++)cart(side*(4.6+i*.10),-4.8-i*3.5,(side<0?0:1)+i*2);
+
+ const stool=(x,z,color)=>{
+  box('plastic-stool-seat',[.35,.07,.34],[x,.46,z],color,{roughness:.58});
+  for(const dx of [-.12,.12])for(const dz of [-.12,.12])box('plastic-stool-leg',[.045,.37,.045],[x+dx,.24,z+dz],color);
+  box('stool-foot-brace',[.28,.03,.03],[x,.18,z+.12],color);
+ };
+ for(const side of [-1,1])for(let i=0;i<3;i++)stool(side*(3.35+(i%2)*.48),-4.25-i*2.7,i%2?'#479888':'#c66554');
+ // Utility poles, cross-street festoons and service cables at plausible heights.
+ for(const x of [-6.2,6.2]){
+  cylinder('street-utility-pole',.065,3.25,x,1.625,-3.6,'#59616c');
+  box('pole-foot',[.20,.18,.20],[x,.09,-3.6],'#70777b');
+ }
+ for(let row=0;row<3;row++){
+  const z=-5.4-row*4.3,points=[];
+  for(let j=0;j<=36;j++){const x=-9+j*.5;points.push(new THREE.Vector3(x,2.95+row*.16-.35*(1-(x/9)**2),z));}
+  wire('overhead-festoon-cable',points);
+  for(let j=0;j<19;j++){
+   const x=-8.55+j*.95,y=2.95+row*.16-.35*(1-(x/9)**2);
+   const mat=new THREE.MeshBasicMaterial({color:j%2?'#ffce6a':'#ff6e9b',toneMapped:false});
+   const bulb=new THREE.Mesh(new THREE.SphereGeometry(.047,8,6),mat);bulb.position.set(x,y-.10,z);scene.add(bulb);stringBulbs.push({material:mat,index:j+row});
+   wire('bulb-drop',[new THREE.Vector3(x,y,z),new THREE.Vector3(x,y-.07,z)]);
+  }
+ }
+ wire('overhead-utility-cable',[new THREE.Vector3(-14,5.7,-8),new THREE.Vector3(0,5.0,-8),new THREE.Vector3(14,5.7,-8)]);
+ // Larger paper globes hang above the street between the small festoon bulbs.
+ for(let row=0;row<3;row++)for(let j=0;j<7;j++){
+  const x=-4.8+j*1.6,z=-7.5-row*4.3,y=2.78+row*.16;
+  const color=['#e6ad4f','#c96a60','#709d96','#bd86b3'][j%4];
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.20,14,12),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.65,roughness:.8}));
+  lamp.scale.y=1.12;lamp.position.set(x,y,z);lamp.name='overhead-paper-lantern';scene.add(lamp);lanterns.push(lamp);
+  wire('paper-lantern-cable',[new THREE.Vector3(x,y+.22,z),new THREE.Vector3(x,3.02+row*.16,z)]);
+  for(const dy of [-.21,.21])cylinder('paper-lantern-cap',.075,.035,x,y+dy,z,'#5b4535');
+  for(const dy of [-.12,0,.12]){const r=Math.sqrt(.20**2-(dy/1.12)**2),ring=new THREE.Mesh(new THREE.TorusGeometry(r,.008,4,18),new THREE.MeshStandardMaterial({color:'#77593d'}));ring.rotation.x=Math.PI/2;ring.position.set(x,y+dy,z);scene.add(ring);}
+ }
  const envScene=new THREE.Scene();envScene.background=new THREE.Color('#696275');
- // A soft studio card reflection for cookware; no claim of baked indirect illumination.
  const card=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.MeshBasicMaterial({color:'#fff0d1'}));card.position.set(-3,5,2);card.lookAt(0,0,0);envScene.add(card);
  return envScene;
 }
@@ -121,18 +201,15 @@ export function setMarketVariant(name, targets) {
 }
 
 export function createMarketLife(scene) {
- // The raised rear walkway hides lower bodies; two side spectators serve the stalls.
+ // Full-height visitors stand on the pavement, separated from the fight lane.
  const places=[];
- for(let i=0;i<15;i++)places.push({x:-6.7+i*.96,z:-5.72,y:1.57+(i%3)*.025,scale:.82+(i%4)*.055,phase:i*1.71});
- for(const side of [-1,1])for(let i=0;i<6;i++)places.push({x:side*5.78,z:-4.65+i*.72,y:.03,scale:.84+(i%3)*.07,phase:(i+15+(side>0?6:0))*1.31});
- for(const [index,side]of [[15,-1],[21,1]])Object.assign(places[index],{x:side*4.1,z:-2.30,y:.7,scale:.84,vendor:true});
- const standing=places.filter(p=>p.y===.03);
- for(const person of standing)person.y+=.42*person.scale;
- const legs=new THREE.InstancedMesh(new THREE.CylinderGeometry(.065,.055,.42,6),new THREE.MeshStandardMaterial({color:'#283044',roughness:.9}),standing.length*2);
- legs.name='market-crowd-trousers';legs.castShadow=false;legs.receiveShadow=false;
- const legPose=new THREE.Object3D();
- standing.forEach((person,i)=>{for(let side=0;side<2;side++){legPose.position.set(person.x+(side?1:-1)*.085*person.scale,.03+.21*person.scale,person.z);legPose.scale.setScalar(person.scale);legPose.updateMatrix();legs.setMatrixAt(i*2+side,legPose.matrix);}});
- scene.add(legs);
+ for(const side of [-1,1])for(let i=0;i<8;i++)places.push({x:side*(3.10+(i%2)*.50),z:-3.9-Math.floor(i/2)*2.3,y:0,scale:1.30+(i%4)*.045,phase:(i+(side>0?8:0))*1.71});
+ for(const side of [-1,1])for(let i=0;i<3;i++)places.push({x:side*(5.85+(i%2)*.43),z:-3.8-i*3.5,y:0,scale:1.33+(i%3)*.05,phase:(i+16)*1.31});
+ for(const side of [-1,1])places.push({x:side*4.6,z:-5.35,y:0,scale:1.40,phase:side+25,vendor:true});
+ for(let i=0;i<3;i++)places.push({x:-1.2+i*1.2,z:-11.2-i*2.4,y:0,scale:1.35,phase:i*3.1,walker:true});
+ for(const person of places)person.y+=.42*person.scale;
+ const legs=new THREE.InstancedMesh(new THREE.CylinderGeometry(.065,.055,.42,6),new THREE.MeshStandardMaterial({color:'#283044',roughness:.9}),places.length*2);
+ legs.name='market-crowd-trousers';legs.castShadow=false;legs.receiveShadow=false;legs.frustumCulled=false;legs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(legs);
  const body=new THREE.InstancedMesh(new THREE.CylinderGeometry(.14,.18,.48,7),new THREE.MeshStandardMaterial({color:'#d57f55',roughness:.82}),places.length);
  const head=new THREE.InstancedMesh(new THREE.SphereGeometry(.13,9,7),new THREE.MeshStandardMaterial({color:'#d8ac86',roughness:.88}),places.length);
  const armL=new THREE.InstancedMesh(new THREE.CylinderGeometry(.045,.06,.36,6),new THREE.MeshStandardMaterial({color:'#e7bd83',roughness:.84}),places.length);
@@ -153,7 +230,7 @@ export function createMarketLife(scene) {
  steamContext.fillStyle=gradient;steamContext.fillRect(0,0,64,64);
  const steamMap=new THREE.CanvasTexture(steamCanvas);
  const puffs=[];
- for(const x of [-4.08,4.08]){
+ for(const x of [-4.6,4.6]){
   const count=24,geometry=new THREE.BufferGeometry(),positions=new Float32Array(count*3);
   geometry.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));
   const points=new THREE.Points(geometry,new THREE.PointsMaterial({color:'#f6e8dc',map:steamMap,size:.43,transparent:true,opacity:.38,depthWrite:false,sizeAttenuation:true}));
@@ -164,7 +241,7 @@ export function createMarketLife(scene) {
  const rain=new THREE.LineSegments(dropGeometry,new THREE.LineBasicMaterial({color:'#a9d7ed',transparent:true,opacity:.28,depthWrite:false}));
  rain.name='market-rain';rain.frustumCulled=false;rain.visible=false;scene.add(rain);
  hair.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
- crowd={places,body,head,armL,armR,hair,puffs,rain,dropPositions,strength:0,serial:0};
+ crowd={places,legs,body,head,armL,armR,hair,puffs,rain,dropPositions,strength:0,serial:0};
  return crowd;
 }
 
@@ -189,7 +266,13 @@ export function updateMarketAtmosphere(timeSeconds, celebrating=false) {
   const person=crowd.places[i],phase=person.phase,cheer=crowd.strength;
   const tempo=1.6+(i%5)*.29,sway=Math.sin(time*tempo+phase)*(.055+(i%3)*.018);
   const bob=Math.sin(time*(tempo*1.27)+phase)*(.026+(i%4)*.009)+Math.abs(Math.sin(time*(7.5+i%4)+phase))*cheer*.15;
-  const lean=Math.sin(time*tempo+phase)*(.09+(i%3)*.025),px=person.x+sway;
+  const lean=Math.sin(time*tempo+phase)*(.09+(i%3)*.025);
+  const travel=person.walker?Math.sin(time*.23+phase)*2.35:0,px=person.x+sway+travel;
+  for(let leg=0;leg<2;leg++){
+   const stride=person.walker?Math.sin(time*4.2+phase+leg*Math.PI)*.24:0;
+   dummy.position.set(px+(leg?1:-1)*.085*person.scale,person.y-.21*person.scale+Math.max(0,stride)*.08,person.z+stride);
+   dummy.rotation.set(stride*.5,0,0);dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.legs.setMatrixAt(i*2+leg,dummy.matrix);
+  }
   dummy.position.set(px,person.y+.24*person.scale+bob,person.z);dummy.rotation.set(0,0,lean);dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.body.setMatrixAt(i,dummy.matrix);
   dummy.position.set(px-lean*.36,person.y+.63*person.scale+bob,person.z);dummy.updateMatrix();crowd.head.setMatrixAt(i,dummy.matrix);
   dummy.position.y+=.025*person.scale;dummy.updateMatrix();crowd.hair.setMatrixAt(i,dummy.matrix);
@@ -202,13 +285,13 @@ export function updateMarketAtmosphere(timeSeconds, celebrating=false) {
    dummy.quaternion.setFromUnitVectors(up,direction);dummy.scale.setScalar(person.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
   }
  }
- crowd.body.instanceMatrix.needsUpdate=true;crowd.head.instanceMatrix.needsUpdate=true;crowd.armL.instanceMatrix.needsUpdate=true;crowd.armR.instanceMatrix.needsUpdate=true;crowd.hair.instanceMatrix.needsUpdate=true;
+ crowd.legs.instanceMatrix.needsUpdate=true;crowd.body.instanceMatrix.needsUpdate=true;crowd.head.instanceMatrix.needsUpdate=true;crowd.armL.instanceMatrix.needsUpdate=true;crowd.armR.instanceMatrix.needsUpdate=true;crowd.hair.instanceMatrix.needsUpdate=true;
  for(const puff of crowd.puffs){
   for(let i=0;i<24;i++){
    const phase=(time*.32+i/24)%1,angle=i*2.399+time*.7;
    puff.positions[i*3]=puff.x+Math.cos(angle)*(.035+phase*.12);
-   puff.positions[i*3+1]=1.76+phase*1.05;
-   puff.positions[i*3+2]=-2.23+Math.sin(angle)*(.025+phase*.08);
+   puff.positions[i*3+1]=1.36+phase*.75;
+   puff.positions[i*3+2]=-4.88+Math.sin(angle)*(.025+phase*.08);
   }
   puff.points.geometry.attributes.position.needsUpdate=true;
  }
