@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
  await new Promise(r=>server.listen(8060,'127.0.0.1',r));let browser;
  const report={capturedAt:new Date().toISOString(),revision:process.env.TEST_REVISION||'working-tree',capture:'presentation-only raster clone; no gameplay state or clock writes; not a timing run',rows:[],errors:[],hashes:{}};
  try{
-  browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader']});
+  browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader']});
   const page=await browser.newPage({viewport:{width:1024,height:576}});page.setDefaultTimeout(120000);
   const originalWait=page.waitForFunction.bind(page);page.waitForFunction=(fn,arg,options={})=>originalWait(fn,arg,{polling:30,...options});
   page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
