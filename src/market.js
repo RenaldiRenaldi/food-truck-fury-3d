@@ -61,12 +61,12 @@ export function upgradeMarket(scene,box,lanterns=[]) {
  const sign=(text,x,y,z,color,w=2.5)=>{
   const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');
   g.fillStyle='#18202b';g.fillRect(0,0,1024,256);g.strokeStyle=color;g.lineWidth=9;g.strokeRect(15,15,994,226);
-  g.fillStyle=color;g.font='900 76px sans-serif';g.textAlign='center';g.fillText(text,512,153);
+  g.fillStyle=color;g.font='900 76px sans-serif';g.textAlign='center';g.fillText(text,512,153,940);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);scene.add(m);return m;
  };
- marketSign=sign('PASAR MALAM',0,2.05,-3.4,'#ffbc79',2.1);
- sign('FESTIVAL KULINER',-4.6,2.68,-8.2,'#e5cba0',2.4);
+ marketSign=sign('NIGHT MARKET',0,2.05,-3.4,'#ffbc79',2.1);
+ sign('FOOD FESTIVAL',-4.6,2.68,-8.2,'#e5cba0',2.4);
  // Fine aggregate is baked once, with no visible paver grid or arena ring.
  const asphalt=document.createElement('canvas');asphalt.width=asphalt.height=512;
  const ctx=asphalt.getContext('2d');ctx.fillStyle='#90959b';ctx.fillRect(0,0,512,512);
@@ -110,7 +110,7 @@ export function upgradeMarket(scene,box,lanterns=[]) {
    box('street-facing-window-mullion',[.05,.94,.045],[x-side*1.81,y,z+dz],'#34414a');
   }
   box('street-facing-floor-band',[.12,.12,3.65],[x-side*1.73,2.5,z],'#a69c87');
-  sign(['WARUNG SARI','KEDAI KOPI','TOKO MAJU','DAPUR MALAM'][i%4],x,2.05,z+1.98,'#e3c28a',2.7);
+  sign(['STALL','COFFEE SHOP','GROCERY','NIGHT KITCHEN'][i%4],x,2.05,z+1.98,'#e3c28a',2.7);
  }
  const cart=(x,z,index)=>{
   const red=index%2===0,color=red?'#b9553d':'#287f7c';
@@ -127,7 +127,7 @@ export function upgradeMarket(scene,box,lanterns=[]) {
    box('striped-valance',[2.65,.18,.05],[x,2.19,z+dz*.80],color);
    for(let j=0;j<9;j++)box('canopy-trim',[.14,.18,.057],[x-1.16+j*.29,2.19,z+dz*.80],'#e8dbb5');
   }
-  sign(['SATE AYAM','MIE PANAS','TAKO BAKAR','ES SEGAR'][index%4],x,1.84,z+.50,'#ffe2a6',1.85);
+  sign(['CHICKEN SATAY','HOT NOODLES','GRILLED TAKO','FRESH ICE'][index%4],x,1.84,z+.50,'#ffe2a6',1.85);
   for(let j=0;j<3;j++){
    cylinder('food-bowl',.105,.09,x-.57+j*.43,1.105,z+.28,'#efe1bf');
    cylinder('bowl-food',.083,.016,x-.57+j*.43,1.16,z+.28,'#c28b45');
@@ -208,20 +208,40 @@ export function createMarketLife(scene) {
  for(const side of [-1,1])places.push({x:side*4.6,z:-5.35,y:0,scale:1.40,phase:side+25,vendor:true});
  for(let i=0;i<3;i++)places.push({x:-1.2+i*1.2,z:-11.2-i*2.4,y:0,scale:1.35,phase:i*3.1,walker:true});
  for(const person of places)person.y+=.42*person.scale;
- const legs=new THREE.InstancedMesh(new THREE.CylinderGeometry(.065,.055,.42,6),new THREE.MeshStandardMaterial({color:'#283044',roughness:.9}),places.length*2);
+ const legs=new THREE.InstancedMesh(new THREE.CylinderGeometry(.065,.055,.42,6),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.9}),places.length*2);
  legs.name='market-crowd-trousers';legs.castShadow=false;legs.receiveShadow=false;legs.frustumCulled=false;legs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(legs);
- const body=new THREE.InstancedMesh(new THREE.CylinderGeometry(.14,.18,.48,7),new THREE.MeshStandardMaterial({color:'#d57f55',roughness:.82}),places.length);
- const head=new THREE.InstancedMesh(new THREE.SphereGeometry(.13,9,7),new THREE.MeshStandardMaterial({color:'#d8ac86',roughness:.88}),places.length);
- const armL=new THREE.InstancedMesh(new THREE.CylinderGeometry(.045,.06,.36,6),new THREE.MeshStandardMaterial({color:'#e7bd83',roughness:.84}),places.length);
+ const body=new THREE.InstancedMesh(new THREE.CylinderGeometry(.14,.18,.48,7),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.82}),places.length);
+ const head=new THREE.InstancedMesh(new THREE.SphereGeometry(.13,9,7),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.88}),places.length);
+ const armL=new THREE.InstancedMesh(new THREE.CylinderGeometry(.045,.06,.36,6),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.84}),places.length);
  const armR=new THREE.InstancedMesh(new THREE.CylinderGeometry(.045,.06,.36,6),armL.material,places.length);
- const hair=new THREE.InstancedMesh(new THREE.SphereGeometry(.134,9,6,0,Math.PI*2,0,Math.PI*.48),new THREE.MeshStandardMaterial({color:'#302432',roughness:.95}),places.length);
+ const hair=new THREE.InstancedMesh(new THREE.SphereGeometry(.134,9,6,0,Math.PI*2,0,Math.PI*.48),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.95}),places.length);
  for(const [mesh,name]of [[body,'market-crowd-body'],[head,'market-crowd-head'],[armL,'market-crowd-left-arm'],[armR,'market-crowd-right-arm'],[hair,'market-crowd-hair']]){
   mesh.name=name;mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=false;scene.add(mesh);
  }
- const jackets=['#ce684f','#557b9f','#c99a4f','#7864a0','#3b9d92','#b15e79'];
- const skins=['#dca77f','#f0c5a0','#a86e52','#f1cbb1'];
- for(let i=0;i<places.length;i++){body.setColorAt(i,new THREE.Color(places[i].vendor?'#fff1d5':jackets[i%jackets.length]));head.setColorAt(i,new THREE.Color(skins[(i*3)%skins.length]));hair.setColorAt(i,new THREE.Color(places[i].vendor?'#fff1d5':i%3?'#302432':'#78513a'));}
- body.instanceMatrix.setUsage(THREE.DynamicDrawUsage);head.instanceMatrix.setUsage(THREE.DynamicDrawUsage);armL.instanceMatrix.setUsage(THREE.DynamicDrawUsage);armR.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ // Shared transparent facial decal: eyes with highlights, brows and a curved smile.
+ // One instanced draw for all faces; no external assets or per-person materials.
+ const faceCanvas=document.createElement('canvas');faceCanvas.width=faceCanvas.height=128;
+ const faceInk=faceCanvas.getContext('2d');faceInk.fillStyle='#271c24';
+ for(const x of [36,92]){faceInk.beginPath();faceInk.ellipse(x,45,8,11,0,0,Math.PI*2);faceInk.fill();faceInk.fillRect(x-10,24,19,4);}
+ faceInk.fillStyle='#fff7e4';for(const x of [38,94]){faceInk.beginPath();faceInk.arc(x,42,3,0,Math.PI*2);faceInk.fill();}
+ faceInk.strokeStyle='#65362c';faceInk.lineWidth=6;faceInk.lineCap='round';faceInk.beginPath();faceInk.arc(64,69,27,.15,Math.PI-.15);faceInk.stroke();
+ const faceMap=new THREE.CanvasTexture(faceCanvas);faceMap.colorSpace=THREE.SRGBColorSpace;
+ const face=new THREE.InstancedMesh(new THREE.PlaneGeometry(.225,.205),new THREE.MeshBasicMaterial({map:faceMap,transparent:true,depthWrite:false}),places.length);
+ const brim=new THREE.InstancedMesh(new THREE.CylinderGeometry(.18,.18,.025,10),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.85}),places.length);
+ const jackets=['#ee8767','#78abd9','#efca75','#b499db','#67c6b0','#db85ac','#eee3cd'];
+ const skins=['#dca77f','#f0c5a0','#a86e52','#f1cbb1','#80503e'];
+ const pants=['#bba17c','#7898b6','#b0b6ad','#9580a8','#597e77','#d9c8a4'];
+ for(let i=0;i<places.length;i++){
+  const person=places[i],skin=skins[(i*3)%skins.length];
+  person.idle=i%5;person.hat=person.vendor||i%4===0;person.shorts=i%3===0;
+  body.setColorAt(i,new THREE.Color(person.vendor?'#fff1d5':jackets[i%jackets.length]));
+  for(const mesh of [head,armL,armR])mesh.setColorAt(i,new THREE.Color(skin));
+  for(let l=0;l<2;l++)legs.setColorAt(i*2+l,new THREE.Color(person.shorts?skin:pants[i%pants.length]));
+  const hairColor=person.hat?jackets[(i+2)%jackets.length]:['#302432','#78513a','#c7a16b','#594136'][i%4];
+  hair.setColorAt(i,new THREE.Color(person.vendor?'#fff1d5':hairColor));brim.setColorAt(i,new THREE.Color(hairColor));
+ }
+ for(const [mesh,name]of [[face,'market-crowd-smiling-face'],[brim,'market-crowd-hat-brim']]){mesh.name=name;mesh.frustumCulled=false;scene.add(mesh);}
+ for(const mesh of [body,head,armL,armR,hair,face,brim])mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 
  // Feathered alpha eliminates the square points of the previous steam.
  const steamCanvas=document.createElement('canvas');steamCanvas.width=steamCanvas.height=64;
@@ -241,7 +261,7 @@ export function createMarketLife(scene) {
  const rain=new THREE.LineSegments(dropGeometry,new THREE.LineBasicMaterial({color:'#a9d7ed',transparent:true,opacity:.28,depthWrite:false}));
  rain.name='market-rain';rain.frustumCulled=false;rain.visible=false;scene.add(rain);
  hair.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
- crowd={places,legs,body,head,armL,armR,hair,puffs,rain,dropPositions,strength:0,serial:0};
+ crowd={places,legs,body,head,armL,armR,hair,face,brim,puffs,rain,dropPositions,strength:0,serial:0};
  return crowd;
 }
 
@@ -263,29 +283,42 @@ export function updateMarketAtmosphere(timeSeconds, celebrating=false) {
  const remaining=Math.max(0,crowdUntil-now);crowd.strength=celebrating?1:THREE.MathUtils.clamp(remaining/(crowdReaction==='hit'?800:1200),0,1);
  const dummy=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),direction=new THREE.Vector3();
  for(let i=0;i<crowd.places.length;i++){
-  const person=crowd.places[i],phase=person.phase,cheer=crowd.strength;
-  const tempo=1.6+(i%5)*.29,sway=Math.sin(time*tempo+phase)*(.055+(i%3)*.018);
-  const bob=Math.sin(time*(tempo*1.27)+phase)*(.026+(i%4)*.009)+Math.abs(Math.sin(time*(7.5+i%4)+phase))*cheer*.15;
-  const lean=Math.sin(time*tempo+phase)*(.09+(i%3)*.025);
+  const person=crowd.places[i],phase=person.phase;
+  // Each visitor has a different spontaneous cheer window and idle verb.
+  // Events amplify that activity; they are never required to start it.
+  const cycle=(time+phase*2.7)%(7.4+(i%5)*.83);
+  const spontaneous=cycle<1.5?Math.sin(cycle/1.5*Math.PI)*.65:0;
+  const cheer=Math.max(crowd.strength*(.72+(i%4)*.09),spontaneous);
+  const tempo=1.6+(i%5)*.29,sway=Math.sin(time*tempo+phase)*(.035+(i%3)*.014);
+  const hop=(person.idle===3||cheer>.7)?Math.max(0,Math.sin(time*(4.5+i%3)+phase))*(.035+cheer*.14):0;
+  const bob=Math.sin(time*(tempo*1.27)+phase)*.012+hop;
+  const lean=Math.sin(time*tempo+phase)*(.055+(i%3)*.02);
   const travel=person.walker?Math.sin(time*.23+phase)*2.35:0,px=person.x+sway+travel;
   for(let leg=0;leg<2;leg++){
    const stride=person.walker?Math.sin(time*4.2+phase+leg*Math.PI)*.24:0;
-   dummy.position.set(px+(leg?1:-1)*.085*person.scale,person.y-.21*person.scale+Math.max(0,stride)*.08,person.z+stride);
+   dummy.position.set(px+(leg?1:-1)*.085*person.scale,person.y-.21*person.scale+Math.max(0,stride)*.08+hop,person.z+stride);
    dummy.rotation.set(stride*.5,0,0);dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.legs.setMatrixAt(i*2+leg,dummy.matrix);
   }
   dummy.position.set(px,person.y+.24*person.scale+bob,person.z);dummy.rotation.set(0,0,lean);dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.body.setMatrixAt(i,dummy.matrix);
-  dummy.position.set(px-lean*.36,person.y+.63*person.scale+bob,person.z);dummy.updateMatrix();crowd.head.setMatrixAt(i,dummy.matrix);
-  dummy.position.y+=.025*person.scale;dummy.updateMatrix();crowd.hair.setMatrixAt(i,dummy.matrix);
+  const yaw=person.idle===4?Math.sin(time*.9+phase)*.55:Math.sin(time*.6+phase)*.12;
+  dummy.position.set(px-lean*.36,person.y+.63*person.scale+bob,person.z);dummy.rotation.set(0,yaw,lean);dummy.updateMatrix();crowd.head.setMatrixAt(i,dummy.matrix);
+  dummy.translateZ(.126*person.scale);dummy.updateMatrix();crowd.face.setMatrixAt(i,dummy.matrix);
+  dummy.translateZ(-.126*person.scale);dummy.translateY((person.hat?.10:.035)*person.scale);
+  dummy.scale.set(person.scale*(i%3===1?1.12:1),person.scale*(person.hat?1.25:i%3===1?1.45:.85),person.scale);dummy.updateMatrix();crowd.hair.setMatrixAt(i,dummy.matrix);
+  dummy.scale.setScalar(person.hat?person.scale:0);dummy.updateMatrix();crowd.brim.setMatrixAt(i,dummy.matrix);
   for(let armIndex=0;armIndex<2;armIndex++){
    const side=armIndex===0?-1:1,mesh=armIndex===0?crowd.armL:crowd.armR;
    const wave=Math.sin(time*(tempo+1.1)+phase+armIndex*1.9);
-   const idleRise=person.vendor?-.22+wave*.2:-.64+wave*.32;
-   const rise=THREE.MathUtils.lerp(idleRise,1.0+wave*.18,cheer),spread=THREE.MathUtils.lerp(.5+wave*.22,.45+wave*.2,cheer);
-   direction.set(side*spread,rise,.09*wave).normalize();dummy.position.set(px+side*.14*person.scale-lean*.18+direction.x*.17*person.scale,person.y+.45*person.scale+bob+direction.y*.17*person.scale,person.z+direction.z*.17);
+   let rise=-.85+wave*.12,spread=.32,forward=.04;
+   if(person.idle===1){rise=.10;spread=-.9+.85*(.5+.5*Math.sin(time*6+phase));forward=.7;} // clap
+   if(person.idle===2&&armIndex===i%2){rise=.9+wave*.15;spread=.42;} // one arm up
+   if(person.vendor){rise=-.22+wave*.2;spread=.5;forward=.32;}
+   rise=THREE.MathUtils.lerp(rise,1.0+wave*.18,cheer);spread=THREE.MathUtils.lerp(spread,.45+wave*.2,cheer);
+   direction.set(side*spread,rise,forward+.09*wave).normalize();dummy.position.set(px+side*.14*person.scale-lean*.18+direction.x*.17*person.scale,person.y+.45*person.scale+bob+direction.y*.17*person.scale,person.z+direction.z*.17);
    dummy.quaternion.setFromUnitVectors(up,direction);dummy.scale.setScalar(person.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
   }
  }
- crowd.legs.instanceMatrix.needsUpdate=true;crowd.body.instanceMatrix.needsUpdate=true;crowd.head.instanceMatrix.needsUpdate=true;crowd.armL.instanceMatrix.needsUpdate=true;crowd.armR.instanceMatrix.needsUpdate=true;crowd.hair.instanceMatrix.needsUpdate=true;
+ crowd.legs.instanceMatrix.needsUpdate=true;crowd.body.instanceMatrix.needsUpdate=true;crowd.head.instanceMatrix.needsUpdate=true;crowd.armL.instanceMatrix.needsUpdate=true;crowd.armR.instanceMatrix.needsUpdate=true;crowd.hair.instanceMatrix.needsUpdate=true;crowd.face.instanceMatrix.needsUpdate=true;crowd.brim.instanceMatrix.needsUpdate=true;
  for(const puff of crowd.puffs){
   for(let i=0;i<24;i++){
    const phase=(time*.32+i/24)%1,angle=i*2.399+time*.7;

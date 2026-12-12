@@ -1,0 +1,10 @@
+{
+  "width": 390,
+  "control": "punch",
+  "taps": 10,
+  "starts": 10,
+  "dispatchedMs": 1497,
+  "acknowledgedMs": 1513,
+  "spanMs": 1500.1999999999534,
+  "idleMs": 400.19999999995343
+}

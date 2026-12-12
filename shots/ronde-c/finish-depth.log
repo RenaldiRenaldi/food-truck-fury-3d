@@ -1,0 +1,56 @@
+STATE undefined false loading undefined undefined undefined undefined
+STATE title true idle undefined undefined undefined undefined
+BOOT cpu
+STATE title true idle undefined undefined undefined undefined
+STATE title true idle undefined undefined undefined undefined
+STATE title true idle undefined undefined undefined undefined
+STATE intro true idle undefined 60 null []
+STATE fight true idle 1.08 54.67819999999998 {
+  attack: 'punch',
+  count: 5,
+  sample: 5,
+  at: 2.6698333333332127,
+  response: 'guard',
+  counter: 'cross',
+  counterAt: 4.0625666666665685
+} [ 'first-blood', 'cpu-read' ]
+STATE fight true idle 1.08 44.60069999999971 {
+  attack: 'punch',
+  count: 5,
+  sample: 5,
+  at: 10.118533333333325,
+  response: 'guard',
+  counter: 'cross',
+  counterAt: 11.296366666666604
+} [ 'first-blood', 'cpu-read', 'combo', 'cpu-read' ]
+SHOT desktop-cpu-read
+CPU READ + COUNTER {"attack":"punch","count":5,"sample":5,"at":18.171966666666265,"response":"guard","counter":"cross","counterAt":19.248799999999555}
+BOOT local
+STATE intro true idle 1.08 60 null []
+STATE fight true hit 1.0800000000000003 55.57029999999978 null [ 'first-blood', 'combo' ]
+STATE fight true idle 1.0800000000000003 45.5083999999998 null [ 'first-blood', 'combo', 'comeback' ]
+STATE fight true idle 1.0800000000000003 35.50879999999944 null [ 'first-blood', 'combo', 'comeback' ]
+STATE fight true idle 1.0800000000000003 25.578399999999423 null [ 'first-blood', 'combo', 'comeback' ]
+SHOT desktop-comeback
+STATE fight true throw 1.0800000000000003 15.587099999999355 null [ 'first-blood', 'combo', 'comeback' ]
+BOOT local
+STATE intro true idle 1.08 60 null []
+STATE fight true idle 1.0800000000000003 51.09789999999976 null [ 'first-blood', 'combo', 'low-health' ]
+STATE fight true idle 1.0800000000000003 41.097299999999706 null [ 'first-blood', 'combo', 'low-health' ]
+STATE fight true idle 1.0800000000000003 31.088499999999524 null [ 'first-blood', 'combo', 'low-health' ]
+STATE fight true idle 1.0800000000000003 21.08989999999938 null [ 'first-blood', 'combo', 'low-health' ]
+SHOT desktop-low-health
+BOOT local
+STATE intro true idle 1.0800000000000003 60 null []
+STATE fight true throw 1.08 57.810599999999816 null [ 'first-blood' ]
+STATE finish true throw 1.08 51.60169999999984 null [ 'first-blood', 'combo', 'low-health' ]
+STATE result true victory 1.08 51.60169999999984 null [ 'first-blood', 'combo', 'low-health' ]
+STATE result true victory 1.08 51.60169999999984 null [ 'first-blood', 'combo', 'low-health' ]
+SHOT desktop-natural-ko
+STATE intro true idle 1.08 60 null [ 'round-point' ]
+STATE fight true idle 2.1 52.29629999999991 null [ 'round-point' ]
+SHOT desktop-round-point
+STATE fight true idle 2.1 42.18409999999984 null [ 'round-point', 'ult-ready' ]
+STATE fight true idle 2.1 32.17629999999957 null [ 'round-point', 'ult-ready' ]
+SHOT desktop-ult-ready
+PASS Ronde C real inputs, context, natural KO, loaded hashes

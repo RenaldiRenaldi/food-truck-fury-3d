@@ -1,0 +1,17 @@
+{
+  "baseline": "6966773f18c498aac8f8c549921b2a20448510cd",
+  "files": {
+    "index.html": "cfb1223774f194b53461da7be82dc9f93211dd968d664a326c4d2c7d11e3ae86",
+    "src/main.js": "326c255bafd9acbcc714d433134ca0a044e6ee4602c25b0c0837dfe9fe7ab472",
+    "src/market.js": "0d4076fd07521e12dbed4ce1a533a57d05cd275863146437f556591ccfebab4a",
+    "style.css": "ed1436290f948eb46c9bbceee2f821ca3694137aba2c42a72ff8c48bb5e63eea",
+    "src/wardrobe.js": "2e20b3d5b4474bb9e790803aefc23415f610955f61451ef335fbc312694a29c0",
+    "src/retarget.js": "e554164a39b7d01b34d32442599e753321ea4d985dbf05ec2d1c4ad94bdb4dc9",
+    "tests/phone-check.cjs": "884e45689387724b017bcf13dabda9c2a47270e950c0e0ec39e9260f66aae16d"
+  },
+  "suite": {
+    "checks": 3,
+    "errors": [],
+    "exit": 0
+  }
+}
