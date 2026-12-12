@@ -442,7 +442,7 @@ function beginKo() {
 }
 function handleKeyDown(event) {
   const key = event.key.toLowerCase();
-  if(!lab){if(key==='escape'){if(document.querySelector('#help-dialog').open){document.querySelector('#help-dialog').close();return;}showTitle();return;}if(screen!=='fight')return;if(p2Key(event,true))return;}
+  if(!lab){if(key==='escape'){const dialogs=[...document.querySelectorAll('dialog[open]')];if(dialogs.length){event.preventDefault();dialogs.at(-1).close();return;}showTitle();return;}if(screen!=='fight')return;if(p2Key(event,true))return;}
   if (['arrowleft', 'arrowright', ' '].includes(key)) event.preventDefault();
   if (event.repeat && !['a','d','arrowleft','arrowright','s'].includes(key)) return;
   unlockAudio(); if (soundEnabled) audioReady();
@@ -1123,7 +1123,7 @@ function updateSimulation(delta) {
   }return;
  }
  if(!lab&&screen==='finish'){mixer.update(delta);opponent.mixer.update(delta);finishRemaining-=delta;if(finishRemaining<=0&&finishFrames>=3)endRound();return;}
- if(!lab&&screen!=='fight'){if(['title','select'].includes(screen)){for(const rig of menuLineup)rig.mixer.update(Math.min(delta,.05));readOnlyState.menuAnimationTime=(readOnlyState.menuAnimationTime||0)+delta;return;}mixer.update(Math.min(delta,.05));if(screen==='title'||screen==='select')readOnlyState.menuAnimationTime=activeAction?.time||0;if((screen==='result'||screen==='title'||screen==='select')&&opponent)opponent.mixer.update(Math.min(delta,.05));return;}
+ if(!lab&&screen!=='fight'){if(['title','select'].includes(screen)){if(screen==='select')for(const rig of menuLineup)rig.mixer.update(Math.min(delta,.05));readOnlyState.menuAnimationTime=(readOnlyState.menuAnimationTime||0)+delta;return;}mixer.update(Math.min(delta,.05));if(screen==='title'||screen==='select')readOnlyState.menuAnimationTime=activeAction?.time||0;if((screen==='result'||screen==='title'||screen==='select')&&opponent)opponent.mixer.update(Math.min(delta,.05));return;}
  if(!lab&&roundEnded)return;
     if (koHold > 0) { koHold -= delta; if (koHold <= 0) { currentHealth = 100; playerHealth.style.width = '100%'; readOnlyState.phase = 'play'; playAnimation('idle', true); announce('STANCE RESET'); } }
     let simDelta=0;
@@ -1224,14 +1224,14 @@ function animate() {
     const portrait=canvas.clientHeight>canvas.clientWidth;
     const portraitDistance=Math.max(5.5,(separation*.5+.55)/(Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*camera.aspect));
     const finishDistance=Math.max(portrait?portraitDistance:5.3,(separation/2+1.65)/(Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.aspect)*1.12);
-    const targetDistance = !lab&&screen==='finish'?finishDistance:(lab?THREE.MathUtils.clamp(5.25+Math.abs(actorRoot.position.x)*.34,5.25,6.1):portrait?portraitDistance:Math.max(4.25,3.6+separation*.3))-cinematic*.35;
+    const targetDistance = !lab&&screen==='finish'?finishDistance:(lab?THREE.MathUtils.clamp(5.25+Math.abs(actorRoot.position.x)*.34,5.25,6.1):portrait?portraitDistance:Math.max(6.2,5.5+separation*.3))-cinematic*.35;
     camera.position.z += (targetDistance - camera.position.z) * (1 - Math.exp(-delta * 1.75));
     cinematic=Math.max(0,cinematic-rawDelta*.65);
 
     shake=Math.max(0,shake-rawDelta*.22);
     camera.position.x+=Math.sin(gameTime*131)*shake;camera.position.y+=Math.cos(gameTime*107)*shake*.5;
     if(!lab&&screen==='intro'){
-     camera.position.set((actorRoot.position.x+opponent.root.position.x)/2,2.15,portrait?portraitDistance:4.8);
+     camera.position.set((actorRoot.position.x+opponent.root.position.x)/2,2.15,portrait?portraitDistance:6.2);
      camera.lookAt((actorRoot.position.x+opponent.root.position.x)/2,.94,-1.25);
     }else if(!lab&&screen==='result'&&winnerRoot){
      const portrait=canvas.clientHeight>canvas.clientWidth;
@@ -1259,9 +1259,9 @@ function animate() {
   labRenderAge+=rawDelta;
   readOnlyState.cameraDistance=camera.position.z;
   for(const shadow of liveContactShadows)shadow.visible=false;
-  if(!lab&&['title','select'].includes(screen))for(const rig of menuLineup){plantLiveFeet(rig.root,'idle');clearChefTools(rig.root,camera);}
-  if(mixer){plantLiveFeet(actorRoot,readOnlyState.currentAnimation);clearChefTools(actorRoot,camera);if(!lab&&opponent){plantLiveFeet(opponent.root,opponent.name);clearChefTools(opponent.root,camera);}}
-  if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='title'||screen==='select'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='intro'){readOnlyState.introFrames++;readOnlyState.introRenderedCount=readOnlyState.countdown;}if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
+  if(!lab&&screen==='select')for(const rig of menuLineup){plantLiveFeet(rig.root,'idle');clearChefTools(rig.root,camera);}
+  if(mixer&&screen!=='title'){plantLiveFeet(actorRoot,readOnlyState.currentAnimation);clearChefTools(actorRoot,camera);if(!lab&&opponent){plantLiveFeet(opponent.root,opponent.name);clearChefTools(opponent.root,camera);}}
+  if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='select'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='intro'){readOnlyState.introFrames++;readOnlyState.introRenderedCount=readOnlyState.countdown;}if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
   // Keep a short caption on screen for actual game frames, even when a slow
   // renderer spends its wall-clock lifetime before the next visible frame.
   if(depth&&!depthRail.hidden)for(const id of Object.keys(depth.until)){
@@ -1468,7 +1468,7 @@ function showTitle(){
  clearWounds();
  stageMenuFighters();
  readOnlyState.menuRendered=false;
- releaseControls();screen='title';readOnlyState.screen=screen;readOnlyState.phase='menu';
+ rigs.filter(Boolean).forEach(r=>r.root.visible=false);releaseControls();screen='title';readOnlyState.screen=screen;readOnlyState.phase='menu';
  document.querySelector('#menu').hidden=false;document.querySelector('#title-panel').hidden=false;document.querySelector('#select-panel').hidden=true;document.querySelector('#result-panel').hidden=true;
  document.body.classList.add('in-menu');clearTimeout(statusTimeout);hideAnnouncement();
  document.querySelectorAll('.fighter-card').forEach(card=>{card.disabled=false;card.setAttribute('aria-disabled','false');});
@@ -1560,7 +1560,7 @@ function endRound(){
  announceVoice(resultCall);
  document.querySelector('#result-panel').dataset.winner=winner;document.querySelector('#result-reason').textContent=readOnlyState.result.reason+' · '+winner;playSound('fall');
 }
-document.querySelectorAll('[data-mode]').forEach(b=>{b.disabled=false;b.addEventListener('click',()=>{unlockAudio();showSelect(b.dataset.mode);});});
+document.querySelectorAll('[data-mode]').forEach(b=>{b.disabled=false;b.addEventListener('click',()=>{document.querySelector('#mode-dialog').close();unlockAudio();showSelect(b.dataset.mode);});});
 for(const item of document.querySelectorAll('[data-arena-variant]'))item.setAttribute('aria-pressed',String(item.dataset.arenaVariant===initialMarketVariant));
 for(const button of document.querySelectorAll('[data-arena-variant]'))button.addEventListener('click',()=>{
  const variant=setMarketVariant(button.dataset.arenaVariant);
@@ -1571,6 +1571,11 @@ for(const button of document.querySelectorAll('[data-arena-variant]'))button.add
 readOnlyState.titleToUsableMs=Math.round(performance.now()-titleShownAt);
 readOnlyState.titleUsableAt=performance.now();
 document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',showTitle));
+document.querySelector('#play-menu').addEventListener('click',()=>document.querySelector('#mode-dialog').showModal());
+document.querySelector('#options-menu').addEventListener('click',()=>document.querySelector('#options-dialog').showModal());
+document.querySelector('#quit-menu').addEventListener('click',()=>document.querySelector('#quit-dialog').showModal());
+document.querySelector('#options-sound').addEventListener('click',()=>soundButton.click());
+document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelector('#how-to-play').addEventListener('click',()=>document.querySelector('#help-dialog').showModal());
 document.querySelector('#close-help').addEventListener('click',()=>document.querySelector('#help-dialog').close());
 document.querySelector('#rematch').addEventListener('click',startMatch);

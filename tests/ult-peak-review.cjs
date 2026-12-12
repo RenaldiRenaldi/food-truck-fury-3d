@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
   await page.goto('http://127.0.0.1:8060/');await page.waitForFunction(()=>window.__og?.state.loaded);
   for(const f of roster.filter(f=>!process.env.TEST_CHEFS||process.env.TEST_CHEFS.split(',').includes(f.id))){
    console.log('BEGIN',f.id);
-   await page.keyboard.press('Escape');await page.locator('[data-mode=local]').click();
+   await page.keyboard.press('Escape');await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();
    assert.equal(await page.locator(`[data-fighter=${f.id}] em`).textContent(),'ULT / '+f.ult);
    await page.locator(`[data-fighter=${f.id}]`).click();await page.locator(`[data-fighter=${f.id==='taco'?'ramen':'taco'}]`).click();
    await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.timerSeconds<59.9);
@@ -53,7 +53,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
   }
   for(const file of ['src/main.js','src/roster.js','src/market.js','style.css'])report.hashes[file]=crypto.createHash('sha256').update(process.env.TEST_REVISION?require('node:child_process').execFileSync('git',['show',process.env.TEST_REVISION+':'+file]):fs.readFileSync(file)).digest('hex');
   if(!process.env.TEST_REVISION&&!process.env.TEST_CHEFS){
-   await page.keyboard.press('Escape');await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
+   await page.keyboard.press('Escape');await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
    await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.timerSeconds<59.9);
    await page.keyboard.down('d');try{await page.waitForFunction(()=>window.__og.state.spacing<1.3);}finally{await page.keyboard.up('d');}
    for(let i=0;i<12;i++){

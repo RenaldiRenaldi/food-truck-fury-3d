@@ -53,7 +53,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   if(!legacyOnly){
   await page.goto(base,{waitUntil:'domcontentloaded',timeout:90000});
   await page.waitForFunction(()=>window.__og?.state.loaded,null,{timeout:120000});
-  await page.locator('[data-mode=cpu]').click();
+  await page.locator('#play-menu').click();await page.locator('[data-mode=cpu]').click();
   assert(await page.locator('.fighter-card').count()===6,'Select must show six cards');
   const rosterState=await state();assert(rosterState.roster.length===6&&rosterState.roster.every(r=>r.clips===16&&r.bones===25&&r.chef),'Every chef loads its own 25-bone rig and 16 clips');
   await capture(`slice1-${width}-select.png`);
@@ -63,7 +63,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   await page.waitForFunction(()=>window.__og.state.result,null,{timeout:90000});
   assert(['KO','TIME'].includes((await state()).result.reason),'CPU round must finish naturally');
   if(process.env.TEST_RESULT_SCREENSHOTS==='1')await capture(`gate-result-${width}.png`);
-  await page.locator('#result-panel [data-menu]').click();await page.locator('[data-mode=local]').click();
+  await page.locator('#result-panel [data-menu]').click();await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();
   await page.locator('[data-fighter=dessert]').click();await page.locator('[data-fighter=smoke]').click();
   await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.opponent?.name==='Smokehouse Sam');
   let p2x=(await state()).opponent.x;await page.keyboard.down('ArrowRight');
@@ -79,7 +79,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   const ultNames=await page.evaluate(()=>[...document.querySelectorAll('.fighter-card em')].map(e=>e.textContent));
   assert(new Set(ultNames).size===6,'Six unique ULT names');
   for(const [fighter,opponentId] of [['taco','ramen'],['ramen','smoke']]){
-   await page.keyboard.press('Escape');await page.locator('[data-mode=local]').click();
+   await page.keyboard.press('Escape');await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();
    await page.locator(`[data-fighter=${fighter}]`).click();await page.locator(`[data-fighter=${opponentId}]`).click();
    await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.currentAnimation==='idle',null,{timeout:30000});
    for(let i=0;i<9;i++){await page.keyboard.press('j');await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.currentAnimation==='idle',null,{timeout:30000});}

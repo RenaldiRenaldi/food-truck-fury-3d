@@ -230,3 +230,13 @@ body.in-menu #menu{background:linear-gradient(#0d18386b 0%,transparent 37%,trans
 #title-panel{height:100%;align-self:stretch;display:block;top:0;bottom:auto}
 #title-panel h1{text-shadow:none;transform:skew(-3deg)}
 #title-panel .mode-buttons{top:auto}
+
+/* Final approved rainy-street title artwork; live, focusable menu controls. */
+body.in-menu #title-panel{background:#102034 url('./assets/title-rain-market.webp') center/100% 100% no-repeat;pointer-events:auto}
+#title-panel h1,#title-panel .eyebrow,#title-panel .menu-footnote{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.title-actions{position:absolute;inset:66% 40.5% 3.5%;display:flex;flex-direction:column;gap:3%}
+.title-actions button{flex:1;min-height:0;border:2px solid #ffda66;border-radius:18px;background:linear-gradient(130deg,#fff1a2,#e4a820 25%,#ffd766 52%,#bc7b0a);color:#301b08;font-size:clamp(16px,3.2vw,42px);font-weight:950;text-shadow:0 1px #fff0a0;box-shadow:inset 0 0 0 4px #b97b1744,0 4px 0 #69400a}
+.title-actions button:hover,.title-actions button:focus-visible{filter:brightness(1.2);outline:3px solid #fff4bd;outline-offset:3px}
+#title-panel #loading-gate{top:57%;color:#fff0c5;background:#102034bb}#title-panel .load-progress{top:63%;width:25%}
+dialog{max-width:min(640px,85vw);background:#102238;color:#fff2d4;border:2px solid #ffc44b;border-radius:12px;padding:25px;line-height:1.8}dialog::backdrop{background:#060b18d9}dialog h2{color:#ffcf56}dialog button{padding:12px 22px;background:#72501b;color:#fff4d5;border:1px solid #f6cc6a;border-radius:6px;margin:5px}#options-dialog #arena-moods{position:static;transform:none;display:flex;flex-wrap:wrap;white-space:normal}dialog[open]{pointer-events:auto}
+@media(orientation:portrait){.title-actions{inset:66% 28% 4%}}

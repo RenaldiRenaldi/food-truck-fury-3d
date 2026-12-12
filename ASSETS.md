@@ -11,3 +11,5 @@ These are the owner-supplied files for this prototype. Originals are copied byte
 - **Three.js** — 0.160.0, MIT. https://github.com/mrdoob/three.js/blob/r160/LICENSE. Loaded from pinned jsDelivr import-map URLs; no build or local npm installation is required to play.
 
 The simple arena geometry, UI and controller are authored for this prototype. No Tekken, SNK, or other reference-game media is included. Reference thumbnails informed framing only.
+
+- `assets/title-rain-market.webp`: Rey-provided final approved title artwork, reference 64239bbe (13 Dec); used for rainy street, crown/toque/laurel emblem and golden title. Buttons are interactive HTML overlays.

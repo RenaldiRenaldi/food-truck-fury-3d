@@ -13,7 +13,7 @@ for(const [width,height,touch] of [[390,844,true],[844,390,true],[1024,576,false
  const cdp=await page.context().newCDPSession(page);
  const shot=async name=>{const r=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,optimizeForSpeed:true});fs.writeFileSync(`${out}/${width}-${name}.png`,Buffer.from(r.data,'base64'));};
  await page.goto('http://127.0.0.1:8024/');await page.waitForFunction(()=>window.__og?.state.loaded);
- await page.locator('[data-mode=local]').click();
+ await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();
  const names=await page.locator('.fighter-card strong').allTextContents();
  assert.deepEqual(names,['Taco Titan','Ramen Ronin','Kebab Knight','Dessert Duchess','Sashimi Sensei','Smokehouse Sam']);await shot('select');
  await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
@@ -21,7 +21,7 @@ for(const [width,height,touch] of [[390,844,true],[844,390,true],[1024,576,false
  const hud=await page.locator('.fighter-name').evaluateAll(els=>els.map(el=>({text:el.textContent,nameVisible:getComputedStyle(el.querySelector('span')).display!=='none',portraitLoaded:el.querySelector('img').naturalWidth>0})));
  assert(hud.every(h=>h.nameVisible&&h.portraitLoaded));await shot('fight');console.log('HUD',width,JSON.stringify(hud));
  // Readback can spend most of a round on SwiftShader; time a separate bare round.
- await page.keyboard.press('Escape');await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
+ await page.keyboard.press('Escape');await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
  await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.timerSeconds<58.5);
  const sample=()=>page.evaluate(()=>({wall:performance.now(),timer:window.__og.state.timerSeconds,screen:window.__og.state.screen}));
  const before=await sample();await page.waitForFunction(t=>performance.now()-t>10000,before.wall);const after=await sample(),ratio=(before.timer-after.timer)/((after.wall-before.wall)/1000),timerText=await page.locator('#timer').textContent();
@@ -29,7 +29,7 @@ for(const [width,height,touch] of [[390,844,true],[844,390,true],[1024,576,false
  assert.equal(before.screen,'fight');assert.equal(after.screen,'fight');assert(ratio>.94&&ratio<1.06,'unchanged 6% timer gate');assert(/^\d+$/.test(timerText)&&Number(timerText)<=Math.ceil(before.timer)&&Number(timerText)>=Math.floor(after.timer)-1);
  await shot('timer-1to1');const timer={before,after,ratio,timerText};fs.writeFileSync(`${out}/${width}-timer.json`,JSON.stringify(timer,null,2));console.log('TIMER',width,ratio);
  // Restart after the measurement: no combat or screenshots in its timed interval.
- await page.keyboard.press('Escape');await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();await page.waitForFunction(()=>window.__og.state.screen==='fight');
+ await page.keyboard.press('Escape');await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();await page.waitForFunction(()=>window.__og.state.screen==='fight');
  const attacksLog=[];let ko=null;const deadline=Date.now()+100000;
  const film=[];
  cdp.on('Page.screencastFrame',frame=>{film.push(frame.data);if(width===1024){fs.mkdirSync(`${out}/1024-film`,{recursive:true});fs.writeFileSync(`${out}/1024-film/${String(film.length).padStart(3,'0')}.png`,Buffer.from(frame.data,'base64'));}cdp.send('Page.screencastFrameAck',{sessionId:frame.sessionId}).catch(()=>{});});
