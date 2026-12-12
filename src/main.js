@@ -267,6 +267,28 @@ function contactPoint(attacker,defender,limb){
  attacker.updateMatrixWorld(true);const p=findBone(attacker,limb)?.getWorldPosition(new THREE.Vector3())||attacker.position.clone().setY(1.3);
  p.x=defender.position.x+Math.sign(attacker.position.x-defender.position.x)*.23;p.z=defender.position.z;p.y=THREE.MathUtils.clamp(p.y,.4,1.75);return p;
 }
+// Small surface marks follow the struck skeleton and are cleared each round.
+const wounds=[];
+function clearWounds(){for(const mark of wounds){mark.removeFromParent();mark.geometry.dispose();mark.material.dispose();}wounds.length=0;readOnlyState.woundCount=0;}
+function landedHit(attacker,defender,limb){
+ const point=contactPoint(attacker,defender,limb);
+ bursts.push({point:point.clone(),age:0,fresh:true,contact:true,blood:true,owner:defender});
+ defender.updateMatrixWorld(true);
+ const meshes=[];defender.traverse(o=>{if(o.isSkinnedMesh&&o.visible)meshes.push(o);});
+ const ray=new THREE.Raycaster(camera.position,point.clone().sub(camera.position).normalize());
+ const surface=ray.intersectObjects(meshes,false)[0];
+ if(surface){
+  const p=surface.point,keys=['Head','Spine2','Hips','LeftUpLeg','RightUpLeg','LeftArm','RightArm'];
+  const bone=keys.map(k=>findBone(defender,k)).filter(Boolean).sort((a,b)=>a.getWorldPosition(new THREE.Vector3()).distanceToSquared(p)-b.getWorldPosition(new THREE.Vector3()).distanceToSquared(p))[0];
+  const mark=new THREE.Mesh(new THREE.CircleGeometry(.025,9),new THREE.MeshBasicMaterial({color:'#873745',transparent:true,opacity:.8,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+  const toward=camera.position.clone().sub(p).normalize();mark.position.copy(bone.worldToLocal(p.clone().addScaledVector(toward,.003)));
+  const normal=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),toward);
+  mark.quaternion.copy(bone.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(normal));
+  const scale=bone.getWorldScale(new THREE.Vector3());mark.scale.set(1/scale.x,.65/scale.y,1/scale.z);bone.add(mark);wounds.push(mark);
+  if(wounds.length>16){const old=wounds.shift();old.removeFromParent();old.geometry.dispose();old.material.dispose();}
+ }
+ readOnlyState.woundCount=wounds.length;readOnlyState.bloodHits=(readOnlyState.bloodHits||0)+1;
+}
 function blockEffect(root){
  const attacker=root===actorRoot?opponent.root:actorRoot;const p=contactPoint(attacker,root,'RightHand');
  bursts.push({point:p,age:0,fresh:true,contact:true,block:true,owner:root,fighter:selected[root===actorRoot?0:1]});
@@ -393,6 +415,7 @@ function impact() {
    if(enemyHealth>0)react(opponent.root,running,counter);
    showCombo(damage,counter,1);
   }
+  if(!blocked)landedHit(actorRoot,opponent.root,spec.limb);
   rivalHealth.style.width=100*enemyHealth/selected[1].hp+'%';readOnlyState.lastHit={by:1,blocked,damage};contextualHit(1,blocked);
  }
  if(ultimateStage<0) { combo=gameTime-lastImpact<=1.6?combo+1:1; lastImpact=gameTime;synergy=Math.min(100,synergy+spec.gain); }
@@ -1089,13 +1112,14 @@ function updateBursts(dt) {
   if(b.ultimate){const source=ultimateEmitter(b.owner,b.fighter);b.point.copy(source.point);b.source=source;b.trail??=[];b.trail.push(source.point.clone());if(b.trail.length>9)b.trail.shift();readOnlyState.ultimateOrigin={chef:b.fighter.id,part:source.name,point:source.point.toArray(),samples:b.trail.length};}
   const p=screenPoint(b.point),q=b.contact?Math.min(1,(life-b.age)/.25):1-b.age/life;
   fx.save();fx.translate(p.x,p.y);
-  if(b.block){fx.strokeStyle=`rgba(125,220,255,${q})`;fx.lineWidth=3;fx.beginPath();fx.arc(0,0,unit*.2,0,Math.PI*2);fx.stroke();}
-  else if(!b.ultimate) {
+  if(b.blood){fx.globalAlpha=q;for(let j=0;j<9;j++){const a=j*2.399,travel=unit*(.025+b.age*.25)*(1+j%3*.25);fx.fillStyle=j%2?'#a63143':'#692737';fx.beginPath();fx.ellipse(Math.cos(a)*travel,Math.sin(a)*travel+b.age*b.age*unit*.16,Math.max(1.4,unit*.014*q),Math.max(1,unit*.009*q),a,0,Math.PI*2);fx.fill();}}
+  else if(b.block){fx.strokeStyle=`rgba(125,220,255,${q})`;fx.lineWidth=3;fx.beginPath();fx.arc(0,0,unit*.2,0,Math.PI*2);fx.stroke();}
+  else if(!b.ultimate&&!b.contact) {
    // Two narrow, low-opacity curves, <=.36 world units wide vs a 1.78m cook.
    fx.strokeStyle=`rgba(225,235,235,${.32*q})`;fx.lineWidth=1.3;
-   if(b.contact){fx.globalAlpha=q;fx.strokeStyle='#ffe07a';fx.lineWidth=2.5;fx.shadowColor='#ff8a12';fx.shadowBlur=5;for(let j=0;j<8;j++){const a=j*Math.PI/4;const radius=Math.max(10,unit*(.12+(j%2)*.03));fx.beginPath();fx.moveTo(Math.cos(a)*3,Math.sin(a)*3);fx.lineTo(Math.cos(a)*radius,Math.sin(a)*radius);fx.stroke();}fx.fillStyle='#fff7d6';fx.beginPath();fx.arc(0,0,Math.max(3,unit*.035),0,Math.PI*2);fx.fill();fx.shadowBlur=0;fx.strokeStyle=`rgba(225,235,235,${.32*q})`;}
+
    for(let j=0;j<2;j++){fx.beginPath();fx.ellipse(0,j*unit*.025,unit*.18,unit*.065,-facing*.5,Math.PI*.15,Math.PI*1.15);fx.stroke();}
-  } else {drawUltimateFX(fx,b,unit,q,w,h,p);}
+  } else if(b.ultimate) {drawUltimateFX(fx,b,unit,q,w,h,p);}
   fx.restore();
  }
  if(ultimateStage>=0||bursts.some(b=>b.ultimate)){fx.fillStyle='#050504';fx.fillRect(0,0,w,h*.065);fx.fillRect(0,h*.935,w,h*.065);}
@@ -1382,6 +1406,7 @@ class Rival {
    const blocked=((guardHeld&&!attackSpec[running])||dashGuard)&&this.name!=='throw'&&!(this.name==='frontKick'&&running==='dash');const damage=(final?32:this.name==='throw'?14:spec.damage)*selected[1].power*(mode==='cpu'?.5:1)*(blocked?.18:1);
    currentHealth=Math.max(0,currentHealth-damage);playerHealth.style.width=100*currentHealth/selected[0].hp+'%';flashRemaining=.18;document.querySelector('#impact-flash').style.opacity=final?'.08':'.45';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
    bursts.at(-1).point.copy(contactPoint(this.root,actorRoot,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;readOnlyState.lastHit={by:2,blocked,damage};contextualHit(2,blocked);stopRemaining=final?.14:.08;readOnlyState.stoppedAnimationTime=activeAction.time;
+   if(!blocked)landedHit(this.root,actorRoot,spec.limb);
    if(!blocked&&(final||spec.heavy||spec.damage>=10))triggerCrowdReaction(currentHealth<=0?'ko':'hit');
    if(blocked){playSound('block');actorRoot.position.x+=Math.sign(actorRoot.position.x-this.root.position.x)*.2;pendingAttack=null;running='hit';impacted=true;playAnimation('block');activeAction.setLoop(THREE.LoopOnce,1).setEffectiveTimeScale(clips.block.duration/.18);blockEffect(actorRoot);}else if(ultimateStage<0){
     const counter=!!attackSpec[running];
@@ -1460,6 +1485,7 @@ function stageMenuFighters(){
  readOnlyState.menuDiorama=true;
 }
 function showTitle(){
+ clearWounds();
  stageMenuFighters();
  readOnlyState.menuRendered=false;
  releaseControls();screen='title';readOnlyState.screen=screen;readOnlyState.phase='menu';
@@ -1507,6 +1533,7 @@ function makeCards(){
  if(readOnlyState.modelsReady>0&&readOnlyState.modeRequestedAt&&readOnlyState.vsCpuToFirstPickableCardMs===null)readOnlyState.vsCpuToFirstPickableCardMs=Math.round(performance.now()-readOnlyState.modeRequestedAt);
 }
 function startMatch(){
+ clearWounds();
  if(!roundEnded || Math.max(roundWins.p1,roundWins.p2)>=2){roundWins.p1=0;roundWins.p2=0;}
  updateRoundPips();readOnlyState.matchComplete=false;
  const roundNumber=Math.min(3,roundWins.p1+roundWins.p2+1);
