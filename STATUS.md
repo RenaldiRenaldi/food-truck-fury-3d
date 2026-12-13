@@ -63,3 +63,10 @@ Pending: weapon checkpoint; cloudy dusk sky checkpoint; original suite 3/3 with 
 - Live player attack/guard/recovery transitions now blend over 45–120 ms, keeping cadence and input dispatch immediate. Rival transitions blend too, including facing changes. Diagnostic lab frame-zero behavior is preserved.
 - Public whiffs no longer freeze the simulation or shake the camera. Contact distinguishes light (45 ms), heavy (75 ms), block (35 ms) and ULT finisher (140 ms); render/input/effect clocks continue.
 - Syntax check passed. Fresh desktop suite is in progress in `shots/polish-movement/suite/`; selection screenshot opened personally. Final all-viewport suite, motion frame review and full defect checks follow before STOP. No deploy/submit.
+
+## Resume fix — 13 Dec 2026 (in progress)
+
+- Preserved the interrupted runtime/README/CSS changes and unrelated working-tree evidence. Opened Taco's approved grip reference first. No OpenGame deploy/submit; 2D repo and video-analysis directory untouched.
+- First saved chunk: standard gamepad poller and isolated input-contract tests. Tests pass for every mapped action, hold/edge behavior, deadzone, guard, pause, P2 ownership and disconnect release. Independent source review found a blur/reconnect slot leak; fixed and covered by a regression. Browser integration and full acceptance remain in progress; this chunk alone is not a gameplay acceptance.
+- Fresh exact-production rig sweep passed 1,092 samples across six chefs/two facings, checking support, attached sockets, tool floor/head clearance. Supporting diagnostic evidence only: `shots/resume-fix-20261213/rig-audit.json`.
+- Opened fresh desktop title, help, selection, Taco idle/grip and Ramen idle captures. Taco left-facing close-up capture was inside the body and is rejected as evidence; recapture pending. Full visual sweep, original 3/3 suite, natural KO, push and Pages receipts are pending. No physical gamepad, audio listening or motion-at-speed verdict.
