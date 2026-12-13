@@ -1,0 +1,55 @@
+BEGIN taco
+FIGHT taco
+CHARGE taco 0
+CHARGE taco 1
+CHARGE taco 2
+CHARGE taco 3
+CHARGE taco 4
+CHARGE taco 5
+CHARGE taco 6
+CHARGE taco 7
+CHARGE taco 8
+CHARGED taco
+ULT INPUT taco
+PASS taco cross → launch → cross → punch
+BEGIN ramen
+FIGHT ramen
+CHARGE ramen 0
+CHARGE ramen 1
+CHARGE ramen 2
+CHARGE ramen 3
+CHARGE ramen 4
+CHARGE ramen 5
+CHARGE ramen 6
+CHARGE ramen 7
+CHARGE ramen 8
+CHARGED ramen
+ULT INPUT ramen
+PASS ramen cross → launch → cross → launch
+BEGIN kebab
+FIGHT kebab
+CHARGE kebab 0
+CHARGE kebab 1
+CHARGE kebab 2
+CHARGE kebab 3
+CHARGE kebab 4
+CHARGE kebab 5
+CHARGE kebab 6
+CHARGE kebab 7
+CHARGE kebab 8
+CHARGED kebab
+ULT INPUT kebab
+PASS kebab cross → cross → cross → cross
+BEGIN dessert
+FIGHT dessert
+CHARGE dessert 0
+CHARGE dessert 1
+CHARGE dessert 2
+CHARGE dessert 3
+CHARGE dessert 4
+CHARGE dessert 5
+CHARGE dessert 6
+CHARGE dessert 7
+CHARGE dessert 8
+CHARGED dessert
+ULT INPUT dessert

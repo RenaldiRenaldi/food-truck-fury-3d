@@ -1,0 +1,42 @@
+BEGIN dessert
+FIGHT dessert
+CHARGE dessert 0
+CHARGE dessert 1
+CHARGE dessert 2
+CHARGE dessert 3
+CHARGE dessert 4
+CHARGE dessert 5
+CHARGE dessert 6
+CHARGE dessert 7
+CHARGE dessert 8
+CHARGED dessert
+ULT INPUT dessert
+PASS dessert punch → cross → punch → launch
+BEGIN sashimi
+FIGHT sashimi
+CHARGE sashimi 0
+CHARGE sashimi 1
+CHARGE sashimi 2
+CHARGE sashimi 3
+CHARGE sashimi 4
+CHARGE sashimi 5
+CHARGE sashimi 6
+CHARGE sashimi 7
+CHARGE sashimi 8
+CHARGED sashimi
+ULT INPUT sashimi
+PASS sashimi cross → cross → cross
+BEGIN smoke
+FIGHT smoke
+CHARGE smoke 0
+CHARGE smoke 1
+CHARGE smoke 2
+CHARGE smoke 3
+CHARGE smoke 4
+CHARGE smoke 5
+CHARGE smoke 6
+CHARGE smoke 7
+CHARGE smoke 8
+CHARGED smoke
+ULT INPUT smoke
+PASS smoke punch → cross → punch → ult

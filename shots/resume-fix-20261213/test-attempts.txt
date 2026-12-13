@@ -1,0 +1,3 @@
+Rejected/incomplete attempts: initial controller run exceeded its 60s match; controller-pass timed out waiting for P2 damage. Repeated RAF-dependent virtual input and concurrent software capture were replaced by timer polling and bounded virtual button holds. live/ Taco cross screenshot retained an idle render and is rejected as attack evidence; the extra snapshot delays exhausted the round before ULT. No runtime clock or original suite thresholds changed.
+
+All-chef ults/ process ended with exit 143 after Taco/Ramen/Kebab PASS and Dessert peak capture; Dessert completion/remaining chefs/KO not passed by that run. Retrying remaining chefs separately in ults-rest/. Background nohup did not persist in this execution environment; no result claimed.

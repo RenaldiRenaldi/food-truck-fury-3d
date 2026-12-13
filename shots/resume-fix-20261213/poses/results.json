@@ -1,0 +1,510 @@
+{
+  "mode": "isolated exact production rig/feet/wrist functions, fixed clip phases; supporting evidence, not public gameplay",
+  "rows": [
+    {
+      "id": "taco",
+      "facing": 1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": 1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": 1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": 1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": 1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": 1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": 1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": -1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": -1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": -1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": -1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": -1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": -1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "taco",
+      "facing": -1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": 1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": 1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": 1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": 1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": 1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": 1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": 1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": -1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": -1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": -1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": -1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": -1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": -1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "ramen",
+      "facing": -1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": 1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": 1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": 1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": 1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": 1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": 1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": 1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": -1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": -1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": -1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": -1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": -1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": -1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "kebab",
+      "facing": -1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": 1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": 1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": 1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": 1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": 1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": 1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": 1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": -1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": -1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": -1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": -1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": -1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": -1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "dessert",
+      "facing": -1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": 1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": 1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": 1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": 1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": 1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": 1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": 1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": -1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": -1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": -1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": -1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": -1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": -1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "sashimi",
+      "facing": -1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": 1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": 1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": 1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": 1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": 1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": 1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": 1,
+      "clip": "ko",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": -1,
+      "clip": "idle",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": -1,
+      "clip": "block",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": -1,
+      "clip": "cross",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": -1,
+      "clip": "launch",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": -1,
+      "clip": "roundhouse",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": -1,
+      "clip": "ult",
+      "phase": 0.5
+    },
+    {
+      "id": "smoke",
+      "facing": -1,
+      "clip": "ko",
+      "phase": 0.5
+    }
+  ],
+  "errors": []
+}

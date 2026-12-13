@@ -1,0 +1,14 @@
+{
+  "description": "working runtime for resumed acceptance; commit hashes added at checkpoint",
+  "files": {
+    "index.html": "908563c01b8ffd9441f4edeab331dc82ae79c4f8e92d4dfa439fa5d99e98602f",
+    "style.css": "512215a084efc713b411712db5069c2118227f0fb54adb5f3334c07f227500ac",
+    "src/roster.js": "c53d7b2c08acf9ad39d895b160dff1131a35ef6f8dc4d9cb01c56c3203083e11",
+    "src/wardrobe.js": "cbf109f51d2dccc20487612152e927fea2887b455ede2f538da8016fc3892877",
+    "src/retarget.js": "e554164a39b7d01b34d32442599e753321ea4d985dbf05ec2d1c4ad94bdb4dc9",
+    "src/main.js": "3ea547d63e791d759d9dcf2e4c1cb2c94282b5e6f77dcd1124e9071c949e4509",
+    "src/market.js": "e5f212e99c3c779632da0f8a8e10c3808ae9114d1c801eb2b5ce92d740e1cc8f",
+    "src/gamepad.js": "4b203f128163da93f1e2afbbe9d2ceeb2a50b34217b7985016bb2c538e17159f"
+  },
+  "runtimeCommit": "aa37209e691e0ddfb64c402056c01e8c7246e6eb"
+}

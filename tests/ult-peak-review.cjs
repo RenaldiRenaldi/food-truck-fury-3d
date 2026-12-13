@@ -16,7 +16,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
   const cdp=await page.context().newCDPSession(page);
   const {roster}=await import('../src/roster.js');
   await page.goto('http://127.0.0.1:8060/');await page.waitForFunction(()=>window.__og?.state.loaded);
-  for(const f of roster.filter(f=>!process.env.TEST_CHEFS||process.env.TEST_CHEFS.split(',').includes(f.id))){
+  for(const f of roster.filter(f=>!process.env.TEST_KO_ONLY&&(!process.env.TEST_CHEFS||process.env.TEST_CHEFS.split(',').includes(f.id)))){
    console.log('BEGIN',f.id);
    await page.keyboard.press('Escape');await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();
    assert.equal(await page.locator(`[data-fighter=${f.id}] em`).textContent(),'ULT / '+f.ult);
@@ -52,7 +52,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
    fs.writeFileSync(out+'/results.json',JSON.stringify(report,null,2));console.log('PASS',f.id,stages.join(' → '));
   }
   for(const file of ['src/main.js','src/roster.js','src/market.js','src/wardrobe.js','style.css'])report.hashes[file]=crypto.createHash('sha256').update(process.env.TEST_REVISION?require('node:child_process').execFileSync('git',['show',process.env.TEST_REVISION+':'+file]):fs.readFileSync(file)).digest('hex');
-  if(!process.env.TEST_REVISION&&!process.env.TEST_CHEFS){
+  if(!process.env.TEST_REVISION&&(!process.env.TEST_CHEFS||process.env.TEST_KO_ONLY)){
    await page.keyboard.press('Escape');await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();
    await page.waitForFunction(()=>window.__og.state.screen==='fight'&&window.__og.state.timerSeconds<59.9);
    const approach=await page.evaluate(()=>window.__og.state.position.x<window.__og.state.opponent.x?'d':'a');await page.keyboard.down(approach);try{await page.waitForFunction(()=>window.__og.state.spacing<1.3);}finally{await page.keyboard.up(approach);}
@@ -66,6 +66,7 @@ const server=http.createServer((req,res)=>{const f=path.resolve('.'+new URL(req.
    await page.waitForFunction(()=>window.__og.state.screen==='result');report.naturalKO=await page.evaluate(()=>window.__og.state);
    assert.equal(report.naturalKO.result.reason,'KO');assert.equal(report.naturalKO.rivalHealth,0);assert(report.naturalKO.result.seconds<60);
    const result=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(out+'/1024-natural-ko.png',Buffer.from(result.data,'base64'));console.log('PASS natural KO',report.naturalKO.result.seconds);
+   await page.locator('#rematch').click();await page.waitForFunction(()=>window.__og.state.screen==='fight');report.rematch=await page.evaluate(()=>window.__og.state);assert(report.rematch.playerHealth>0&&report.rematch.rivalHealth>0);const rematch=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(out+'/1024-rematch.png',Buffer.from(rematch.data,'base64'));
   }
   fs.writeFileSync(out+'/results.json',JSON.stringify(report,null,2));
  }finally{if(browser)await browser.close();server.close();}

@@ -1,0 +1,286 @@
+CHECK movement
+CHECK pause
+TAP 9 {
+  screen: 'fight',
+  focus: '<button id="resume-game">RESUME</button>',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 9 {
+  screen: 'fight',
+  focus: '<button id="resume-game">RESUME</button>',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+RESUME STATE {
+  loaded: true,
+  phase: 'play',
+  currentAnimation: 'idle',
+  animationTime: 0,
+  fightersReady: 6,
+  modelsReady: 6,
+  position: { x: -1.08, z: 0 },
+  playerHealth: 110,
+  rivalHealth: 95,
+  loadedAnimations: [
+    'idle',      'walk',
+    'punch',     'roundhouse',
+    'frontKick', 'block',
+    'hit',       'ko',
+    'victory',   'taunt',
+    'cross',     'launch',
+    'jump',      'dash',
+    'ult',       'throw'
+  ],
+  boneCount: 25,
+  renderFps: 0.3,
+  audio: 'on',
+  animationDurations: {},
+  titleToUsableMs: 7976,
+  vsCpuToFirstPickableCardMs: 6099,
+  roundWins: { p1: 0, p2: 0 },
+  arenaVariant: 'senja',
+  crowdCount: 27,
+  crowdCheering: false,
+  rain: false,
+  cameraDistance: 6.2,
+  burstVisible: false,
+  ultimateBurstVisible: false,
+  fireVisible: false,
+  finisherEffects: [],
+  titleUsableAt: 11376.099999999627,
+  firstModelVisibleMs: 22008,
+  firstFighterReadyMs: 22863,
+  roster: [
+    { id: 'taco', bones: 25, clips: 16, chef: true },
+    { id: 'ramen', bones: 25, clips: 16, chef: true },
+    { id: 'kebab', bones: 25, clips: 16, chef: true },
+    { id: 'dessert', bones: 25, clips: 16, chef: true },
+    { id: 'sashimi', bones: 25, clips: 16, chef: true },
+    { id: 'smoke', bones: 25, clips: 16, chef: true }
+  ],
+  woundCount: 0,
+  menuLineup: [ 'smoke', 'taco', 'ramen', 'kebab', 'dessert', 'sashimi' ],
+  menuDiorama: true,
+  menuRendered: true,
+  screen: 'fight',
+  synergy: 0,
+  combo: 0,
+  ultReady: false,
+  queueLength: 0,
+  ultimateStage: -1,
+  ultimateActive: false,
+  gameTime: 0.9154000000003717,
+  events: [],
+  facing: 1,
+  yaw: 1.5707963267948966,
+  hitStop: 0,
+  cinematic: 0,
+  shake: 0,
+  menuAnimationTime: 47.88780000000066,
+  crowd: 'soft filtered crowd ambience',
+  inputDevice: 'gamepad',
+  modeRequestedAt: 53412.89999999944,
+  liveGrounding: {
+    p2: {
+      animation: 'idle',
+      soleHeights: [Array],
+      correction: -0.0014716010003941234
+    },
+    p1: {
+      animation: 'idle',
+      soleHeights: [Array],
+      correction: -0.0014933590872547916
+    }
+  },
+  matchComplete: false,
+  cpuRead: null,
+  contextEvents: [],
+  attackHistory: [],
+  countdown: 1,
+  introRenderedCount: 1,
+  introFrames: 3,
+  selection: [ 'taco', 'ramen' ],
+  timerSeconds: 59.09249999999999,
+  simulationScale: 1,
+  clipFinished: false,
+  idleBobAmplitude: 0,
+  idleBob: 0,
+  cpuIdleBobAmplitude: 0,
+  spacing: 2.129793279999781,
+  spacingRange: { min: 1.9771763200002197, max: 2.129793279999781 },
+  audioContextState: 'running',
+  guard: false,
+  animationDuration: 0.72,
+  renderFrames: 63,
+  triangles: 87734,
+  opponent: {
+    name: 'Ramen Ronin',
+    x: 1.05,
+    z: 0,
+    guard: false,
+    animation: 'idle',
+    time: 3.099000047683715,
+    hp: 95,
+    synergy: 0,
+    combo: 0,
+    ultReady: false
+  },
+  mode: 'local',
+  gamepad: 'Virtual Standard Controller',
+  paused: true
+}
+CHECK p2
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+SHOT fight
+TAP 2 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 3 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 1 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 5 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 6 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 10 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 11 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 8 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 11 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 8 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena">\n' +
+    '    ',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 7 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena" class',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+TAP 0 {
+  screen: 'fight',
+  focus: '<body class="using-gamepad">\n' +
+    '  <main id="stage" aria-label="Food-Truck Fury 3D fighting arena" class',
+  label: 'PLAYER 2 · CHOOSE YOUR CHEF'
+}
+SHOT disconnect-pause
+DESKTOP CONTROLLER PASS 6.439999999999998

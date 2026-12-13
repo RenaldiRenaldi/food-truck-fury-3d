@@ -1,0 +1,75 @@
+{
+  "runtimeCommit": "aa37209",
+  "sources": [
+    "ults/results.json (three completed rows; process later interrupted)",
+    "ults-rest/results.json (exit zero)"
+  ],
+  "chefs": [
+    {
+      "chef": "taco",
+      "stages": [
+        "cross",
+        "launch",
+        "cross",
+        "punch"
+      ],
+      "damage": 63.600000000000016,
+      "fireVisible": false
+    },
+    {
+      "chef": "ramen",
+      "stages": [
+        "cross",
+        "launch",
+        "cross",
+        "launch"
+      ],
+      "damage": 48.75999999999999,
+      "fireVisible": false
+    },
+    {
+      "chef": "kebab",
+      "stages": [
+        "cross",
+        "cross",
+        "cross",
+        "cross"
+      ],
+      "damage": 57.24000000000001,
+      "fireVisible": false
+    },
+    {
+      "chef": "dessert",
+      "stages": [
+        "punch",
+        "cross",
+        "punch",
+        "launch"
+      ],
+      "damage": 53,
+      "fireVisible": false
+    },
+    {
+      "chef": "sashimi",
+      "stages": [
+        "cross",
+        "cross",
+        "cross"
+      ],
+      "damage": 51.52000000000001,
+      "fireVisible": false
+    },
+    {
+      "chef": "smoke",
+      "stages": [
+        "punch",
+        "cross",
+        "punch",
+        "ult"
+      ],
+      "damage": 68.89999999999998,
+      "fireVisible": false
+    }
+  ],
+  "errors": []
+}

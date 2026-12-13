@@ -24,6 +24,7 @@ try{
  await focus('[data-fighter=taco]');await tap(0);await shot('select-p2');await focus('[data-fighter=ramen]');await tap(0);
 }else{await page.evaluate(()=>window.setPad(0,null,false));await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();}
  await page.waitForFunction(()=>window.__og.state.screen==='fight');
+ if(process.env.TEST_MENUS_ONLY){await shot('hud-gamepad');assert.deepEqual(report.errors,[]);report.final=await state();fs.writeFileSync(out+'/results.json',JSON.stringify(report,null,2));console.log('DESKTOP CONTROLLER MENUS PASS');return;}
  const restart=async()=>{await page.keyboard.press('Escape');await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();await page.locator('[data-fighter=taco]').click();await page.locator('[data-fighter=ramen]').click();await page.waitForFunction(()=>window.__og.state.screen==='fight');};
  console.log('CHECK movement');const x=(await state()).position.x;await set(15,true);await page.waitForFunction(x=>window.__og.state.position.x>x+.1,x);await set(15,false);
  await set(14,true);await page.keyboard.press('a');const mixedX=(await state()).position.x;await page.waitForFunction(x=>window.__og.state.position.x<x-.1,mixedX);await set(14,false);
