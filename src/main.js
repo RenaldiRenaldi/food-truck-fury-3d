@@ -303,11 +303,13 @@ document.addEventListener('pointerdown', () => unlockAudio(), { passive: true })
 function playAnimation(name, loop = false, instant = false) {
   const next = name==='dash'&&dashMode==='sidestep'?actorRoot.userData.stepClips[-facing*stepDirection<0?0:1]:name==='dash'&&dashMode==='forward'?actorRoot.userData.forwardClip:clips[name]; if (!next || !mixer) return;
   const nextAction = mixer.clipAction(next);
-  if (instant) mixer.stopAllAction();
+  // Keep the lab's frame-zero contract; live combat blends without delaying input.
+  const blend = lab ? .16 : ['hit','block'].includes(name) ? .045 : ['walk','idle'].includes(name) ? .12 : .065;
+  if (instant && lab) mixer.stopAllAction();
   else if (nextAction === activeAction) nextAction.stop();
   nextAction.reset().setEffectiveWeight(1).setEffectiveTimeScale(1); nextAction.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1);
   nextAction.clampWhenFinished = !loop; nextAction.enabled = true;
-  if (!instant && activeAction && activeAction !== nextAction) nextAction.crossFadeFrom(activeAction, .16, false);
+  if ((!instant || !lab) && activeAction && activeAction !== nextAction) nextAction.crossFadeFrom(activeAction, blend, false);
   if(!lab&&name==='ko')nextAction.setEffectiveTimeScale(next.duration/1.25);
   nextAction.play(); activeAction = nextAction; readOnlyState.currentAnimation = name; animationTime = 0;readOnlyState.animationTime=0;
 }
@@ -410,7 +412,7 @@ function impact() {
   rivalHealth.style.width=100*enemyHealth/selected[1].hp+'%';readOnlyState.lastHit={by:1,blocked,damage};contextualHit(1,blocked);
  }
  if(ultimateStage<0) { combo=gameTime-lastImpact<=1.6?combo+1:1; lastImpact=gameTime;synergy=Math.min(100,synergy+spec.gain); }
- readOnlyState.stoppedAnimationTime=activeAction.time; stopRemaining=finisher?.14:.08; shake=finisher?.16:spec.heavy?.065:playerConnected?.032:0;
+ readOnlyState.stoppedAnimationTime=activeAction.time; stopRemaining=lab?(finisher?.14:.08):playerConnected?(finisher?.14:readOnlyState.lastHit?.blocked?.035:spec.heavy?.075:.045):0; shake=playerConnected||lab?(finisher?.16:spec.heavy?.065:.032):0;
  const bone=findBone(actorRoot,spec.limb);
  actorRoot.updateMatrixWorld(true);
  readOnlyState.impactFeedback={name:running,stopSeconds:stopRemaining,shake,cinematic};
@@ -1364,7 +1366,7 @@ function ultimateTone(f){
 }
 class Rival {
  constructor(rig){Object.assign(this,{root:rig.root,mixer:rig.mixer,clips:rig.clips,move:0,guard:false,synergy:0,combo:0,lastImpact:-99,stage:-1,elapsed:0,duration:0,impacted:false,recovery:0,actions:0});this.root.visible=true;this.root.position.set(1.05,this.root.userData.floorY||0,0);this.root.rotation.x=0;this.root.rotation.z=0;this.root.rotation.y=-Math.PI/2;this.play('idle',true);}
- play(name,loop=false,seconds){this.mixer.stopAllAction();this.name=name;this.active=this.mixer.clipAction(name==='dash'&&this.stepMode?this.root.userData.stepClips[-Math.sign(actorRoot.position.x-this.root.position.x)*this.stepDirection<0?0:1]:this.clips[name]);this.active.reset().setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);this.active.clampWhenFinished=!loop;this.active.setEffectiveTimeScale(seconds?this.active.getClip().duration/seconds:name==='ko'?this.clips[name].duration/1.25:1).play();this.mixer.update(0);}
+ play(name,loop=false,seconds){const previous=this.active;this.name=name;this.active=this.mixer.clipAction(name==='dash'&&this.stepMode?this.root.userData.stepClips[-Math.sign(actorRoot.position.x-this.root.position.x)*this.stepDirection<0?0:1]:this.clips[name]);if(previous===this.active)this.active.stop();this.active.reset().setEffectiveWeight(1).setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);this.active.clampWhenFinished=!loop;this.active.setEffectiveTimeScale(seconds?this.active.getClip().duration/seconds:name==='ko'?this.clips[name].duration/1.25:1);if(previous&&previous!==this.active)this.active.crossFadeFrom(previous,['hit','block'].includes(name)?.045:['idle','walk'].includes(name)?.12:.065,false);this.active.play();this.mixer.update(0);}
  action(name){
   if(screen!=='fight'||roundEnded||this.stage>=0)return;
   if(name!=='dash')this.guard=false;
@@ -1381,7 +1383,10 @@ class Rival {
  startStage(){const q=sequenceFor(selected[1])[this.stage];this.start(q.name,q.seconds);}
  tick(dt){
   if(this.attacking&&this.name==='dash'&&!this.stepMode&&!this.dashReversed&&this.dashDirection===-Math.sign(actorRoot.position.x-this.root.position.x)){this.active.time=this.clips.dash.duration-.00001;this.active.setEffectiveTimeScale(-this.clips.dash.duration/this.duration);this.dashReversed=true;}
-  this.mixer.update(dt);this.root.rotation.y=(actorRoot.position.x>this.root.position.x?1:-1)*Math.PI/2;
+  this.mixer.update(dt);
+  for(const clip of Object.values(this.clips)){const old=this.mixer.existingAction(clip);if(old&&old!==this.active&&old.getEffectiveWeight()<.001)old.stop();}
+  const targetYaw=(actorRoot.position.x>this.root.position.x?1:-1)*Math.PI/2;
+  this.root.rotation.y=THREE.MathUtils.lerp(this.root.rotation.y,targetYaw,1-Math.exp(-dt*24));
   if(!this.attacking&&!this.guard&&this.recovery<=0){this.root.position.y=(this.root.userData.floorY||0);readOnlyState.cpuIdleBobAmplitude=0;}
   else if(this.root.userData.floorY!==undefined)this.root.position.y=this.root.userData.floorY;
   if(this.recovery>0){this.recovery-=dt;if(this.recovery<=0&&!this.attacking)this.play(this.guard?'block':'idle',true);}
@@ -1409,7 +1414,7 @@ class Rival {
   if(Math.abs(actorRoot.position.z-this.root.position.z)<.42&&Math.abs(actorRoot.position.x-this.root.position.x)<(final?2.5:this.name==='throw'?1.1:1.45)){
    const blocked=((guardHeld&&!attackSpec[running])||dashGuard)&&this.name!=='throw'&&!(this.name==='frontKick'&&running==='dash');const damage=(final?32:this.name==='throw'?14:spec.damage)*selected[1].power*(mode==='cpu'?.5:1)*(blocked?.18:1);
    currentHealth=Math.max(0,currentHealth-damage);playerHealth.style.width=100*currentHealth/selected[0].hp+'%';flashRemaining=.18;document.querySelector('#impact-flash').style.opacity=final?'.08':'.45';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
-   bursts.at(-1).point.copy(contactPoint(this.root,actorRoot,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;readOnlyState.lastHit={by:2,blocked,damage};contextualHit(2,blocked);stopRemaining=final?.14:.08;readOnlyState.stoppedAnimationTime=activeAction.time;
+   bursts.at(-1).point.copy(contactPoint(this.root,actorRoot,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;readOnlyState.lastHit={by:2,blocked,damage};contextualHit(2,blocked);stopRemaining=Math.max(stopRemaining,final?.14:blocked?.035:spec.heavy?.075:.045);readOnlyState.stoppedAnimationTime=activeAction.time;
    if(!blocked)landedHit(this.root,actorRoot,spec.limb);
    if(!blocked&&(final||spec.heavy||spec.damage>=10))triggerCrowdReaction(currentHealth<=0?'ko':'hit');
    if(blocked){playSound('block');actorRoot.position.x+=Math.sign(actorRoot.position.x-this.root.position.x)*.2;pendingAttack=null;running='hit';impacted=true;playAnimation('block');activeAction.setLoop(THREE.LoopOnce,1).setEffectiveTimeScale(clips.block.duration/.18);blockEffect(actorRoot);}else if(ultimateStage<0){

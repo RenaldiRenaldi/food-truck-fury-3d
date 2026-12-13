@@ -57,3 +57,9 @@ Pending: weapon checkpoint; cloudy dusk sky checkpoint; original suite 3/3 with 
 - Initial browser CDN load timed out and is rejected; successful run used the harness existing THREE_MIRROR option with exact Three.js 0.160.0 npm files and Chromium 1169. Still frames reviewed; no audio listening or motion-at-speed verdict. Only requested 1024 viewport rerun.
 - Commit/push and Pages byte verification next. No OpenGame deploy/submit. Older unrelated working-tree evidence left untouched.
 - Final Pages verification **PASSED** for `2623f33`: all **94** runtime/document/capture files match, **39,568,339** runtime bytes, local/remote HEAD equal. Full receipt: `shots/weapon-visibility/pages-2623f33-retry.json`. Initial stale `src/wardrobe.js` response rejected; complete retry exited zero. Receipt-only follow-up changes no runtime bytes. **STOPPED**; no OpenGame deploy or submit.
+
+## Polish 1 — movement transitions and impact
+
+- Live player attack/guard/recovery transitions now blend over 45–120 ms, keeping cadence and input dispatch immediate. Rival transitions blend too, including facing changes. Diagnostic lab frame-zero behavior is preserved.
+- Public whiffs no longer freeze the simulation or shake the camera. Contact distinguishes light (45 ms), heavy (75 ms), block (35 ms) and ULT finisher (140 ms); render/input/effect clocks continue.
+- Syntax check passed. Fresh desktop suite is in progress in `shots/polish-movement/suite/`; selection screenshot opened personally. Final all-viewport suite, motion frame review and full defect checks follow before STOP. No deploy/submit.
