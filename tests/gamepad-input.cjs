@@ -11,6 +11,7 @@ const assert=require('node:assert/strict');
  const a=pad();pads=[a];api.poll();a.buttons[0].pressed=true;api.poll();api.poll();assert.equal(events.filter(x=>x==='accept').length,1,'held accept must not repeat');
  a.buttons[0].pressed=false;api.poll();inFight=true;a.axes[0]=.1;api.poll();assert(!events.some(x=>x[0]==='move'&&x[2]===1),'deadzone rejects drift');
  a.axes[0]=.7;api.poll();a.buttons[0].pressed=true;api.poll();api.poll();assert.equal(events.filter(x=>x[0]==='attack'&&x[2]==='punch').length,1);
+ api.poll();assert(events.slice(-2).some(e=>e[0]==='move'&&e[2]===1),'held pad resumes after keyboard release');
  const mapping={0:'punch',1:'roundhouse',2:'cross',3:'launch',5:'throw',6:'frontKick',7:'ult',8:'dash',10:'jump',11:'sidestep',12:'jump'};
  a.buttons[0].pressed=false;api.poll();
  for(const [button,name]of Object.entries(mapping)){

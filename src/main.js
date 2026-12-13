@@ -4,6 +4,7 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createGamepadInput } from './gamepad.js';
 import { roster } from './roster.js';
 import { dressChef, clearChefTools } from './wardrobe.js';
 import { upgradeMarket, frameMarketSign, frameMenuSign, createMarketLife, setMarketVariant, updateMarketAtmosphere, marketMoodState, reactMarketCrowd } from './market.js';
@@ -444,6 +445,8 @@ function beginKo() {
 }
 function handleKeyDown(event) {
   const key = event.key.toLowerCase();
+  if((key==='p'||key==='escape'&&document.querySelector('#pause-dialog').open)&&!lab){event.preventDefault();if(!event.repeat)togglePause();return;}
+  if(paused)return;
   if(!lab){if(key==='escape'){const dialogs=[...document.querySelectorAll('dialog[open]')];if(dialogs.length){event.preventDefault();dialogs.at(-1).close();return;}showTitle();return;}if(screen!=='fight')return;if(p2Key(event,true))return;}
   if (['arrowleft', 'arrowright', ' '].includes(key)) event.preventDefault();
   if (event.repeat && !['a','d','arrowleft','arrowright','s'].includes(key)) return;
@@ -922,6 +925,10 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.22:-.22),headP.y-.43,shoulder.z+.40));
   }
  });
+ if(fighter.id==='taco')bake('idle',clips.idle,clips.idle.duration,p=>{
+  const shoulder=world(joint('rightarm')),headP=world(head);
+  reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),new THREE.Vector3(shoulder.x-.30,headP.y-.42,shoulder.z+.40));
+ });
  if(fighter.id==='ramen')bake('idle',clips.idle,clips.idle.duration,p=>{
   const hand=joint('righthand'),shoulder=world(joint('rightarm'));
   reach(joint('rightarm'),joint('rightforearm'),hand,shoulder.clone().add(new THREE.Vector3(-.25,.10,.16)));
@@ -1136,7 +1143,7 @@ function updateBursts(dt) {
 // The simulation runs on elapsed wall time independently of expensive software rendering.
 // Input and recovery cannot accrue a renderer-dependent backlog.
 function updateSimulation(delta) {
- if(!mixer || document.hidden)return;
+ if(!mixer || document.hidden || paused)return;
  for(const root of [actorRoot,opponent?.root].filter(Boolean))if(!reactions.some(r=>r.root===root))root.rotation.x=0;
  if(!lab&&screen==='intro'){
   mixer.update(delta);opponent.mixer.update(delta);
@@ -1223,6 +1230,28 @@ function updateSimulation(delta) {
     }
     readOnlyState.playerHealth = currentHealth; readOnlyState.rivalHealth = enemyHealth;
 }
+let paused=false;
+function togglePause(){
+ const dialog=document.querySelector('#pause-dialog');
+ if(paused){dialog.close();return;}
+ if(!['fight','intro'].includes(screen))return;
+ releaseControls();paused=true;readOnlyState.paused=true;dialog.showModal();
+}
+const padInput=createGamepadInput({
+ fight:()=>screen==='fight'&&!paused,
+ move:(slot,direction)=>{if(slot===0)walkDirection=direction;else if(mode==='local'&&opponent)opponent.move=direction;},
+ guard:(slot,on)=>{if(slot===0){if(on===guardHeld)return;doGuard(on);}else if(mode==='local'&&opponent){if(opponent.guard===on)return;opponent.guard=on;if(!opponent.attacking)opponent.play(on?'block':'idle',true);}},
+ attack:(slot,name)=>{unlockAudio();if(slot===0)action(name);else if(mode==='local')opponent?.action(name);},
+ pause:togglePause,
+ back:()=>{const dialogs=[...document.querySelectorAll('dialog[open]')];if(dialogs.length)dialogs.at(-1).close();else if(screen==='fight')togglePause();else showTitle();},
+ changed:id=>{document.body.classList.add('using-gamepad');readOnlyState.inputDevice='gamepad';readOnlyState.gamepad=id;},
+ disconnected:()=>{releaseControls();togglePauseIfPlaying();}
+});
+function togglePauseIfPlaying(){if(!paused&&['fight','intro'].includes(screen))togglePause();}
+for(const event of ['keydown','pointerdown'])document.addEventListener(event,()=>{document.body.classList.remove('using-gamepad');readOnlyState.inputDevice='keyboard';});
+document.querySelector('#pause-dialog').addEventListener('close',()=>{paused=false;readOnlyState.paused=false;releaseControls();simulationWall=performance.now();});
+document.querySelector('#resume-game').addEventListener('click',()=>document.querySelector('#pause-dialog').close());
+document.querySelector('#pause-menu').addEventListener('click',()=>{document.querySelector('#pause-dialog').close();showTitle();});
 let simulationWall=performance.now();
 function advanceSimulation() {
  const now=performance.now(),dt=(now-simulationWall)/1000;
@@ -1231,7 +1260,7 @@ function advanceSimulation() {
 }
 // Keep elapsed time even when a slow render delays a timer. Flush the old action
 // before an input restart so pre-press time is never applied to the new clip.
-setInterval(advanceSimulation,1000/120);
+setInterval(()=>{advanceSimulation();if(!document.hidden)padInput.poll();},1000/120);
 const fpsWindow = [];let labRenderAge=1;
 function animate() {
   requestAnimationFrame(animate);
@@ -1285,8 +1314,8 @@ function animate() {
   labRenderAge+=rawDelta;
   readOnlyState.cameraDistance=camera.position.z;
   for(const shadow of liveContactShadows)shadow.visible=false;
-  if(!lab&&screen==='select')for(const rig of menuLineup){plantLiveFeet(rig.root,'idle');clearChefTools(rig.root,camera);}
-  if(mixer&&screen!=='title'){plantLiveFeet(actorRoot,readOnlyState.currentAnimation);clearChefTools(actorRoot,camera);if(!lab&&opponent){plantLiveFeet(opponent.root,opponent.name);clearChefTools(opponent.root,camera);}}
+  if(!lab&&screen==='select')for(const rig of menuLineup){rig.root.userData.toolPose='idle';plantLiveFeet(rig.root,'idle');clearChefTools(rig.root,camera);}
+  if(mixer&&screen!=='title'){actorRoot.userData.toolPose=readOnlyState.currentAnimation;plantLiveFeet(actorRoot,readOnlyState.currentAnimation);clearChefTools(actorRoot,camera);if(!lab&&opponent){opponent.root.userData.toolPose=opponent.name;plantLiveFeet(opponent.root,opponent.name);clearChefTools(opponent.root,camera);}}
   if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='select'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='intro'){readOnlyState.introFrames++;readOnlyState.introRenderedCount=readOnlyState.countdown;}if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
   // Keep a short caption on screen for actual game frames, even when a slow
   // renderer spends its wall-clock lifetime before the next visible frame.
@@ -1369,14 +1398,16 @@ class Rival {
  play(name,loop=false,seconds){const previous=this.active;this.name=name;this.active=this.mixer.clipAction(name==='dash'&&this.stepMode?this.root.userData.stepClips[-Math.sign(actorRoot.position.x-this.root.position.x)*this.stepDirection<0?0:1]:this.clips[name]);if(previous===this.active)this.active.stop();this.active.reset().setEffectiveWeight(1).setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);this.active.clampWhenFinished=!loop;this.active.setEffectiveTimeScale(seconds?this.active.getClip().duration/seconds:name==='ko'?this.clips[name].duration/1.25:1);if(previous&&previous!==this.active)this.active.crossFadeFrom(previous,['hit','block'].includes(name)?.045:['idle','walk'].includes(name)?.12:.065,false);this.active.play();this.mixer.update(0);}
  action(name){
   if(screen!=='fight'||roundEnded||this.stage>=0)return;
+  const requestedSidestep=name==='sidestep';
+  if(requestedSidestep)name='dash';
   if(name!=='dash')this.guard=false;
   if(name==='ult'){
    if(this.synergy<100&&this.combo<10)return;this.synergy=0;this.combo=0;this.stage=0;ultimateTone(selected[1]);announceVoice('ULTIMATE · '+selected[1].ult);this.startStage();
   }else {
    const toward=Math.sign(actorRoot.position.x-this.root.position.x)||-1;
-   const direction=this.move||toward, sidestep=name==='dash'&&this.guard;
+   const direction=this.move||-toward, sidestep=name==='dash'&&(requestedSidestep||this.guard);
    this.start(name);
-   if(name==='dash'){this.dashDirection=direction;this.stepMode=sidestep;this.stepDirection=this.root.position.z>0?-1:1;this.root.userData.stepStartZ=this.root.position.z;if(sidestep)this.play('dash',false,this.duration);this.dashGuard=sidestep||direction===-toward;this.guard=this.dashGuard;}
+   if(name==='dash'){this.dashDirection=direction;this.stepMode=sidestep;this.stepDirection=this.root.position.z>0?-1:1;this.root.userData.stepStartZ=this.root.position.z;if(sidestep)this.play('dash',false,this.duration);this.dashGuard=sidestep||direction===-toward;}
   }
  }
  start(name,seconds){this.stepMode=false;this.dashGuard=false;this.dashDirection=0;this.elapsed=0;this.impacted=false;this.duration=seconds||({punch:.3,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65}[name]||.4);this.play(name,false,this.duration);this.dashReversed=false;this.attacking=true;this.actions++;playSound('whoosh');}

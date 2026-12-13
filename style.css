@@ -240,3 +240,12 @@ body.in-menu #title-panel{background:#102034 url('./assets/title-rain-market.web
 #title-panel #loading-gate{top:57%;color:#fff0c5;background:#102034bb}#title-panel .load-progress{top:63%;width:25%}
 dialog{max-width:min(640px,85vw);background:#102238;color:#fff2d4;border:2px solid #ffc44b;border-radius:12px;padding:25px;line-height:1.8}dialog::backdrop{background:#060b18d9}dialog h2{color:#ffcf56}dialog button{padding:12px 22px;background:#72501b;color:#fff4d5;border:1px solid #f6cc6a;border-radius:6px;margin:5px}#options-dialog #arena-moods{position:static;transform:none;display:flex;flex-wrap:wrap;white-space:normal}dialog[open]{pointer-events:auto}
 @media(orientation:portrait){.title-actions{inset:66% 28% 4%}}
+
+/* Focus remains visible for controller navigation, including programmatic focus. */
+body.using-gamepad button:focus{outline:3px solid #fff0a1;outline-offset:3px;filter:brightness(1.15)}
+#gamepad-hint{display:none;position:absolute;bottom:81px;left:22%;right:22%;text-align:center;color:#ffe4a1;background:#102034df;border-radius:5px;padding:5px;font-size:10px;z-index:8;pointer-events:none}
+body.using-gamepad:not(.in-menu) #gamepad-hint{display:block}
+body.using-gamepad #controls-hint{display:none}
+/* Keep both control schemes and the help heading visible on desktop. */
+#help-dialog{font-size:13px;line-height:1.45;padding:18px 24px;max-height:94vh;overflow:auto}
+#help-dialog p{margin:9px 0}#help-dialog h2{margin:0 0 10px}

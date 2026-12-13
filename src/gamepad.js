@@ -34,7 +34,8 @@ export function createGamepadInput({ fight, move, guard, attack, pause, back, ch
    if(buttons.some((b,i)=>b&&!old.buttons[i])||direction!==old.direction&&direction||Math.abs(y)>.55&&Math.abs(old.y||0)<=.55)changed(pad.id);
    if(pressed(9)){clear(slot);old.blocking=undefined;pause();}
    else if(fight()){
-    if(held.get(slot)!==direction){move(slot,direction);held.set(slot,direction);}
+    old.nav=0;
+    if(direction||held.get(slot)!==direction){move(slot,direction);held.set(slot,direction);}
     const blocking=!!(buttons[4]||buttons[13]||y>.55);
     if(blocking||blocking!==old.blocking)guard(slot,blocking);
     for(const [i,name]of Object.entries(actions))if(pressed(+i))attack(slot,name);

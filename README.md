@@ -1,6 +1,6 @@
 # Food-Truck Fury 3D — Slice 1
 
-A browser fighting game with six chef fighters, Vs CPU and Local 2P modes, and the Neon Night Market arena. Fighter models use the consistent Tier 1 Mixamo-native set. Combat keeps the prototype's 0.30-second jab, 0.34-second cross, latest-press-wins input, 80 ms normal hit-stop, and ULT gate at 100 synergy or a ten-hit combo.
+A browser fighting game with six chef fighters, Vs CPU and Local 2P modes, and the Neon Night Market arena. Fighter models use individually retargeted Rocketbox chef rigs. Combat keeps the prototype's 0.30-second jab, 0.34-second cross, latest-press-wins input, contact-scaled hit-stop, and ULT gate at 100 synergy or a ten-hit combo.
 
 **Play:** https://renaldirenaldi.github.io/food-truck-fury-3d/
 
@@ -11,11 +11,11 @@ Serve the repository as static files with `python3 -m http.server 8000`. Three.j
 | Fighter | Role | ULT |
 | --- | --- | --- |
 | Taco Titan | Grappler | EL GRANDE FEAST |
-| Ramen Ronin | Rushdown | INFERNO RAMEN |
+| Ramen Ronin | Rushdown | WHIRLWIND RAMEN |
 | Kebab Knight | Grill duelist | SKEWER STORM |
 | Dessert Duchess | Frost patissier | SUGAR RUSH |
 | Sashimi Sensei | Precision master | OMAKASE |
-| Smokehouse Sam | Heavy pitmaster | SMOKEHOUSE INFERNO |
+| Smokehouse Sam | Heavy pitmaster | PITMASTER BEATDOWN |
 
 Each fighter has a distinct ULT movement sequence and effect treatment. Select one fighter for P1, then choose the CPU rival or P2. Rounds end on knockout or when the 60-second timer expires.
 
@@ -34,7 +34,9 @@ Each fighter has a distinct ULT movement sequence and effect treatment. Select o
 | P2 | Numpad 1 / 2 / 3 | Jab / cross / roundhouse |
 | P2 | Numpad 4 / 5 / 6 / 7 / 9 | Launch / throw / jump / dash / ULT |
 
-Top-row digits 1–7 and 9 also work for P2 actions when no numpad is available. P2 movement and guard remain on the arrow keys. This game uses a desktop keyboard; on-screen touch controls are removed. The SOUND button turns the audio on or off.
+Top-row digits 1–7 and 9 also work for P2 actions when no numpad is available. P2 movement and guard remain on the arrow keys. This desktop game supports keyboard/mouse and standard gamepads; on-screen touch controls are removed. The SOUND button turns the audio on or off.
+
+Standard gamepad: stick/D-pad move, A/× jab, X/□ cross, Y/△ launch, B/○ roundhouse, RB/R1 throw, LB/L1 guard, LT/L2 front kick, RT/R2 ULT, L3/D-pad up jump, R3 sidestep, View/Share backdash. Start/Options or P pauses. A/× confirms and B/○ goes back in menus; release and press a direction to move focus. A second controller controls P2 in Local 2P. Disconnecting a controller pauses the match.
 
 ## Evidence and limits
 
