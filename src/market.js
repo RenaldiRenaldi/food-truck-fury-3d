@@ -199,14 +199,22 @@ function marketSky(mood) {
   const x=random()*2048,y=360+random()*140,r=.35+random()*.45;
   g.fillStyle=`rgba(255,240,214,${(.25+random()*.55)*(1-(y-360)/250)})`;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
  }
+ // Warm horizon wash keeps the low sky from reading as flat violet.
+ const glow=g.createLinearGradient(0,405,0,525);
+ glow.addColorStop(0,rain?'rgba(120,140,165,0)':night?'rgba(200,120,130,0)':'rgba(255,170,125,0)');
+ glow.addColorStop(.7,rain?'rgba(150,165,185,.20)':night?'rgba(220,140,145,.28)':'rgba(255,175,130,.38)');
+ glow.addColorStop(1,rain?'rgba(90,105,125,.10)':night?'rgba(110,70,95,.10)':'rgba(150,80,95,.10)');
+ g.fillStyle=glow;g.fillRect(0,405,2048,120);
  // Concentrate low cloud banks at 3–12 degrees elevation: the fight camera
  // sees this narrow panorama band above the street, not the zenith.
  for(let i=0;i<(rain?68:48);i++){
-  const x=i<4?[1390,1480,1610,1690][i]:random()*2248-100,y=i<4?[446,430,455,438][i]:416+random()*69,w=i<4?115:55+random()*115,h=i<4?17:7+random()*13;
+  const x=i<4?[1390,1480,1610,1690][i]:random()*2248-100,y=i<4?[458,442,466,450][i]:428+random()*58,w=i<4?125:60+random()*120,h=i<4?18:8+random()*13;
   const cloud=g.createLinearGradient(0,y-h,0,y+h);
-  cloud.addColorStop(0,rain?'#354359':night?'#424267':'#555273');
-  cloud.addColorStop(.65,rain?'#596478':night?'#685578':'#b77f98');
-  cloud.addColorStop(1,rain?'#79808d':night?'#a47991':'#ffd1ac');
+  cloud.addColorStop(0,rain?'#3c485e':night?'#3a3560':'#4a4a72');
+  cloud.addColorStop(.5,rain?'#68758a':night?'#7a5c86':'#8d6489');
+  cloud.addColorStop(.75,rain?'#8892a2':night?'#c98a94':'#c98a92');
+  cloud.addColorStop(.92,rain?'#a3aab5':night?'#d99aa0':'#efb0a2');
+  cloud.addColorStop(1,rain?'#b0b5bd':night?'#e6a8ac':'#ffd0a4');
   g.globalAlpha=.9;g.fillStyle=cloud;g.beginPath();g.moveTo(x-w/2,y+h*.3);
   g.bezierCurveTo(x-w*.6,y-h*.1,x-w*.3,y-h*.4,x-w*.26,y-h*.25);
   g.bezierCurveTo(x-w*.24,y-h*1.4,x-w*.02,y-h*1.5,x+w*.06,y-h*.65);
@@ -228,7 +236,7 @@ function marketSky(mood) {
   g.fillStyle=rain?(layer?'#34394b':'#54596b'):night?(layer?'#292c46':'#4c4563'):(layer?'#34394f':'#6a607e');
   g.beginPath();g.moveTo(0,610);
   for(let x=0;x<=2048;x+=16){
-   const y=491+layer*16-46*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-20*Math.pow(.5+.5*Math.sin(x*.037+1),5);
+   const y=481+layer*14-44*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-20*Math.pow(.5+.5*Math.sin(x*.037+1),5);
    g.lineTo(x,y);
   }
   g.lineTo(2048,650);g.lineTo(0,650);g.closePath();g.fill();
@@ -359,8 +367,8 @@ export function updateMarketAtmosphere(timeSeconds, celebrating=false) {
   dummy.position.set(px,person.y+.24*person.scale+bob,person.z);dummy.rotation.set(0,0,lean);dummy.scale.setScalar(person.scale);dummy.updateMatrix();crowd.body.setMatrixAt(i,dummy.matrix);
   const yaw=person.idle===4?Math.sin(time*.9+phase)*.55:Math.sin(time*.6+phase)*.12;
   dummy.position.set(px-lean*.36,person.y+.63*person.scale+bob,person.z);dummy.rotation.set(0,yaw,lean);dummy.updateMatrix();crowd.head.setMatrixAt(i,dummy.matrix);
-  dummy.translateZ(.126*person.scale);dummy.updateMatrix();crowd.face.setMatrixAt(i,dummy.matrix);
-  dummy.translateZ(-.126*person.scale);dummy.translateY((person.hat?.10:.035)*person.scale);
+  dummy.translateZ(.142*person.scale);dummy.updateMatrix();crowd.face.setMatrixAt(i,dummy.matrix);
+  dummy.translateZ(-.142*person.scale);dummy.translateY((person.hat?.10:.035)*person.scale);
   dummy.scale.set(person.scale*(i%3===1?1.12:1),person.scale*(person.hat?1.25:i%3===1?1.45:.85),person.scale);dummy.updateMatrix();crowd.hair.setMatrixAt(i,dummy.matrix);
   dummy.scale.setScalar(person.hat?person.scale:0);dummy.updateMatrix();crowd.brim.setMatrixAt(i,dummy.matrix);
   for(let armIndex=0;armIndex<2;armIndex++){

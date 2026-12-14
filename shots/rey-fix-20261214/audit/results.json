@@ -1,0 +1,1814 @@
+{
+  "mode": "script-based geometry/pixel inspection; images written but never opened",
+  "chefs": {
+    "taco": {
+      "head": [
+        -0.12187970083873803,
+        1.6286562319449975,
+        0.04208941187571378
+      ],
+      "hand": [
+        -0.4357347236355619,
+        1.2086560591964461,
+        0.18802302491936335
+      ],
+      "shoes": [
+        "Chef shoe sole Left",
+        "Chef shoe upper Left",
+        "Chef shoe lace Left",
+        "Chef shoe lace Left",
+        "Chef shoe sole Right",
+        "Chef shoe upper Right",
+        "Chef shoe lace Right",
+        "Chef shoe lace Right"
+      ],
+      "tools": [
+        {
+          "name": "Taco spatula",
+          "tips": [
+            {
+              "finger": "Index",
+              "radius": 0.033006665175117605
+            },
+            {
+              "finger": "Middle",
+              "radius": 0.033006644876211064
+            },
+            {
+              "finger": "Ring",
+              "radius": 0.03300178181071334
+            },
+            {
+              "finger": "Pinky",
+              "radius": 0.03300667783763886
+            },
+            {
+              "finger": "Thumb",
+              "radius": 0.0330066650039734
+            }
+          ],
+          "children": [
+            {
+              "type": "CylinderGeometry",
+              "color": "60402b",
+              "size": [
+                0.09609974558912393,
+                0.1777729205513663,
+                0.12262808180222706
+              ],
+              "localSize": [
+                0.043022488600168725,
+                0.17413864851342556,
+                0.043022488600168725
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.04907655198175631,
+                0.03808359892139146,
+                0.04324944754142901
+              ],
+              "localSize": [
+                0.045071178896936986,
+                0.045071178896936986,
+                0.0038968399850167323
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.04907655198175631,
+                0.03808359892139146,
+                0.04324944754142901
+              ],
+              "localSize": [
+                0.045071178896936986,
+                0.045071178896936986,
+                0.0038968399850167323
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.04907655198175631,
+                0.03808359892139146,
+                0.04324944754142901
+              ],
+              "localSize": [
+                0.045071178896936986,
+                0.045071178896936986,
+                0.0038968399850167323
+              ]
+            },
+            {
+              "type": "CylinderGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.07796877735162944,
+                0.18398743750663815,
+                0.11468371570057179
+              ],
+              "localSize": [
+                0.01753577862083134,
+                0.2048689991489671,
+                0.018438208854931963
+              ]
+            },
+            {
+              "type": "ExtrudeGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.18657602775842486,
+                0.21997116253755045,
+                0.11674724579397003
+              ],
+              "localSize": [
+                0.131151850796813,
+                0.20896640263839816,
+                0.013316485021002512
+              ]
+            }
+          ],
+          "world": [
+            -0.44525613747671416,
+            1.145927109083518,
+            0.3301180272432567
+          ],
+          "bowl": null
+        }
+      ],
+      "headPieces": [
+        {
+          "name": "CylinderGeometry",
+          "color": "fff1d6",
+          "world": [
+            -0.19005173393558183,
+            1.8144817402713054,
+            0.0949357257300797
+          ],
+          "geo": "CylinderGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.15152986701876753,
+            1.8993408375617693,
+            0.13303533421915376
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.20620265324785148,
+            1.8673565191553751,
+            0.17497482063516104
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.2725762130633116,
+            1.855036025003638,
+            0.13267559622017078
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.25892454275450616,
+            1.8794058592660636,
+            0.06459375141793998
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.18411378668499645,
+            1.9067877392921817,
+            0.0648160817283562
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "Taco mustache and goatee",
+          "color": "2c2018",
+          "world": [
+            -0.12187970083873803,
+            1.6286562319449975,
+            0.042089411875713745
+          ],
+          "geo": "BufferGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.2257791569100328,
+            1.6963769359995766,
+            0.16851950595003043
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.14580239923221525,
+            1.7188671619071305,
+            0.19260671462502707
+          ],
+          "geo": "SphereGeometry"
+        }
+      ]
+    },
+    "ramen": {
+      "head": [
+        -0.1209506526037348,
+        1.6167678523264526,
+        0.041769016579312424
+      ],
+      "hand": [
+        -0.23470001627210962,
+        1.4512822427870355,
+        0.009643601743285407
+      ],
+      "shoes": [
+        "Chef shoe sole Left",
+        "Chef shoe upper Left",
+        "Chef shoe lace Left",
+        "Chef shoe lace Left",
+        "Chef shoe sole Right",
+        "Chef shoe upper Right",
+        "Chef shoe lace Right",
+        "Chef shoe lace Right"
+      ],
+      "tools": [
+        {
+          "name": "Ramen long ladle",
+          "tips": [
+            {
+              "finger": "Index",
+              "radius": 0.03310893833288265
+            },
+            {
+              "finger": "Middle",
+              "radius": 0.03310895000628689
+            },
+            {
+              "finger": "Ring",
+              "radius": 0.03310418996157028
+            },
+            {
+              "finger": "Pinky",
+              "radius": 0.033108984700054536
+            },
+            {
+              "finger": "Thumb",
+              "radius": 0.03310884976601283
+            }
+          ],
+          "children": [
+            {
+              "type": "CylinderGeometry",
+              "color": "60402b",
+              "size": [
+                0.12056516717190333,
+                0.17190101422250992,
+                0.11077236730460673
+              ],
+              "localSize": [
+                0.037401694348033844,
+                0.17810331147434422,
+                0.037401694348033844
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.04369410935951959,
+                0.03689263535902221,
+                0.037106954433926184
+              ],
+              "localSize": [
+                0.0391827277281719,
+                0.0391827277281719,
+                0.003387726344640626
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.04369410935951959,
+                0.03689263535902221,
+                0.037106954433926184
+              ],
+              "localSize": [
+                0.0391827277281719,
+                0.0391827277281719,
+                0.003387726344640626
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.04369410935951959,
+                0.03689263535902221,
+                0.037106954433926184
+              ],
+              "localSize": [
+                0.0391827277281719,
+                0.0391827277281719,
+                0.003387726344640626
+              ]
+            },
+            {
+              "type": "CylinderGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.22762168244957226,
+                0.36982439813705126,
+                0.21454837331480647
+              ],
+              "localSize": [
+                0.02493446400450011,
+                0.4452582720509953,
+                0.02493446400450011
+              ]
+            },
+            {
+              "type": "LatheGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.2924474034344535,
+                0.41518603349380934,
+                0.42339062187061977
+              ],
+              "localSize": [
+                0.31702389522051655,
+                0.09617578842836616,
+                0.31702389522051655
+              ]
+            }
+          ],
+          "world": [
+            -0.09166891676096572,
+            1.3946506304034705,
+            -0.009526939730644321
+          ],
+          "bowl": [
+            -0.34064666342790834,
+            1.8262107428341132,
+            0.22838418613723888
+          ]
+        }
+      ],
+      "headPieces": [
+        {
+          "name": "Ramen small goatee",
+          "color": "2b211b",
+          "world": [
+            -0.12095065260373492,
+            1.6167678523264528,
+            0.04176901657931255
+          ],
+          "geo": "BufferGeometry"
+        },
+        {
+          "name": "CylinderGeometry",
+          "color": "f5f0e2",
+          "world": [
+            -0.18034736773629548,
+            1.7729408870753964,
+            0.09316515335300901
+          ],
+          "geo": "CylinderGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8dd",
+          "world": [
+            -0.22496599536141504,
+            1.7386634817615818,
+            -0.03417945555819346
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8dd",
+          "world": [
+            -0.06662759662599471,
+            1.7831897511067913,
+            0.013508522413788096
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "world": [
+            -0.2443198911943659,
+            1.8484287974435654,
+            0.050592063408763856
+          ],
+          "geo": "ConeGeometry"
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "world": [
+            -0.1968183715737398,
+            1.8617866782471282,
+            0.06489845680035833
+          ],
+          "geo": "ConeGeometry"
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "world": [
+            -0.1493168519531137,
+            1.875144559050691,
+            0.0792048501919528
+          ],
+          "geo": "ConeGeometry"
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "world": [
+            -0.252791763212711,
+            1.8333055196572106,
+            0.09284186485772042
+          ],
+          "geo": "ConeGeometry"
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "world": [
+            -0.20529024359208486,
+            1.8466634004607734,
+            0.10714825824931486
+          ],
+          "geo": "ConeGeometry"
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "world": [
+            -0.15778872397145877,
+            1.8600212812643364,
+            0.12145465164090934
+          ],
+          "geo": "ConeGeometry"
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "world": [
+            -0.261263635231056,
+            1.8181822418708558,
+            0.1350916663066768
+          ],
+          "geo": "ConeGeometry"
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "world": [
+            -0.21376211561042985,
+            1.8315401226744186,
+            0.14939805969827125
+          ],
+          "geo": "ConeGeometry"
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "world": [
+            -0.16626059598980375,
+            1.8448980034779814,
+            0.1637044530898657
+          ],
+          "geo": "ConeGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.22517233862510913,
+            1.6846985747578795,
+            0.1685911887943434
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.14494754993249614,
+            1.707258551226119,
+            0.19275309763348072
+          ],
+          "geo": "SphereGeometry"
+        }
+      ]
+    },
+    "kebab": {
+      "head": [
+        -0.11946893879382307,
+        1.599723034722662,
+        0.04125793047659663
+      ],
+      "hand": [
+        -0.35290559035163743,
+        1.4530489986151423,
+        0.06782563534270157
+      ],
+      "shoes": [
+        "Chef shoe sole Left",
+        "Chef shoe upper Left",
+        "Chef shoe lace Left",
+        "Chef shoe lace Left",
+        "Chef shoe sole Right",
+        "Chef shoe upper Right",
+        "Chef shoe lace Right",
+        "Chef shoe lace Right"
+      ],
+      "tools": [
+        {
+          "name": "Kebab flat skewer",
+          "tips": [
+            {
+              "finger": "Index",
+              "radius": 0.033069148566130885
+            },
+            {
+              "finger": "Middle",
+              "radius": 0.033069144884649807
+            },
+            {
+              "finger": "Ring",
+              "radius": 0.03306465335109019
+            },
+            {
+              "finger": "Pinky",
+              "radius": 0.03306913818375494
+            },
+            {
+              "finger": "Thumb",
+              "radius": 0.03306914476674114
+            }
+          ],
+          "children": [
+            {
+              "type": "CylinderGeometry",
+              "color": "60402b",
+              "size": [
+                0.04512837068076547,
+                0.1614912126340209,
+                0.13685666472245517
+              ],
+              "localSize": [
+                0.03735672751380025,
+                0.1689947198630699,
+                0.03735672751380025
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.04609194415074569,
+                0.030644589414278833,
+                0.0386672603351751
+              ],
+              "localSize": [
+                0.039135619615737804,
+                0.039135619615737804,
+                0.0033836533920211355
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.04609194415074569,
+                0.030644589414278833,
+                0.03866726033517509
+              ],
+              "localSize": [
+                0.039135619615737804,
+                0.039135619615737804,
+                0.0033836533920211355
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.04609194415074569,
+                0.030644589414278833,
+                0.03866726033517509
+              ],
+              "localSize": [
+                0.039135619615737804,
+                0.039135619615737804,
+                0.0033836533920211355
+              ]
+            },
+            {
+              "type": "CylinderGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.01694954227678902,
+                0.5757116416325245,
+                0.4396139524735525
+              ],
+              "localSize": [
+                0.010013675692091868,
+                0.7115567347448075,
+                0.011562797005872007
+              ]
+            },
+            {
+              "type": "ConeGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.012638861995409978,
+                0.0719248316883343,
+                0.05885055393111216
+              ],
+              "localSize": [
+                0.010013675692091868,
+                0.08005013464685737,
+                0.011562797005872007
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "41484b",
+              "size": [
+                0.04800314805476946,
+                0.03352613859104192,
+                0.041204272119656715
+              ],
+              "localSize": [
+                0.040914511717675364,
+                0.039888699213869144,
+                0.0061622619325041855
+              ]
+            },
+            {
+              "type": "BoxGeometry",
+              "color": "8a4a29",
+              "size": [
+                0.04430065979225539,
+                0.061249313277726536,
+                0.058921061970203636
+              ],
+              "localSize": [
+                0.04091450958608281,
+                0.04980896963238082,
+                0.032020049539784795
+              ]
+            },
+            {
+              "type": "BoxGeometry",
+              "color": "b23a2a",
+              "size": [
+                0.043197990132762265,
+                0.05322313714782023,
+                0.05417209701217329
+              ],
+              "localSize": [
+                0.033798946828712984,
+                0.035577839115849934,
+                0.02668337933688745
+              ]
+            },
+            {
+              "type": "BoxGeometry",
+              "color": "8a4a29",
+              "size": [
+                0.056467502023216265,
+                0.07416224560776774,
+                0.07421970137001932
+              ],
+              "localSize": [
+                0.04447229356425815,
+                0.05336675028904336,
+                0.03557783352602891
+              ]
+            },
+            {
+              "type": "BoxGeometry",
+              "color": "ddceac",
+              "size": [
+                0.03230278392823882,
+                0.04318859683402021,
+                0.041848259420230516
+              ],
+              "localSize": [
+                0.032020049961479086,
+                0.03379894199416615,
+                0.026683375520139916
+              ]
+            },
+            {
+              "type": "BoxGeometry",
+              "color": "5b2f1c",
+              "size": [
+                0.052239124002795845,
+                0.06760220326849531,
+                0.06839093181872691
+              ],
+              "localSize": [
+                0.04091451702125903,
+                0.04625119401884358,
+                0.03202005535861809
+              ]
+            },
+            {
+              "type": "BoxGeometry",
+              "color": "8a4a29",
+              "size": [
+                0.045823180487652326,
+                0.05954801402471244,
+                0.06037097824149379
+              ],
+              "localSize": [
+                0.03557783459357265,
+                0.04091451077664179,
+                0.0284622696629246
+              ]
+            }
+          ],
+          "world": [
+            -0.4051024905730271,
+            1.309929476128897,
+            0.06779416335100638
+          ],
+          "bowl": null
+        }
+      ],
+      "headPieces": [
+        {
+          "name": "CylinderGeometry",
+          "color": "fff1d6",
+          "world": [
+            -0.18777004448524703,
+            1.785900400988038,
+            0.09420431695509068
+          ],
+          "geo": "CylinderGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.14917524437175883,
+            1.8709201769086738,
+            0.1323760746109301
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.20395154892226033,
+            1.838875297969701,
+            0.17439497231635112
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.27045077226748726,
+            1.8265314758180538,
+            0.13201564836245272
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.25677324796980644,
+            1.8509474531162247,
+            0.06380488803327983
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "IcosahedronGeometry",
+          "color": "fff5df",
+          "world": [
+            -0.18182084972666024,
+            1.8783811791066876,
+            0.06402764370527647
+          ],
+          "geo": "IcosahedronGeometry"
+        },
+        {
+          "name": "Kebab salt pepper beard",
+          "color": "3d3c37",
+          "world": [
+            -0.11946893879382307,
+            1.599723034722662,
+            0.041257930476596594
+          ],
+          "geo": "BufferGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "484943",
+          "world": [
+            -0.1277151724222511,
+            1.5353637588324365,
+            0.12873026105847266
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.22356512093404066,
+            1.6675719688888926,
+            0.16792742605927458
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.14343694244624874,
+            1.6901047786336467,
+            0.19206024971928595
+          ],
+          "geo": "SphereGeometry"
+        }
+      ]
+    },
+    "dessert": {
+      "head": [
+        -0.04586120493572272,
+        1.6441581627678865,
+        0.0030857549353910246
+      ],
+      "hand": [
+        -0.2791470719624031,
+        1.4955719572493542,
+        0.05813062542866726
+      ],
+      "shoes": [
+        "Chef shoe sole Left",
+        "Chef shoe upper Left",
+        "Chef shoe lace Left",
+        "Chef shoe lace Left",
+        "Chef shoe sole Right",
+        "Chef shoe upper Right",
+        "Chef shoe lace Right",
+        "Chef shoe lace Right"
+      ],
+      "tools": [],
+      "headPieces": [
+        {
+          "name": "CylinderGeometry",
+          "color": "c96f92",
+          "world": [
+            -0.11195618837322757,
+            1.8243219927793897,
+            0.05432196698749072
+          ],
+          "geo": "CylinderGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "f4cfdb",
+          "world": [
+            -0.12706361315894305,
+            1.8655022967820192,
+            0.06603310117082793
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "CylinderGeometry",
+          "color": "eeb1ca",
+          "world": [
+            -0.1395272386071582,
+            1.899476047584188,
+            0.07569478687208099
+          ],
+          "geo": "CylinderGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.14947320548398166,
+            1.7116915057912547,
+            0.12916603527359088
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.069717724441071,
+            1.7341195035001569,
+            0.15318659547715163
+          ],
+          "geo": "SphereGeometry"
+        }
+      ]
+    },
+    "sashimi": {
+      "head": [
+        -0.11881498355728815,
+        1.5883539557365254,
+        0.041031052409109585
+      ],
+      "hand": [
+        -0.3509681392544151,
+        1.4422627598335414,
+        0.06749203195269483
+      ],
+      "shoes": [
+        "Chef shoe sole Left",
+        "Chef shoe upper Left",
+        "Chef shoe lace Left",
+        "Chef shoe lace Left",
+        "Chef shoe sole Right",
+        "Chef shoe upper Right",
+        "Chef shoe lace Right",
+        "Chef shoe lace Right"
+      ],
+      "tools": [
+        {
+          "name": "Sashimi yanagiba",
+          "tips": [
+            {
+              "finger": "Index",
+              "radius": 0.0329752902421759
+            },
+            {
+              "finger": "Middle",
+              "radius": 0.03297527612603373
+            },
+            {
+              "finger": "Ring",
+              "radius": 0.03297083263788742
+            },
+            {
+              "finger": "Pinky",
+              "radius": 0.03297529821177556
+            },
+            {
+              "finger": "Thumb",
+              "radius": 0.032975276666523785
+            }
+          ],
+          "children": [
+            {
+              "type": "CylinderGeometry",
+              "color": "60402b",
+              "size": [
+                0.04886873659137836,
+                0.16002908345894484,
+                0.13711533574140616
+              ],
+              "localSize": [
+                0.04059371771167871,
+                0.1643079089669284,
+                0.04059371771167871
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.05008655845084431,
+                0.03331264023291425,
+                0.042010492212601086
+              ],
+              "localSize": [
+                0.04252675223133548,
+                0.04252675223133548,
+                0.003676849653897779
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.05008655845084431,
+                0.03331264023291425,
+                0.042010492212601086
+              ],
+              "localSize": [
+                0.04252675223133548,
+                0.04252675223133548,
+                0.003676849653897779
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.05008655845084431,
+                0.03331264023291425,
+                0.042010492212601086
+              ],
+              "localSize": [
+                0.04252675223133548,
+                0.04252675223133548,
+                0.003676849653897779
+              ]
+            },
+            {
+              "type": "ExtrudeGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.054654337707247425,
+                0.4913201869281254,
+                0.3788527440717113
+              ],
+              "localSize": [
+                0.04919953449381044,
+                0.5991575642375233,
+                0.012564722577490646
+              ]
+            },
+            {
+              "type": "CylinderGeometry",
+              "color": "41484b",
+              "size": [
+                0.0660931044566363,
+                0.052379196678124185,
+                0.061783335581204704
+              ],
+              "localSize": [
+                0.05605799026837612,
+                0.015464274356975808,
+                0.05605799026837612
+              ]
+            }
+          ],
+          "world": [
+            -0.4028529768709425,
+            1.3003638732353437,
+            0.06772294808339079
+          ],
+          "bowl": null
+        }
+      ],
+      "headPieces": [
+        {
+          "name": "Sashimi shaved scalp",
+          "color": "bba088",
+          "world": [
+            -0.11881498355728815,
+            1.5883539557365254,
+            0.041031052409109585
+          ],
+          "geo": "BufferGeometry"
+        },
+        {
+          "name": "TorusGeometry",
+          "color": "293d56",
+          "world": [
+            -0.17746281009136022,
+            1.7482180850728213,
+            0.08649429992176091
+          ],
+          "geo": "TorusGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.0744330319509868,
+            1.7771910414157348,
+            0.11752456937247083
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.08340324297038057,
+            1.7664578671207112,
+            0.14369441773552963
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.09878345804828492,
+            1.754481681821789,
+            0.16596617259724414
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.11952554094414783,
+            1.7420786427555077,
+            0.18282205066960375
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.144215952986529,
+            1.730093996537243,
+            0.1931133517176327
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.17117208339757528,
+            1.7193444770012056,
+            0.19613874058208694
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.1985569164368855,
+            1.7105626461393555,
+            0.19169204201154533
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.22450422098840728,
+            1.7043469712122659,
+            0.18007629116507357
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.24724573112690243,
+            1.7011210401943295,
+            0.1620830822669228
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.26523165051855496,
+            1.7011046949533157,
+            0.13893862276831825
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.27723626847996097,
+            1.7042990493903878,
+            0.11222016933606221
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.2824414901356198,
+            1.7104864135295796,
+            0.08374854041723093
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.2804925882317337,
+            1.7192451287299075,
+            0.05546403047105107
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.27152237721234007,
+            1.7299783030249314,
+            0.029294182107992384
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.25614216213443564,
+            1.7419544883238536,
+            0.0070224272462777945
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.23540007923857278,
+            1.7543575273901348,
+            -0.009833450826081787
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.2107096671961916,
+            1.7663421736083995,
+            -0.020124751874110676
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.18375353678514517,
+            1.7770916931444367,
+            -0.02315014073856509
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.15636870374583497,
+            1.7858735240062868,
+            -0.018703442168023443
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.13042139919431323,
+            1.7920891989333765,
+            -0.007087691321551744
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.1076798890558181,
+            1.795315129951313,
+            0.01090551757659912
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.08969396966416565,
+            1.7953314751923268,
+            0.034049977075203706
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.07768935170275965,
+            1.792137120755255,
+            0.06076843050745972
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "world": [
+            -0.0724841300471008,
+            1.785949756616063,
+            0.08924005942629111
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "b9b6ac",
+          "world": [
+            -0.19656598807936226,
+            1.8335941922707648,
+            0.07020687938959838
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "Sashimi chin goatee",
+          "color": "8d8d80",
+          "world": [
+            -0.11881498355728815,
+            1.5883539557365254,
+            0.041031052409109585
+          ],
+          "geo": "BufferGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.22261556944758723,
+            1.6560102123534466,
+            0.16734082319477414
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.14271492517546092,
+            1.6784790356397878,
+            0.19140511378920222
+          ],
+          "geo": "SphereGeometry"
+        }
+      ]
+    },
+    "smoke": {
+      "head": [
+        -0.1209506526037348,
+        1.6167678523264526,
+        0.041769016579312424
+      ],
+      "hand": [
+        -0.35469935503875377,
+        1.1867682173671883,
+        0.1896434814596345
+      ],
+      "shoes": [
+        "Chef shoe sole Left",
+        "Chef shoe upper Left",
+        "Chef shoe lace Left",
+        "Chef shoe lace Left",
+        "Chef shoe sole Right",
+        "Chef shoe upper Right",
+        "Chef shoe lace Right",
+        "Chef shoe lace Right"
+      ],
+      "tools": [
+        {
+          "name": "Sam Right meat cleaver",
+          "tips": [
+            {
+              "finger": "Index",
+              "radius": 0.03310893075439818
+            },
+            {
+              "finger": "Middle",
+              "radius": 0.03310896576284065
+            },
+            {
+              "finger": "Ring",
+              "radius": 0.03310430010197007
+            },
+            {
+              "finger": "Pinky",
+              "radius": 0.03310891923316049
+            },
+            {
+              "finger": "Thumb",
+              "radius": 0.033108932686987495
+            }
+          ],
+          "children": [
+            {
+              "type": "CylinderGeometry",
+              "color": "60402b",
+              "size": [
+                0.053760297088370046,
+                0.17322160946180654,
+                0.12473126895730435
+              ],
+              "localSize": [
+                0.039319722742160425,
+                0.16851310643440492,
+                0.039319722742160425
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.0541619654104778,
+                0.028838886869907654,
+                0.04930867592261401
+              ],
+              "localSize": [
+                0.04119209082393538,
+                0.04119209082393538,
+                0.003561455247403369
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.0541619654104778,
+                0.028838886869907654,
+                0.04930867592261401
+              ],
+              "localSize": [
+                0.04119209082393538,
+                0.04119209082393538,
+                0.003561455247403369
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.0541619654104778,
+                0.028838886869907654,
+                0.04930867592261401
+              ],
+              "localSize": [
+                0.04119209082393538,
+                0.04119209082393538,
+                0.003561455247403369
+              ]
+            },
+            {
+              "type": "ExtrudeGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.19403283505722957,
+                0.29893200637789086,
+                0.21883753072977322
+              ],
+              "localSize": [
+                0.1985277260847339,
+                0.2846750215764668,
+                0.02059604541196769
+              ]
+            },
+            {
+              "type": "CylinderGeometry",
+              "color": "41484b",
+              "size": [
+                0.023829663023083758,
+                0.026983171842942966,
+                0.030456727624302737
+              ],
+              "localSize": [
+                0.01685130924841779,
+                0.02059604541196769,
+                0.01685130924841779
+              ]
+            },
+            {
+              "type": "SphereGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.012416252005800876,
+                0.01410081034828814,
+                0.01522928862137457
+              ],
+              "localSize": [
+                0.00936183866509637,
+                0.00936183866509637,
+                0.00936183866509637
+              ]
+            },
+            {
+              "type": "SphereGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.012416252005800876,
+                0.014100810348288029,
+                0.01522928862137457
+              ],
+              "localSize": [
+                0.00936183866509637,
+                0.00936183866509637,
+                0.00936183866509637
+              ]
+            },
+            {
+              "type": "SphereGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.012416252005800876,
+                0.014100810348288029,
+                0.015229288621374598
+              ],
+              "localSize": [
+                0.00936183866509637,
+                0.00936183866509637,
+                0.00936183866509637
+              ]
+            }
+          ],
+          "world": [
+            -0.42513447982179187,
+            1.0504067754095765,
+            0.20157871497672544
+          ],
+          "bowl": null
+        },
+        {
+          "name": "Sam Left meat cleaver",
+          "tips": [
+            {
+              "finger": "Index",
+              "radius": 0.033109071905893836
+            },
+            {
+              "finger": "Middle",
+              "radius": 0.03310904745300625
+            },
+            {
+              "finger": "Ring",
+              "radius": 0.03310432337042055
+            },
+            {
+              "finger": "Pinky",
+              "radius": 0.03310904806315799
+            },
+            {
+              "finger": "Thumb",
+              "radius": 0.03310897827673393
+            }
+          ],
+          "children": [
+            {
+              "type": "CylinderGeometry",
+              "color": "60402b",
+              "size": [
+                0.14559141013761367,
+                0.1656835448683429,
+                0.0762941831894055
+              ],
+              "localSize": [
+                0.03931982335743061,
+                0.16851353764272864,
+                0.03931982335743061
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.045647763416635345,
+                0.03953470401683434,
+                0.05686405287818297
+              ],
+              "localSize": [
+                0.04119219623040975,
+                0.04119219623040975,
+                0.0035614643608140686
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.045647763416635345,
+                0.03953470401683434,
+                0.05686405287818297
+              ],
+              "localSize": [
+                0.04119219623040975,
+                0.04119219623040975,
+                0.0035614643608140686
+              ]
+            },
+            {
+              "type": "TorusGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.045647763416635345,
+                0.03953470401683434,
+                0.05686405287818297
+              ],
+              "localSize": [
+                0.04119219623040975,
+                0.04119219623040975,
+                0.0035614643608140686
+              ]
+            },
+            {
+              "type": "ExtrudeGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.32277918599461475,
+                0.3224302125307379,
+                0.16117787188466182
+              ],
+              "localSize": [
+                0.198528234097492,
+                0.28467575003160867,
+                0.020596098115204874
+              ]
+            },
+            {
+              "type": "CylinderGeometry",
+              "color": "41484b",
+              "size": [
+                0.02950134304439811,
+                0.029689227038777855,
+                0.02844147948402953
+              ],
+              "localSize": [
+                0.01685135236924659,
+                0.020596098115204874,
+                0.01685135236924659
+              ]
+            },
+            {
+              "type": "SphereGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.0156587654032303,
+                0.015612396444435461,
+                0.014063956052104531
+              ],
+              "localSize": [
+                0.009361862621112866,
+                0.009361862621112866,
+                0.009361862621112866
+              ]
+            },
+            {
+              "type": "SphereGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.0156587654032303,
+                0.015612396444435461,
+                0.014063956052104531
+              ],
+              "localSize": [
+                0.009361862621112866,
+                0.009361862621112866,
+                0.009361862621112866
+              ]
+            },
+            {
+              "type": "SphereGeometry",
+              "color": "c3ced3",
+              "size": [
+                0.0156587654032303,
+                0.015612396444435461,
+                0.014063956052104531
+              ],
+              "localSize": [
+                0.009361862621112866,
+                0.009361862621112866,
+                0.009361862621112866
+              ]
+            }
+          ],
+          "world": [
+            0.3797994062463071,
+            1.0724515635900964,
+            0.6543905739573953
+          ],
+          "bowl": null
+        }
+      ],
+      "headPieces": [
+        {
+          "name": "SphereGeometry",
+          "color": "262629",
+          "world": [
+            -0.18933410475645118,
+            1.8031696481110373,
+            0.09477921252796316
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "262629",
+          "world": [
+            -0.2069132391945171,
+            1.771788846704351,
+            0.1824475505345478
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "Sam short gray beard",
+          "color": "8b8f88",
+          "world": [
+            -0.12095065260373492,
+            1.6167678523264528,
+            0.04176901657931255
+          ],
+          "geo": "BufferGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "8a8e87",
+          "world": [
+            -0.13245788882811158,
+            1.5602374372429686,
+            0.13275903705123648
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.22517233862510913,
+            1.6846985747578795,
+            0.1685911887943434
+          ],
+          "geo": "SphereGeometry"
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "world": [
+            -0.14494754993249614,
+            1.707258551226119,
+            0.19275309763348072
+          ],
+          "geo": "SphereGeometry"
+        }
+      ]
+    }
+  },
+  "market": {
+    "crowdCount": 27,
+    "faceGapMin": 0.1846000334967627,
+    "faceGapMax": 0.20377065681385764,
+    "skyView": {
+      "samples": 3321,
+      "mean": 74.3,
+      "sd": 25.2,
+      "warmFrac": 0.061,
+      "p05": 57.5,
+      "p95": 125.4
+    },
+    "skyName": "market-sky",
+    "hasMap": true
+  },
+  "errors": []
+}

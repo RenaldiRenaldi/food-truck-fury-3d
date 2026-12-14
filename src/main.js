@@ -931,11 +931,11 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  });
  if(fighter.id==='ramen')bake('idle',clips.idle,clips.idle.duration,p=>{
   const hand=joint('righthand'),shoulder=world(joint('rightarm'));
-  reach(joint('rightarm'),joint('rightforearm'),hand,shoulder.clone().add(new THREE.Vector3(-.25,.10,.16)));
+  reach(joint('rightarm'),joint('rightforearm'),hand,shoulder.clone().add(new THREE.Vector3(-.10,.02,.22)));
   const tool=actorRoot.userData.chefTools[0];
   const localAxis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion);
   const axis=localAxis.clone().applyQuaternion(hand.getWorldQuaternion(new THREE.Quaternion()));
-  const desired=new THREE.Vector3(-.8,.4,-.25).normalize();
+  const desired=new THREE.Vector3(-.45,.78,.43).normalize();
   const q=hand.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired));
   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
  });
@@ -948,6 +948,7 @@ const liveContacts=new WeakMap(),liveContactShadows=[];
 function plantLiveFeet(root,name){
  let data=liveContacts.get(root);
  if(!data){
+  root.updateMatrixWorld(true);
   const feet=['left','right'].map(side=>{let bone;root.traverse(o=>{if(o.isBone&&skeletonKey(o.name)===side+'foot')bone=o;});return bone;});
   const surfaces=[];root.traverse(mesh=>{if(!mesh.isSkinnedMesh)return;const g=mesh.geometry;
    const indices=[[],[]];for(let i=0;i<g.attributes.position.count;i++)for(let side=0;side<2;side++){let weight=0;for(let k=0;k<4;k++){const b=mesh.skeleton.bones[g.attributes.skinIndex.getComponent(i,k)];if(b&&new RegExp('^'+['left','right'][side]+'(foot|toebase)$').test(skeletonKey(b.name)))weight+=g.attributes.skinWeight.getComponent(i,k);}if(weight>.5)indices[side].push(i);}
@@ -977,7 +978,7 @@ function plantLiveFeet(root,name){
  // Relax airborne ankles too, without cancelling the body's launch/knockdown arc.
  if(airborne)return;
  const measure=()=>{const minima=[Infinity,Infinity],v=new THREE.Vector3();
-  for(const {mesh,indices}of data.surfaces){mesh.skeleton.update();for(let k=0;k<2;k++)for(const i of indices[k]){v.fromBufferAttribute(mesh.geometry.attributes.position,i);mesh.applyBoneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);minima[k]=Math.min(minima[k],v.y);}}return minima;};
+  for(const {mesh,indices}of data.surfaces){mesh.skeleton.update();for(let k=0;k<2;k++)for(const i of indices[k]){v.fromBufferAttribute(mesh.geometry.attributes.position,i);mesh.applyBoneTransform(i,v).applyMatrix4(mesh.matrixWorld);minima[k]=Math.min(minima[k],v.y);}}return minima;};
  let minima=measure();
  if(standing){
   const bottom=Math.min(...minima);
@@ -1650,7 +1651,7 @@ function ultimateEmitter(root,fighter){
  }
  const tool=root.userData.chefTools[0];
  if(!tool){const hand=findBone(root,'RightHand');return {point:hand.getWorldPosition(new THREE.Vector3()),name:'RightHand'};}
- const tip={feast:.39,noodles:.43,skewers:.99,sugar:-.2575,water:.72}[fighter.fx];
+ const tip={feast:.39,noodles:.62,skewers:.99,sugar:-.2575,water:.72}[fighter.fx];
  return {point:tool.localToWorld(new THREE.Vector3(0,tip,0)),name:tool.name};
 }
 function drawUltimateFX(g,b,u,q,w,h,p){

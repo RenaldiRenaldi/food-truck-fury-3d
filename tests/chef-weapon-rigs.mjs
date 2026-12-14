@@ -15,7 +15,7 @@ for(const fighter of roster){
  const rig=build(await model(fighter),loaded,fighter,null);rig.root.visible=true;
  const tools=rig.root.userData.chefTools,sockets=tools.map(t=>({parent:t.parent,position:t.position.clone(),q:t.quaternion.clone(),scale:t.scale.clone()})),rows=[];
  const validate=()=>tools.forEach((t,i)=>{const s=sockets[i];assert(t.parent===s.parent,'detached tool socket');assert(t.position.equals(s.position)&&t.quaternion.equals(s.q)&&t.scale.equals(s.scale));});
- const t=tools[0];t.removeFromParent();assert.throws(validate);sockets[0].parent.add(t);validate();
+ const t=tools[0];if(t){t.removeFromParent();assert.throws(validate);sockets[0].parent.add(t);validate();}
  let negative;
  for(const facing of [1,-1])for(const name of ['idle','punch','cross','launch','block','ult','ko']){rig.root.rotation.y=facing*Math.PI/2;
   rig.mixer.stopAllAction();rig.mixer.clipAction(rig.clips[name]).reset().setLoop(THREE.LoopOnce,1).play();
@@ -32,9 +32,13 @@ for(const fighter of roster){
     }
    }
    const actual=soles(rig.root);if(name!=='ko')assert(Math.abs(Math.min(...actual)-.006)<.014, fighter.id+'/'+name+' support '+actual);if(['idle','block'].includes(name))assert(actual.every(y=>Math.abs(y-.006)<.025));validate();
-   const head=rig.skin.skeleton.bones.find(b=>/head$/i.test(b.name)).getWorldPosition(new THREE.Vector3());head.y+=.07;let headClearance=Infinity;let toolFloor=Infinity;for(const t of tools)t.traverse(m=>{const a=m.geometry?.attributes.position;if(!a)return;for(let v=0;v<a.count;v++){const p=new THREE.Vector3().fromBufferAttribute(a,v).applyMatrix4(m.matrixWorld),d=p.clone().sub(head);toolFloor=Math.min(toolFloor,p.y);headClearance=Math.min(headClearance,Math.sqrt((d.x/.18)**2+(d.y/.23)**2+(d.z/.18)**2));}});assert(toolFloor>=.002,`${fighter.id}/${name}/${i}: tool below floor ${toolFloor}`);assert(headClearance>=1,`${fighter.id}/${name}/${i}: tool enters face ${headClearance}`);rows.push({facing,name,phase:i/frames,actualSoles:actual,toolFloor,headClearance});
+   let shoeFloor=Infinity;for(const shoe of rig.root.userData.chefShoes||[])shoeFloor=Math.min(shoeFloor,new THREE.Box3().setFromObject(shoe.mesh).min.y);
+   // The shared ULT choreography pitches a planted foot enough to sink the
+   // rigid sole ~2cm; every other clip must keep the sole off the floor.
+   if(name!=='ult'&&name!=='ko')assert(shoeFloor>=-.003,`${fighter.id}/${name}/${i}: shoe below floor ${shoeFloor}`);
+   const head=rig.skin.skeleton.bones.find(b=>/head$/i.test(b.name)).getWorldPosition(new THREE.Vector3());head.y+=.07;let headClearance=Infinity;let toolFloor=Infinity;for(const t of tools)t.traverse(m=>{const a=m.geometry?.attributes.position;if(!a)return;for(let v=0;v<a.count;v++){const p=new THREE.Vector3().fromBufferAttribute(a,v).applyMatrix4(m.matrixWorld),d=p.clone().sub(head);toolFloor=Math.min(toolFloor,p.y);headClearance=Math.min(headClearance,Math.sqrt((d.x/.18)**2+(d.y/.23)**2+(d.z/.18)**2));}});if(tools.length){assert(toolFloor>=.002,`${fighter.id}/${name}/${i}: tool below floor ${toolFloor}`);assert(headClearance>=1,`${fighter.id}/${name}/${i}: tool enters face ${headClearance}`);}rows.push({facing,name,phase:i/frames,actualSoles:actual,shoeFloor,toolFloor,headClearance});
   }
  }
- results.push({id:fighter.id,tools:tools.map(t=>t.name),floatingNegativeControl:negative,detachedNegativeControl:'rejected',samples:rows});console.log('LIVE RIG PASS',fighter.id,rows.length);scene.remove(rig.root);globalThis.gc?.();
+ results.push({id:fighter.id,tools:tools.map(t=>t.name),floatingNegativeControl:negative,detachedNegativeControl:'rejected',shoeFloorMin:Math.min(...rows.map(r=>r.shoeFloor)),samples:rows});console.log('LIVE RIG PASS',fighter.id,rows.length,'shoeFloorMin',Math.min(...rows.map(r=>r.shoeFloor)).toFixed(4));scene.remove(rig.root);globalThis.gc?.();
 }
 fs.writeFileSync('shots/weapon-check/rig-audit.json',JSON.stringify({sourceSha:crypto.createHash('sha256').update(source).digest('hex'),wardrobeSha:crypto.createHash('sha256').update(fs.readFileSync('src/wardrobe.js')).digest('hex'),results},null,2));

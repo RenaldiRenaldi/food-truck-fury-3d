@@ -31,7 +31,7 @@ export function dressChef(root, skin, fighter) {
     m.roughness=/skin|face|head/i.test(m.name)?.64:.86;m.metalness=/trim|button/i.test(m.name)?.18:0;
     // Keep each chef's jacket legible in the small phone fight and portrait views.
     if(/Chef woven jacket/i.test(m.name)){
-      const palette={taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'};
+      const palette={taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f7e4ea',sashimi:'#eef0e8',smoke:'#252327'};
       m.color.set(palette[fighter.id]||fighter.color);m.emissive.set(palette[fighter.id]||fighter.color);m.emissiveIntensity=.045;
     }
     return m;
@@ -71,12 +71,12 @@ export function dressChef(root, skin, fighter) {
      // The print is evaluated in bind coordinates on the existing weighted cloth,
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
-      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
+      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f7e4ea',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
       shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;attribute float chefLeg;varying float legMask;varying vec3 chefBind;varying float clothMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;legMask=chefLeg;');
       shader.fragmentShader='varying float legMask;varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
        vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
        float mask=${/skin/i.test(mat.name)?'step(.35,legMask)*step(c.y,.53)':'max(clothMask*step(.25,c.y)*step(c.y,.85),step(c.y,.53))'};
-       vec3 trousers=${fighter.id==='ramen'?'vec3(.48,.10,.12)':fighter.id==='dessert'?'vec3(.75,.36,.47)':fighter.id==='sashimi'?'vec3(.12,.21,.34)':fighter.id==='kebab'?'vec3(.33,.21,.13)':'vec3(.30,.19,.12)'};
+       vec3 trousers=${fighter.id==='ramen'?'vec3(.48,.10,.12)':fighter.id==='dessert'?'vec3(.45,.18,.30)':fighter.id==='sashimi'?'vec3(.12,.21,.34)':fighter.id==='kebab'?'vec3(.33,.21,.13)':'vec3(.30,.19,.12)'};
        diffuseColor.rgb=mix(diffuseColor.rgb,mix(trousers,chefColor,step(.53,c.y)),mask);
        // Colour lies on the original weighted garment: no floating apron panel.
        float waist=step(.36,c.y)*step(c.y,.56)*step(centre,.175);
@@ -116,7 +116,7 @@ export function dressChef(root, skin, fighter) {
  function detailMaterial(color, roughness=.72, metalness=0){return new THREE.MeshStandardMaterial({color,roughness,metalness,flatShading:true});}
  function detail(parent,geo,color,pos,roughness=.72,metalness=0){return piece(parent,geo,detailMaterial(color,roughness,metalness),pos);}
  // Tailored trouser legs follow the thigh and calf independently, preserving knees.
- const pantColors={taco:'#e6bc68',ramen:'#973e43',kebab:'#96734f',dessert:'#bd708b',sashimi:'#536c89',smoke:'#8c674b'};
+ const pantColors={taco:'#e6bc68',ramen:'#973e43',kebab:'#96734f',dessert:'#8e3f5c',sashimi:'#536c89',smoke:'#8c674b'};
  for(const side of ['Left','Right']){
   const hip=bone(side+'UpLeg'),knee=bone(side+'Leg'),ankle=bone(side+'Foot');
   if(!hip||!knee||!ankle)continue;
@@ -130,6 +130,90 @@ export function dressChef(root, skin, fighter) {
    garment.quaternion.copy(parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(worldQ));garment.name='Tailored full-length trousers';
   }
  }
+ // Closed shoes cover the source feet in every pose. The upper and sole are
+ // authored in bind-pose world metres, then pinned to the foot bone so they
+ // follow the same ankle motion as the skin underneath.
+ const shoePalette={
+  taco:{upper:'#5b3a25',sole:'#d9b27a',lace:'#e8d8b4'},
+  ramen:{upper:'#20242d',sole:'#c8c1b2',lace:'#c94a44'},
+  kebab:{upper:'#6d4628',sole:'#caa06a',lace:'#e6d2a8'},
+  dessert:{upper:'#d98aa8',sole:'#f4e3e8',lace:'#fff2f5'},
+  sashimi:{upper:'#243444',sole:'#c9c2ae',lace:'#8fa6ba'},
+  smoke:{upper:'#2b2320',sole:'#8c674b',lace:'#c9a36a'}
+ }[fighter.id];
+ root.userData.chefShoes=[];
+ const footMeshes=[];root.traverse(o=>{if(o.isSkinnedMesh)footMeshes.push(o)});
+ const worldPiece=(parent,geo,mat)=>{
+  const m=new THREE.Mesh(geo,mat);m.castShadow=false;m.receiveShadow=true;
+  parent.updateWorldMatrix(true,false);
+  // Geometry is already in bind-pose world metres: cancel the bone transform
+  // now, then inherit exactly the bone's later motion.
+  parent.matrixWorld.clone().invert().decompose(m.position,m.quaternion,m.scale);parent.add(m);return m;
+ };
+ for(const side of ['Left','Right']){
+  const ankle=bone(side+'Foot'),toe=bone(side+'ToeBase');
+  if(!ankle)continue;
+  const points=[],v=new THREE.Vector3();
+  for(const mesh of footMeshes){
+   mesh.skeleton.update();const g=mesh.geometry;
+   for(let i=0;i<g.attributes.position.count;i++){
+    let weight=0;
+    for(let k=0;k<4;k++){
+     const b=mesh.skeleton.bones[g.attributes.skinIndex.getComponent(i,k)];
+     if(b&&new RegExp(side+'(Foot|ToeBase)$','i').test(b.name))weight+=g.attributes.skinWeight.getComponent(i,k);
+    }
+    if(weight<=.4)continue;
+    v.fromBufferAttribute(g.attributes.position,i);mesh.applyBoneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);points.push(v.clone());
+   }
+  }
+  if(points.length<8)continue;
+  const minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y));
+  const footAt=ankle.getWorldPosition(new THREE.Vector3());
+  const forward=(toe?toe.getWorldPosition(new THREE.Vector3()):footAt.clone().add(new THREE.Vector3(0,0,1))).sub(footAt).setY(0);
+  if(forward.lengthSq()<1e-6)forward.set(0,0,1);forward.normalize();
+  const right=new THREE.Vector3(0,1,0).cross(forward).normalize(),up=new THREE.Vector3(0,1,0);
+  let uMin=Infinity,uMax=-Infinity,vMin=Infinity,vMax=-Infinity;
+  for(const p of points){const u=p.dot(forward),w=p.dot(right);uMin=Math.min(uMin,u);uMax=Math.max(uMax,u);vMin=Math.min(vMin,w);vMax=Math.max(vMax,w);}
+  const length=uMax-uMin,width=vMax-vMin,centreV=(vMin+vMax)/2;
+  const origin=forward.clone().multiplyScalar(uMin).addScaledVector(right,centreV).addScaledVector(up,minY);
+  const shoeLength=length*.97+.006,shoeWidth=width*1.06+.006,soleDepth=Math.max(.013,Math.min(.020,(maxY-minY)*.17));
+  // Rounded footprint for the sole.
+  const shape=new THREE.Shape(),radius=Math.min(shoeWidth*.48,shoeLength*.24);
+  shape.moveTo(radius,0);
+  shape.lineTo(shoeLength-radius,0);shape.absarc(shoeLength-radius,shoeWidth/2-radius,radius,-Math.PI/2,Math.PI/2,false);
+  shape.lineTo(radius,shoeWidth);shape.absarc(radius,shoeWidth/2-radius,radius,Math.PI/2,Math.PI*3/2,false);
+  const soleGeo=new THREE.ExtrudeGeometry(shape,{depth:soleDepth,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:2,steps:1});
+  soleGeo.translate(0,0,.002);
+  // Shape x runs heel->toe, shape y across the foot, extrusion becomes up.
+  soleGeo.applyMatrix4(new THREE.Matrix4().makeBasis(forward,right,up).setPosition(origin.clone().addScaledVector(right,-shoeWidth/2)));
+  const soleMat=detailMaterial(shoePalette.sole,.86);
+  const sole=worldPiece(ankle,soleGeo,soleMat);sole.name='Chef shoe sole '+side;
+  // Swept upper: rounded last, high over the instep and low over the toe.
+  const stations=16,segments=10,height=THREE.MathUtils.clamp((maxY-minY)*.92+.010,.07,.13),positions=[],indices=[];
+  for(let i=0;i<=stations;i++){
+   const t=i/stations,w=.5*shoeWidth*Math.pow(Math.max(0,1-Math.pow(2*t-1,6)),1/3)*Math.min(1,t/.05,(1-t)/.05)**.5;
+   const h=height*(.30+.70*Math.exp(-(((t-.28)/.34)**2)));
+   for(let j=0;j<=segments;j++){
+    const a=j/segments*Math.PI;
+    positions.push(t*shoeLength,h*Math.sin(a),w*Math.cos(a));
+   }
+  }
+  for(let i=0;i<stations;i++)for(let j=0;j<segments;j++){
+   const a=i*(segments+1)+j,b=a+segments+1;
+   indices.push(a,b,a+1,b,b+1,a+1);
+  }
+  const upperGeo=new THREE.BufferGeometry();upperGeo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));upperGeo.setIndex(indices);upperGeo.computeVertexNormals();
+  upperGeo.applyMatrix4(new THREE.Matrix4().makeBasis(forward,up,right).setPosition(origin.clone().addScaledVector(up,soleDepth*.8)));
+  const upper=worldPiece(ankle,upperGeo,detailMaterial(shoePalette.upper,.64,.05));upper.name='Chef shoe upper '+side;
+  // Two cross-straps read as laces at fight distance without a texture.
+  for(const t of [.34,.48]){
+   const w=.5*shoeWidth*Math.pow(Math.max(0,1-Math.pow(2*t-1,6)),1/3),h=height*(.30+.70*Math.exp(-(((t-.28)/.34)**2)));
+   const laceGeo=new THREE.BoxGeometry(.012,.006,w*1.35);
+   laceGeo.applyMatrix4(new THREE.Matrix4().makeBasis(forward,up,right).setPosition(origin.clone().addScaledVector(forward,t*shoeLength).addScaledVector(up,soleDepth*.8+h*.97)));
+   const lace=worldPiece(ankle,laceGeo,detailMaterial(shoePalette.lace,.5));lace.name='Chef shoe lace '+side;
+  }
+  root.userData.chefShoes.push({mesh:sole,side});
+ }
  const head=bone('Head');
  const p=head.getWorldPosition(new THREE.Vector3());
  // White toques and Sam's cap follow Rey's low-poly canon.
@@ -138,8 +222,8 @@ export function dressChef(root, skin, fighter) {
   for(let i=0;i<5;i++){const a=i/5*Math.PI*2;detail(head,new THREE.IcosahedronGeometry(.071,0),'#fff5df',new THREE.Vector3(p.x+Math.cos(a)*.06,p.y+.245,p.z+Math.sin(a)*.055));}
  }
  if(fighter.id==='dessert'){
-  detail(head,new THREE.CylinderGeometry(.092,.096,.035,24),'#eda6c1',new THREE.Vector3(p.x,p.y+.16,p.z));
-  detail(head,new THREE.SphereGeometry(.115,20,12),'#f1bfd1',new THREE.Vector3(p.x,p.y+.18,p.z)).scale.y*=.65;
+  detail(head,new THREE.CylinderGeometry(.078,.082,.028,24),'#c96f92',new THREE.Vector3(p.x,p.y+.175,p.z));
+  detail(head,new THREE.SphereGeometry(.098,20,12),'#f4cfdb',new THREE.Vector3(p.x,p.y+.215,p.z)).scale.y*=.62;
  }
  if(fighter.id==='smoke'){
   const crown=detail(head,new THREE.SphereGeometry(.103,24,14,0,Math.PI*2,0,Math.PI/2),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z));
@@ -184,9 +268,9 @@ export function dressChef(root, skin, fighter) {
  }
  if(fighter.id==='dessert'){
   // Soft pleated fabric, with a continuous scalloped rim rather than beads.
-  const ruffle=new THREE.CylinderGeometry(.117,.093,.065,96,4,true),rp=ruffle.attributes.position;
-  for(let i=0;i<rp.count;i++){const a=Math.atan2(rp.getZ(i),rp.getX(i)),t=(rp.getY(i)+.0325)/.065,k=1+Math.sin(a*16)*.075*t;rp.setXYZ(i,rp.getX(i)*k,rp.getY(i)+Math.cos(a*16)*.006*t,rp.getZ(i)*k);}
-  ruffle.computeVertexNormals();detail(head,ruffle,'#eeb1ca',new THREE.Vector3(p.x,p.y+.215,p.z));
+  const ruffle=new THREE.CylinderGeometry(.104,.086,.055,96,4,true),rp=ruffle.attributes.position;
+  for(let i=0;i<rp.count;i++){const a=Math.atan2(rp.getZ(i),rp.getX(i)),t=(rp.getY(i)+.0275)/.055,k=1+Math.sin(a*16)*.075*t;rp.setXYZ(i,rp.getX(i)*k,rp.getY(i)+Math.cos(a*16)*.006*t,rp.getZ(i)*k);}
+  ruffle.computeVertexNormals();detail(head,ruffle,'#eeb1ca',new THREE.Vector3(p.x,p.y+.248,p.z));
  }
  if(fighter.id==='sashimi'){
   // Close scalp shell covers source hair without changing the source face.
@@ -216,22 +300,50 @@ export function dressChef(root, skin, fighter) {
  // Culinary tools are closed profiled meshes, with the grip at the socket.
  // Socket axes are fitted once in the native rest pose; animation owns the hand.
  const chefTools=[];root.userData.chefTools=chefTools;
- const steel=detailMaterial('#9ca8ae',.32,.78),wood=detailMaterial('#60402b',.66),dark=detailMaterial('#41484b',.48,.5);
+ const steel=detailMaterial('#c3ced3',.30,.55),wood=detailMaterial('#60402b',.66),dark=detailMaterial('#41484b',.48,.5);
+ const average=points=>points.reduce((sum,p)=>sum.add(p),new THREE.Vector3()).multiplyScalar(1/Math.max(1,points.length));
+ // The actual skinned fingers, grouped into thumb/index/middle/ring/pinky chains.
+ function fingerChains(hand){
+  const chains={};hand.traverse(o=>{
+   if(!o.isBone)return;const match=o.name.match(/(Thumb|Index|Middle|Ring|Pinky)(\d)$/i);if(!match)return;
+   const key=match[1].toLowerCase();(chains[key]??=[])[+match[2]-1]=o;
+  });
+  for(const key of Object.keys(chains))chains[key]=chains[key].filter(Boolean);
+  return chains;
+ }
+ // Grip channel: the closed fist's own joint ring. The handle crosses the palm
+ // from the pinky heel toward the thumb web, so the existing knuckle curl wraps it.
+ function gripFrame(hand){
+  const chains=fingerChains(hand),points=name=>(chains[name]||[]).map(b=>b.getWorldPosition(new THREE.Vector3()));
+  const fingers=['index','middle','ring','pinky'];
+  const centres=fingers.map(name=>points(name)[1]).filter(Boolean),knuckles=fingers.map(name=>points(name)[0]).filter(Boolean);
+  if(centres.length<3||knuckles.length<3)return null;
+  const thumb=points('thumb')[0]||knuckles[0],pinky=points('pinky')[0]||knuckles[knuckles.length-1];
+  const axis=thumb.clone().sub(pinky).normalize();
+  const tips=fingers.map(name=>points(name)[2]).filter(Boolean);
+  const palm=(tips.length?average(tips):average(centres)).sub(average(knuckles)).normalize();
+  return {centre:average(centres),axis,palm};
+ }
  function tool(side,name){
-  const hand=bone(side+'Hand'),wrist=hand.getWorldPosition(new THREE.Vector3());
-  const socket=piece(hand,new THREE.BufferGeometry(),dark,wrist);socket.name=name;chefTools.push(socket);
-  // Grip lies across the palm, beyond the wrist rather than through the forearm.
-  socket.position.copy(hand.worldToLocal(wrist.clone().add(new THREE.Vector3(side==='Right'?-.04:.04,-.018,.035))));
-  if(side==='Right')socket.rotateZ(Math.PI);
+  const hand=bone(side+'Hand'),frame=gripFrame(hand),wrist=hand.getWorldPosition(new THREE.Vector3());
+  const socket=piece(hand,new THREE.BufferGeometry(),dark,frame?.centre||wrist);socket.name=name;chefTools.push(socket);
   // Compact tools stay outside the cheek through guard/cross recovery.
   // This fit is fixed in the hand: no independent weapon animation.
   socket.scale.multiplyScalar(({taco:.90,ramen:.78,kebab:.78,dessert:.82,sashimi:.85,smoke:.82})[fighter.id]);
-  const hold=side==='Left'?(fighter.id==='taco'?[0,-.35]:[0,0]):({taco:[1.4,-1.05],ramen:[1.55,-1.1],kebab:[1.4,.7],dessert:[.35,0],sashimi:[1.05,0],smoke:[1.4,-.7]})[fighter.id];
-  socket.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(hold[0],0,hold[1])));
+  if(frame){
+   const y=frame.axis.clone().normalize();
+   const z=frame.palm.clone().addScaledVector(y,-frame.palm.dot(y));
+   if(z.lengthSq()<.0001)z.set(0,0,1).addScaledVector(y,-y.z);
+   z.normalize();const x=new THREE.Vector3().crossVectors(y,z).normalize();
+   const world=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+   socket.quaternion.copy(hand.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+  }
   return socket;
  }
  function part(parent,geo,mat,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=false;parent.add(m);return m;}
- function grip(parent,length=.17){part(parent,new THREE.CylinderGeometry(.018,.021,length,12),wood,0,length*.15,0);for(let i=0;i<3;i++)part(parent,new THREE.TorusGeometry(.02,.002,5,12),steel,0,-length*.18+i*.028,0).rotation.x=Math.PI/2;}
+ function grip(parent,length=.17){part(parent,new THREE.CylinderGeometry(.018,.021,length,12),wood,0,length*.15,0);for(let i=0;i<3;i++)part(parent,new THREE.TorusGeometry(.02,.002,5,12),steel,0,-length*.18+i*.028,0).rotation.x=Math.PI/2;parent.userData.gripCentre=length*.15;return parent;}
+ // Slide the socket down its own axis so the handle centre, not the butt, sits in the fist.
+ function seat(parent){const centre=parent.userData.gripCentre||0;parent.position.addScaledVector(new THREE.Vector3(0,1,0).applyQuaternion(parent.quaternion),-centre*parent.scale.y);return parent;}
  function blade(parent,points,depth=.012,mat=steel){const shape=new THREE.Shape();points.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:1,steps:1});geo.translate(0,0,-depth/2);return part(parent,geo,mat);}
  function bowl(parent,radius,depth,y,mat){
   const profile=[];for(let i=0;i<=16;i++){const a=i/16*Math.PI/2;profile.push(new THREE.Vector2(Math.sin(a)*radius,depth*(1-Math.cos(a))));}
@@ -239,34 +351,62 @@ export function dressChef(root, skin, fighter) {
   const m=part(parent,new THREE.LatheGeometry(profile,40),mat,0,y,0);m.rotation.x=Math.PI/2;return m;
  }
  if(fighter.id==='taco'){
-  const spatula=tool('Right','Taco spatula');grip(spatula);
-  const skinGrip=detailMaterial('#c38b60',.76);
-  for(let i=0;i<4;i++){
-   const finger=part(spatula,new THREE.TorusGeometry(.026,.011,6,12,Math.PI*1.65),skinGrip,0,-.038+i*.025,0);
-   finger.rotation.x=Math.PI/2;finger.rotation.z=.25;
-  }
-  const thumb=part(spatula,new THREE.CapsuleGeometry(.014,.045,3,6),skinGrip,.027,.018,.016);thumb.rotation.z=-.65;
-  part(spatula,new THREE.CylinderGeometry(.009,.009,.26,10),steel,0,.20,0);
-  blade(spatula,[[-.045,.30],[-.115,.48],[-.105,.62],[.105,.62],[.115,.48],[.045,.30]],.018);
+  const spatula=tool('Right','Taco spatula');grip(spatula);seat(spatula);
+  part(spatula,new THREE.CylinderGeometry(.009,.009,.20,10),steel,0,.17,0);
+  blade(spatula,[[-.028,.26],[-.062,.38],[-.057,.46],[.057,.46],[.062,.38],[.028,.26]],.009);
  }
  if(fighter.id==='ramen'){
-  const spoon=tool('Right','Ramen long ladle');grip(spoon,.20);part(spoon,new THREE.CylinderGeometry(.014,.014,.78,8),steel,0,.46,0);bowl(spoon,.24,.14,.90,steel);
+  const spoon=tool('Right','Ramen long ladle');grip(spoon,.20);seat(spoon);part(spoon,new THREE.CylinderGeometry(.013,.014,.50,8),steel,0,.38,0);bowl(spoon,.17,.10,.62,steel);
  }
  if(fighter.id==='kebab'){
-  const skewer=tool('Right','Kebab flat skewer');grip(skewer,.19);blade(skewer,[[-.016,.12],[-.016,.87],[0,.99],[.016,.87],[.016,.12]],.009);
-  part(skewer,new THREE.TorusGeometry(.031,.006,8,16),steel,0,-.11,0);
+  const skewer=tool('Right','Kebab flat skewer');grip(skewer,.19);seat(skewer);
+  part(skewer,new THREE.CylinderGeometry(.0065,.0065,.80,6),steel,0,.50,0);
+  part(skewer,new THREE.ConeGeometry(.0065,.09,6),steel,0,.945,0);
+  part(skewer,new THREE.TorusGeometry(.019,.004,6,14),dark,0,.085,0).rotation.x=Math.PI/2;
+  const grilled=detailMaterial('#8a4a29',.78),charred=detailMaterial('#5b2f1c',.85),pepper=detailMaterial('#b23a2a',.70),onion=detailMaterial('#ddceac',.80);
+  for(const [y,mat,sx,sy,sz,ry] of [[.20,grilled,.046,.056,.036,.3],[.32,pepper,.038,.040,.030,-.4],[.44,grilled,.050,.060,.040,.7],[.56,onion,.036,.038,.030,.2],[.68,charred,.046,.052,.036,-.5],[.79,grilled,.040,.046,.032,.9]]){
+   part(skewer,new THREE.BoxGeometry(sx,sy,sz),mat,0,y,0).rotation.y=ry;
+  }
  }
  if(fighter.id==='sashimi'){
-  const knife=tool('Right','Sashimi yanagiba');grip(knife,.17);blade(knife,[[-.018,.105],[-.017,.61],[-.006,.72],[.026,.62],[.029,.11]],.009);
+  const knife=tool('Right','Sashimi yanagiba');grip(knife,.17);seat(knife);blade(knife,[[-.018,.105],[-.017,.61],[-.006,.72],[.026,.62],[.029,.11]],.009);
   part(knife,new THREE.CylinderGeometry(.029,.029,.016,16),dark,0,.11,0);
  }
  if(fighter.id==='smoke')for(const side of ['Right','Left']){
-  const cleaver=tool(side,'Sam '+side+' meat cleaver');grip(cleaver,.18);
+  const cleaver=tool(side,'Sam '+side+' meat cleaver');grip(cleaver,.18);seat(cleaver);
   blade(cleaver,[[-.023,.10],[-.028,.40],[.17,.40],[.18,.14],[.13,.11]],.018);
   // Dark pin and brass rivets give the broad butcher blade a visible scale.
   part(cleaver,new THREE.CylinderGeometry(.009,.009,.022,12),dark,.13,.36,.001).rotation.x=Math.PI/2;
   for(const y of [-.045,.015,.065])part(cleaver,new THREE.SphereGeometry(.005,8,6),steel,0,y,.019);
  }
+ // Curl the real finger bones around each handle once, in hand-local space.
+ // The result is re-applied after every animation, so the fist stays wrapped.
+ const grips={};
+ for(const tool of chefTools){
+  const hand=tool.parent;if(!hand)continue;
+  const chains=fingerChains(hand),rows=grips[hand.name]??=[];
+  const centre=tool.localToWorld(new THREE.Vector3(0,tool.userData.gripCentre||0,0));
+  const axis=tool.localToWorld(new THREE.Vector3(0,1,0)).sub(tool.getWorldPosition(new THREE.Vector3())).normalize();
+  root.updateMatrixWorld(true);
+  for(const name of ['index','middle','ring','pinky','thumb']){
+   // Only the three weighted phalanges are visible; the fourth joint is a
+   // zero-weight leaf with a degenerate rest transform.
+   const chain=(chains[name]||[]).slice(0,3);if(chain.length<3)continue;
+   const tip=()=>chain[chain.length-1].getWorldPosition(new THREE.Vector3());
+   for(let iteration=0;iteration<14;iteration++)for(let i=chain.length-2;i>=0;i--){
+    const joint=chain[i],tipPoint=tip(),pivot=joint.getWorldPosition(new THREE.Vector3()),station=tipPoint.clone().sub(centre).dot(axis);
+    const radial=tipPoint.clone().sub(centre);radial.addScaledVector(axis,-radial.dot(axis));
+    if(radial.lengthSq()<1e-8)radial.set(1,0,0);radial.normalize();
+    const target=centre.clone().addScaledVector(axis,station).addScaledVector(radial,.029);
+    const world=joint.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(tipPoint.clone().sub(pivot).normalize(),target.clone().sub(pivot).normalize()));
+    joint.quaternion.copy(joint.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+    joint.updateMatrixWorld(true);
+   }
+   for(const bone of chain)rows.push({bone,quaternion:bone.quaternion.clone()});
+  }
+ }
+ root.userData.chefGrips=grips;
+ for(const rows of Object.values(grips))for(const {bone,quaternion} of rows)bone.quaternion.copy(quaternion);
  // Jackets are fitted skinned surfaces authored in Blender, sharing the body weights.
  root.userData.chef=true;
 }
@@ -298,7 +438,11 @@ export function clearChefTools(root,camera){
   const tool=hand.children.find(o=>root.userData.chefTools.includes(o));
   const toolUp=tool.localToWorld(new THREE.Vector3(0,.35,0)).sub(tool.getWorldPosition(new THREE.Vector3())).normalize().applyQuaternion(base.clone().invert());
   const upright= sam || spatula && ['idle','block','walk'].includes(root.userData.toolPose);
-  const cost=q=>{let score=(upright?Math.max(0,.75-toolUp.clone().applyQuaternion(q).y)**2*(spatula?2000:20):0)+(useAxis?(1-useAxis.clone().applyQuaternion(q).dot(forward))*.04:0);for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=silhouette&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;const hanging=wok&&p.distanceTo(origin)>.12?Math.max(0,origin.y-.035-p.y):0;score+=hanging*hanging*8+Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*120;}return score;};
+  // A resting ladle keeps its authored shoulder-rest orientation: the wrist
+  // search otherwise swings the bowl behind the head to satisfy the head
+  // ellipse, which reads worse than the small, visually clear overlap.
+  if(ladle&&['idle','block','walk'].includes(root.userData.toolPose))continue;
+  const cost=q=>{let score=(upright?Math.max(0,.75-toolUp.clone().applyQuaternion(q).y)**2*(spatula?2000:20):0)+(useAxis?(1-useAxis.clone().applyQuaternion(q).dot(forward))*.04:0);for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=silhouette&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;const hanging=wok&&p.distanceTo(origin)>.12?Math.max(0,origin.y-.035-p.y):0;score+=hanging*hanging*8+Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*500;}return score;};
   let best=base,bestCost=cost(base);
   // Thrusting blades and the piping nozzle continue the forearm's line. The
   // palm/socket stays fixed; clearance may still turn the wrist off that line.
@@ -312,7 +456,12 @@ export function clearChefTools(root,camera){
   const tip=useAxis?useAxis.clone().applyQuaternion(base):points.reduce((a,b)=>a.lengthSq()>b.lengthSq()?a:b).clone().multiply(scale).applyQuaternion(base).normalize();
   const directions=[...(upright?[new THREE.Vector3(0,1,0)]:[]),...(useAxis?[forward]:[]),origin.clone().sub(head).normalize()];
   for(const x of [-1,0,1])for(const y of [0,.7,1.5])for(const z of [-1,0,1])if(x||y||z)directions.push(new THREE.Vector3(x,y,z).normalize());
+  // A Fibonacci sphere gives the wrist enough choices to clear a face during a
+  // tight punch, where a few axis-aligned candidates can all graze the cheek.
+  for(let i=0;i<48;i++){const z=1-2*(i+.5)/48,r=Math.sqrt(1-z*z),a=i*Math.PI*(3-Math.sqrt(5));directions.push(new THREE.Vector3(Math.cos(a)*r,z,Math.sin(a)*r));}
   for(const direction of directions){const turn=new THREE.Quaternion().setFromUnitVectors(tip,direction),q=base.clone().premultiply(turn),c=cost(q)+base.angleTo(q)*.000001;if(c<bestCost){best=q;bestCost=c;}}
   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(best));root.updateMatrixWorld(true);
  }
+ // Animation owns the arm; the fitted grip owns the fingers.
+ for(const rows of Object.values(root.userData.chefGrips||{}))for(const {bone,quaternion} of rows)bone.quaternion.copy(quaternion);
 }
