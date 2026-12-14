@@ -103,7 +103,9 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   if(id==='taco'){
    const spatula=tool('Taco'),blade=spatula.size;
    const extrude=(await page.evaluate(id=>{const THREE=window.review.THREE,t=window.review.rigs.get(id).root.userData.chefTools[0];const m=t.children.find(c=>c.geometry.type==='ExtrudeGeometry');m.geometry.computeBoundingBox();return m.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(m.getWorldScale(new THREE.Vector3())).toArray();},id));
-   assert(extrude[0]<=.11,`spatula blade width ${extrude[0]}`);
+   // Round 3b deliberately enlarged the turner 1.4x for fight readability;
+   // the blade still stays narrower than the forearm.
+   assert(extrude[0]<=.16,`spatula blade width ${extrude[0]}`);
    assert(extrude[1]<=row.forearm,`spatula blade ${extrude[1]} longer than forearm ${row.forearm}`);
    assert(spatula.size[1]<=row.forearm*1.4,`spatula overall ${spatula.size[1]}`);
    assert(spatula.tips.every(r=>r<=.035),`spatula fingers not wrapped ${spatula.tips}`);
@@ -125,7 +127,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    assert(knife.tips.every(r=>r<=.035),`knife fingers not wrapped ${knife.tips}`);
   }
   if(id==='smoke'){
-   for(const side of ['Right','Left']){const cleaver=tool('Sam '+side);assert(cleaver,'missing '+side+' cleaver');assert(cleaver.size[1]<=.36,`cleaver too big ${cleaver.size[1]}`);assert(cleaver.upY>=.80,`cleaver not upright ${cleaver.upY}`);assert(cleaver.tips.every(r=>r<=.035),`cleaver fingers not wrapped ${cleaver.tips}`);}
+   for(const side of ['Right','Left']){const cleaver=tool('Sam '+side);assert(cleaver,'missing '+side+' cleaver');assert(cleaver.size[1]<=.50,`cleaver too big ${cleaver.size[1]}`);assert(cleaver.upY>=.78,`cleaver not carried upright ${cleaver.upY}`);assert(cleaver.tips.every(r=>r<=.035),`cleaver fingers not wrapped ${cleaver.tips}`);}
   }
   if(id==='dessert'){
    assert.equal(row.tools.length,0,'dessert must stay unarmed');

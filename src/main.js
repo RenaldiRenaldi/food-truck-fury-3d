@@ -860,13 +860,16 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   clips[name]=new THREE.AnimationClip(name,duration,source.tracks.map((t,k)=>t.name.endsWith('.position')?new THREE.VectorKeyframeTrack(t.name,times,data[k]):new THREE.QuaternionKeyframeTrack(t.name,times,data[k])));
   for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}actorRoot.updateMatrixWorld(true);
  };
-  // Turn a held tool in the fist without moving the socket or the arm.
+  // Turn a held tool (or both of Sam's cleavers) in the fist without moving
+  // the socket or the arm.
   const aimTool=(name,desired)=>{
-   const tool=actorRoot.userData.chefTools.find(t=>t.name.startsWith(name));if(!tool)return;
-   const hand=tool.parent,base=hand.getWorldQuaternion(new THREE.Quaternion());
-   const axis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion).applyQuaternion(base);
-   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(base.premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired.clone().normalize()))));
-   actorRoot.updateMatrixWorld(true);
+   const tools=actorRoot.userData.chefTools.filter(t=>t.name.startsWith(name));if(!tools.length)return;
+   for(const tool of tools){
+    const hand=tool.parent,base=hand.getWorldQuaternion(new THREE.Quaternion());
+    const axis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion).applyQuaternion(base);
+    hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(base.premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired.clone().normalize()))));
+    actorRoot.updateMatrixWorld(true);
+   }
   };
  const footVertices=skins.map(mesh=>({mesh,indices:Array.from({length:mesh.geometry.attributes.position.count},(_,i)=>i).filter(i=>{let weight=0;for(let k=0;k<4;k++){const index=mesh.geometry.attributes.skinIndex.getComponent(i,k);if(/(foot|toe)/i.test(mesh.skeleton.bones[index]?.name||''))weight+=mesh.geometry.attributes.skinWeight.getComponent(i,k);}return weight>.5;})}));
  const footFloor=()=>{let low=Infinity;for(const {mesh,indices} of footVertices){mesh.skeleton.update();for(const index of indices){const v=new THREE.Vector3().fromBufferAttribute(mesh.geometry.attributes.position,index);mesh.applyBoneTransform(index,v);v.applyMatrix4(mesh.matrixWorld);low=Math.min(low,v.y);}}return low;};
@@ -976,14 +979,20 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
     actorRoot.updateMatrixWorld(true);
    });
    const hip=hipTarget.getWorldPosition(new THREE.Vector3());
-   const arms={taco:{right:[-.25,.22,.16],left:[.20,.16,.20]},ramen:{right:[-.25,.22,.16],left:[.20,.16,.20]},kebab:{right:[-.25,.22,.16],left:[.20,.16,.20]},dessert:{right:[-.25,.22,.16],left:[.17,.24,.22]},sashimi:{right:[-.25,.22,.16],left:[.20,.16,.20]},smoke:{right:[-.25,.22,.16],left:[.25,.22,.16]}}[fighter.id];
+   // Round 3b: the weapon hand is carried at chest height, in front of the
+   // body, so the tool silhouette clears the torso in the fight profile. The
+   // empty hand keeps its relaxed waist-height swing.
+   const arms={taco:{right:[-.22,.40,.24],left:[.20,.16,.20]},ramen:{right:[-.22,.40,.24],left:[.20,.16,.20]},kebab:{right:[-.22,.40,.24],left:[.20,.16,.20]},dessert:{right:[-.25,.22,.16],left:[.17,.24,.22]},sashimi:{right:[-.22,.40,.24],left:[.20,.16,.20]},smoke:{right:[-.28,.38,.30],left:[.26,.38,.30]}}[fighter.id];
    for(const [side,offset] of Object.entries(arms))reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),hip.clone().add(new THREE.Vector3(...offset)));
-   // Casual carrying angles. Ramen's bowl hangs down-forward; Kebab holds a
-   // stick; Taco's turner rests diagonally. Sam's clearance keeps cleavers up.
-   aimTool('Ramen',new THREE.Vector3(-.18,-.60,.78));
+   // Casual carrying angles. Ramen's bowl leads forward and slightly down
+   // (never near the head); Kebab holds a stick; Taco's turner rests
+   // diagonally; Sam's cleavers angle up and out.
+   aimTool('Ramen',new THREE.Vector3(-.10,-.28,.95));
    aimTool('Kebab',new THREE.Vector3(0,.52,.85));
-   aimTool('Taco',new THREE.Vector3(.05,.55,.84));
+   aimTool('Taco',new THREE.Vector3(.05,.62,.78));
    aimTool('Sashimi',new THREE.Vector3(0,-.30,.95));
+   aimTool('Sam Right',new THREE.Vector3(-.22,.84,.50));
+   aimTool('Sam Left',new THREE.Vector3(.22,.84,.50));
   });
   // Ramen's ladle also stays out of his face while he strikes: the attacking
   // arm keeps its animation and only the wrist turns the bowl away from the head.

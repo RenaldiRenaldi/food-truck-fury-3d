@@ -205,17 +205,17 @@ function marketSky(mood) {
  glow.addColorStop(.7,rain?'rgba(150,165,185,.20)':night?'rgba(220,140,145,.28)':'rgba(255,175,130,.38)');
  glow.addColorStop(1,rain?'rgba(90,105,125,.10)':night?'rgba(110,70,95,.10)':'rgba(150,80,95,.10)');
  g.fillStyle=glow;g.fillRect(0,405,2048,120);
- // Concentrate low cloud banks at 3–12 degrees elevation: the fight camera
+ // Concentrate low cloud banks at 4–14 degrees elevation: the fight camera
  // sees this narrow panorama band above the street, not the zenith.
  for(let i=0;i<(rain?68:night?48:84);i++){
-  const x=i<4?[1390,1480,1610,1690][i]:random()*2248-100,y=i<4?[458,442,466,450][i]:416+random()*70,w=i<4?125:80+random()*150,h=i<4?18:(night?8:12)+random()*(night?13:20);
+  const x=i<6?[1300,1390,1480,1610,1690,1780][i]:random()*2248-100,y=i<6?[432,420,408,428,414,426][i]:392+random()*74,w=i<6?150+random()*60:80+random()*150,h=i<6?20+random()*8:(night?8:12)+random()*(night?13:20);
   const cloud=g.createLinearGradient(0,y-h,0,y+h);
-  cloud.addColorStop(0,rain?'#3c485e':night?'#3a3560':'#5e3f47');
-  cloud.addColorStop(.5,rain?'#68758a':night?'#7a5c86':'#a95f6a');
-  cloud.addColorStop(.75,rain?'#8892a2':night?'#c98a94':'#dc7f80');
-  cloud.addColorStop(.92,rain?'#a3aab5':night?'#d99aa0':'#fba78d');
-  cloud.addColorStop(1,rain?'#b0b5bd':night?'#e6a8ac':'#ffd2a4');
-  g.globalAlpha=.9;g.fillStyle=cloud;g.beginPath();g.moveTo(x-w/2,y+h*.3);
+  cloud.addColorStop(0,rain?'#5a6678':night?'#4a4368':'#e7b2b8');
+  cloud.addColorStop(.5,rain?'#8d99a8':night?'#8a6f92':'#f6c9cc');
+  cloud.addColorStop(.75,rain?'#b3bbc5':night?'#c98fa2':'#ffdcda');
+  cloud.addColorStop(.92,rain?'#d3d7dc':night?'#e8b0b2':'#ffe9e2');
+  cloud.addColorStop(1,rain?'#e2e4e6':night?'#ffd4bc':'#fff4e8');
+  g.globalAlpha=rain?.75:.95;g.fillStyle=cloud;g.beginPath();g.moveTo(x-w/2,y+h*.3);
   g.bezierCurveTo(x-w*.6,y-h*.1,x-w*.3,y-h*.4,x-w*.26,y-h*.25);
   g.bezierCurveTo(x-w*.24,y-h*1.4,x-w*.02,y-h*1.5,x+w*.06,y-h*.65);
   g.bezierCurveTo(x+w*.22,y-h*1.15,x+w*.34,y-h*.5,x+w*.32,y-h*.12);
@@ -231,12 +231,14 @@ function marketSky(mood) {
   g.shadowColor='#ffdbaf';g.shadowBlur=12;g.drawImage(moon,1465,448,32,32);g.shadowBlur=0;
  }
  // Two continuous ridges sit behind the distant street and shophouses.
- // Seeded asymmetric peaks avoid a repetitive sawtooth horizon.
+ // Seeded asymmetric peaks avoid a repetitive sawtooth horizon. The dusk
+ // ridge stays low enough that the cloud bank reads above it in the fight
+ // camera band (the camera only sees roughly 10 degrees above the horizon).
  for(let layer=0;layer<2;layer++){
   g.fillStyle=rain?(layer?'#34394b':'#54596b'):night?(layer?'#292c46':'#4c4563'):(layer?'#241d1f':'#4a3a3a');
   g.beginPath();g.moveTo(0,610);
   for(let x=0;x<=2048;x+=16){
-   const y=((rain||night)?481:528)+layer*13-((rain||night)?44:70)*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-((rain||night)?20:30)*Math.pow(.5+.5*Math.sin(x*.037+1),5);
+   const y=((rain||night)?500:552)+layer*12-((rain||night)?38:52)*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-((rain||night)?18:22)*Math.pow(.5+.5*Math.sin(x*.037+1),5);
    g.lineTo(x,y);
   }
   g.lineTo(2048,650);g.lineTo(0,650);g.closePath();g.fill();
@@ -395,7 +397,11 @@ export function updateMarketAtmosphere(timeSeconds, celebrating=false) {
     spread=THREE.MathUtils.lerp(spread,clap?-.10:.40+second*.18,cheer);
     forward=THREE.MathUtils.lerp(forward,clap?.92:.14+wave*.10,cheer);
    }
-   direction.set(side*spread,rise,forward).normalize();dummy.position.set(px+side*.14*person.scale-lean*.18+direction.x*.17*person.scale,person.y+.45*person.scale+bob+direction.y*.17*person.scale,person.z+direction.z*.17);
+   direction.set(side*spread,rise,forward);
+   // Never leave a visitor's arm parked horizontally sideways: push the
+   // remaining near-horizontal arms up into a wave or down to the hip.
+   if(Math.abs(direction.y)<.32&&Math.abs(direction.z)<.50)direction.y=direction.y<0?-.34:.34;
+   direction.normalize();dummy.position.set(px+side*.14*person.scale-lean*.18+direction.x*.17*person.scale,person.y+.45*person.scale+bob+direction.y*.17*person.scale,person.z+direction.z*.17);
    dummy.quaternion.setFromUnitVectors(up,direction);dummy.scale.setScalar(person.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
   }
  }

@@ -99,6 +99,10 @@ export function dressChef(root, skin, fighter) {
        diffuseColor.rgb=mix(diffuseColor.rgb,apronColor*.86,pocket);
        float pocketSeam=step(abs(c.y-.49),.003)*step(centre,.09)*front*mask;
        diffuseColor.rgb=mix(diffuseColor.rgb,trim,pocketSeam);
+       // Dessert's source gown is a floor-length pink flare that hides both
+       // legs and the tailored trousers. Drop the body surface below the hip;
+       // the separate trouser legs and shoes then own the lower silhouette.
+       ${fighter.id==='dessert'&&/body/i.test(mat.name)?'if(c.y<0.60)discard;':''}
        ${fighter.id==='taco'?"float stripe=mod(floor(c.y*240.0),4.0);vec3 woven=stripe<1.0?vec3(.8,.13,.08):stripe<2.0?vec3(.08,.38,.25):stripe<3.0?vec3(.95,.65,.12):vec3(.08,.28,.48);diffuseColor.rgb=mix(diffuseColor.rgb,woven,straps*front*mask);":''}
        ${fighter.id==='sashimi'?"float wrap=step(abs(centre-(.83-c.y)*.42),.018)*step(.55,c.y)*step(c.y,.83);float sash=step(abs(c.y-.55),.018);diffuseColor.rgb=mix(diffuseColor.rgb,apronColor,max(wrap,sash)*front*mask);":''}
        float buttons=step(abs(centre-.055),.007)*step(.60,c.y)*step(c.y,.79)*step(.6,cos(c.y*190.0));
@@ -128,9 +132,11 @@ export function dressChef(root, skin, fighter) {
   const hp=hip.getWorldPosition(new THREE.Vector3()),kp=knee.getWorldPosition(new THREE.Vector3()),ap=ankle.getWorldPosition(new THREE.Vector3());
   const radius=bodySize.y*(fighter.id==='kebab'?.065:fighter.id==='smoke'?.060:fighter.id==='taco'?.055:.044);
   const joint=detail(knee,new THREE.SphereGeometry(radius*.87,12,8),pantColors[fighter.id],kp,.94);joint.name='Trouser knee seam';
-  for(const [parent,start,end,top,bottom] of [[hip,hp,kp,radius,radius*.82],[knee,kp,ap,radius*.84,radius*.69]]){
+  // The thigh leg runs a little higher than the hip so no skin gap shows
+  // between the waist and the trouser top; the calf keeps its original fit.
+  for(const [parent,start,end,top,bottom,stretch] of [[hip,hp,kp,radius,radius*.82,1.26],[knee,kp,ap,radius*.84,radius*.69,1.12]]){
    const length=start.distanceTo(end),mid=start.clone().add(end).multiplyScalar(.5);
-   const garment=detail(parent,new THREE.CylinderGeometry(top,bottom,length*1.12,12),pantColors[fighter.id],mid,.94);
+   const garment=detail(parent,new THREE.CylinderGeometry(top,bottom,length*stretch,12),pantColors[fighter.id],mid,.94);
    const worldQ=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),start.clone().sub(end).normalize());
    garment.quaternion.copy(parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(worldQ));garment.name='Tailored full-length trousers';
   }
@@ -311,9 +317,9 @@ export function dressChef(root, skin, fighter) {
  // Culinary tools are closed profiled meshes, with the grip at the socket.
  // Socket axes are fitted once in the native rest pose; animation owns the hand.
  const chefTools=[];root.userData.chefTools=chefTools;
- const steel=detailMaterial('#c3ced3',.30,.55),wood=detailMaterial('#60402b',.66),dark=detailMaterial('#41484b',.48,.5);
+ const steel=detailMaterial('#d3dde1',.28,.52),wood=detailMaterial('#60402b',.66),dark=detailMaterial('#41484b',.48,.5);
  // Bright edge steel keeps the two small tools readable at fight distance.
- const brightSteel=detailMaterial('#eef5f7',.22,.38);brightSteel.emissive=new THREE.Color('#46565e');brightSteel.emissiveIntensity=.35;
+ const brightSteel=detailMaterial('#f7fbfc',.20,.36);brightSteel.emissive=new THREE.Color('#5c6f78');brightSteel.emissiveIntensity=.45;
  const average=points=>points.reduce((sum,p)=>sum.add(p),new THREE.Vector3()).multiplyScalar(1/Math.max(1,points.length));
  // The actual skinned fingers, grouped into thumb/index/middle/ring/pinky chains.
  function fingerChains(hand){
@@ -366,18 +372,19 @@ export function dressChef(root, skin, fighter) {
  if(fighter.id==='taco'){
   const spatula=tool('Right','Taco spatula');grip(spatula);seat(spatula);
   // One-hand turner: short neck, blade about the length of the forearm.
-  part(spatula,new THREE.CylinderGeometry(.008,.009,.075,10),steel,0,.19,0);
-  blade(spatula,[[-.022,.21],[-.046,.28],[-.044,.36],[.044,.36],[.046,.28],[.022,.21]],.009,brightSteel);
+  // Round 3b: blade enlarged 1.4x so the turner reads in the fight silhouette.
+  part(spatula,new THREE.CylinderGeometry(.009,.010,.09,10),steel,0,.20,0);
+  blade(spatula,[[-.031,.22],[-.064,.31],[-.062,.43],[.062,.43],[.064,.31],[.031,.22]],.009,brightSteel);
   // Dark spine gives the bright blade an edge against the dusk sky.
-  part(spatula,new THREE.BoxGeometry(.088,.009,.015),dark,0,.356,0);
+  part(spatula,new THREE.BoxGeometry(.123,.009,.015),dark,0,.425,0);
  }
  if(fighter.id==='ramen'){
-  // Short serving ladle: the bowl sits just past the fist so it never reads
-  // as an aerial. It is carried low, bowl down-forward.
+  // Serving ladle: the bowl sits just past the fist so it never reads as an
+  // aerial. Round 3b: bowl and handle enlarged 1.4x for fight readability.
   const spoon=tool('Right','Ramen long ladle');grip(spoon,.15);seat(spoon);
-  part(spoon,new THREE.CylinderGeometry(.011,.012,.29,8),steel,0,.225,0);bowl(spoon,.102,.060,.355,brightSteel);
+  part(spoon,new THREE.CylinderGeometry(.013,.014,.385,8),steel,0,.255,0);bowl(spoon,.143,.084,.44,brightSteel);
   // Dark rim keeps the bowl's silhouette legible when it faces the camera.
-  part(spoon,new THREE.TorusGeometry(.109,.004,6,24),dark,0,.355,.060);
+  part(spoon,new THREE.TorusGeometry(.152,.005,6,24),dark,0,.44,.084);
  }
  if(fighter.id==='kebab'){
   const skewer=tool('Right','Kebab flat skewer');grip(skewer,.13);seat(skewer);
@@ -398,9 +405,11 @@ export function dressChef(root, skin, fighter) {
  }
  if(fighter.id==='smoke')for(const side of ['Right','Left']){
   const cleaver=tool(side,'Sam '+side+' meat cleaver');grip(cleaver,.15);seat(cleaver);
-  blade(cleaver,[[-.018,.09],[-.022,.31],[.125,.31],[.132,.12],[.10,.10]],.014);
+  // Round 3b: the butcher blade is 1.4x taller and wider; the rivets and pin
+  // move with it so the cleaver keeps a readable scale at fight distance.
+  blade(cleaver,[[-.025,.09],[-.031,.398],[.175,.398],[.185,.132],[.14,.104]],.014);
   // Dark pin and brass rivets give the broad butcher blade a visible scale.
-  part(cleaver,new THREE.CylinderGeometry(.007,.007,.020,12),dark,.10,.28,.001).rotation.x=Math.PI/2;
+  part(cleaver,new THREE.CylinderGeometry(.007,.007,.020,12),dark,.14,.356,.001).rotation.x=Math.PI/2;
   for(const y of [-.04,.012,.058])part(cleaver,new THREE.SphereGeometry(.0045,8,6),steel,0,y,.016);
  }
  // Curl the real finger bones around each handle once, in hand-local space.
@@ -477,9 +486,11 @@ export function clearChefTools(root,camera){
   const tool=hand.children.find(o=>root.userData.chefTools.includes(o));
   const resting=['idle','block','walk'].includes(root.userData.toolPose);
   // A stick or knife is carried casually at rest; only a strike lines it up.
-  const activeAxis=useAxis&&(!/Kebab flat skewer|Sashimi yanagiba/.test(tool.name)||!resting)?useAxis:null;
+  const activeAxis=useAxis&&(!/Kebab flat skewer|Sashimi yanagiba|Sam /.test(tool.name)||!resting)?useAxis:null;
   const toolUp=tool.localToWorld(new THREE.Vector3(0,.35,0)).sub(tool.getWorldPosition(new THREE.Vector3())).normalize().applyQuaternion(base.clone().invert());
-  const upright= sam;
+  // At rest the aimed wrist owns the carry angle; the upright rule only
+  // applies while a cleaver is actually being used.
+  const upright= sam&&!resting;
   // At rest, a flat blade or bowl should face the camera rather than edge-on.
   const faceTool=spatula||ladle;
   const toolLocal=faceTool?base.clone().invert().multiply(tool.getWorldQuaternion(new THREE.Quaternion())):null;
@@ -487,6 +498,13 @@ export function clearChefTools(root,camera){
   const cost=q=>{let score=(upright?Math.max(0,.95-toolUp.clone().applyQuaternion(q).y)**2*(sam?80:20):0)+(activeAxis?(1-activeAxis.clone().applyQuaternion(q).dot(forward))*(tool.name==='Kebab flat skewer'?.5:.04):0);if(faceTool&&viewDir&&resting){const flat=new THREE.Vector3(0,0,1).applyQuaternion(q.clone().multiply(toolLocal)).dot(viewDir);score+=(1-Math.abs(flat))**2*.18;const gripUp=new THREE.Vector3(0,1,0).applyQuaternion(q.clone().multiply(toolLocal)),limit=Math.cos(85*Math.PI/180);score+=Math.max(0,limit-gripUp.dot(forward))**2*2.0;}
    for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=silhouette&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;const hanging=wok&&p.distanceTo(origin)>.12?Math.max(0,origin.y-.035-p.y):0;const high=ladle?Math.max(0,p.y-(origin.y+.14)):0;score+=hanging*hanging*8+high*high*40+Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2*(ladle?8:sam?6:1)+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*500;}return score;};
   let best=base,bestCost=cost(base);
+  // A carried cleaver that already clears the face keeps the aimed wrist:
+  // otherwise the projected-cheek term flattens the rear blade in idle.
+  if(resting&&sam){
+   let clear=true;
+   for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(base).add(origin),d=p.clone().sub(head);if(Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2)<1.1){clear=false;break;}}
+   if(clear)continue;
+  }
   // Thrusting blades and the piping nozzle continue the forearm's line. The
   // palm/socket stays fixed; clearance may still turn the wrist off that line.
   if(activeAxis){const aligned=base.clone().premultiply(new THREE.Quaternion().setFromUnitVectors(activeAxis.clone().applyQuaternion(base),forward)),score=cost(aligned);if(score<bestCost){best=aligned;bestCost=score;}}
