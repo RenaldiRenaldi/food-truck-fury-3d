@@ -860,6 +860,14 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   clips[name]=new THREE.AnimationClip(name,duration,source.tracks.map((t,k)=>t.name.endsWith('.position')?new THREE.VectorKeyframeTrack(t.name,times,data[k]):new THREE.QuaternionKeyframeTrack(t.name,times,data[k])));
   for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}actorRoot.updateMatrixWorld(true);
  };
+  // Turn a held tool in the fist without moving the socket or the arm.
+  const aimTool=(name,desired)=>{
+   const tool=actorRoot.userData.chefTools.find(t=>t.name.startsWith(name));if(!tool)return;
+   const hand=tool.parent,base=hand.getWorldQuaternion(new THREE.Quaternion());
+   const axis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion).applyQuaternion(base);
+   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(base.premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired.clone().normalize()))));
+   actorRoot.updateMatrixWorld(true);
+  };
  const footVertices=skins.map(mesh=>({mesh,indices:Array.from({length:mesh.geometry.attributes.position.count},(_,i)=>i).filter(i=>{let weight=0;for(let k=0;k<4;k++){const index=mesh.geometry.attributes.skinIndex.getComponent(i,k);if(/(foot|toe)/i.test(mesh.skeleton.bones[index]?.name||''))weight+=mesh.geometry.attributes.skinWeight.getComponent(i,k);}return weight>.5;})}));
  const footFloor=()=>{let low=Infinity;for(const {mesh,indices} of footVertices){mesh.skeleton.update();for(const index of indices){const v=new THREE.Vector3().fromBufferAttribute(mesh.geometry.attributes.position,index);mesh.applyBoneTransform(index,v);v.applyMatrix4(mesh.matrixWorld);low=Math.min(low,v.y);}}return low;};
  let referenceFloor;
@@ -939,6 +947,56 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   const q=hand.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired));
   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
  });
+  // Rey round 2: one relaxed idle pass on every chef. The stance opens out of
+  // the deep ready crouch (knees retain a slight bend), the pelvis rocks a few
+  // degrees for weight shift, and both arms settle into natural low positions
+  // instead of the shared stiff guard. The existing idle track is rebaked; no
+  // clip is added and the attack/block/hit clips are untouched.
+  bake('idle',clips.idle,clips.idle.duration,p=>{
+   const sway=Math.sin(p*Math.PI*2);
+   const feet=['left','right'].map(side=>world(joint(side+'foot')));
+   // Rock the pelvis around the forward axis, countering at the chest so the
+   // head stays level; this is the visible weight shift.
+   const up=new THREE.Vector3(0,1,0);
+   turnBone(hipTarget,up,up.clone().applyAxisAngle(new THREE.Vector3(0,0,1),sway*.018));
+   turnBone(spine,up,up.clone().applyAxisAngle(new THREE.Vector3(0,0,1),-sway*.011));
+   // Soft breathing bob through the chest, cancelled at the neck so the face
+   // stays level. It reads as a slight bounce without moving the planted feet.
+   const breathe=Math.sin(p*Math.PI*4);
+   turnBone(spine,new THREE.Vector3(1,0,0),new THREE.Vector3(1,breathe*.007,0).normalize());
+   turnBone(head,new THREE.Vector3(1,0,0),new THREE.Vector3(1,-breathe*.004,0).normalize());
+   // A wider, slightly forward base extends the legs out of the crouch while
+   // keeping each sole at the same floor height.
+   ['left','right'].forEach((side,k)=>{
+    const foot=joint(side+'foot'),target=feet[k].clone().add(new THREE.Vector3(k===0?.062:-.062,0,.072));
+    target.y=feet[k].y;
+    reach(joint(side+'upleg'),joint(side+'leg'),foot,target);
+    const q=new THREE.Quaternion().fromArray(actorRoot.userData.neutralSoles[k].rotation).premultiply(actorRoot.getWorldQuaternion(new THREE.Quaternion()));
+    foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
+    actorRoot.updateMatrixWorld(true);
+   });
+   const hip=hipTarget.getWorldPosition(new THREE.Vector3());
+   const arms={taco:{right:[-.25,.22,.16],left:[.20,.16,.20]},ramen:{right:[-.25,.22,.16],left:[.20,.16,.20]},kebab:{right:[-.25,.22,.16],left:[.20,.16,.20]},dessert:{right:[-.25,.22,.16],left:[.17,.24,.22]},sashimi:{right:[-.25,.22,.16],left:[.20,.16,.20]},smoke:{right:[-.25,.22,.16],left:[.25,.22,.16]}}[fighter.id];
+   for(const [side,offset] of Object.entries(arms))reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),hip.clone().add(new THREE.Vector3(...offset)));
+   // Casual carrying angles. Ramen's bowl hangs down-forward; Kebab holds a
+   // stick; Taco's turner rests diagonally. Sam's clearance keeps cleavers up.
+   aimTool('Ramen',new THREE.Vector3(-.18,-.60,.78));
+   aimTool('Kebab',new THREE.Vector3(0,.52,.85));
+   aimTool('Taco',new THREE.Vector3(.05,.55,.84));
+   aimTool('Sashimi',new THREE.Vector3(0,-.30,.95));
+  });
+  // Ramen's ladle also stays out of his face while he strikes: the attacking
+  // arm keeps its animation and only the wrist turns the bowl away from the head.
+  if(fighter.id==='ramen')for(const name of ['punch','cross','launch']){
+   bake(name,clips[name],clips[name].duration,p=>{
+    const headP=world(head),hand=joint('righthand'),handP=world(hand);
+    const near=handP.distanceTo(headP)<.60;
+    if(near){const away=handP.clone().sub(headP);away.y=0;away.normalize();reach(joint('rightarm'),joint('rightforearm'),hand,handP.clone().addScaledVector(away,.06).add(new THREE.Vector3(0,-.16,.03)));}
+    const aimed=world(hand);
+    const desired=near?aimed.clone().sub(headP).setY(Math.min(aimed.y-headP.y,-.10)).normalize():new THREE.Vector3(-.18,-.60,.78);
+    aimTool('Ramen',desired);
+   });
+  }
  const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:25,fighter,retargetMap:nameMap};
  actorRoot.visible=false;return rig;
 }
@@ -1651,7 +1709,8 @@ function ultimateEmitter(root,fighter){
  }
  const tool=root.userData.chefTools[0];
  if(!tool){const hand=findBone(root,'RightHand');return {point:hand.getWorldPosition(new THREE.Vector3()),name:'RightHand'};}
- const tip={feast:.39,noodles:.62,skewers:.99,sugar:-.2575,water:.72}[fighter.fx];
+ // Tips follow the simplified tools: short ladle bowl, kebab point, yanagiba tip.
+ const tip={feast:.39,noodles:.38,skewers:.42,sugar:-.2575,water:.43}[fighter.fx];
  return {point:tool.localToWorld(new THREE.Vector3(0,tip,0)),name:tool.name};
 }
 function drawUltimateFX(g,b,u,q,w,h,p){

@@ -10,8 +10,8 @@ let lastAtmosphereUpdate = 0;
 const stringBulbs = [];
 const marketMood = {
  senja: {
-  background: '#35213b', fog: '#4b3047', fogDensity: .027,
-  sky: '#ffd7b7', ground: '#a596a5', hemi: 1.12,
+  background: '#3a2a2c', fog: '#5e4140', fogDensity: .027,
+  sky: '#ffd7b7', ground: '#9a7f76', hemi: 1.12,
   key: '#ffd0a2', keyPower: 3.05, teal: '#55dfd0', tealPower: 66,
   warm: '#ff8c61', warmPower: 65, floor: '#353944', roughness: .78, metalness: .02,
   lantern: '#f27935', lanternPower: 1.25, bulbs: ['#ffbf69', '#ff699e', '#7effe7']
@@ -192,7 +192,7 @@ function marketSky(mood) {
  const g=c.getContext('2d'),rain=mood==='hujan',night=mood==='festival';
  let seed=47219;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
  const gradient=g.createLinearGradient(0,0,0,1024);
- for(const [stop,color]of (rain?[[0,'#101e38'],[.42,'#273750'],[.49,'#657082'],[.54,'#887d85'],[1,'#343448']]:night?[[0,'#101a3c'],[.43,'#202e59'],[.48,'#51466c'],[.53,'#a86a80'],[.57,'#d99384'],[1,'#443148']]:[[0,'#152447'],[.42,'#374369'],[.465,'#8b6486'],[.50,'#da8c99'],[.535,'#ffbc8d'],[.58,'#efab80'],[1,'#60415c']])){gradient.addColorStop(stop,color);}
+ for(const [stop,color]of (rain?[[0,'#101e38'],[.42,'#273750'],[.49,'#657082'],[.54,'#887d85'],[1,'#343448']]:night?[[0,'#101a3c'],[.43,'#202e59'],[.48,'#51466c'],[.53,'#a86a80'],[.57,'#d99384'],[1,'#443148']]:[[0,'#15264a'],[.34,'#2e4066'],[.40,'#6b5564'],[.44,'#b06e70'],[.47,'#dd8875'],[.50,'#f6a176'],[.53,'#ffc08c'],[.57,'#ffd2a1'],[.62,'#eaa87f'],[1,'#5c403a']])){gradient.addColorStop(stop,color);}
  g.fillStyle=gradient;g.fillRect(0,0,c.width,c.height);
  // Stars sit behind clouds; rain intentionally hides the celestial layer.
  if(!rain)for(let i=0;i<(night?460:235);i++){
@@ -207,14 +207,14 @@ function marketSky(mood) {
  g.fillStyle=glow;g.fillRect(0,405,2048,120);
  // Concentrate low cloud banks at 3–12 degrees elevation: the fight camera
  // sees this narrow panorama band above the street, not the zenith.
- for(let i=0;i<(rain?68:48);i++){
-  const x=i<4?[1390,1480,1610,1690][i]:random()*2248-100,y=i<4?[458,442,466,450][i]:428+random()*58,w=i<4?125:60+random()*120,h=i<4?18:8+random()*13;
+ for(let i=0;i<(rain?68:night?48:64);i++){
+  const x=i<4?[1390,1480,1610,1690][i]:random()*2248-100,y=i<4?[458,442,466,450][i]:420+random()*66,w=i<4?125:60+random()*130,h=i<4?18:(night?8:10)+random()*(night?13:17);
   const cloud=g.createLinearGradient(0,y-h,0,y+h);
-  cloud.addColorStop(0,rain?'#3c485e':night?'#3a3560':'#4a4a72');
-  cloud.addColorStop(.5,rain?'#68758a':night?'#7a5c86':'#8d6489');
-  cloud.addColorStop(.75,rain?'#8892a2':night?'#c98a94':'#c98a92');
-  cloud.addColorStop(.92,rain?'#a3aab5':night?'#d99aa0':'#efb0a2');
-  cloud.addColorStop(1,rain?'#b0b5bd':night?'#e6a8ac':'#ffd0a4');
+  cloud.addColorStop(0,rain?'#3c485e':night?'#3a3560':'#5c4e52');
+  cloud.addColorStop(.5,rain?'#68758a':night?'#7a5c86':'#a56d75');
+  cloud.addColorStop(.75,rain?'#8892a2':night?'#c98a94':'#d98d85');
+  cloud.addColorStop(.92,rain?'#a3aab5':night?'#d99aa0':'#f6ac93');
+  cloud.addColorStop(1,rain?'#b0b5bd':night?'#e6a8ac':'#ffd3a6');
   g.globalAlpha=.9;g.fillStyle=cloud;g.beginPath();g.moveTo(x-w/2,y+h*.3);
   g.bezierCurveTo(x-w*.6,y-h*.1,x-w*.3,y-h*.4,x-w*.26,y-h*.25);
   g.bezierCurveTo(x-w*.24,y-h*1.4,x-w*.02,y-h*1.5,x+w*.06,y-h*.65);
@@ -233,10 +233,10 @@ function marketSky(mood) {
  // Two continuous ridges sit behind the distant street and shophouses.
  // Seeded asymmetric peaks avoid a repetitive sawtooth horizon.
  for(let layer=0;layer<2;layer++){
-  g.fillStyle=rain?(layer?'#34394b':'#54596b'):night?(layer?'#292c46':'#4c4563'):(layer?'#34394f':'#6a607e');
+  g.fillStyle=rain?(layer?'#34394b':'#54596b'):night?(layer?'#292c46':'#4c4563'):(layer?'#282224':'#42383a');
   g.beginPath();g.moveTo(0,610);
   for(let x=0;x<=2048;x+=16){
-   const y=481+layer*14-44*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-20*Math.pow(.5+.5*Math.sin(x*.037+1),5);
+   const y=((rain||night)?481:535)+layer*16-((rain||night)?44:52)*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-((rain||night)?20:22)*Math.pow(.5+.5*Math.sin(x*.037+1),5);
    g.lineTo(x,y);
   }
   g.lineTo(2048,650);g.lineTo(0,650);g.closePath();g.fill();
