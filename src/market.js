@@ -192,7 +192,7 @@ function marketSky(mood) {
  const g=c.getContext('2d'),rain=mood==='hujan',night=mood==='festival';
  let seed=47219;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
  const gradient=g.createLinearGradient(0,0,0,1024);
- for(const [stop,color]of (rain?[[0,'#101e38'],[.42,'#273750'],[.49,'#657082'],[.54,'#887d85'],[1,'#343448']]:night?[[0,'#101a3c'],[.43,'#202e59'],[.48,'#51466c'],[.53,'#a86a80'],[.57,'#d99384'],[1,'#443148']]:[[0,'#1a2a4a'],[.30,'#334268'],[.36,'#7a4f5a'],[.40,'#c06a68'],[.43,'#e8866f'],[.46,'#f9a474'],[.49,'#ffba88'],[.53,'#ffcf9f'],[.58,'#f5b489'],[.64,'#e39a7a'],[1,'#5c403a']])){gradient.addColorStop(stop,color);}
+ for(const [stop,color]of (rain?[[0,'#101e38'],[.42,'#273750'],[.49,'#657082'],[.54,'#887d85'],[1,'#343448']]:night?[[0,'#101a3c'],[.43,'#202e59'],[.48,'#51466c'],[.53,'#a86a80'],[.57,'#d99384'],[1,'#443148']]:[[0,'#16233f'],[.30,'#2f3d61'],[.36,'#6d4452'],[.40,'#8f4351'],[.43,'#b2545c'],[.46,'#d97168'],[.49,'#ef9270'],[.53,'#ffb184'],[.58,'#f6a97e'],[.64,'#e39a7a'],[1,'#4a3430']])){gradient.addColorStop(stop,color);}
  g.fillStyle=gradient;g.fillRect(0,0,c.width,c.height);
  // Stars sit behind clouds; rain intentionally hides the celestial layer.
  if(!rain)for(let i=0;i<(night?460:235);i++){
@@ -207,7 +207,7 @@ function marketSky(mood) {
  g.fillStyle=glow;g.fillRect(0,405,2048,120);
  // Concentrate low cloud banks at 4–14 degrees elevation: the fight camera
  // sees this narrow panorama band above the street, not the zenith.
- for(let i=0;i<(rain?68:night?48:84);i++){
+ for(let i=0;i<(rain?68:night?48:0);i++){
   const x=i<6?[1300,1390,1480,1610,1690,1780][i]:random()*2248-100,y=i<6?[432,420,408,428,414,426][i]:392+random()*74,w=i<6?150+random()*60:80+random()*150,h=i<6?20+random()*8:(night?8:12)+random()*(night?13:20);
   const cloud=g.createLinearGradient(0,y-h,0,y+h);
   cloud.addColorStop(0,rain?'#5a6678':night?'#4a4368':'#e7b2b8');
@@ -221,6 +221,26 @@ function marketSky(mood) {
   g.bezierCurveTo(x+w*.22,y-h*1.15,x+w*.34,y-h*.5,x+w*.32,y-h*.12);
   g.bezierCurveTo(x+w*.62,y-h*.35,x+w*.57,y+h*.4,x+w*.4,y+h*.5);
   g.bezierCurveTo(x+w*.1,y+h*.9,x-w*.3,y+h*.55,x-w/2,y+h*.3);g.fill();
+ }
+ if(!rain&&!night){
+  // Dusk cloud banks with crisp edges, drawn inside the band the fight camera
+  // actually sees (v .47-.58, canvas y 430-543): a flat shaded base, a pink
+  // body and a lit crown, so they read as clouds rather than a brighter sky.
+  const bank=(x,y,w,h)=>{
+   const base=y+h*.30,puffs=[[-.34,.06,.26,.40],[-.16,-.22,.25,.58],[.02,-.34,.22,.66],[.21,-.16,.24,.50],[.38,.02,.18,.34]];
+   const layer=(dy,scale,color)=>{
+    g.fillStyle=color;g.beginPath();
+    for(const [dx,py,rx,ry] of puffs)g.ellipse(x+dx*w,base+py*h+dy,Math.max(1,rx*w*scale),Math.max(1,ry*h*scale),0,0,Math.PI*2);
+    g.rect(x-w*.5,base+dy-h*.05,w,h*.05);g.fill();
+   };
+   layer(h*.11,1,'#a85b68');
+   layer(h*.02,1,'#dc8f95');
+   layer(-h*.10,.82,'#f4bfbc');
+   layer(-h*.20,.55,'#ffe6da');
+  };
+  const banks=[[1365,456,170,22],[1580,438,200,26],[1730,460,120,16]];
+  for(let x=90;x<2048;x+=260+random()*160)banks.push([x,432+random()*30,130+random()*90,16+random()*8]);
+  for(const [x,y,w,h] of banks.sort((a,b)=>a[1]-b[1]))bank(x,y,w,h);
  }
  g.globalAlpha=1;
  if(!rain){

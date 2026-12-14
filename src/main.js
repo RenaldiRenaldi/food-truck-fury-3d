@@ -982,7 +982,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    // Round 3b: the weapon hand is carried at chest height, in front of the
    // body, so the tool silhouette clears the torso in the fight profile. The
    // empty hand keeps its relaxed waist-height swing.
-   const arms={taco:{right:[-.22,.40,.24],left:[.20,.16,.20]},ramen:{right:[-.22,.40,.24],left:[.20,.16,.20]},kebab:{right:[-.22,.40,.24],left:[.20,.16,.20]},dessert:{right:[-.25,.22,.16],left:[.17,.24,.22]},sashimi:{right:[-.22,.40,.24],left:[.20,.16,.20]},smoke:{right:[-.28,.38,.30],left:[.26,.38,.30]}}[fighter.id];
+   const arms={taco:{right:[-.22,.40,.24],left:[.20,.16,.20]},ramen:{right:[-.22,.40,.24],left:[.20,.16,.20]},kebab:{right:[-.22,.40,.24],left:[.20,.16,.20]},dessert:{right:[-.25,.22,.16],left:[.17,.24,.22]},sashimi:{right:[-.22,.40,.24],left:[.20,.16,.20]},smoke:{right:[-.27,.39,.32],left:[.30,.36,.18]}}[fighter.id];
    for(const [side,offset] of Object.entries(arms))reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),hip.clone().add(new THREE.Vector3(...offset)));
    // Casual carrying angles. Ramen's bowl leads forward and slightly down
    // (never near the head); Kebab holds a stick; Taco's turner rests
@@ -991,8 +991,10 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    aimTool('Kebab',new THREE.Vector3(0,.52,.85));
    aimTool('Taco',new THREE.Vector3(.05,.62,.78));
    aimTool('Sashimi',new THREE.Vector3(0,-.30,.95));
-   aimTool('Sam Right',new THREE.Vector3(-.22,.84,.50));
-   aimTool('Sam Left',new THREE.Vector3(.22,.84,.50));
+   // Sam's cleavers are staggered fore and aft so both blades read separately
+   // in the side-on fight silhouette instead of stacking into one blade.
+   aimTool('Sam Right',new THREE.Vector3(-.20,.82,.55));
+   aimTool('Sam Left',new THREE.Vector3(.20,.82,-.30));
   });
   // Ramen's ladle also stays out of his face while he strikes: the attacking
   // arm keeps its animation and only the wrist turns the bowl away from the head.
