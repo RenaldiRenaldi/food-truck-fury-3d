@@ -35,7 +35,7 @@ const marketMood = {
 // frame as the fight travels. This changes scenery only, never the fight camera.
 export function frameMarketSign(camera){
  if(!marketSign)return;
- marketSign.scale.setScalar(1);marketSign.position.set(0,2.05,-3.4);camera.updateMatrixWorld(true);
+ marketSign.scale.setScalar(1);marketSign.position.set(0,1.95,-3.4);camera.updateMatrixWorld(true);
  const project=x=>new THREE.Vector3(x,marketSign.position.y,marketSign.position.z).project(camera);
  const left=project(-1.05),right=project(1.05),centre=project(0);
  const half=(right.x-left.x)/2,safe=.92-half;
@@ -192,7 +192,7 @@ function marketSky(mood) {
  const g=c.getContext('2d'),rain=mood==='hujan',night=mood==='festival';
  let seed=47219;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
  const gradient=g.createLinearGradient(0,0,0,1024);
- for(const [stop,color]of (rain?[[0,'#101e38'],[.42,'#273750'],[.49,'#657082'],[.54,'#887d85'],[1,'#343448']]:night?[[0,'#101a3c'],[.43,'#202e59'],[.48,'#51466c'],[.53,'#a86a80'],[.57,'#d99384'],[1,'#443148']]:[[0,'#15264a'],[.34,'#2e4066'],[.40,'#6b5564'],[.44,'#b06e70'],[.47,'#dd8875'],[.50,'#f6a176'],[.53,'#ffc08c'],[.57,'#ffd2a1'],[.62,'#eaa87f'],[1,'#5c403a']])){gradient.addColorStop(stop,color);}
+ for(const [stop,color]of (rain?[[0,'#101e38'],[.42,'#273750'],[.49,'#657082'],[.54,'#887d85'],[1,'#343448']]:night?[[0,'#101a3c'],[.43,'#202e59'],[.48,'#51466c'],[.53,'#a86a80'],[.57,'#d99384'],[1,'#443148']]:[[0,'#1a2a4a'],[.30,'#334268'],[.36,'#7a4f5a'],[.40,'#c06a68'],[.43,'#e8866f'],[.46,'#f9a474'],[.49,'#ffba88'],[.53,'#ffcf9f'],[.58,'#f5b489'],[.64,'#e39a7a'],[1,'#5c403a']])){gradient.addColorStop(stop,color);}
  g.fillStyle=gradient;g.fillRect(0,0,c.width,c.height);
  // Stars sit behind clouds; rain intentionally hides the celestial layer.
  if(!rain)for(let i=0;i<(night?460:235);i++){
@@ -207,14 +207,14 @@ function marketSky(mood) {
  g.fillStyle=glow;g.fillRect(0,405,2048,120);
  // Concentrate low cloud banks at 3–12 degrees elevation: the fight camera
  // sees this narrow panorama band above the street, not the zenith.
- for(let i=0;i<(rain?68:night?48:64);i++){
-  const x=i<4?[1390,1480,1610,1690][i]:random()*2248-100,y=i<4?[458,442,466,450][i]:420+random()*66,w=i<4?125:60+random()*130,h=i<4?18:(night?8:10)+random()*(night?13:17);
+ for(let i=0;i<(rain?68:night?48:84);i++){
+  const x=i<4?[1390,1480,1610,1690][i]:random()*2248-100,y=i<4?[458,442,466,450][i]:416+random()*70,w=i<4?125:80+random()*150,h=i<4?18:(night?8:12)+random()*(night?13:20);
   const cloud=g.createLinearGradient(0,y-h,0,y+h);
-  cloud.addColorStop(0,rain?'#3c485e':night?'#3a3560':'#5c4e52');
-  cloud.addColorStop(.5,rain?'#68758a':night?'#7a5c86':'#a56d75');
-  cloud.addColorStop(.75,rain?'#8892a2':night?'#c98a94':'#d98d85');
-  cloud.addColorStop(.92,rain?'#a3aab5':night?'#d99aa0':'#f6ac93');
-  cloud.addColorStop(1,rain?'#b0b5bd':night?'#e6a8ac':'#ffd3a6');
+  cloud.addColorStop(0,rain?'#3c485e':night?'#3a3560':'#5e3f47');
+  cloud.addColorStop(.5,rain?'#68758a':night?'#7a5c86':'#a95f6a');
+  cloud.addColorStop(.75,rain?'#8892a2':night?'#c98a94':'#dc7f80');
+  cloud.addColorStop(.92,rain?'#a3aab5':night?'#d99aa0':'#fba78d');
+  cloud.addColorStop(1,rain?'#b0b5bd':night?'#e6a8ac':'#ffd2a4');
   g.globalAlpha=.9;g.fillStyle=cloud;g.beginPath();g.moveTo(x-w/2,y+h*.3);
   g.bezierCurveTo(x-w*.6,y-h*.1,x-w*.3,y-h*.4,x-w*.26,y-h*.25);
   g.bezierCurveTo(x-w*.24,y-h*1.4,x-w*.02,y-h*1.5,x+w*.06,y-h*.65);
@@ -233,10 +233,10 @@ function marketSky(mood) {
  // Two continuous ridges sit behind the distant street and shophouses.
  // Seeded asymmetric peaks avoid a repetitive sawtooth horizon.
  for(let layer=0;layer<2;layer++){
-  g.fillStyle=rain?(layer?'#34394b':'#54596b'):night?(layer?'#292c46':'#4c4563'):(layer?'#282224':'#42383a');
+  g.fillStyle=rain?(layer?'#34394b':'#54596b'):night?(layer?'#292c46':'#4c4563'):(layer?'#241d1f':'#4a3a3a');
   g.beginPath();g.moveTo(0,610);
   for(let x=0;x<=2048;x+=16){
-   const y=((rain||night)?481:535)+layer*16-((rain||night)?44:52)*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-((rain||night)?20:22)*Math.pow(.5+.5*Math.sin(x*.037+1),5);
+   const y=((rain||night)?481:528)+layer*13-((rain||night)?44:70)*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-((rain||night)?20:30)*Math.pow(.5+.5*Math.sin(x*.037+1),5);
    g.lineTo(x,y);
   }
   g.lineTo(2048,650);g.lineTo(0,650);g.closePath();g.fill();
@@ -279,19 +279,23 @@ export function createMarketLife(scene) {
  const head=new THREE.InstancedMesh(new THREE.SphereGeometry(.13,9,7),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.88}),places.length);
  const armL=new THREE.InstancedMesh(new THREE.CylinderGeometry(.045,.06,.36,6),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.84}),places.length);
  const armR=new THREE.InstancedMesh(new THREE.CylinderGeometry(.045,.06,.36,6),armL.material,places.length);
- const hair=new THREE.InstancedMesh(new THREE.SphereGeometry(.134,9,6,0,Math.PI*2,0,Math.PI*.48),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.95}),places.length);
+ const hair=new THREE.InstancedMesh(new THREE.SphereGeometry(.134,9,6,0,Math.PI*2,0,Math.PI*.44),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.95}),places.length);
  for(const [mesh,name]of [[body,'market-crowd-body'],[head,'market-crowd-head'],[armL,'market-crowd-left-arm'],[armR,'market-crowd-right-arm'],[hair,'market-crowd-hair']]){
   mesh.name=name;mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=false;scene.add(mesh);
  }
  // Shared transparent facial decal: eyes with highlights, brows and a curved smile.
  // One instanced draw for all faces; no external assets or per-person materials.
  const faceCanvas=document.createElement('canvas');faceCanvas.width=faceCanvas.height=128;
- const faceInk=faceCanvas.getContext('2d');faceInk.fillStyle='#271c24';
- for(const x of [36,92]){faceInk.beginPath();faceInk.ellipse(x,45,8,11,0,0,Math.PI*2);faceInk.fill();faceInk.fillRect(x-10,24,19,4);}
- faceInk.fillStyle='#fff7e4';for(const x of [38,94]){faceInk.beginPath();faceInk.arc(x,42,3,0,Math.PI*2);faceInk.fill();}
- faceInk.strokeStyle='#65362c';faceInk.lineWidth=6;faceInk.lineCap='round';faceInk.beginPath();faceInk.arc(64,69,27,.15,Math.PI-.15);faceInk.stroke();
+ const faceInk=faceCanvas.getContext('2d');faceInk.fillStyle='#221419';
+ // Big friendly eyes with a catchlight survive at arena distance.
+ for(const x of [35,93]){faceInk.beginPath();faceInk.ellipse(x,46,10,13,0,0,Math.PI*2);faceInk.fill();faceInk.fillRect(x-12,23,23,5);}
+ faceInk.fillStyle='#fff8e8';for(const x of [37,95]){faceInk.beginPath();faceInk.arc(x,42,3.6,0,Math.PI*2);faceInk.fill();}
+ // Rosy cheeks and one broad open smile read as a face, not a blank disc.
+ faceInk.fillStyle='rgba(226,120,110,.55)';for(const x of [22,106]){faceInk.beginPath();faceInk.arc(x,72,9,0,Math.PI*2);faceInk.fill();}
+ faceInk.fillStyle='#5b2a2a';faceInk.beginPath();faceInk.arc(64,66,31,.18,Math.PI-.18);faceInk.lineTo(64,66);faceInk.fill();
+ faceInk.fillStyle='#fff1e0';faceInk.beginPath();faceInk.arc(64,66,26,.22,Math.PI-.22);faceInk.lineTo(64,66);faceInk.fill();
  const faceMap=new THREE.CanvasTexture(faceCanvas);faceMap.colorSpace=THREE.SRGBColorSpace;
- const face=new THREE.InstancedMesh(new THREE.PlaneGeometry(.225,.205),new THREE.MeshBasicMaterial({map:faceMap,transparent:true,depthWrite:false}),places.length);
+ const face=new THREE.InstancedMesh(new THREE.PlaneGeometry(.225,.205),new THREE.MeshBasicMaterial({map:faceMap,transparent:true,depthWrite:false}),places.length);face.material.toneMapped=false;
  const brim=new THREE.InstancedMesh(new THREE.CylinderGeometry(.18,.18,.025,10),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.85}),places.length);
  const jackets=['#ee8767','#78abd9','#efca75','#b499db','#67c6b0','#db85ac','#eee3cd'];
  const skins=['#dca77f','#f0c5a0','#a86e52','#f1cbb1','#80503e'];
@@ -373,13 +377,25 @@ export function updateMarketAtmosphere(timeSeconds, celebrating=false) {
   dummy.scale.setScalar(person.hat?person.scale:0);dummy.updateMatrix();crowd.brim.setMatrixAt(i,dummy.matrix);
   for(let armIndex=0;armIndex<2;armIndex++){
    const side=armIndex===0?-1:1,mesh=armIndex===0?crowd.armL:crowd.armR;
-   const wave=Math.sin(time*(tempo+1.1)+phase+armIndex*1.9);
-   let rise=-.85+wave*.12,spread=.32,forward=.04;
-   if(person.idle===1){rise=.10;spread=-.9+.85*(.5+.5*Math.sin(time*6+phase));forward=.7;} // clap
-   if(person.idle===2&&armIndex===i%2){rise=.9+wave*.15;spread=.42;} // one arm up
-   if(person.vendor){rise=-.22+wave*.2;spread=.5;forward=.32;}
-   rise=THREE.MathUtils.lerp(rise,1.0+wave*.18,cheer);spread=THREE.MathUtils.lerp(spread,.45+wave*.2,cheer);
-   direction.set(side*spread,rise,forward+.09*wave).normalize();dummy.position.set(px+side*.14*person.scale-lean*.18+direction.x*.17*person.scale,person.y+.45*person.scale+bob+direction.y*.17*person.scale,person.z+direction.z*.17);
+   const wave=Math.sin(time*(tempo+1.1)+phase+armIndex*1.9),second=Math.sin(time*(tempo*.79)+phase*1.7+armIndex*2.3);
+   // Every visitor keeps a different idle verb, and none parks an arm in a
+   // stiff horizontal T-pose: arms hang, point forward or reach up.
+   let rise=-.78+wave*.10,spread=.26+second*.08,forward=.06+.05*wave;
+   const idle=person.idle;
+   if(idle===0){rise=armIndex===0?-.62+wave*.08:-.24+wave*.24;spread=.34;forward=.14+.12*wave;} // hip + loose wave
+   else if(idle===1){rise=.28+wave*.12;spread=-.34;forward=.86+wave*.06;} // clap in front
+   else if(idle===2){rise=armIndex===i%2?1.02+wave*.16:-.58;spread=armIndex===i%2?.26:.38;forward=armIndex===i%2?.20:.10;} // one arm up
+   else if(idle===3){rise=.70+wave*.20;spread=.48+second*.14;forward=.24;} // both arms up, bouncing
+   else {rise=armIndex===0?.10+wave*.12:-.70;spread=armIndex===0?.20:.38;forward=armIndex===0?.80:.08;} // point and talk
+   if(person.vendor){rise=-.46+wave*.14;spread=.32;forward=.54;} // wipe the counter
+   if(person.walker){rise=-.72+wave*.08;spread=.22;forward=armIndex?.30:-.30;} // walk swing
+   if(cheer>.05){
+    const clap=idle===1;
+    rise=THREE.MathUtils.lerp(rise,clap?.52+wave*.16:1.06+wave*.22,cheer);
+    spread=THREE.MathUtils.lerp(spread,clap?-.10:.40+second*.18,cheer);
+    forward=THREE.MathUtils.lerp(forward,clap?.92:.14+wave*.10,cheer);
+   }
+   direction.set(side*spread,rise,forward).normalize();dummy.position.set(px+side*.14*person.scale-lean*.18+direction.x*.17*person.scale,person.y+.45*person.scale+bob+direction.y*.17*person.scale,person.z+direction.z*.17);
    dummy.quaternion.setFromUnitVectors(up,direction);dummy.scale.setScalar(person.scale);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
   }
  }

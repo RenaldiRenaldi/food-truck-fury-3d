@@ -2,7 +2,7 @@
 // real production rigs and the real market, reads geometry/pixels, and writes
 // screenshots without ever displaying an image.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),http=require('http'),assert=require('node:assert/strict');
-const out=process.env.TEST_OUTPUT||'shots/simplify-20261214/audit';fs.mkdirSync(out,{recursive:true});
+const out=process.env.TEST_OUTPUT||'shots/ronde3-20261215/audit';fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://local').pathname,f=path.resolve('.'+(name==='/'?'/index.html':name));fs.readFile(f,(e,b)=>{res.writeHead(e?404:200,{'Content-Type':f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':f.endsWith('.css')?'text/css':'application/octet-stream'});res.end(e?'missing':b);});});
 (async()=>{
  await new Promise(r=>server.listen(8066,'127.0.0.1',r));let browser;const report={mode:'script-based geometry/pixel inspection; images written but never opened',chefs:{},market:{},errors:[]};
@@ -33,17 +33,26 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
     const box=new THREE.Box3().setFromObject(t),size=box.getSize(new THREE.Vector3());
     let faceGap=Infinity;for(const p of points){const d=p.clone().sub(head);faceGap=Math.min(faceGap,Math.sqrt((d.x/.20)**2+(d.y/.24)**2+(d.z/.20)**2));}
     const hand=t.parent,toolUp=new THREE.Vector3(0,1,0).applyQuaternion(t.getWorldQuaternion(new THREE.Quaternion())),forearm=w(find('righthand')).sub(w(find('rightforearm'))).normalize();
-    const tips=[];
+    const tips=[],bends=[];
     for(const name of ['Index','Middle','Ring','Pinky','Thumb']){
      let b=hand.children.find(c=>c.name.toLowerCase().includes(name.toLowerCase()));const chain=[];while(b&&chain.length<3){chain.push(b);b=b.children.find(c=>c.isBone&&c.name.toLowerCase().includes(name.toLowerCase()));}
      if(chain.length<3)continue;const centre=t.localToWorld(new THREE.Vector3(0,t.userData.gripCentre||0,0)),axis=t.localToWorld(new THREE.Vector3(0,1,0)).sub(t.getWorldPosition(new THREE.Vector3())).normalize(),d=chain[2].getWorldPosition(new THREE.Vector3()).sub(centre);d.addScaledVector(axis,-d.dot(axis));tips.push(+d.length().toFixed(4));
+     const a=chain[0].getWorldPosition(new THREE.Vector3()),m=chain[1].getWorldPosition(new THREE.Vector3()),e=chain[2].getWorldPosition(new THREE.Vector3());bends.push(+(m.clone().sub(a).angleTo(e.clone().sub(m))*180/Math.PI).toFixed(1));
     }
     let cubes=0,cubeVolume=0,largestCube=0,coneHeight=0,shaftVolume=0;
     t.children.forEach(c=>{const s=c.geometry.boundingBox?.getSize(new THREE.Vector3()).multiply(c.getWorldScale(new THREE.Vector3()))||new THREE.Vector3();if(c.geometry.type==='BoxGeometry'){cubes++;cubeVolume+=s.x*s.y*s.z;largestCube=Math.max(largestCube,s.x,s.y,s.z);}if(c.geometry.type==='ConeGeometry')coneHeight=Math.max(coneHeight,s.y);if(c.geometry.type==='CylinderGeometry'&&s.y>s.x*4)shaftVolume+=Math.PI*(s.x/2)**2*s.y;});
     const bowlMesh=t.children.find(c=>c.geometry.type==='LatheGeometry');
-    row.tools.push({name:t.name,size:size.toArray().map(v=>+v.toFixed(3)),maxY:+box.max.y.toFixed(3),minY:+box.min.y.toFixed(3),faceGap:+faceGap.toFixed(3),axisAngleToForearm:+(toolUp.angleTo(forearm)*180/Math.PI).toFixed(1),upY:+toolUp.y.toFixed(3),tips,cubes,cubeVolume:+cubeVolume.toFixed(6),largestCube:+largestCube.toFixed(3),coneHeight:+coneHeight.toFixed(3),shaftVolume:+shaftVolume.toFixed(6),bowl:bowlMesh?bowlMesh.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(3)):null,hand:hand.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(3))});
+    row.tools.push({name:t.name,bends,size:size.toArray().map(v=>+v.toFixed(3)),maxY:+box.max.y.toFixed(3),minY:+box.min.y.toFixed(3),faceGap:+faceGap.toFixed(3),axisAngleToForearm:+(toolUp.angleTo(forearm)*180/Math.PI).toFixed(1),upY:+toolUp.y.toFixed(3),tips,cubes,cubeVolume:+cubeVolume.toFixed(6),largestCube:+largestCube.toFixed(3),coneHeight:+coneHeight.toFixed(3),shaftVolume:+shaftVolume.toFixed(6),bowl:bowlMesh?bowlMesh.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(3)):null,hand:hand.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(3))});
    }
    const hb=find('head');hb.children.forEach(o=>{if(o.isMesh)row.hats.push({name:o.name||o.geometry.type,color:o.material?.color?.getHexString?.(),y:+o.getWorldPosition(new THREE.Vector3()).y.toFixed(3),z:+o.getWorldPosition(new THREE.Vector3()).z.toFixed(3)});});
+   // Round 3: no protruding orange straps/belt box, fist shape, hand skin.
+   row.orangeStraps=[];root.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){const hex=m.color?.getHexString?.();if(['f7a04a','bd8930','ffd66c'].includes(hex))row.orangeStraps.push(hex+':'+(o.name||o.geometry.type));}});
+   row.skinHandVerts=0;row.skinMaskMax=0;row.skinShader=false;
+   root.traverse(m=>{if(m.isSkinnedMesh){const a=m.geometry.attributes.chefSkin;if(a)for(let i=0;i<a.count;i++){const v=a.getX(i);row.skinMaskMax=Math.max(row.skinMaskMax,v);if(v>.5)row.skinHandVerts++;}}const ms=Array.isArray(m.material)?m.material:[m.material];for(const mat of ms)if(mat?.onBeforeCompile&&/skinColor/.test(mat.onBeforeCompile.toString()))row.skinShader=true;});
+   const cam=window.review.camera;cam.updateMatrixWorld(true);
+   const headTop=head.clone();headTop.y+=.34;
+   const ph=headTop.clone().project(cam),pf=new THREE.Vector3(0,.01,0).project(cam);
+   row.framing={head:[+ph.x.toFixed(3),+ph.y.toFixed(3)],foot:[+pf.x.toFixed(3),+pf.y.toFixed(3)]};
    row.facePatch=!!hb.children.find(o=>o.name==='Dessert clear forehead');
    let foreheadMaskCount=0;root.traverse(m=>{if(!m.isSkinnedMesh)return;const mats=Array.isArray(m.material)?m.material:[m.material];if(!mats.some(x=>/head/i.test(x.name)))return;const g=m.geometry;m.skeleton.update();for(let i=0;i<g.attributes.position.count;i+=2){const v=new THREE.Vector3().fromBufferAttribute(g.attributes.position,i);m.applyBoneTransform(i,v);v.applyMatrix4(m.matrixWorld).sub(head);if(v.z>.045&&v.y>.088&&v.y<.165&&Math.abs(v.x)<.115)foreheadMaskCount++;}});
    row.foreheadMaskCount=foreheadMaskCount;
@@ -77,6 +86,11 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   assert(row.swayX>=.004,`${id}: idle does not shift weight (${row.swayX})`);
   assert(row.bobY>=.002,`${id}: idle has no bounce (${row.bobY})`);
   for(const t of row.tools)assert(t.faceGap>=1.0,`${id}/${t.name}: tool in face ${t.faceGap}`);
+  // Round 3: every tool hand is a closed fist, not a claw.
+  for(const t of row.tools)assert(Math.min(...t.bends)>=85,`${id}/${t.name}: fingers not in a fist ${t.bends}`);
+  assert.deepEqual(row.orangeStraps,[],`${id}: orange strap/belt pieces ${row.orangeStraps}`);
+  assert(row.framing.head[1]<.95&&Math.abs(row.framing.foot[1])<.95&&row.framing.head[1]>row.framing.foot[1],`${id}: not framed head-to-toe ${JSON.stringify(row.framing)}`);
+  if(id==='sashimi'){assert(row.skinHandVerts>100,`sashimi hand skin vertices ${row.skinHandVerts}`);assert(row.skinShader,'sashimi hand skin shader missing');}
   if(id==='ramen'){
    const ladle=tool('Ramen');
    assert(ladle.size[1]<=.42,`ladle too tall ${ladle.size[1]}`);
@@ -126,12 +140,13 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    for(const t of atk.tools)assert(t.faceGap>=1.10,`${id}/${clip}/${f}: ladle enters face ${t.faceGap}`);
   }
   report.chefs[id]=row;console.log('CHEF PASS',id,JSON.stringify({knees:row.knees,elbows:row.elbows,swayX:row.swayX,tools:row.tools.map(t=>({name:t.name,size:t.size,faceGap:t.faceGap,upY:t.upY,axis:t.axisAngleToForearm,cubes:t.cubes,largest:t.largestCube,bowl:t.bowl}))}));
-  await page.evaluate(id=>window.review.pose(id,'idle',0.05,true,1),id);await page.screenshot({path:`${out}/${id}-idle-close.png`});
+  // Full-body head-to-toe audit still, not a hand close-up.
+  await page.evaluate(id=>window.review.pose(id,'idle',0.05,false,1),id);await page.screenshot({path:`${out}/${id}-idle.png`});
   }
   // Real market: crowd face decal outside the head sphere, and the fight-view
   // sky band must be orange-pink dusk (not purple) with visible cloud and ridge.
   await page.goto('http://127.0.0.1:8066/tests/market-review.html');await page.waitForFunction(()=>window.marketReview?.scene);
-  const market=await page.evaluate(()=>{
+  const market=await page.evaluate(async()=>{
    const {scene,THREE}=window.marketReview,face=scene.getObjectByName('market-crowd-smiling-face'),head=scene.getObjectByName('market-crowd-head');
    const fm=new THREE.Matrix4(),hm=new THREE.Matrix4(),fp=new THREE.Vector3(),hp=new THREE.Vector3(),gaps=[];
    for(let i=0;i<face.count;i++){face.getMatrixAt(i,fm);head.getMatrixAt(i,hm);fp.setFromMatrixPosition(fm);hp.setFromMatrixPosition(hm);gaps.push(fp.distanceTo(hp));}
@@ -148,7 +163,16 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,pct=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length*p)];};
    const warm=rs.filter((r,i)=>r>bs[i]+20&&r>gs[i]+8&&ls[i]>60).length;
    const purple=rs.filter((r,i)=>bs[i]>r+8&&bs[i]>gs[i]+15).length;
-   return {crowdCount:face.count,faceGapMin:Math.min(...gaps),skyView:{samples:ls.length,vMin:+Math.min(...vs).toFixed(3),vMax:+Math.max(...vs).toFixed(3),meanR:+mean(rs).toFixed(1),meanG:+mean(gs).toFixed(1),meanB:+mean(bs).toFixed(1),meanL:+mean(ls).toFixed(1),sd:+Math.sqrt(ls.reduce((s,l)=>s+(l-mean(ls))**2,0)/ls.length).toFixed(1),warmFrac:+(warm/ls.length).toFixed(3),purpleFrac:+(purple/ls.length).toFixed(3),p05:+pct(ls,.05).toFixed(1),p95:+pct(ls,.95).toFixed(1),cloudFrac:+(ls.filter(l=>l>105).length/ls.length).toFixed(3),ridgeFrac:+(ls.filter(l=>l<58).length/ls.length).toFixed(3)},skyName:sky.name,hasMap:!!sky.material.map};
+   // Crowd arms sampled over several beats: no stiff sideways T-pose, and the
+   // painted smile/eyes must carry real ink at arena distance.
+   const armMeshes=['market-crowd-left-arm','market-crowd-right-arm'].map(n=>scene.getObjectByName(n)).filter(Boolean);
+   const tmpM=new THREE.Matrix4(),tmpP=new THREE.Vector3(),tmpQ=new THREE.Quaternion(),tmpS=new THREE.Vector3();
+   let armSamples=0,tPose=0;const dir=new THREE.Vector3();
+   for(const t of [.4,1.3,2.6,3.9,5.2,6.8]){window.marketReview.updateMarketAtmosphere(t);await new Promise(r=>setTimeout(r,40));for(const mesh of armMeshes)for(let i=0;i<mesh.count;i++){mesh.getMatrixAt(i,tmpM);tmpM.decompose(tmpP,tmpQ,tmpS);dir.set(0,1,0).applyQuaternion(tmpQ);armSamples++;if(Math.abs(dir.y)<.32&&Math.abs(dir.z)<.45)tPose++;}}
+   const fc=face.material.map.image,fctx=fc.getContext('2d');
+   const ink=(y,h)=>{const a=fctx.getImageData(0,y,128,h).data;let n=0;for(let i=0;i<a.length;i+=4)if(a[i]<90&&a[i+1]<80&&a[i+2]<80)n++;return n/(a.length/4);};
+   const crowd={armSamples,tPoseFrac:+(tPose/armSamples).toFixed(3),eyeInk:+ink(20,45).toFixed(3),smileInk:+ink(60,55).toFixed(3)};
+   return {crowd,crowdCount:face.count,faceGapMin:Math.min(...gaps),skyView:{samples:ls.length,vMin:+Math.min(...vs).toFixed(3),vMax:+Math.max(...vs).toFixed(3),meanR:+mean(rs).toFixed(1),meanG:+mean(gs).toFixed(1),meanB:+mean(bs).toFixed(1),meanL:+mean(ls).toFixed(1),sd:+Math.sqrt(ls.reduce((s,l)=>s+(l-mean(ls))**2,0)/ls.length).toFixed(1),warmFrac:+(warm/ls.length).toFixed(3),purpleFrac:+(purple/ls.length).toFixed(3),p05:+pct(ls,.05).toFixed(1),p95:+pct(ls,.95).toFixed(1),cloudFrac:+(ls.filter(l=>l>105).length/ls.length).toFixed(3),ridgeFrac:+(ls.filter(l=>l<58).length/ls.length).toFixed(3)},skyName:sky.name,hasMap:!!sky.material.map};
   });
   assert(market.crowdCount>0,'crowd missing');assert(market.faceGapMin>.134,`crowd face inside head ${market.faceGapMin}`);assert(market.hasMap,'sky texture missing');
   const view=market.skyView;
@@ -159,8 +183,10 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   assert(view.purpleFrac<.08,`fight sky reads purple ${view.purpleFrac}`);
   assert(view.sd>12,`sky fight view is a flat wash sd=${view.sd}`);
   assert(view.p95-view.p05>40,`no cloud/ridge contrast ${view.p05}..${view.p95}`);
-  assert(view.cloudFrac>.05,`clouds not visible ${view.cloudFrac}`);
-  assert(view.ridgeFrac>.01,`mountains not visible ${view.ridgeFrac}`);
+  assert(view.cloudFrac>.10,`clouds not visible ${view.cloudFrac}`);
+  assert(view.ridgeFrac>.04,`mountains not visible ${view.ridgeFrac}`);
+  assert(market.crowd.tPoseFrac<.12,`crowd arms too stiff ${market.crowd.tPoseFrac}`);
+  assert(market.crowd.eyeInk>.01&&market.crowd.smileInk>.02,`crowd face not readable ${JSON.stringify(market.crowd)}`);
   report.market=market;
   // Real 1024x576 fight frame: write the screenshot, then read its top strip
   // back through a canvas so the sky claim is checked on the shipped view.
