@@ -843,10 +843,12 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   const q=b.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(from.normalize(),to.normalize()));
   b.quaternion.copy(b.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));actorRoot.updateMatrixWorld(true);
  };
- const reach=(a,b,c,target)=>{
+ const reach=(a,b,c,target,poleDir)=>{
   const A=world(a),B=world(b),C=world(c),l1=A.distanceTo(B),l2=B.distanceTo(C);
   const dir=target.clone().sub(A),d=THREE.MathUtils.clamp(dir.length(),Math.abs(l1-l2)+.001,(l1+l2)*.995);dir.normalize();
-  let pole=B.clone().sub(A).addScaledVector(dir,-B.clone().sub(A).dot(dir));
+  // Optional pole: idle arms pass down-and-out so elbows hug the ribs and
+  // forearms rise to the fist (natural guard), never elbow-up/forearm-hanging.
+  let pole=poleDir?poleDir.clone():B.clone().sub(A);pole.addScaledVector(dir,-pole.dot(dir));
   if(pole.length()<.001)pole.set(0,0,1).addScaledVector(dir,-dir.z);
   pole.normalize();const along=(l1*l1-l2*l2+d*d)/(2*d);
   const elbow=A.clone().addScaledVector(dir,along).addScaledVector(pole,Math.sqrt(Math.max(0,l1*l1-along*along)));
@@ -949,16 +951,16 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    const shoulder=world(joint(side+'arm')),headP=world(head);
    // Bent elbows, fists in close: the old far-forward target locked Sam's
    // front arm straight and stiff (Rey screenshot 15 Dec).
-   reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.34:-.34),headP.y-.44,shoulder.z+.24));
+   reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.06:-.06),headP.y-.40,shoulder.z+.30),new THREE.Vector3(side==='left'?.55:-.55,-1,-.15));
   }
  });
  if(fighter.id==='taco')bake('idle',clips.idle,clips.idle.duration,p=>{
   const shoulder=world(joint('rightarm')),headP=world(head);
-  reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),new THREE.Vector3(shoulder.x-.30,headP.y-.42,shoulder.z+.40));
+  reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),new THREE.Vector3(shoulder.x-.08,headP.y-.46,shoulder.z+.34),new THREE.Vector3(-.55,-1,-.15));
  });
  if(fighter.id==='ramen')bake('idle',clips.idle,clips.idle.duration,p=>{
   const hand=joint('righthand'),shoulder=world(joint('rightarm'));
-  reach(joint('rightarm'),joint('rightforearm'),hand,shoulder.clone().add(new THREE.Vector3(-.14,-.20,.28))); // grip ref: fist at waist height, ladle forward, bowl clear of head
+  reach(joint('rightarm'),joint('rightforearm'),hand,shoulder.clone().add(new THREE.Vector3(-.08,-.34,.32)),new THREE.Vector3(-.55,-1,-.15)); // grip ref: fist at waist height, ladle forward, bowl clear of head
   const tool=actorRoot.userData.chefTools[0];
   const localAxis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion);
   const axis=localAxis.clone().applyQuaternion(hand.getWorldQuaternion(new THREE.Quaternion()));
@@ -970,7 +972,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   // tool leading forward -- not up at the throat in the bare guard.
   if(fighter.id==='kebab'||fighter.id==='sashimi')bake('idle',clips.idle,clips.idle.duration,p=>{
    const shoulder=world(joint('rightarm'));
-   reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),shoulder.clone().add(new THREE.Vector3(-.16,-.24,.30)));
+   reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),shoulder.clone().add(new THREE.Vector3(-.08,-.36,.32)),new THREE.Vector3(-.55,-1,-.15));
   });
   // Dec 11 correction: the idle body/stance is the original captured guard
   // (plus the pre-Dec-14 per-chef weapon-hand carries above). No pelvis rock,
@@ -983,7 +985,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    // at chin height instead of a stiff straight arm, head upright instead
    // of pushed forward. Pose only — Dec 11 body proportions unchanged.
    const headP=world(head),lShoulder=world(joint('leftarm'));
-   reach(joint('leftarm'),joint('leftforearm'),joint('lefthand'),new THREE.Vector3(lShoulder.x+.16,headP.y-.42,lShoulder.z+.30));
+   reach(joint('leftarm'),joint('leftforearm'),joint('lefthand'),new THREE.Vector3(lShoulder.x-.02,headP.y-.34,lShoulder.z+.32),new THREE.Vector3(.55,-1,-.15));
    const neck=joint('neck');
    if(neck)turnBone(neck,new THREE.Vector3(0,0,1).applyQuaternion(neck.getWorldQuaternion(new THREE.Quaternion())),new THREE.Vector3(0,.22,.97).normalize());
    aimTool('Ramen',new THREE.Vector3(-.20,-.30,.93));

@@ -432,13 +432,6 @@ export function dressChef(root, skin, fighter) {
  }
  function part(parent,geo,mat,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=false;parent.add(m);return m;}
  function grip(parent,length=.16){part(parent,new THREE.CylinderGeometry(.016,.018,length,12),wood,0,length*.30,0);for(let i=0;i<3;i++)part(parent,new THREE.TorusGeometry(.0175,.002,5,12),steel,0,length*.08+i*.028,0).rotation.x=Math.PI/2;parent.userData.gripCentre=length*.30;
-  // Visible wrapped fingers (Rey hand zoom 15 Dec): four skin finger rings
-  // close around the handle at the grip centre plus a thumb bar across the
-  // front, so the fist reads as fingers wrapping the handle — never a flat
-  // palm laid over it or fingertips dangling below it.
-  const skinMat=detailMaterial('#c99d79',.62);
-  for(let i=0;i<4;i++){const f=part(parent,new THREE.TorusGeometry(.0195,.0088,8,18),skinMat,0,length*.30+(i-1.5)*.020,0);f.rotation.x=Math.PI/2;f.name='Wrapped finger '+(i+1);}
-  const thumb=part(parent,new THREE.CapsuleGeometry(.0085,.034,4,10),skinMat,.004,length*.30+.038,.020);thumb.rotation.z=.9;thumb.rotation.x=.35;thumb.name='Wrapped thumb';
   return parent;}
  // Slide the socket down its own axis so the handle centre, not the butt, sits in the fist.
  function seat(parent){const centre=parent.userData.gripCentre||0;parent.position.addScaledVector(new THREE.Vector3(0,1,0).applyQuaternion(parent.quaternion),-centre*parent.scale.y);return parent;}

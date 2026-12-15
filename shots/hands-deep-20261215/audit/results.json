@@ -1,0 +1,1394 @@
+{
+  "mode": "script-based geometry/pixel inspection; images written but never opened",
+  "chefs": {
+    "taco": {
+      "head": [
+        -0.18878658077574995,
+        1.6255363170185497,
+        -0.002558909847667757
+      ],
+      "tools": [
+        {
+          "name": "Taco spatula",
+          "bends": [
+            95.5,
+            106,
+            121.4,
+            91.4,
+            124.3
+          ],
+          "axis": [
+            -0.394,
+            0.901,
+            0.183
+          ],
+          "size": [
+            0.297,
+            0.388,
+            0.183
+          ],
+          "maxY": 1.375,
+          "minY": 0.987,
+          "faceGap": 2.147,
+          "axisAngleToForearm": 61.3,
+          "upY": 0.901,
+          "tips": [
+            0.0304,
+            0.0304,
+            0.0304,
+            0.0304,
+            0.0333
+          ],
+          "cubes": 1,
+          "cubeVolume": 0.000019,
+          "largestCube": 0.125,
+          "coneHeight": 0,
+          "shaftVolume": 0,
+          "bowl": null,
+          "hand": [
+            -0.238,
+            1.192,
+            0.141
+          ]
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe sole Left",
+          "minY": 0.001,
+          "maxY": 0.0329
+        },
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.02,
+          "maxY": 0.1647
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1459,
+          "maxY": 0.1548
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.124,
+          "maxY": 0.1329
+        },
+        {
+          "name": "Chef shoe sole Right",
+          "minY": 0.0012,
+          "maxY": 0.0457
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0346,
+          "maxY": 0.1896
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1667,
+          "maxY": 0.1799
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1418,
+          "maxY": 0.155
+        }
+      ],
+      "hats": [
+        {
+          "name": "CylinderGeometry",
+          "color": "fff6e8",
+          "y": 1.809,
+          "z": -0.041
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "fffaf0",
+          "y": 1.896,
+          "z": -0.059
+        },
+        {
+          "name": "Taco mustache and goatee",
+          "color": "2c2018",
+          "y": 1.626,
+          "z": -0.003
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.689,
+          "z": 0.026
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.724,
+          "z": 0.106
+        }
+      ],
+      "knees": {
+        "left": 111.1,
+        "right": 97.4
+      },
+      "elbows": {
+        "left": 71.6,
+        "right": 89.7
+      },
+      "forearm": 0.39,
+      "hands": {
+        "left": [
+          -0.2784984102378054,
+          1.3227641146266504,
+          0.6170925063775364
+        ],
+        "right": [
+          -0.237703924087248,
+          1.19176118294739,
+          0.14069624720934912
+        ]
+      },
+      "hips": [
+        0,
+        0.8982176200110342,
+        0
+      ],
+      "facePatch": false,
+      "fistBends": {
+        "left": [
+          95.3,
+          95.3,
+          95.3,
+          94.9,
+          46.5
+        ],
+        "right": [
+          95.5,
+          106,
+          121.4,
+          91.4,
+          124.3
+        ]
+      },
+      "footSkinMin": 0.006,
+      "orangeStraps": [],
+      "skinHandVerts": 960,
+      "skinMaskMax": 1,
+      "skinShader": true,
+      "framing": {
+        "head": [
+          -0.081,
+          0.775
+        ],
+        "foot": [
+          0,
+          -0.698
+        ]
+      },
+      "foreheadMaskCount": 85,
+      "swayX": 0.0684,
+      "bobY": 0.096
+    },
+    "ramen": {
+      "head": [
+        -0.17718720056713713,
+        1.6142496683710705,
+        -0.0022828824905994465
+      ],
+      "tools": [
+        {
+          "name": "Ramen long ladle",
+          "bends": [
+            102.9,
+            101.5,
+            112.3,
+            104.1,
+            129.1
+          ],
+          "axis": [
+            -0.35,
+            0.008,
+            0.919
+          ],
+          "size": [
+            0.396,
+            0.111,
+            0.609
+          ],
+          "maxY": 1.028,
+          "minY": 0.916,
+          "faceGap": 2.456,
+          "axisAngleToForearm": 0.4,
+          "upY": 0.008,
+          "tips": [
+            0.0243,
+            0.0243,
+            0.0243,
+            0.0243,
+            0.0266
+          ],
+          "cubes": 0,
+          "cubeVolume": 0,
+          "largestCube": 0,
+          "coneHeight": 0,
+          "shaftVolume": 0.000292,
+          "bowl": [
+            -0.365,
+            0.998,
+            0.379
+          ],
+          "hand": [
+            -0.218,
+            1.105,
+            0.123
+          ]
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe sole Left",
+          "minY": 0.0006,
+          "maxY": 0.0342
+        },
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0246,
+          "maxY": 0.1774
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1595,
+          "maxY": 0.1681
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1356,
+          "maxY": 0.1442
+        },
+        {
+          "name": "Chef shoe sole Right",
+          "minY": 0.0009,
+          "maxY": 0.0443
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0255,
+          "maxY": 0.1886
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1695,
+          "maxY": 0.1796
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1413,
+          "maxY": 0.1515
+        }
+      ],
+      "hats": [
+        {
+          "name": "Ramen small goatee",
+          "color": "2b211b",
+          "y": 1.614,
+          "z": -0.002
+        },
+        {
+          "name": "CylinderGeometry",
+          "color": "f5f0e2",
+          "y": 1.764,
+          "z": -0.028
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8dd",
+          "y": 1.713,
+          "z": -0.172
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8dd",
+          "y": 1.784,
+          "z": -0.019
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "y": 1.826,
+          "z": -0.128
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "y": 1.847,
+          "z": -0.082
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "y": 1.868,
+          "z": -0.037
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "y": 1.813,
+          "z": -0.092
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "y": 1.834,
+          "z": -0.047
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "y": 1.856,
+          "z": -0.001
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "y": 1.801,
+          "z": -0.057
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "y": 1.822,
+          "z": -0.011
+        },
+        {
+          "name": "ConeGeometry",
+          "color": "231f1d",
+          "y": 1.843,
+          "z": 0.035
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.677,
+          "z": 0.026
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.713,
+          "z": 0.103
+        }
+      ],
+      "knees": {
+        "left": 113.5,
+        "right": 103.1
+      },
+      "elbows": {
+        "left": 72.3,
+        "right": 95.9
+      },
+      "forearm": 0.369,
+      "hands": {
+        "left": [
+          -0.2631177621753407,
+          1.319219751847273,
+          0.5973584114560255
+        ],
+        "right": [
+          -0.21782833306576638,
+          1.1052330948079756,
+          0.12263267626844618
+        ]
+      },
+      "hips": [
+        0,
+        0.892939192392412,
+        0
+      ],
+      "facePatch": false,
+      "fistBends": {
+        "left": [
+          95,
+          95.1,
+          95,
+          94.7,
+          48.6
+        ],
+        "right": [
+          102.9,
+          101.5,
+          112.3,
+          104.1,
+          129.1
+        ]
+      },
+      "footSkinMin": 0.006,
+      "orangeStraps": [],
+      "skinHandVerts": 974,
+      "skinMaskMax": 1,
+      "skinShader": true,
+      "framing": {
+        "head": [
+          -0.076,
+          0.766
+        ],
+        "foot": [
+          0,
+          -0.698
+        ]
+      },
+      "foreheadMaskCount": 75,
+      "swayX": 0.0641,
+      "bobY": 0.0872
+    },
+    "kebab": {
+      "head": [
+        -0.18768662229205474,
+        1.5956002229689847,
+        -0.0025727953773607877
+      ],
+      "tools": [
+        {
+          "name": "Kebab flat skewer",
+          "bends": [
+            97.7,
+            102.2,
+            117.4,
+            102.5,
+            134.1
+          ],
+          "axis": [
+            -0.068,
+            0.305,
+            0.948
+          ],
+          "size": [
+            0.131,
+            0.138,
+            0.411
+          ],
+          "maxY": 1.064,
+          "minY": 0.927,
+          "faceGap": 2.545,
+          "axisAngleToForearm": 25.6,
+          "upY": 0.305,
+          "tips": [
+            0.025,
+            0.025,
+            0.025,
+            0.025,
+            0.0274
+          ],
+          "cubes": 5,
+          "cubeVolume": 0.00133,
+          "largestCube": 0.08,
+          "coneHeight": 0.041,
+          "shaftVolume": 0.000019,
+          "bowl": null,
+          "hand": [
+            -0.222,
+            1.073,
+            0.136
+          ]
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe sole Left",
+          "minY": 0.0011,
+          "maxY": 0.0368
+        },
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0216,
+          "maxY": 0.1765
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1568,
+          "maxY": 0.1658
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1333,
+          "maxY": 0.1423
+        },
+        {
+          "name": "Chef shoe sole Right",
+          "minY": 0.0012,
+          "maxY": 0.0505
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0374,
+          "maxY": 0.2033
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1789,
+          "maxY": 0.1928
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1523,
+          "maxY": 0.1661
+        }
+      ],
+      "hats": [
+        {
+          "name": "CylinderGeometry",
+          "color": "fff6e8",
+          "y": 1.78,
+          "z": -0.041
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "fffaf0",
+          "y": 1.866,
+          "z": -0.059
+        },
+        {
+          "name": "Kebab salt pepper beard",
+          "color": "3d3c37",
+          "y": 1.596,
+          "z": -0.003
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "484943",
+          "y": 1.538,
+          "z": 0.088
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.66,
+          "z": 0.026
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.695,
+          "z": 0.108
+        }
+      ],
+      "knees": {
+        "left": 110.5,
+        "right": 96.4
+      },
+      "elbows": {
+        "left": 72.8,
+        "right": 99.7
+      },
+      "forearm": 0.387,
+      "hands": {
+        "left": [
+          -0.27854535736334424,
+          1.2920738607493425,
+          0.6143766827024605
+        ],
+        "right": [
+          -0.2223016960942821,
+          1.0733604431790142,
+          0.13615397595151052
+        ]
+      },
+      "hips": [
+        0,
+        0.8825805860257576,
+        0
+      ],
+      "facePatch": false,
+      "fistBends": {
+        "left": [
+          95.7,
+          95.8,
+          95.7,
+          95.4,
+          46.1
+        ],
+        "right": [
+          97.7,
+          102.2,
+          117.4,
+          102.5,
+          134.1
+        ]
+      },
+      "footSkinMin": 0.006,
+      "orangeStraps": [],
+      "skinHandVerts": 875,
+      "skinMaskMax": 1,
+      "skinShader": true,
+      "framing": {
+        "head": [
+          -0.081,
+          0.752
+        ],
+        "foot": [
+          0,
+          -0.698
+        ]
+      },
+      "foreheadMaskCount": 87,
+      "swayX": 0.0681,
+      "bobY": 0.097
+    },
+    "dessert": {
+      "head": [
+        -0.08097508570492047,
+        1.6410708247052064,
+        -0.050607846014045985
+      ],
+      "tools": [],
+      "shoes": [
+        {
+          "name": "Chef shoe sole Left",
+          "minY": 0.001,
+          "maxY": 0.0359
+        },
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0229,
+          "maxY": 0.1764
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1573,
+          "maxY": 0.1663
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1337,
+          "maxY": 0.1427
+        },
+        {
+          "name": "Chef shoe sole Right",
+          "minY": 0.0012,
+          "maxY": 0.048
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0379,
+          "maxY": 0.2013
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1783,
+          "maxY": 0.1915
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1518,
+          "maxY": 0.165
+        }
+      ],
+      "hats": [
+        {
+          "name": "CylinderGeometry",
+          "color": "c96f92",
+          "y": 1.837,
+          "z": -0.09
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "f4cfdb",
+          "y": 1.885,
+          "z": -0.099
+        },
+        {
+          "name": "CylinderGeometry",
+          "color": "eeb1ca",
+          "y": 1.92,
+          "z": -0.106
+        },
+        {
+          "name": "Dessert clear forehead",
+          "color": "d9a37e",
+          "y": 1.641,
+          "z": -0.051
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.704,
+          "z": -0.022
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.739,
+          "z": 0.058
+        }
+      ],
+      "knees": {
+        "left": 111.7,
+        "right": 98.7
+      },
+      "elbows": {
+        "left": 78.2,
+        "right": 86.3
+      },
+      "forearm": 0.346,
+      "hands": {
+        "left": [
+          -0.2011286572180485,
+          1.3413660371833764,
+          0.5126818721925095
+        ],
+        "right": [
+          -0.3670474516245026,
+          1.4680230975434705,
+          -0.1499964071275039
+        ]
+      },
+      "hips": [
+        0,
+        0.9625845049980747,
+        0
+      ],
+      "facePatch": true,
+      "fistBends": {
+        "left": [
+          95.6,
+          95.6,
+          95.6,
+          95.3,
+          46.1
+        ],
+        "right": [
+          81.4,
+          81.4,
+          81.4,
+          81.4,
+          65.4
+        ]
+      },
+      "footSkinMin": 0.006,
+      "orangeStraps": [],
+      "skinHandVerts": 1130,
+      "skinMaskMax": 1,
+      "skinShader": true,
+      "framing": {
+        "head": [
+          -0.034,
+          0.78
+        ],
+        "foot": [
+          0,
+          -0.698
+        ]
+      },
+      "foreheadMaskCount": 36,
+      "swayX": 0.0619,
+      "bobY": 0.1016
+    },
+    "sashimi": {
+      "head": [
+        -0.18246606841157148,
+        1.5866471961595974,
+        -0.0024546211145227426
+      ],
+      "tools": [
+        {
+          "name": "Sashimi yanagiba",
+          "bends": [
+            97.7,
+            100.9,
+            115.4,
+            100.8,
+            132.1
+          ],
+          "axis": [
+            -0.059,
+            0.182,
+            0.981
+          ],
+          "size": [
+            0.07,
+            0.083,
+            0.445
+          ],
+          "maxY": 1.013,
+          "minY": 0.929,
+          "faceGap": 2.606,
+          "axisAngleToForearm": 22,
+          "upY": 0.182,
+          "tips": [
+            0.025,
+            0.025,
+            0.025,
+            0.025,
+            0.0274
+          ],
+          "cubes": 0,
+          "cubeVolume": 0,
+          "largestCube": 0,
+          "coneHeight": 0,
+          "shaftVolume": 0,
+          "bowl": null,
+          "hand": [
+            -0.222,
+            1.064,
+            0.132
+          ]
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe sole Left",
+          "minY": 0.001,
+          "maxY": 0.0361
+        },
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.024,
+          "maxY": 0.178
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1587,
+          "maxY": 0.1679
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1351,
+          "maxY": 0.1443
+        },
+        {
+          "name": "Chef shoe sole Right",
+          "minY": 0.0011,
+          "maxY": 0.0493
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0328,
+          "maxY": 0.198
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1737,
+          "maxY": 0.1879
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1472,
+          "maxY": 0.1614
+        }
+      ],
+      "hats": [
+        {
+          "name": "Sashimi shaved scalp",
+          "color": "bba088",
+          "y": 1.587,
+          "z": -0.002
+        },
+        {
+          "name": "TorusGeometry",
+          "color": "293d56",
+          "y": 1.74,
+          "z": -0.034
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.786,
+          "z": 0.069
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.776,
+          "z": 0.089
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.764,
+          "z": 0.101
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.75,
+          "z": 0.103
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.736,
+          "z": 0.096
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.722,
+          "z": 0.081
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.709,
+          "z": 0.057
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.699,
+          "z": 0.027
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.691,
+          "z": -0.007
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.686,
+          "z": -0.043
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.685,
+          "z": -0.078
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.688,
+          "z": -0.11
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.695,
+          "z": -0.137
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.705,
+          "z": -0.158
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.717,
+          "z": -0.169
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.73,
+          "z": -0.172
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.745,
+          "z": -0.165
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.759,
+          "z": -0.149
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.771,
+          "z": -0.126
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.782,
+          "z": -0.096
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.79,
+          "z": -0.062
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.794,
+          "z": -0.026
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.795,
+          "z": 0.009
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "eee8d4",
+          "y": 1.792,
+          "z": 0.042
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "b9b6ac",
+          "y": 1.821,
+          "z": -0.081
+        },
+        {
+          "name": "Sashimi chin goatee",
+          "color": "8d8d80",
+          "y": 1.587,
+          "z": -0.002
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.65,
+          "z": 0.026
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.685,
+          "z": 0.106
+        }
+      ],
+      "knees": {
+        "left": 111.5,
+        "right": 99.3
+      },
+      "elbows": {
+        "left": 73.3,
+        "right": 100.6
+      },
+      "forearm": 0.378,
+      "hands": {
+        "left": [
+          -0.2715352681490448,
+          1.286341031664949,
+          0.6054826652668108
+        ],
+        "right": [
+          -0.2221466915649718,
+          1.0637663178722345,
+          0.13205731069916232
+        ]
+      },
+      "hips": [
+        0,
+        0.8776854146020573,
+        0
+      ],
+      "facePatch": false,
+      "fistBends": {
+        "left": [
+          95.6,
+          95.7,
+          95.6,
+          95.3,
+          46.9
+        ],
+        "right": [
+          97.7,
+          100.9,
+          115.4,
+          100.8,
+          132.1
+        ]
+      },
+      "footSkinMin": 0.006,
+      "orangeStraps": [],
+      "skinHandVerts": 1028,
+      "skinMaskMax": 1,
+      "skinShader": true,
+      "framing": {
+        "head": [
+          -0.078,
+          0.745
+        ],
+        "foot": [
+          0,
+          -0.698
+        ]
+      },
+      "foreheadMaskCount": 70,
+      "swayX": 0.0661,
+      "bobY": 0.0911
+    },
+    "smoke": {
+      "head": [
+        -0.19001444583788302,
+        1.6154030242791864,
+        -0.0026055852761590857
+      ],
+      "tools": [
+        {
+          "name": "Sam Right meat cleaver",
+          "bends": [
+            109.1,
+            118.7,
+            121.8,
+            86.7,
+            121.9
+          ],
+          "axis": [
+            0.05,
+            0.997,
+            0.052
+          ],
+          "size": [
+            0.324,
+            0.509,
+            0.099
+          ],
+          "maxY": 1.588,
+          "minY": 1.079,
+          "faceGap": 1.2,
+          "axisAngleToForearm": 65.2,
+          "upY": 0.997,
+          "tips": [
+            0.0306,
+            0.0306,
+            0.0306,
+            0.0306,
+            0.0336
+          ],
+          "cubes": 3,
+          "cubeVolume": 0.000261,
+          "largestCube": 0.356,
+          "coneHeight": 0,
+          "shaftVolume": 0,
+          "bowl": null,
+          "hand": [
+            -0.174,
+            1.247,
+            0.117
+          ]
+        },
+        {
+          "name": "Sam Left meat cleaver",
+          "bends": [
+            106.8,
+            115.5,
+            124.6,
+            95.8,
+            126.4
+          ],
+          "axis": [
+            0.148,
+            0.981,
+            0.122
+          ],
+          "size": [
+            0.396,
+            0.526,
+            0.113
+          ],
+          "maxY": 1.674,
+          "minY": 1.149,
+          "faceGap": 3.811,
+          "axisAngleToForearm": 62.6,
+          "upY": 0.981,
+          "tips": [
+            0.0293,
+            0.0293,
+            0.0293,
+            0.0293,
+            0.0321
+          ],
+          "cubes": 3,
+          "cubeVolume": 0.000279,
+          "largestCube": 0.375,
+          "coneHeight": 0,
+          "shaftVolume": 0,
+          "bowl": null,
+          "hand": [
+            -0.298,
+            1.333,
+            0.617
+          ]
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe sole Left",
+          "minY": 0.0007,
+          "maxY": 0.0363
+        },
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0247,
+          "maxY": 0.1797
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1601,
+          "maxY": 0.169
+        },
+        {
+          "name": "Chef shoe lace Left",
+          "minY": 0.1365,
+          "maxY": 0.1454
+        },
+        {
+          "name": "Chef shoe sole Right",
+          "minY": 0.0012,
+          "maxY": 0.0501
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.037,
+          "maxY": 0.2027
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1788,
+          "maxY": 0.1922
+        },
+        {
+          "name": "Chef shoe lace Right",
+          "minY": 0.1521,
+          "maxY": 0.1655
+        }
+      ],
+      "hats": [
+        {
+          "name": "CylinderGeometry",
+          "color": "fff6e8",
+          "y": 1.8,
+          "z": -0.041
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "fffaf0",
+          "y": 1.887,
+          "z": -0.06
+        },
+        {
+          "name": "Sam short gray beard",
+          "color": "4a382a",
+          "y": 1.615,
+          "z": -0.003
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.679,
+          "z": 0.026
+        },
+        {
+          "name": "SphereGeometry",
+          "color": "372923",
+          "y": 1.715,
+          "z": 0.108
+        }
+      ],
+      "knees": {
+        "left": 110.5,
+        "right": 97.3
+      },
+      "elbows": {
+        "left": 69.8,
+        "right": 75.5
+      },
+      "forearm": 0.396,
+      "hands": {
+        "left": [
+          -0.2979579442600311,
+          1.3333797835420569,
+          0.6165599246056152
+        ],
+        "right": [
+          -0.17424038966433453,
+          1.2470093305259948,
+          0.11669230590079158
+        ]
+      },
+      "hips": [
+        0,
+        0.8935286052430045,
+        0
+      ],
+      "facePatch": false,
+      "fistBends": {
+        "left": [
+          106.8,
+          115.5,
+          124.6,
+          95.8,
+          126.4
+        ],
+        "right": [
+          109.1,
+          118.7,
+          121.8,
+          86.7,
+          121.9
+        ]
+      },
+      "footSkinMin": 0.006,
+      "orangeStraps": [],
+      "skinHandVerts": 974,
+      "skinMaskMax": 1,
+      "skinShader": true,
+      "framing": {
+        "head": [
+          -0.082,
+          0.767
+        ],
+        "foot": [
+          0,
+          -0.698
+        ]
+      },
+      "foreheadMaskCount": 70,
+      "swayX": 0.0689,
+      "bobY": 0.0949
+    }
+  },
+  "market": {
+    "crowd": {
+      "armSamples": 324,
+      "tPoseFrac": 0,
+      "eyeInk": 0.974,
+      "smileInk": 0.721
+    },
+    "crowdCount": 27,
+    "faceGapMin": 0.1846000334967627,
+    "skyView": {
+      "samples": 3321,
+      "vMin": 0.47,
+      "vMax": 0.58,
+      "meanR": 195.3,
+      "meanG": 135.6,
+      "meanB": 121.4,
+      "meanL": 147.3,
+      "sd": 62.1,
+      "warmFrac": 0.789,
+      "purpleFrac": 0,
+      "p05": 30.6,
+      "p95": 234.4,
+      "cloudFrac": 0.785,
+      "ridgeFrac": 0.126
+    },
+    "skyName": "market-sky",
+    "hasMap": true
+  },
+  "errors": [],
+  "fight": {
+    "width": 1024,
+    "height": 576,
+    "skyRows": 241,
+    "meanR": 140,
+    "meanG": 119.4,
+    "meanB": 106.4,
+    "warmFrac": 0.468,
+    "purpleFrac": 0.017,
+    "sd": 61.1,
+    "darkFrac": 0.234,
+    "brightFrac": 0.591
+  }
+}
