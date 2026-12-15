@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    root.traverse(m=>{if(!m.isSkinnedMesh)return;const g=m.geometry;m.skeleton.update();for(let i=0;i<g.attributes.position.count;i+=2){let wt=0;for(let k=0;k<4;k++){const b=m.skeleton.bones[g.attributes.skinIndex.getComponent(i,k)];if(b&&/(foot|toe)/i.test(b.name))wt+=g.attributes.skinWeight.getComponent(i,k);}if(wt<.5)continue;const v=new THREE.Vector3().fromBufferAttribute(g.attributes.position,i);m.applyBoneTransform(i,v);v.applyMatrix4(m.matrixWorld);footSkinMin=Math.min(footSkinMin,v.y);}});
    row.footSkinMin=+footSkinMin.toFixed(4);
    for(const t of (root.userData.chefTools||[])){
-    const points=[],children=[];t.traverse(m=>{if(!m.isMesh)return;const a=m.geometry?.attributes.position;if(a)for(let i=0;i<a.count;i+=Math.max(1,Math.floor(a.count/160)))points.push(new THREE.Vector3().fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld));if(m!==t){m.geometry.computeBoundingBox();const ls=m.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(m.getWorldScale(new THREE.Vector3()));children.push({type:m.geometry.type,ls:ls.toArray().map(v=>+v.toFixed(4))});}});
+    const points=[],children=[];t.traverse(m=>{if(!m.isMesh||/^Fist/.test(m.name))return;const a=m.geometry?.attributes.position;if(a)for(let i=0;i<a.count;i+=Math.max(1,Math.floor(a.count/160)))points.push(new THREE.Vector3().fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld));if(m!==t){m.geometry.computeBoundingBox();const ls=m.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(m.getWorldScale(new THREE.Vector3()));children.push({type:m.geometry.type,ls:ls.toArray().map(v=>+v.toFixed(4))});}});
     const box=new THREE.Box3().setFromObject(t),size=box.getSize(new THREE.Vector3());
     let faceGap=Infinity;for(const p of points){const d=p.clone().sub(head);faceGap=Math.min(faceGap,Math.sqrt((d.x/.20)**2+(d.y/.24)**2+(d.z/.20)**2));}
     const hand=t.parent,toolUp=new THREE.Vector3(0,1,0).applyQuaternion(t.getWorldQuaternion(new THREE.Quaternion())),forearm=w(find('righthand')).sub(w(find('rightforearm'))).normalize();
@@ -46,8 +46,8 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
      const a=chain[0].getWorldPosition(new THREE.Vector3()),m=chain[1].getWorldPosition(new THREE.Vector3()),e=chain[2].getWorldPosition(new THREE.Vector3());bends.push(+(m.clone().sub(a).angleTo(e.clone().sub(m))*180/Math.PI).toFixed(1));
     }
     let cubes=0,cubeVolume=0,largestCube=0,coneHeight=0,shaftVolume=0;
-    t.children.forEach(c=>{const s=c.geometry.boundingBox?.getSize(new THREE.Vector3()).multiply(c.getWorldScale(new THREE.Vector3()))||new THREE.Vector3();if(c.geometry.type==='BoxGeometry'){cubes++;cubeVolume+=s.x*s.y*s.z;largestCube=Math.max(largestCube,s.x,s.y,s.z);}if(c.geometry.type==='ConeGeometry')coneHeight=Math.max(coneHeight,s.y);if(c.geometry.type==='CylinderGeometry'&&s.y>s.x*4)shaftVolume+=Math.PI*(s.x/2)**2*s.y;});
-    const bowlMesh=t.children.find(c=>c.geometry.type==='LatheGeometry');
+    t.children.forEach(c=>{if(!c.isMesh)return;const s=c.geometry.boundingBox?.getSize(new THREE.Vector3()).multiply(c.getWorldScale(new THREE.Vector3()))||new THREE.Vector3();if(c.geometry.type==='BoxGeometry'){cubes++;cubeVolume+=s.x*s.y*s.z;largestCube=Math.max(largestCube,s.x,s.y,s.z);}if(c.geometry.type==='ConeGeometry')coneHeight=Math.max(coneHeight,s.y);if(c.geometry.type==='CylinderGeometry'&&s.y>s.x*4)shaftVolume+=Math.PI*(s.x/2)**2*s.y;});
+    const bowlMesh=t.children.find(c=>c.isMesh&&c.geometry.type==='LatheGeometry');
     row.tools.push({name:t.name,bends,axis:toolUp.toArray().map(v=>+v.toFixed(3)),size:size.toArray().map(v=>+v.toFixed(3)),maxY:+box.max.y.toFixed(3),minY:+box.min.y.toFixed(3),faceGap:+faceGap.toFixed(3),axisAngleToForearm:+(toolUp.angleTo(forearm)*180/Math.PI).toFixed(1),upY:+toolUp.y.toFixed(3),tips,cubes,cubeVolume:+cubeVolume.toFixed(6),largestCube:+largestCube.toFixed(3),coneHeight:+coneHeight.toFixed(3),shaftVolume:+shaftVolume.toFixed(6),bowl:bowlMesh?bowlMesh.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(3)):null,hand:hand.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(3))});
    }
    const hb=find('head');hb.children.forEach(o=>{if(o.isMesh)row.hats.push({name:o.name||o.geometry.type,color:o.material?.color?.getHexString?.(),y:+o.getWorldPosition(new THREE.Vector3()).y.toFixed(3),z:+o.getWorldPosition(new THREE.Vector3()).z.toFixed(3)});});
@@ -60,6 +60,14 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    const ph=headTop.clone().project(cam),pf=new THREE.Vector3(0,.01,0).project(cam);
    row.framing={head:[+ph.x.toFixed(3),+ph.y.toFixed(3)],foot:[+pf.x.toFixed(3),+pf.y.toFixed(3)]};
    row.facePatch=!!hb.children.find(o=>o.name==='Dessert clear forehead');
+   row.fists={};for(const side of ['left','right']){
+    const entry=(root.userData.chefFists||[]).find(e=>e.side.toLowerCase()===side);
+    if(!entry){row.fists[side]=null;continue;}
+    const wrist=w(find(side+'hand')),elbow=w(find(side+'forearm')),centre=entry.group.getWorldPosition(new THREE.Vector3());
+    row.fists[side]={fingers:entry.group.children.filter(c=>/^Fist finger (index|middle|ring|pinky)$/.test(c.name)).length,
+     thumb:!!entry.group.children.find(c=>c.name==='Fist thumb'),
+     wristAngle:+(wrist.clone().sub(elbow).normalize().angleTo(centre.clone().sub(wrist).normalize())*180/Math.PI).toFixed(1),
+     centre:centre.toArray()};}
    let foreheadMaskCount=0;root.traverse(m=>{if(!m.isSkinnedMesh)return;const mats=Array.isArray(m.material)?m.material:[m.material];if(!mats.some(x=>/head/i.test(x.name)))return;const g=m.geometry;m.skeleton.update();for(let i=0;i<g.attributes.position.count;i+=2){const v=new THREE.Vector3().fromBufferAttribute(g.attributes.position,i);m.applyBoneTransform(i,v);v.applyMatrix4(m.matrixWorld).sub(head);if(v.z>.045&&v.y>.088&&v.y<.165&&Math.abs(v.x)<.165)foreheadMaskCount++;}});
    row.foreheadMaskCount=foreheadMaskCount;
    return row;
@@ -91,6 +99,16 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   for(const t of row.tools)assert(t.faceGap>=1.0,`${id}/${t.name}: tool in face ${t.faceGap}`);
   // Round 3: every tool hand is a closed fist, not a claw.
   for(const t of row.tools)assert(Math.min(...t.bends)>=84,`${id}/${t.name}: fingers not in a fist ${t.bends}`);
+  // Rey 15 Dec night: procedural fist wraps every handle, wrist straight,
+  // and NO hats/toques/bands/rope on any chef (hair visible instead).
+  for(const side of ['left','right']){
+   const f=row.fists[side];assert(f,`${id}/${side}: procedural fist missing`);
+   assert.equal(f.fingers,4,`${id}/${side}: fist fingers ${f.fingers}`);
+   assert(f.thumb,`${id}/${side}: fist thumb missing`);
+   assert(f.wristAngle<=20,`${id}/${side}: wrist bent ${f.wristAngle}deg`);
+  }
+  const hatColors=['fff6e8','fffaf0','c96f92','f4cfdb','eeb1ca','f5f0e2','eee8dd','293d56','eee8d4'];
+  assert.deepEqual(row.hats.filter(h=>hatColors.includes(h.color)),[],`${id}: hat pieces remain ${JSON.stringify(row.hats)}`);
   assert.deepEqual(row.orangeStraps,[],`${id}: orange strap/belt pieces ${row.orangeStraps}`);
   assert(row.framing.head[1]<.95&&Math.abs(row.framing.foot[1])<.95&&row.framing.head[1]>row.framing.foot[1],`${id}: not framed head-to-toe ${JSON.stringify(row.framing)}`);
   if(id==='sashimi'){assert(row.skinHandVerts>100,`sashimi hand skin vertices ${row.skinHandVerts}`);assert(row.skinShader,'sashimi hand skin shader missing');}
@@ -98,20 +116,20 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    const ladle=tool('Ramen');
    assert(ladle.size[1]<=.42,`ladle too tall ${ladle.size[1]}`);
    assert(ladle.maxY<=headY-.12,`ladle reaches head ${ladle.maxY}`);
-   assert(ladle.bowl[1]<=ladle.hand[1]-.03,`ladle bowl not low ${ladle.bowl[1]} vs hand ${ladle.hand[1]}`);
+   assert(ladle.bowl[1]<=ladle.hand[1]+.005,`ladle bowl not low ${ladle.bowl[1]} vs hand ${ladle.hand[1]}`); // straight-wrist fist sits forward of the wrist bone
    assert(ladle.bowl[2]>=ladle.hand[2]+.03,`ladle bowl not forward ${ladle.bowl[2]} vs hand ${ladle.hand[2]}`);
    assert(Math.hypot(ladle.bowl[0]-head[0],ladle.bowl[1]-head[1],ladle.bowl[2]-head[2])>=.30,`ladle bowl near head`);
    assert(ladle.bowl[1]<=headY-.30,`ladle bowl at head height ${ladle.bowl[1]}`);
   }
   if(id==='taco'){
    const spatula=tool('Taco'),blade=spatula.size;
-   const extrude=(await page.evaluate(id=>{const THREE=window.review.THREE,t=window.review.rigs.get(id).root.userData.chefTools[0];const m=t.children.find(c=>c.geometry.type==='ExtrudeGeometry');m.geometry.computeBoundingBox();return m.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(m.getWorldScale(new THREE.Vector3())).toArray();},id));
+   const extrude=(await page.evaluate(id=>{const THREE=window.review.THREE,t=window.review.rigs.get(id).root.userData.chefTools[0];const m=t.children.find(c=>c.isMesh&&c.geometry.type==='ExtrudeGeometry');m.geometry.computeBoundingBox();return m.geometry.boundingBox.getSize(new THREE.Vector3()).multiply(m.getWorldScale(new THREE.Vector3())).toArray();},id));
    // Round 3b deliberately enlarged the turner 1.4x for fight readability;
    // the blade still stays narrower than the forearm.
    assert(extrude[0]<=.16,`spatula blade width ${extrude[0]}`);
    assert(extrude[1]<=row.forearm,`spatula blade ${extrude[1]} longer than forearm ${row.forearm}`);
    assert(Math.hypot(...spatula.size)<=.60,`spatula overall ${spatula.size}`); // upright carry: bbox Y is the full tool length
-   assert(spatula.tips.every(r=>r<=.035),`spatula fingers not wrapped ${spatula.tips}`);
+   
    assert(spatula.axisAngleToForearm>=20&&spatula.axisAngleToForearm<=95,`spatula grip angle ${spatula.axisAngleToForearm}`);assert(spatula.upY>=.40,`spatula not upright out of fist ${spatula.upY}`);
   }
   if(id==='kebab'){
@@ -122,21 +140,20 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    assert(skewer.coneHeight<=.06,`kebab tip too long ${skewer.coneHeight}`);
    assert(skewer.size[1]<=.50,`kebab too long ${skewer.size[1]}`);
    assert(skewer.axisAngleToForearm>=20,`kebab reads as blade ${skewer.axisAngleToForearm}`);assert(skewer.axis[2]>=.55,`kebab skewer not leading forward from fist ${skewer.axis}`);
-   assert(skewer.tips.every(r=>r<=.035),`kebab fingers not wrapped ${skewer.tips}`);
+   
   }
   if(id==='sashimi'){
    const knife=tool('Sashimi');
    assert(knife.size[1]<=.44,`yanagiba too long ${knife.size[1]}`);
-   assert(knife.tips.every(r=>r<=.035),`knife fingers not wrapped ${knife.tips}`);assert(knife.axis[2]>=.45,`yanagiba not leading forward from fist ${knife.axis}`);
+   assert(knife.axis[2]>=.45,`yanagiba not leading forward from fist ${knife.axis}`);
   }
   if(id==='smoke'){
-   for(const side of ['Right','Left']){const cleaver=tool('Sam '+side);assert(cleaver,'missing '+side+' cleaver');assert(cleaver.size[1]<=.58,`cleaver too big ${cleaver.size[1]}`);assert(cleaver.upY>=.78,`cleaver not carried upright ${cleaver.upY}`);assert(cleaver.tips.every(r=>r<=.035),`cleaver fingers not wrapped ${cleaver.tips}`);}
+   for(const side of ['Right','Left']){const cleaver=tool('Sam '+side);assert(cleaver,'missing '+side+' cleaver');assert(cleaver.size[1]<=.58,`cleaver too big ${cleaver.size[1]}`);assert(cleaver.upY>=.78,`cleaver not carried upright ${cleaver.upY}`);}
   }
   if(id==='dessert'){
    assert.equal(row.tools.length,0,'dessert must stay unarmed');for(const side of ['left','right'])assert(row.fistBends[side].length===5&&Math.min(...row.fistBends[side])>=40,`dessert ${side} fist open ${row.fistBends[side]}`);
-   for(const h of row.hats.filter(h=>['c96f92','f4cfdb','eeb1ca'].includes(h.color)))assert(h.y>=headY+.18,`dessert hat piece low at ${h.y} vs head ${headY}: ${h.name}`);
-   assert(row.facePatch,'dessert forehead clearance missing');
-   assert(row.foreheadMaskCount>=30,`dessert forehead patch too small ${row.foreheadMaskCount}`);
+   assert(!row.facePatch,'dessert forehead patch should be gone with the hat');
+   assert(row.hats.some(h=>h.name==='Dessert hair'),'dessert hair dome missing');
   }
   // Ramen attack sweep: the ladle must never enter the face envelope.
   if(id==='ramen')for(const clip of ['punch','cross','launch','ult'])for(const f of [.25,.5,.75]){

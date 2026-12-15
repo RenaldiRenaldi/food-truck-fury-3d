@@ -992,7 +992,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    aimTool('Kebab',new THREE.Vector3(-.08,.34,.94));
    aimTool('Taco',new THREE.Vector3(-.08,.72,.68));
    aimTool('Sashimi',new THREE.Vector3(-.06,.22,.97));
-   aimTool('Sam Right',new THREE.Vector3(-.10,.98,.14));
+   aimTool('Sam Right',new THREE.Vector3(-.30,.93,.22));
    aimTool('Sam Left',new THREE.Vector3(.10,.98,.14));
   });
   // Ramen's ladle also stays out of his face while he strikes: the attacking

@@ -61,7 +61,7 @@ export function dressChef(root, skin, fighter) {
      geometry.setIndex(kept);
     }
     o.geometry.computeBoundingBox();
-    const coords=[],cloth=[],legs=[],skinMask=[];const position=o.geometry.attributes.position,indices=o.geometry.attributes.skinIndex,weights=o.geometry.attributes.skinWeight;
+    const coords=[],cloth=[],legs=[],skinMask=[],handMask=[];const position=o.geometry.attributes.position,indices=o.geometry.attributes.skinIndex,weights=o.geometry.attributes.skinWeight;
     // Wrists let the hand skin read as bare skin through the source cuff.
     const wrists=o.skeleton.bones.filter(b=>/Hand$/i.test(b.name)).map(b=>b.getWorldPosition(new THREE.Vector3()));
     for(let i=0;i<position.count;i++){
@@ -71,20 +71,29 @@ export function dressChef(root, skin, fighter) {
      // apron edge stair-step along triangle boundaries.
      cloth.push(THREE.MathUtils.smoothstep(w,.55,.9));let legWeight=0;for(let j=0;j<4;j++){const b=o.skeleton.bones[indices.getComponent(i,j)];if(b&&/Leg|Thigh|Calf/i.test(b.name))legWeight+=weights.getComponent(i,j);}legs.push(legWeight);
      const near=wrists.length?Math.min(...wrists.map(p=>p.distanceTo(world))):1;
-     skinMask.push(Math.max(handWeight,foreWeight*(1-THREE.MathUtils.smoothstep(near,.02,.085))));
+     skinMask.push(Math.max(handWeight,foreWeight*(1-THREE.MathUtils.smoothstep(near,.02,.085))));handMask.push(handWeight);
     }
-    o.geometry.setAttribute('chefCoords',new THREE.Float32BufferAttribute(coords,3));o.geometry.setAttribute('chefCloth',new THREE.Float32BufferAttribute(cloth,1));o.geometry.setAttribute('chefLeg',new THREE.Float32BufferAttribute(legs,1));o.geometry.setAttribute('chefSkin',new THREE.Float32BufferAttribute(skinMask,1));
+    o.geometry.setAttribute('chefCoords',new THREE.Float32BufferAttribute(coords,3));o.geometry.setAttribute('chefCloth',new THREE.Float32BufferAttribute(cloth,1));o.geometry.setAttribute('chefLeg',new THREE.Float32BufferAttribute(legs,1));o.geometry.setAttribute('chefSkin',new THREE.Float32BufferAttribute(skinMask,1));o.geometry.setAttribute('chefHand',new THREE.Float32BufferAttribute(handMask,1));
     const mats=Array.isArray(o.material)?o.material:[o.material];
     for(const mat of mats){
+     if(fighter.id==='dessert'&&/head/i.test(mat.name)){
+      // Her source model wears a built-in white chef hat; Rey ordered no
+      // hats. Discard the hat shell above the hairline — a hair dome below
+      // covers the opening so the crown reads as hair, not a hole.
+      mat.onBeforeCompile=shader=>{
+       shader.vertexShader='attribute vec3 chefCoords;varying vec3 chefBind;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;');
+       shader.fragmentShader='varying vec3 chefBind;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(chefBind.y>.94)discard;');
+      };mat.customProgramCacheKey=()=>fighter.id+'-no-source-hat';continue;
+     }
      if(/face|head|hair|eye|opacity|helmet|equipment|knife/i.test(mat.name))continue;
      const apron={taco:'#26354d',ramen:'#f2ede2',kebab:'#5a4030',dessert:'#fff6f0',sashimi:'#2c3550',smoke:'#7a2e2e'}[fighter.id];
      // The print is evaluated in bind coordinates on the existing weighted cloth,
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
-      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#33506e',kebab:'#2c3a52',dessert:'#f6d7e0',sashimi:'#eef0e8',smoke:'#2e4a3a'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};shader.uniforms.trouserColor={value:new THREE.Color(trouserColor)};shader.uniforms.skinColor={value:new THREE.Color('#c99d79')};
-      shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;attribute float chefLeg;attribute float chefSkin;varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;legMask=chefLeg;skinMask=chefSkin;');
-      shader.fragmentShader='varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 skinColor;uniform vec3 trouserColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-       vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
+      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#33506e',kebab:'#2c3a52',dessert:'#f6d7e0',sashimi:'#eef0e8',smoke:'#2e4a3a'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};shader.uniforms.trouserColor={value:new THREE.Color(trouserColor)};shader.uniforms.skinColor={value:new THREE.Color({taco:'#96684a',ramen:'#a67a56',kebab:'#4e3120',dessert:'#5f3a28',sashimi:'#b0865e',smoke:'#96684a'}[fighter.id]||'#c99d79')};
+      shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;attribute float chefLeg;attribute float chefSkin;attribute float chefHand;varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;varying float handMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;legMask=chefLeg;skinMask=chefSkin;handMask=chefHand;');
+      shader.fragmentShader='varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;varying float handMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 skinColor;uniform vec3 trouserColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+       if(handMask>.45)discard;vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
        float mask=${/skin/i.test(mat.name)?'step(.35,legMask)*step(c.y,.53)':'max(clothMask*step(.25,c.y)*step(c.y,.85),step(c.y,.53))'};
        vec3 trousers=trouserColor;
        diffuseColor.rgb=mix(diffuseColor.rgb,mix(trousers,chefColor,step(.53,c.y)),mask);
@@ -115,7 +124,7 @@ export function dressChef(root, skin, fighter) {
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15),buttons*front*mask*(1.0-apron));
        diffuseColor.rgb=mix(diffuseColor.rgb,skinColor,smoothstep(.30,.70,skinMask));
 `);
-     };mat.customProgramCacheKey=()=>fighter.id+'-chef-full-trousers-v2-'+/skin/i.test(mat.name);
+     };mat.customProgramCacheKey=()=>fighter.id+'-chef-full-trousers-v3-nohat-fist-'+/skin/i.test(mat.name);
     }
    }
   }
@@ -304,16 +313,8 @@ export function dressChef(root, skin, fighter) {
  }
  const head=bone('Head');
  const p=head.getWorldPosition(new THREE.Vector3());
- // White toques and Sam's cap follow Rey's low-poly canon.
- if(['taco','kebab','smoke'].includes(fighter.id)){
-  detail(head,new THREE.CylinderGeometry(.104,.108,.090,24),'#fff6e8',new THREE.Vector3(p.x,p.y+.185,p.z));
-  const crown=detail(head,new THREE.SphereGeometry(.116,24,16),'#fffaf0',new THREE.Vector3(p.x,p.y+.272,p.z));crown.scale.y*=.88;
- }
- if(fighter.id==='dessert'){
-  // Small tilted pillbox, lifted off the brow so the whole face stays open.
-  const brim=detail(head,new THREE.CylinderGeometry(.070,.074,.026,24),'#c96f92',new THREE.Vector3(p.x,p.y+.198,p.z));brim.rotation.x=-.12;
-  const crownHat=detail(head,new THREE.SphereGeometry(.086,20,12),'#f4cfdb',new THREE.Vector3(p.x,p.y+.246,p.z));crownHat.scale.y*=.55;crownHat.rotation.x=-.12;
- }
+ // Rey 15 Dec night: NO hats on any chef — no toques, pillbox, bands or
+ // rope. Hair and faces stay fully visible; beards below are kept.
  // Face pieces use the measured head joint and its world-space fit, then
  // inherit that bone through every captured pose. Faces remain approximations.
 
@@ -338,33 +339,17 @@ export function dressChef(root, skin, fighter) {
  }
  if(fighter.id==='ramen'){
   faceSurface('Ramen small goatee','#2b211b','f.z>.09 && sq(f.x/.016)+sq((f.y+.009)/.023)<1.0');
-  const band=detail(head,new THREE.CylinderGeometry(.101,.101,.028,32,1,true),'#f5f0e2',new THREE.Vector3(p.x,p.y+.153,p.z+.006));band.scale.z*=1.04;
-  for(const side of [-1,1])oval(side*.075,.11,-.08,.016,.058,.008,'#eee8dd').rotation.z=side*.35;
-  // Uneven swept spikes rather than a second cap silhouette.
-  for(let i=0;i<9;i++){
-   const x=(i%3-1)*.045,z=(Math.floor(i/3)-1)*.04;
-   const spike=detail(head,new THREE.ConeGeometry(.028,.075+(i%3)*.012,5),'#231f1d',new THREE.Vector3(p.x+x,p.y+.222,p.z+z));spike.rotation.z=-x*3;
-  }
  }
  if(fighter.id==='kebab'){
   faceSurface('Kebab salt pepper beard','#3d3c37','f.z>.04 && ((sq(f.x/.077)+sq((f.y-.012)/.063)<1.0 && f.y<.025-.20*x)||(x>.047 && x<.080 && f.y<.065-x*.18 && f.y>-.005)||(sq(f.x/.042)+sq((f.y-.048)/.009)<1.0))');
   oval(0,-.029,.091,.052,.035,.023,'#484943');
  }
  if(fighter.id==='dessert'){
-  // Soft pleated fabric, with a continuous scalloped rim rather than beads.
-  const ruffle=new THREE.CylinderGeometry(.090,.074,.050,96,4,true),rp=ruffle.attributes.position;
-  for(let i=0;i<rp.count;i++){const a=Math.atan2(rp.getZ(i),rp.getX(i)),t=(rp.getY(i)+.025)/.050,k=1+Math.sin(a*16)*.075*t;rp.setXYZ(i,rp.getX(i)*k,rp.getY(i)+Math.cos(a*16)*.006*t,rp.getZ(i)*k);}
-  ruffle.computeVertexNormals();const ruffleRim=detail(head,ruffle,'#eeb1ca',new THREE.Vector3(p.x,p.y+.281,p.z));ruffleRim.rotation.x=-.10;
-  // Her source bangs reach the brow line. Clear the forehead with her own skin
-  // tone so the face reads fully, without touching the eyes or mouth below.
-  faceSurface('Dessert clear forehead','#d9a37e','f.z>.045 && f.y>.088 && f.y<.165 && x<.115');
+  const hair=detail(head,new THREE.SphereGeometry(1,24,16),'#1d1512',new THREE.Vector3(p.x,p.y+.140,p.z-.027),.85);
+  hair.scale.multiply(new THREE.Vector3(.089,.086,.099));hair.name='Dessert hair';
  }
  if(fighter.id==='sashimi'){
-  // Close scalp shell covers source hair without changing the source face.
-  faceSurface('Sashimi shaved scalp','#bba088','f.y>.135 || (f.y>.085 && f.z<.065)');
-  const rope=detail(head,new THREE.TorusGeometry(.092,.012,8,36),'#293d56',new THREE.Vector3(p.x,p.y+.155,p.z));rope.rotateX(Math.PI/2);rope.scale.y*=1.05;
-  for(let i=0;i<24;i++){const a=i/24*Math.PI*2;oval(Math.cos(a)*.098,.155,Math.sin(a)*.10,.0038,.004,.0038,'#eee8d4');}
-  oval(0,.225,-.035,.012,.022,.013,'#b9b6ac');faceSurface('Sashimi chin goatee','#8d8d80','f.z>.09 && sq(f.x/.016)+sq((f.y+.01)/.025)<1.0');
+  faceSurface('Sashimi chin goatee','#8d8d80','f.z>.09 && sq(f.x/.016)+sq((f.y+.01)/.025)<1.0');
  }
  if(fighter.id==='smoke'){
   // Chin beard only — the old sideburn region printed a black patch on
@@ -490,6 +475,72 @@ export function dressChef(root, skin, fighter) {
   part(cleaver,new THREE.CylinderGeometry(.009,.009,.022,12),dark,.145,.46,.001).rotation.x=Math.PI/2;
   for(const y of [-.04,.012,.058])part(cleaver,new THREE.SphereGeometry(.0045,8,6),steel,0,y,.016);
  }
+
+ // Procedural fist (fresh approach, Rey 15 Dec night): the source hand is a
+ // flat slab whose tiny fingers dangle below the handle, so the slab is
+ // discarded in the cloth shader (chefHand) and replaced by a built fist:
+ // palm mass on the palm side (-Z of the tool socket), four finger arcs
+ // wrapping the front (+Z) of the handle, thumb laid across the fingers.
+ // Local frame: Y = handle axis (pinky -> index), Z = finger front.
+ const skinTone={taco:'#96684a',ramen:'#a67a56',kebab:'#4e3120',dessert:'#5f3a28',sashimi:'#b0865e',smoke:'#96684a'}[fighter.id]||'#c99d79';
+ const fistMat=new THREE.MeshStandardMaterial({color:skinTone,roughness:.62,metalness:0});
+ const fistMatDark=new THREE.MeshStandardMaterial({color:new THREE.Color(skinTone).multiplyScalar(.82),roughness:.68,metalness:0});
+ function makeFist(side,gripping){
+  const group=new THREE.Group();group.name='Procedural fist '+side;
+  const add=(geo,mat,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=false;m.receiveShadow=true;group.add(m);return m;};
+  // Palm / back-of-hand mass behind the handle, heel toward the wrist.
+  const palm=add(new THREE.SphereGeometry(1,20,14),fistMat,0,0,-.017);palm.scale.set(.036,.050,.033);palm.name='Fist palm';
+  const heel=add(new THREE.SphereGeometry(1,16,12),fistMat,0,-.034,-.022);heel.scale.set(.032,.030,.028);
+  const knucklePad=add(new THREE.SphereGeometry(1,16,12),fistMat,0,.036,-.012);knucklePad.scale.set(.035,.026,.029);
+  // Four fingers wrap the handle: torus arcs in the XZ plane centred on the
+  // handle axis, opening toward the palm so fingertips tuck into the palm.
+  const fingers=[['index',.033,.028,.0108],['middle',.011,.029,.0112],['ring',-.011,.028,.0108],['pinky',-.032,.025,.0095]];
+  for(const [name,y,R,tube] of fingers){
+   const arc=gripping?4.35:4.7;
+   const geo=new THREE.TorusGeometry(R,tube,10,22,arc);
+   geo.rotateX(Math.PI/2); // arc now runs +X -> +Z (front)
+   geo.rotateY(arc/2-Math.PI/2); // centre the arc on +Z front
+   const finger=add(geo,fistMat,0,y,0);finger.name='Fist finger '+name;
+   // Fingertip + knuckle spheres close the arc ends into the palm.
+   for(const end of [0,1]){
+    const a=(end?arc:0)+(Math.PI/2-arc/2);
+    const tip=add(new THREE.SphereGeometry(tube*1.02,10,8),end?fistMatDark:fistMat,Math.cos(a)*R,y,Math.sin(a)*R);
+    tip.name='Fist fingertip '+name;
+   }
+  }
+  // Thumb laid across the front of the fingers, base mound on its own side.
+  const sign=side==='Right'?-1:1;
+  const mound=add(new THREE.SphereGeometry(1,14,10),fistMat,sign*.030,.023,.005);mound.scale.set(.017,.028,.022);mound.rotation.z=sign*.5;
+  const thumb=add(new THREE.CapsuleGeometry(.0105,.042,4,12),fistMat,sign*.005,.017,.036);
+  thumb.rotation.z=sign*.78;thumb.rotation.x=-.18;thumb.name='Fist thumb';
+  const thumbTip=add(new THREE.SphereGeometry(.011,10,8),fistMatDark,sign*-.023,-.003,.038);thumbTip.name='Fist thumb tip';
+  return group;
+ }
+ const chefFists=[];root.userData.chefFists=chefFists;
+ const toolHands=new Set(chefTools.map(t=>t.parent));
+ for(const side of ['Left','Right']){
+  const hand=bone(side+'Hand'),forearm=bone(side+'ForeArm');if(!hand||!forearm)continue;
+  const tool=chefTools.find(t=>t.parent===hand)||null;
+  const group=makeFist(side,!!tool);
+  if(tool){group.position.set(0,tool.userData.gripCentre||0,0);tool.add(group);}
+  else{
+   hand.add(group);hand.updateWorldMatrix(true,false);
+   const frame=gripFrame(hand),centre=frame?.centre||hand.getWorldPosition(new THREE.Vector3());
+   const q=new THREE.Quaternion(),sc=new THREE.Vector3();hand.matrixWorld.decompose(new THREE.Vector3(),q,sc);
+   group.position.copy(hand.worldToLocal(centre.clone()));group.quaternion.copy(q.invert());group.scale.set(1/sc.x,1/sc.y,1/sc.z);
+  }
+  // Wrist bridge: skin capsule from the wrist bone into the palm, updated
+  // every frame by clearChefTools so the wrist stays straight in line with
+  // the forearm instead of bending down over the handle.
+  const bridge=new THREE.Mesh(new THREE.CapsuleGeometry(.020,1,4,14),fistMat);
+  bridge.name='Wrist bridge '+side;bridge.castShadow=false;hand.add(bridge);
+  hand.updateWorldMatrix(true,false);
+  const ws=hand.getWorldScale(new THREE.Vector3());
+  chefFists.push({side,hand,forearm,tool,group,bridge,baseScale:new THREE.Vector3(1/ws.x,1/ws.y,1/ws.z)});
+ }
+ root.updateMatrixWorld(true);
+ for(const entry of chefFists)updateFistEntry(root,entry,true);
+
  // Curl the real finger bones around each handle once, in hand-local space.
  // The result is re-applied after every animation, so the fist stays wrapped.
  const grips={};
@@ -537,11 +588,60 @@ export function dressChef(root, skin, fighter) {
  root.userData.chef=true;
 }
 
+
+// Straight-wrist fist placement: the fist centre sits on the forearm's line
+// past the wrist bone, the tool keeps its aimed world orientation, and the
+// skin bridge runs wrist -> palm. This replaces the old bent-down slab hand
+// draped over the top of the handle.
+function updateFistEntry(root,entry,initial=false){
+ const {hand,forearm,tool,group,bridge,baseScale}=entry;
+ root.updateMatrixWorld(true);
+ const wrist=hand.getWorldPosition(new THREE.Vector3()),elbow=forearm.getWorldPosition(new THREE.Vector3());
+ const fore=wrist.clone().sub(elbow);if(fore.lengthSq()<1e-8)return;fore.normalize();
+ const rootScale=root.getWorldScale(new THREE.Vector3()).y;
+ const dist=(tool?.098:.090)*THREE.MathUtils.clamp(rootScale/1.11,.7,1.4);
+ const centre=initial?group.getWorldPosition(new THREE.Vector3()):wrist.clone().addScaledVector(fore,dist);
+ if(!initial){
+  if(tool){
+   const world=tool.getWorldQuaternion(new THREE.Quaternion());
+   // Roll only the fist around the handle (tool/blade/bowl orientation is
+   // untouched): palm faces the body, fingers wrap the outer/camera side.
+   {
+    const yAxis=new THREE.Vector3(0,1,0).applyQuaternion(world).normalize();
+    const zAxis=new THREE.Vector3(0,0,1).applyQuaternion(world).normalize();
+    const outward=new THREE.Vector3(entry.side==='Right'?-1:1,0,0).applyQuaternion(root.getWorldQuaternion(new THREE.Quaternion()));
+    outward.addScaledVector(yAxis,-outward.dot(yAxis));
+    if(outward.lengthSq()>.01){outward.normalize();
+     group.rotation.y=Math.atan2(new THREE.Vector3().crossVectors(zAxis,outward).dot(yAxis),zAxis.dot(outward));}
+   }
+   const offset=tool.localToWorld(new THREE.Vector3(0,tool.userData.gripCentre||0,0)).sub(tool.getWorldPosition(new THREE.Vector3()));
+   tool.position.copy(hand.worldToLocal(centre.clone().sub(offset)));
+   tool.quaternion.copy(hand.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+  }else{
+   const z=new THREE.Vector3(0,0,1).applyQuaternion(root.getWorldQuaternion(new THREE.Quaternion())).normalize();
+   const y=new THREE.Vector3(0,1,0).addScaledVector(z,-z.y).normalize();
+   const x=new THREE.Vector3().crossVectors(y,z).normalize();
+   const basis=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+   group.position.copy(hand.worldToLocal(centre.clone()));
+   group.quaternion.copy(hand.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(basis));
+  }
+  root.updateMatrixWorld(true);
+ }
+ const palmDir=new THREE.Vector3(0,0,-1).applyQuaternion((tool||group).getWorldQuaternion(new THREE.Quaternion()));
+ const a=wrist.clone().addScaledVector(fore,-.025),b=centre.clone().addScaledVector(palmDir,.015);
+ const mid=a.clone().add(b).multiplyScalar(.5),dir=b.clone().sub(a),len=Math.max(.01,dir.length());dir.normalize();
+ bridge.position.copy(hand.worldToLocal(mid));
+ bridge.quaternion.copy(hand.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir)));
+ const ws=hand.getWorldScale(new THREE.Vector3()),wsAvg=(ws.x+ws.y+ws.z)/3;
+ bridge.scale.set(1.05/wsAvg,len/wsAvg,1.05/wsAvg);
+ root.updateMatrixWorld(true);
+}
+
 // Close wrist articulation on the displayed pose. The socket and palm grip never
 // move apart; only the hand rotates, as it does when carrying a tool past a face.
 const clearanceCache=new WeakMap();
 export function clearChefTools(root,camera){
- if(!root.visible||!root.userData.chefTools?.length)return;
+ if(!root.visible||(!root.userData.chefTools?.length&&!root.userData.chefFists?.length))return;
  root.updateMatrixWorld(true);
  let data=clearanceCache.get(root);
  if(!data){
@@ -603,4 +703,7 @@ export function clearChefTools(root,camera){
  }
  // Animation owns the arm; the fitted grip owns the fingers.
  for(const rows of Object.values(root.userData.chefGrips||{}))for(const {bone,quaternion} of rows)bone.quaternion.copy(quaternion);
+ // Straighten every wrist last: fist on the forearm line, tool orientation
+ // preserved, bridge rebuilt wrist -> palm.
+ for(const entry of root.userData.chefFists||[])updateFistEntry(root,entry);
 }
