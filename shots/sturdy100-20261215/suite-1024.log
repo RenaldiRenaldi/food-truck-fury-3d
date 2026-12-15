@@ -1,0 +1,51 @@
+BEGIN 1024 576 2026-12-15T15:40:34.536Z
+CAPTURE slice1-1024-select.png 2026-12-15T15:42:31.119Z
+CAPTURE slice1-1024-fight.png 2026-12-15T15:43:32.182Z
+CAPTURE slice1-1024-local.png 2026-12-15T15:45:08.686Z
+SLICE1 1024 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-1024-facing-right.png 2026-12-15T15:50:00.106Z
+CAPTURE fight-1024-facing-left.png 2026-12-15T15:50:10.190Z
+SPAM 1024 punch { control: 'punch', completedAfterLast: 1, idleMs: 388.29999999981374 }
+SPAM 1024 kick { control: 'kick', completedAfterLast: 1, idleMs: 995.2999999998137 }
+BURST TIMING {
+  width: 1024,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1487,
+  acknowledgedMs: 1510,
+  spanMs: 1491.7000000001863,
+  idleMs: 398.29999999981374
+}
+TEN-TAP 1024 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1491.7000000001863,
+  idleMs: 398.29999999981374,
+  dispatchedMs: 1487,
+  acknowledgedMs: 1510,
+  input: 'CDP keyboard'
+}
+BURST TIMING {
+  width: 1024,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1470,
+  acknowledgedMs: 1478,
+  spanMs: 1471.2999999998137,
+  idleMs: 427.59999999962747
+}
+TEN-TAP 1024 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1471.2999999998137,
+  idleMs: 427.59999999962747,
+  dispatchedMs: 1470,
+  acknowledgedMs: 1478,
+  input: 'CDP keyboard'
+}
+CAPTURE fight-desktop.png 2026-12-15T15:56:31.307Z
+PASS 1024 576 elapsedSeconds 1129

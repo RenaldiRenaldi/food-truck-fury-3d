@@ -140,7 +140,7 @@ export function dressChef(root, skin, fighter) {
  // Pre-553 trouser fit (Dec 13 long trousers): the 553 slim tubes let the
  // thigh skin poke through in the Dec 11 stance and read as shorts. Radius
  // fractions of body height: top r, knee .84r, calf .80r, hem .69r.
- const trouserR={kebab:.072,smoke:.068,taco:.062,ramen:.054,dessert:.054,sashimi:.054}[fighter.id]||.052; // sturdy ref legs
+ const trouserR={kebab:.066,smoke:.065,taco:.060,ramen:.054,dessert:.056,sashimi:.058}[fighter.id]||.058; // sturdy ref legs
  const trouserTarget={top:trouserR,knee:trouserR*.82,calf:trouserR*.80,hem:trouserR*.69};
  const inBone=(parent,geo)=>{const m=new THREE.Mesh(geo,trouserMat);m.castShadow=false;m.receiveShadow=true;parent.updateWorldMatrix(true,false);geo.applyMatrix4(parent.matrixWorld.clone().invert());parent.add(m);return m;};
  const tube=(parent,start,end,radiusAt,stations=14,radial=20)=>{
@@ -224,7 +224,7 @@ export function dressChef(root, skin, fighter) {
   const calfEnd=shoeTop!=null?ap.clone().addScaledVector(calfDir,(shoeTop+hemMargin-ap.y)/Math.max(.35,calfDir.y)):ap.clone().addScaledVector(calfDir,-.022);
   tube(hip,thighStart,kp,t=>kneeR+(topR-kneeR)*Math.pow(1-t,.8)).name='Tailored full-length trousers';
   tube(knee,kp,calfEnd,t=>t<.3?kneeR+(calfR-kneeR)*THREE.MathUtils.smoothstep(t,0,.3):calfR+(hemR-calfR)*THREE.MathUtils.smoothstep(t,.3,1)).name='Tailored full-length trousers';
-  const joint=new THREE.SphereGeometry(kneeR*.98,18,12);joint.scale(1,1,.82);joint.translate(kp.x,kp.y,kp.z);
+  const joint=new THREE.SphereGeometry(kneeR*.80,18,12);joint.scale(1,1,.82);joint.translate(kp.x,kp.y,kp.z);
   inBone(knee,joint).name='Trouser knee';
   const cuff=new THREE.TorusGeometry(hemR*.94,.006,8,20);cuff.rotateX(Math.PI/2);cuff.scale(1,1,.82);cuff.translate(calfEnd.x,calfEnd.y,calfEnd.z);
   inBone(knee,cuff).name='Trouser hem';
@@ -233,12 +233,12 @@ export function dressChef(root, skin, fighter) {
  // authored in bind-pose world metres, then pinned to the foot bone so they
  // follow the same ankle motion as the skin underneath.
  const shoePalette={
-  taco:{upper:'#5b3a25',sole:'#d9b27a',lace:'#e8d8b4'},
-  ramen:{upper:'#20242d',sole:'#c8c1b2',lace:'#c94a44'},
-  kebab:{upper:'#6d4628',sole:'#caa06a',lace:'#e6d2a8'},
-  dessert:{upper:'#d98aa8',sole:'#f4e3e8',lace:'#fff2f5'},
-  sashimi:{upper:'#243444',sole:'#c9c2ae',lace:'#8fa6ba'},
-  smoke:{upper:'#2b2320',sole:'#d8cfc0',lace:'#c9a36a'}
+  taco:{upper:'#5b3a25',sole:'#3a2a1c',lace:'#e8d8b4'},
+  ramen:{upper:'#20242d',sole:'#2a2118',lace:'#c94a44'},
+  kebab:{upper:'#6d4628',sole:'#3a2a1c',lace:'#e6d2a8'},
+  dessert:{upper:'#d98aa8',sole:'#6b4a3a',lace:'#fff2f5'},
+  sashimi:{upper:'#243444',sole:'#2a2118',lace:'#8fa6ba'},
+  smoke:{upper:'#2b2320',sole:'#241c16',lace:'#c9a36a'}
  }[fighter.id];
  root.userData.chefShoes=[];
  const worldPiece=(parent,geo,mat)=>{
@@ -306,8 +306,8 @@ export function dressChef(root, skin, fighter) {
  const p=head.getWorldPosition(new THREE.Vector3());
  // White toques and Sam's cap follow Rey's low-poly canon.
  if(['taco','kebab','smoke'].includes(fighter.id)){
-  detail(head,new THREE.CylinderGeometry(.086,.091,.085,8),'#fff1d6',new THREE.Vector3(p.x,p.y+.165,p.z));
-  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;detail(head,new THREE.IcosahedronGeometry(.071,0),'#fff5df',new THREE.Vector3(p.x+Math.cos(a)*.055,p.y+.228,p.z+Math.sin(a)*.050));}
+  detail(head,new THREE.CylinderGeometry(.104,.108,.090,24),'#fff6e8',new THREE.Vector3(p.x,p.y+.185,p.z));
+  const crown=detail(head,new THREE.SphereGeometry(.116,24,16),'#fffaf0',new THREE.Vector3(p.x,p.y+.272,p.z));crown.scale.y*=.88;
  }
  if(fighter.id==='dessert'){
   // Small tilted pillbox, lifted off the brow so the whole face stays open.
@@ -369,8 +369,7 @@ export function dressChef(root, skin, fighter) {
  if(fighter.id==='smoke'){
   // Chin beard only — the old sideburn region printed a black patch on
   // Sam's cheek (Rey screenshot 15 Dec). Lighter brown, below the mouth.
-  faceSurface('Sam short gray beard','#5a4636','f.z>.06 && sq(f.x/.058)+sq((f.y+.004)/.034)<1.0 && f.y<.012');
-  oval(0,-.028,.090,.038,.017,.018,'#5a4636');
+  faceSurface('Sam short gray beard','#4a382a','f.z>.075 && sq(f.x/.046)+sq((f.y+.010)/.026)<1.0 && f.y<.004');
  }
  // Reference outfit signatures sit on the existing bones, preserving hit volumes.
  const chest=bone('Spine2')||bone('Spine'),hip=bone('Hips')||bone('Pelvis');
@@ -420,7 +419,7 @@ export function dressChef(root, skin, fighter) {
   const socket=piece(hand,new THREE.BufferGeometry(),dark,frame?.centre||wrist);socket.name=name;chefTools.push(socket);
   // Compact tools stay outside the cheek through guard/cross recovery.
   // This fit is fixed in the hand: no independent weapon animation.
-  socket.scale.multiplyScalar(({taco:1.0,ramen:.88,kebab:.78,dessert:.82,sashimi:.85,smoke:.82})[fighter.id]);
+  socket.scale.multiplyScalar(({taco:.80,ramen:.74,kebab:.64,dessert:.82,sashimi:.70,smoke:.84})[fighter.id]); // sturdy root scale compensation
   if(frame){
    const y=frame.axis.clone().normalize();
    const z=frame.palm.clone().addScaledVector(y,-frame.palm.dot(y));
@@ -491,11 +490,11 @@ export function dressChef(root, skin, fighter) {
   // white blank slab in Rey's screenshot. Spine, edge and fuller lines
   // keep the cleaver readable as metal, not paper.
   const cleaverSteel=detailMaterial('#6f7d85',.45,.35);
-  blade(cleaver,[[-.025,.09],[-.028,.38],[.135,.38],[.145,.132],[.11,.104]],.014,cleaverSteel);
-  part(cleaver,new THREE.BoxGeometry(.165,.012,.018),dark,.052,.378,0);
-  part(cleaver,new THREE.BoxGeometry(.012,.26,.018),dark,-.024,.24,0);
-  part(cleaver,new THREE.BoxGeometry(.10,.006,.017),dark,.05,.30,0);
-  part(cleaver,new THREE.CylinderGeometry(.007,.007,.020,12),dark,.105,.34,.001).rotation.x=Math.PI/2;
+  blade(cleaver,[[-.035,.09],[-.038,.52],[.185,.52],[.195,.15],[.15,.11]],.016,cleaverSteel);
+  part(cleaver,new THREE.BoxGeometry(.225,.014,.020),dark,.072,.518,0);
+  part(cleaver,new THREE.BoxGeometry(.014,.40,.020),dark,-.034,.32,0);
+  part(cleaver,new THREE.BoxGeometry(.14,.007,.019),dark,.07,.40,0);
+  part(cleaver,new THREE.CylinderGeometry(.009,.009,.022,12),dark,.145,.46,.001).rotation.x=Math.PI/2;
   for(const y of [-.04,.012,.058])part(cleaver,new THREE.SphereGeometry(.0045,8,6),steel,0,y,.016);
  }
  // Curl the real finger bones around each handle once, in hand-local space.
@@ -519,7 +518,7 @@ export function dressChef(root, skin, fighter) {
    const tip=()=>chain[chain.length-1].getWorldPosition(new THREE.Vector3());
    // Close the fingers into a fist first: each joint turns around the handle
    // axis toward the palm, so the fingers wrap instead of reaching straight.
-   const curl=name==='thumb'?[.45,.60,.40]:[.85,1.15,1.0];
+   const curl=name==='thumb'?[.45,.60,.40]:[1.05,1.42,1.2];
    for(let i=0;i<chain.length;i++){
     const joint=chain[i],pivot=joint.getWorldPosition(new THREE.Vector3()),lever=tip().sub(pivot);
     const turn=Math.sign(new THREE.Vector3().crossVectors(axis,lever).dot(palm))||1;
@@ -531,7 +530,7 @@ export function dressChef(root, skin, fighter) {
    // in the palm, so the fingers wrap around the handle instead of reaching.
    for(let iteration=0;iteration<14;iteration++)for(let i=chain.length-2;i>=0;i--){
     const joint=chain[i],tipPoint=tip(),pivot=joint.getWorldPosition(new THREE.Vector3()),station=tipPoint.clone().sub(centre).dot(axis);
-    const target=centre.clone().addScaledVector(axis,station).addScaledVector(palm,name==='thumb'?.028:.022);
+    const target=centre.clone().addScaledVector(axis,station).addScaledVector(palm,name==='thumb'?.023:.021);
     const world=joint.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(tipPoint.clone().sub(pivot).normalize(),target.clone().sub(pivot).normalize()));
     joint.quaternion.copy(joint.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
     joint.updateMatrixWorld(true);
@@ -576,12 +575,12 @@ export function clearChefTools(root,camera){
   const toolUp=tool.localToWorld(new THREE.Vector3(0,.35,0)).sub(tool.getWorldPosition(new THREE.Vector3())).normalize().applyQuaternion(base.clone().invert());
   // At rest the aimed wrist owns the carry angle; the upright rule only
   // applies while a cleaver is actually being used.
-  const upright= sam&&!resting;
+  const upright=sam;
   // At rest, a flat blade or bowl should face the camera rather than edge-on.
   const faceTool=spatula; // ladle bowl is round: baked grip aim owns it, camera-facing flip put it at the head
   const toolLocal=faceTool?base.clone().invert().multiply(tool.getWorldQuaternion(new THREE.Quaternion())):null;
   const viewDir=faceTool&&camera?camera.position.clone().sub(origin).normalize():null;
-  const cost=q=>{let score=(resting?Math.max(0,-.15-axisLocal.clone().applyQuaternion(q).y)**2*30:0)+(upright?Math.max(0,.95-toolUp.clone().applyQuaternion(q).y)**2*(sam?80:20):0)+(activeAxis?(1-activeAxis.clone().applyQuaternion(q).dot(forward))*(tool.name==='Kebab flat skewer'?.5:.04):0);if(faceTool&&viewDir&&resting){const flat=new THREE.Vector3(0,0,1).applyQuaternion(q.clone().multiply(toolLocal)).dot(viewDir);score+=(1-Math.abs(flat))**2*.18;const gripUp=new THREE.Vector3(0,1,0).applyQuaternion(q.clone().multiply(toolLocal)),limit=Math.cos(85*Math.PI/180);score+=Math.max(0,limit-gripUp.dot(forward))**2*2.0;}
+  const cost=q=>{let score=(resting?Math.max(0,-.15-axisLocal.clone().applyQuaternion(q).y)**2*30:0)+(upright?Math.max(0,.95-toolUp.clone().applyQuaternion(q).y)**2*(sam?320:20):0)+(activeAxis?(1-activeAxis.clone().applyQuaternion(q).dot(forward))*(tool.name==='Kebab flat skewer'?.5:.04):0);if(faceTool&&viewDir&&resting){const flat=new THREE.Vector3(0,0,1).applyQuaternion(q.clone().multiply(toolLocal)).dot(viewDir);score+=(1-Math.abs(flat))**2*.18;const gripUp=new THREE.Vector3(0,1,0).applyQuaternion(q.clone().multiply(toolLocal)),limit=Math.cos(85*Math.PI/180);score+=Math.max(0,limit-gripUp.dot(forward))**2*2.0;}
    for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=silhouette&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;const hanging=wok&&p.distanceTo(origin)>.12?Math.max(0,origin.y-.035-p.y):0;const high=ladle?Math.max(0,p.y-(origin.y+.14)):0;score+=hanging*hanging*8+high*high*40+Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2*(ladle?8:sam?6:1)+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*500;}return score;};
   let best=base,bestCost=cost(base);
   // A carried cleaver that already clears the face keeps the aimed wrist:

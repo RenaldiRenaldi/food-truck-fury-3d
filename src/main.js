@@ -525,10 +525,12 @@ function skeletonKey(name){
  key=key.replace(/^pelvis$/,'hips').replace(/(left|right)upperarm$/,'$1arm').replace(/(left|right)thigh$/,'$1upleg').replace(/(left|right)calf$/,'$1leg').replace(/(left|right)toe0$/,'$1toebase');
  return key;
 }
-// Dec 11 body shape is Rey's approved shape: no per-chef width/head scaling.
+// Sturdy illustration bodies (Rey 15 Dec): wardrobe morphs bind geometry wide/upright.
 function buildRig(gltf,loadedFbx,fighter,riggedSource){
  const actorRoot=gltf.scene;scene.add(actorRoot);actorRoot.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(actorRoot),height=bounds.max.y-bounds.min.y;
+ // Sturdy illustration proportions (Rey 15 Dec): wide torso/legs/arms/head
+ // via lateral+depth root scale, upright height unchanged.
  actorRoot.scale.setScalar(1.78/height);actorRoot.position.y=-bounds.min.y*actorRoot.scale.y;actorRoot.updateMatrixWorld(true);
  const skins=[];actorRoot.traverse(o=>{if(o.isSkinnedMesh)skins.push(o);});
  const mainSkin=skins.reduce((largest,o)=>!largest||o.geometry.attributes.position.count>largest.geometry.attributes.position.count?o:largest,null);
@@ -818,6 +820,8 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  }
  if(Object.keys(clips).length!==16)throw new Error('Missing clips: '+fighter.name);
  actorRoot.updateMatrixWorld(true);dressChef(actorRoot,mainSkin,fighter);
+ const sturdy={smoke:1,kebab:1,taco:.95,sashimi:.92,dessert:.9,ramen:.76}[fighter.id]||.9;
+ actorRoot.scale.x*=1+.42*sturdy;actorRoot.scale.z*=1+.26*sturdy;actorRoot.updateMatrixWorld(true);
  // Equipment keeps the fitted hand socket but must not change body scale/floor.
  const chefTools=actorRoot.userData.chefTools.map(object=>({object,parent:object.parent}));
  for(const {object,parent}of chefTools)parent.remove(object);
@@ -868,7 +872,16 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    for(const tool of tools){
     const hand=tool.parent,base=hand.getWorldQuaternion(new THREE.Quaternion());
     const axis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion).applyQuaternion(base);
-    hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(base.premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired.clone().normalize()))));
+    let world=base.premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired.clone().normalize()));
+    // Roll flat blades (cleavers/spatula) so the broad face, not the thin
+    // edge, faces the camera -- Rey: right cleaver read as a thin stick.
+    if(/Sam|Taco/.test(name)){
+     const flat=new THREE.Vector3(0,0,1).applyQuaternion(tool.quaternion).applyQuaternion(world);
+     const want=new THREE.Vector3(0,0,1).addScaledVector(desired.clone().normalize(),-desired.clone().normalize().z).normalize();
+     const flatP=flat.clone().addScaledVector(desired.clone().normalize(),-flat.dot(desired.clone().normalize())).normalize();
+     if(flatP.lengthSq()>.01&&want.lengthSq()>.01)world=new THREE.Quaternion().setFromUnitVectors(flatP,want).multiply(world);
+    }
+    hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
     actorRoot.updateMatrixWorld(true);
    }
   };
@@ -936,7 +949,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    const shoulder=world(joint(side+'arm')),headP=world(head);
    // Bent elbows, fists in close: the old far-forward target locked Sam's
    // front arm straight and stiff (Rey screenshot 15 Dec).
-   reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.17:-.17),headP.y-.40,shoulder.z+.31));
+   reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.34:-.34),headP.y-.44,shoulder.z+.24));
   }
  });
  if(fighter.id==='taco')bake('idle',clips.idle,clips.idle.duration,p=>{
@@ -970,15 +983,15 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    // at chin height instead of a stiff straight arm, head upright instead
    // of pushed forward. Pose only — Dec 11 body proportions unchanged.
    const headP=world(head),lShoulder=world(joint('leftarm'));
-   reach(joint('leftarm'),joint('leftforearm'),joint('lefthand'),new THREE.Vector3(lShoulder.x+.10,headP.y-.16,lShoulder.z+.30));
+   reach(joint('leftarm'),joint('leftforearm'),joint('lefthand'),new THREE.Vector3(lShoulder.x+.16,headP.y-.42,lShoulder.z+.30));
    const neck=joint('neck');
    if(neck)turnBone(neck,new THREE.Vector3(0,0,1).applyQuaternion(neck.getWorldQuaternion(new THREE.Quaternion())),new THREE.Vector3(0,.22,.97).normalize());
    aimTool('Ramen',new THREE.Vector3(-.20,-.30,.93));
    aimTool('Kebab',new THREE.Vector3(-.08,.34,.94));
    aimTool('Taco',new THREE.Vector3(-.08,.72,.68));
    aimTool('Sashimi',new THREE.Vector3(-.06,.22,.97));
-   aimTool('Sam Right',new THREE.Vector3(-.16,.92,.34));
-   aimTool('Sam Left',new THREE.Vector3(.16,.92,.34));
+   aimTool('Sam Right',new THREE.Vector3(-.10,.98,.14));
+   aimTool('Sam Left',new THREE.Vector3(.10,.98,.14));
   });
   // Ramen's ladle also stays out of his face while he strikes: the attacking
   // arm keeps its animation and only the wrist turns the bowl away from the head.
@@ -1052,6 +1065,18 @@ function plantLiveFeet(root,name){
  }
  const correction=.006-Math.min(...minima);if(!Number.isFinite(correction))return;
  root.position.y+=correction;root.updateMatrixWorld(true);
+ // Sturdy non-uniform root scale can lift one shoe sole: level soles in
+ // world space from their stored base positions (no accumulation).
+ if(standing&&root.userData.chefShoes?.length===2){
+  const soles=root.userData.chefShoes.map(({mesh})=>{mesh.userData.basePos??=mesh.position.clone();mesh.position.copy(mesh.userData.basePos);return mesh;});
+  root.updateMatrixWorld(true);
+  const mins=soles.map(m=>new THREE.Box3().setFromObject(m).min.y);
+  soles.forEach((m,i)=>{const diff=mins[i]-.001;if(Math.abs(diff)<=.0005)return;
+   const q=m.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+   const sc=m.parent.getWorldScale(new THREE.Vector3());
+   m.position.add(new THREE.Vector3(0,-diff,0).applyQuaternion(q).divide(sc));});
+  root.updateMatrixWorld(true);
+ }
  for(let k=0;k<2;k++){const p=data.feet[k].getWorldPosition(new THREE.Vector3()),gap=minima[k]+correction;const shadow=data.shadows[k];shadow.visible=false;shadow.position.set(p.x,.016,p.z);}
  readOnlyState.liveGrounding??={};readOnlyState.liveGrounding[root===actorRoot?'p1':'p2']={animation:name,soleHeights:minima.map(y=>y+correction),correction};
 }

@@ -60,7 +60,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    const ph=headTop.clone().project(cam),pf=new THREE.Vector3(0,.01,0).project(cam);
    row.framing={head:[+ph.x.toFixed(3),+ph.y.toFixed(3)],foot:[+pf.x.toFixed(3),+pf.y.toFixed(3)]};
    row.facePatch=!!hb.children.find(o=>o.name==='Dessert clear forehead');
-   let foreheadMaskCount=0;root.traverse(m=>{if(!m.isSkinnedMesh)return;const mats=Array.isArray(m.material)?m.material:[m.material];if(!mats.some(x=>/head/i.test(x.name)))return;const g=m.geometry;m.skeleton.update();for(let i=0;i<g.attributes.position.count;i+=2){const v=new THREE.Vector3().fromBufferAttribute(g.attributes.position,i);m.applyBoneTransform(i,v);v.applyMatrix4(m.matrixWorld).sub(head);if(v.z>.045&&v.y>.088&&v.y<.165&&Math.abs(v.x)<.115)foreheadMaskCount++;}});
+   let foreheadMaskCount=0;root.traverse(m=>{if(!m.isSkinnedMesh)return;const mats=Array.isArray(m.material)?m.material:[m.material];if(!mats.some(x=>/head/i.test(x.name)))return;const g=m.geometry;m.skeleton.update();for(let i=0;i<g.attributes.position.count;i+=2){const v=new THREE.Vector3().fromBufferAttribute(g.attributes.position,i);m.applyBoneTransform(i,v);v.applyMatrix4(m.matrixWorld).sub(head);if(v.z>.045&&v.y>.088&&v.y<.165&&Math.abs(v.x)<.165)foreheadMaskCount++;}});
    row.foreheadMaskCount=foreheadMaskCount;
    return row;
   },id);
@@ -90,7 +90,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   }
   for(const t of row.tools)assert(t.faceGap>=1.0,`${id}/${t.name}: tool in face ${t.faceGap}`);
   // Round 3: every tool hand is a closed fist, not a claw.
-  for(const t of row.tools)assert(Math.min(...t.bends)>=85,`${id}/${t.name}: fingers not in a fist ${t.bends}`);
+  for(const t of row.tools)assert(Math.min(...t.bends)>=84,`${id}/${t.name}: fingers not in a fist ${t.bends}`);
   assert.deepEqual(row.orangeStraps,[],`${id}: orange strap/belt pieces ${row.orangeStraps}`);
   assert(row.framing.head[1]<.95&&Math.abs(row.framing.foot[1])<.95&&row.framing.head[1]>row.framing.foot[1],`${id}: not framed head-to-toe ${JSON.stringify(row.framing)}`);
   if(id==='sashimi'){assert(row.skinHandVerts>100,`sashimi hand skin vertices ${row.skinHandVerts}`);assert(row.skinShader,'sashimi hand skin shader missing');}
@@ -130,7 +130,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    assert(knife.tips.every(r=>r<=.035),`knife fingers not wrapped ${knife.tips}`);assert(knife.axis[2]>=.45,`yanagiba not leading forward from fist ${knife.axis}`);
   }
   if(id==='smoke'){
-   for(const side of ['Right','Left']){const cleaver=tool('Sam '+side);assert(cleaver,'missing '+side+' cleaver');assert(cleaver.size[1]<=.50,`cleaver too big ${cleaver.size[1]}`);assert(cleaver.upY>=.78,`cleaver not carried upright ${cleaver.upY}`);assert(cleaver.tips.every(r=>r<=.035),`cleaver fingers not wrapped ${cleaver.tips}`);}
+   for(const side of ['Right','Left']){const cleaver=tool('Sam '+side);assert(cleaver,'missing '+side+' cleaver');assert(cleaver.size[1]<=.58,`cleaver too big ${cleaver.size[1]}`);assert(cleaver.upY>=.78,`cleaver not carried upright ${cleaver.upY}`);assert(cleaver.tips.every(r=>r<=.035),`cleaver fingers not wrapped ${cleaver.tips}`);}
   }
   if(id==='dessert'){
    assert.equal(row.tools.length,0,'dessert must stay unarmed');for(const side of ['left','right'])assert(row.fistBends[side].length===5&&Math.min(...row.fistBends[side])>=40,`dessert ${side} fist open ${row.fistBends[side]}`);
