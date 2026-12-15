@@ -1,0 +1,2617 @@
+{
+  "mode": "script-based proportion inspection on the exact production rig; images written but never opened",
+  "chefs": {
+    "taco": {
+      "id": "taco",
+      "total": 1.8925,
+      "minY": 0.006,
+      "maxY": 1.8985,
+      "head": {
+        "bone": 1.6505,
+        "boneScale": [
+          1.08,
+          1.08,
+          1.08
+        ],
+        "top": 1.8985,
+        "bottom": 1.58,
+        "height": 0.3185,
+        "ratio": 0.1683,
+        "crownFromBone": 0.131
+      },
+      "legs": {
+        "hip": 0.9144,
+        "length": 0.9084,
+        "ratio": 0.48
+      },
+      "shoulders": {
+        "y": 1.4819,
+        "joints": 0.2662,
+        "width": 0.5198,
+        "ratio": 0.2747
+      },
+      "chest": {
+        "y": 1.3886,
+        "width": 0.7055,
+        "ratio": 0.3728
+      },
+      "hips": {
+        "y": 0.9144,
+        "width": 0.3281,
+        "ratio": 0.1734
+      },
+      "skin": {
+        "thighR": 0.1757,
+        "calfR": 0.1034,
+        "armR": 0.1268
+      },
+      "trousers": [
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.067,
+            "mid": 0.0609,
+            "end": 0.0523,
+            "samples": [
+              0.067,
+              0.0665,
+              0.0652,
+              0.0639,
+              0.0631,
+              0.0629,
+              0.0621,
+              0.0609,
+              0.0595,
+              0.0579,
+              0.0562,
+              0.0547,
+              0.0535,
+              0.0526,
+              0.0523
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1297,
+          "maxY": 0.5561,
+          "color": "e6bc68"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1274,
+          "maxY": 0.2111,
+          "color": "e6bc68"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0954,
+            "mid": 0.0833,
+            "end": 0.067,
+            "samples": [
+              0.0954,
+              0.0938,
+              0.0921,
+              0.0904,
+              0.0887,
+              0.087,
+              0.0852,
+              0.0833,
+              0.0814,
+              0.0795,
+              0.0775,
+              0.0753,
+              0.073,
+              0.0705,
+              0.067
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4553,
+          "maxY": 1.0312,
+          "color": "e6bc68"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.067,
+            "mid": 0.0609,
+            "end": 0.0523,
+            "samples": [
+              0.067,
+              0.0665,
+              0.0652,
+              0.0639,
+              0.0631,
+              0.0629,
+              0.0621,
+              0.0609,
+              0.0595,
+              0.0579,
+              0.0562,
+              0.0547,
+              0.0535,
+              0.0526,
+              0.0523
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1404,
+          "maxY": 0.5576,
+          "color": "e6bc68"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1367,
+          "maxY": 0.2091,
+          "color": "e6bc68"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0954,
+            "mid": 0.0833,
+            "end": 0.067,
+            "samples": [
+              0.0954,
+              0.0938,
+              0.0921,
+              0.0904,
+              0.0887,
+              0.087,
+              0.0852,
+              0.0833,
+              0.0814,
+              0.0795,
+              0.0775,
+              0.0753,
+              0.073,
+              0.0705,
+              0.067
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.471,
+          "maxY": 1.0285,
+          "color": "e6bc68"
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0282,
+          "maxY": 0.1477
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0294,
+          "maxY": 0.1458
+        }
+      ],
+      "hem": {
+        "hemY": 0.1297,
+        "shoeTop": 0.1477,
+        "gap": -0.018
+      },
+      "tools": [
+        {
+          "name": "Taco spatula",
+          "size": [
+            0.561,
+            0.329,
+            0.296
+          ]
+        }
+      ],
+      "checks": {
+        "head": true,
+        "legs": true,
+        "shoulders": true
+      },
+      "silhouette": {
+        "bodyPxHeight": 421,
+        "bands": [
+          {
+            "frac": 1,
+            "worldWidth": 0.01,
+            "rgb": [
+              79,
+              75,
+              69
+            ]
+          },
+          {
+            "frac": 0.95,
+            "worldWidth": 0.327,
+            "rgb": [
+              190,
+              174,
+              151
+            ]
+          },
+          {
+            "frac": 0.9,
+            "worldWidth": 0.287,
+            "rgb": [
+              176,
+              139,
+              105
+            ]
+          },
+          {
+            "frac": 0.85,
+            "worldWidth": 0.242,
+            "rgb": [
+              164,
+              114,
+              78
+            ]
+          },
+          {
+            "frac": 0.8,
+            "worldWidth": 0.227,
+            "rgb": [
+              142,
+              103,
+              75
+            ]
+          },
+          {
+            "frac": 0.75,
+            "worldWidth": 0.337,
+            "rgb": [
+              215,
+              214,
+              201
+            ]
+          },
+          {
+            "frac": 0.7,
+            "worldWidth": 0.509,
+            "rgb": [
+              208,
+              197,
+              179
+            ]
+          },
+          {
+            "frac": 0.65,
+            "worldWidth": 0.755,
+            "rgb": [
+              174,
+              149,
+              107
+            ]
+          },
+          {
+            "frac": 0.6,
+            "worldWidth": 0.483,
+            "rgb": [
+              210,
+              203,
+              191
+            ]
+          },
+          {
+            "frac": 0.55,
+            "worldWidth": 0.383,
+            "rgb": [
+              202,
+              186,
+              163
+            ]
+          },
+          {
+            "frac": 0.5,
+            "worldWidth": 0.312,
+            "rgb": [
+              221,
+              185,
+              90
+            ]
+          },
+          {
+            "frac": 0.45,
+            "worldWidth": 0.353,
+            "rgb": [
+              226,
+              187,
+              82
+            ]
+          },
+          {
+            "frac": 0.4,
+            "worldWidth": 0.383,
+            "rgb": [
+              230,
+              193,
+              87
+            ]
+          },
+          {
+            "frac": 0.35,
+            "worldWidth": 0.408,
+            "rgb": [
+              224,
+              185,
+              102
+            ]
+          },
+          {
+            "frac": 0.3,
+            "worldWidth": 0.418,
+            "rgb": [
+              221,
+              186,
+              107
+            ]
+          },
+          {
+            "frac": 0.25,
+            "worldWidth": 0.438,
+            "rgb": [
+              147,
+              114,
+              55
+            ]
+          },
+          {
+            "frac": 0.2,
+            "worldWidth": 0.413,
+            "rgb": [
+              165,
+              124,
+              56
+            ]
+          },
+          {
+            "frac": 0.15,
+            "worldWidth": 0.383,
+            "rgb": [
+              161,
+              120,
+              54
+            ]
+          },
+          {
+            "frac": 0.1,
+            "worldWidth": 0.342,
+            "rgb": [
+              175,
+              137,
+              70
+            ]
+          },
+          {
+            "frac": 0.05,
+            "worldWidth": 0.438,
+            "rgb": [
+              190,
+              159,
+              98
+            ]
+          },
+          {
+            "frac": 0,
+            "worldWidth": 0.076,
+            "rgb": [
+              62,
+              44,
+              19
+            ]
+          }
+        ]
+      }
+    },
+    "ramen": {
+      "id": "ramen",
+      "total": 1.9068,
+      "minY": 0.006,
+      "maxY": 1.9128,
+      "head": {
+        "bone": 1.6545,
+        "boneScale": [
+          1.07,
+          1.07,
+          1.07
+        ],
+        "top": 1.9128,
+        "bottom": 1.58,
+        "height": 0.3328,
+        "ratio": 0.1745,
+        "crownFromBone": 0.1355
+      },
+      "legs": {
+        "hip": 0.9236,
+        "length": 0.9176,
+        "ratio": 0.4812
+      },
+      "shoulders": {
+        "y": 1.4871,
+        "joints": 0.2525,
+        "width": 0.4789,
+        "ratio": 0.2511
+      },
+      "chest": {
+        "y": 1.3944,
+        "width": 0.6262,
+        "ratio": 0.3284
+      },
+      "hips": {
+        "y": 0.9236,
+        "width": 0.3866,
+        "ratio": 0.2027
+      },
+      "skin": {
+        "thighR": 0.2096,
+        "calfR": 0.1021,
+        "armR": 0.1132
+      },
+      "trousers": [
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0648,
+            "mid": 0.0595,
+            "end": 0.0508,
+            "samples": [
+              0.0648,
+              0.0644,
+              0.0633,
+              0.0622,
+              0.0616,
+              0.0614,
+              0.0606,
+              0.0595,
+              0.058,
+              0.0564,
+              0.0548,
+              0.0532,
+              0.052,
+              0.0511,
+              0.0508
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1438,
+          "maxY": 0.5578,
+          "color": "973e43"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1399,
+          "maxY": 0.2144,
+          "color": "973e43"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0894,
+            "mid": 0.079,
+            "end": 0.0648,
+            "samples": [
+              0.0894,
+              0.088,
+              0.0866,
+              0.0851,
+              0.0836,
+              0.0821,
+              0.0806,
+              0.079,
+              0.0773,
+              0.0756,
+              0.0739,
+              0.072,
+              0.07,
+              0.0678,
+              0.0648
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4693,
+          "maxY": 1.0351,
+          "color": "973e43"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0648,
+            "mid": 0.0595,
+            "end": 0.0508,
+            "samples": [
+              0.0648,
+              0.0644,
+              0.0633,
+              0.0622,
+              0.0616,
+              0.0614,
+              0.0606,
+              0.0595,
+              0.058,
+              0.0564,
+              0.0548,
+              0.0532,
+              0.052,
+              0.0511,
+              0.0508
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1523,
+          "maxY": 0.5562,
+          "color": "973e43"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1475,
+          "maxY": 0.2128,
+          "color": "973e43"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0894,
+            "mid": 0.079,
+            "end": 0.0648,
+            "samples": [
+              0.0894,
+              0.088,
+              0.0866,
+              0.0851,
+              0.0836,
+              0.0821,
+              0.0806,
+              0.079,
+              0.0773,
+              0.0756,
+              0.0739,
+              0.072,
+              0.07,
+              0.0678,
+              0.0648
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4802,
+          "maxY": 1.033,
+          "color": "973e43"
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0334,
+          "maxY": 0.1553
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0346,
+          "maxY": 0.1569
+        }
+      ],
+      "hem": {
+        "hemY": 0.1523,
+        "shoeTop": 0.1569,
+        "gap": -0.0046
+      },
+      "tools": [
+        {
+          "name": "Ramen long ladle",
+          "size": [
+            0.217,
+            0.64,
+            0.468
+          ]
+        }
+      ],
+      "checks": {
+        "head": true,
+        "legs": true,
+        "shoulders": true
+      },
+      "silhouette": {
+        "bodyPxHeight": 406,
+        "bands": [
+          {
+            "frac": 1,
+            "worldWidth": 0,
+            "rgb": [
+              28,
+              21,
+              15
+            ]
+          },
+          {
+            "frac": 0.95,
+            "worldWidth": 0.262,
+            "rgb": [
+              53,
+              36,
+              25
+            ]
+          },
+          {
+            "frac": 0.9,
+            "worldWidth": 0.277,
+            "rgb": [
+              121,
+              81,
+              57
+            ]
+          },
+          {
+            "frac": 0.85,
+            "worldWidth": 0.201,
+            "rgb": [
+              152,
+              98,
+              64
+            ]
+          },
+          {
+            "frac": 0.8,
+            "worldWidth": 0.297,
+            "rgb": [
+              51,
+              95,
+              146
+            ]
+          },
+          {
+            "frac": 0.75,
+            "worldWidth": 0.413,
+            "rgb": [
+              37,
+              90,
+              151
+            ]
+          },
+          {
+            "frac": 0.7,
+            "worldWidth": 0.896,
+            "rgb": [
+              96,
+              110,
+              130
+            ]
+          },
+          {
+            "frac": 0.65,
+            "worldWidth": 0.922,
+            "rgb": [
+              87,
+              108,
+              134
+            ]
+          },
+          {
+            "frac": 0.6,
+            "worldWidth": 0.781,
+            "rgb": [
+              83,
+              109,
+              142
+            ]
+          },
+          {
+            "frac": 0.55,
+            "worldWidth": 0.448,
+            "rgb": [
+              45,
+              74,
+              117
+            ]
+          },
+          {
+            "frac": 0.5,
+            "worldWidth": 0.383,
+            "rgb": [
+              163,
+              53,
+              49
+            ]
+          },
+          {
+            "frac": 0.45,
+            "worldWidth": 0.373,
+            "rgb": [
+              110,
+              60,
+              80
+            ]
+          },
+          {
+            "frac": 0.4,
+            "worldWidth": 0.393,
+            "rgb": [
+              162,
+              51,
+              48
+            ]
+          },
+          {
+            "frac": 0.35,
+            "worldWidth": 0.433,
+            "rgb": [
+              171,
+              53,
+              47
+            ]
+          },
+          {
+            "frac": 0.3,
+            "worldWidth": 0.448,
+            "rgb": [
+              166,
+              49,
+              44
+            ]
+          },
+          {
+            "frac": 0.25,
+            "worldWidth": 0.398,
+            "rgb": [
+              100,
+              21,
+              23
+            ]
+          },
+          {
+            "frac": 0.2,
+            "worldWidth": 0.383,
+            "rgb": [
+              104,
+              22,
+              23
+            ]
+          },
+          {
+            "frac": 0.15,
+            "worldWidth": 0.363,
+            "rgb": [
+              100,
+              21,
+              22
+            ]
+          },
+          {
+            "frac": 0.1,
+            "worldWidth": 0.337,
+            "rgb": [
+              136,
+              37,
+              35
+            ]
+          },
+          {
+            "frac": 0.05,
+            "worldWidth": 0.428,
+            "rgb": [
+              168,
+              62,
+              54
+            ]
+          },
+          {
+            "frac": 0,
+            "worldWidth": 0.091,
+            "rgb": [
+              100,
+              24,
+              24
+            ]
+          }
+        ]
+      }
+    },
+    "kebab": {
+      "id": "kebab",
+      "total": 1.9129,
+      "minY": 0.006,
+      "maxY": 1.9189,
+      "head": {
+        "bone": 1.6509,
+        "boneScale": [
+          1,
+          1,
+          1
+        ],
+        "top": 1.9189,
+        "bottom": 1.5914,
+        "height": 0.3276,
+        "ratio": 0.1712,
+        "crownFromBone": 0.1401
+      },
+      "legs": {
+        "hip": 0.9223,
+        "length": 0.9163,
+        "ratio": 0.479
+      },
+      "shoulders": {
+        "y": 1.484,
+        "joints": 0.2517,
+        "width": 0.5555,
+        "ratio": 0.2904
+      },
+      "chest": {
+        "y": 1.3917,
+        "width": 0.6717,
+        "ratio": 0.3512
+      },
+      "hips": {
+        "y": 0.9223,
+        "width": 0.3999,
+        "ratio": 0.2091
+      },
+      "skin": {
+        "thighR": 0.1987,
+        "calfR": 0.1328,
+        "armR": 0.1519
+      },
+      "trousers": [
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.066,
+            "mid": 0.06,
+            "end": 0.0514,
+            "samples": [
+              0.066,
+              0.0655,
+              0.0642,
+              0.0629,
+              0.0621,
+              0.0619,
+              0.0612,
+              0.06,
+              0.0585,
+              0.0569,
+              0.0553,
+              0.0538,
+              0.0526,
+              0.0518,
+              0.0514
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1474,
+          "maxY": 0.5585,
+          "color": "96734f"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1438,
+          "maxY": 0.2194,
+          "color": "96734f"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0938,
+            "mid": 0.082,
+            "end": 0.066,
+            "samples": [
+              0.0938,
+              0.0922,
+              0.0906,
+              0.0889,
+              0.0873,
+              0.0855,
+              0.0838,
+              0.082,
+              0.0801,
+              0.0782,
+              0.0762,
+              0.0741,
+              0.0719,
+              0.0694,
+              0.066
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4661,
+          "maxY": 1.0374,
+          "color": "96734f"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.066,
+            "mid": 0.06,
+            "end": 0.0514,
+            "samples": [
+              0.066,
+              0.0655,
+              0.0642,
+              0.0629,
+              0.0621,
+              0.0619,
+              0.0612,
+              0.06,
+              0.0585,
+              0.0569,
+              0.0553,
+              0.0538,
+              0.0526,
+              0.0518,
+              0.0514
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.156,
+          "maxY": 0.5566,
+          "color": "96734f"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1514,
+          "maxY": 0.2177,
+          "color": "96734f"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0938,
+            "mid": 0.082,
+            "end": 0.066,
+            "samples": [
+              0.0938,
+              0.0922,
+              0.0906,
+              0.0889,
+              0.0873,
+              0.0855,
+              0.0838,
+              0.082,
+              0.0801,
+              0.0782,
+              0.0762,
+              0.0741,
+              0.0719,
+              0.0694,
+              0.066
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4773,
+          "maxY": 1.0348,
+          "color": "96734f"
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0322,
+          "maxY": 0.1551
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0335,
+          "maxY": 0.1568
+        }
+      ],
+      "hem": {
+        "hemY": 0.156,
+        "shoeTop": 0.1568,
+        "gap": -0.0008
+      },
+      "tools": [
+        {
+          "name": "Kebab flat skewer",
+          "size": [
+            0.098,
+            0.245,
+            0.394
+          ]
+        }
+      ],
+      "checks": {
+        "head": true,
+        "legs": true,
+        "shoulders": true
+      },
+      "silhouette": {
+        "bodyPxHeight": 415,
+        "bands": [
+          {
+            "frac": 1,
+            "worldWidth": 0.015,
+            "rgb": [
+              119,
+              115,
+              106
+            ]
+          },
+          {
+            "frac": 0.95,
+            "worldWidth": 0.292,
+            "rgb": [
+              183,
+              168,
+              146
+            ]
+          },
+          {
+            "frac": 0.9,
+            "worldWidth": 0.227,
+            "rgb": [
+              148,
+              121,
+              98
+            ]
+          },
+          {
+            "frac": 0.85,
+            "worldWidth": 0.191,
+            "rgb": [
+              82,
+              35,
+              18
+            ]
+          },
+          {
+            "frac": 0.8,
+            "worldWidth": 0.342,
+            "rgb": [
+              42,
+              118,
+              96
+            ]
+          },
+          {
+            "frac": 0.75,
+            "worldWidth": 0.448,
+            "rgb": [
+              62,
+              147,
+              116
+            ]
+          },
+          {
+            "frac": 0.7,
+            "worldWidth": 0.655,
+            "rgb": [
+              43,
+              135,
+              108
+            ]
+          },
+          {
+            "frac": 0.65,
+            "worldWidth": 0.735,
+            "rgb": [
+              44,
+              91,
+              68
+            ]
+          },
+          {
+            "frac": 0.6,
+            "worldWidth": 0.544,
+            "rgb": [
+              59,
+              101,
+              73
+            ]
+          },
+          {
+            "frac": 0.55,
+            "worldWidth": 0.494,
+            "rgb": [
+              107,
+              76,
+              43
+            ]
+          },
+          {
+            "frac": 0.5,
+            "worldWidth": 0.373,
+            "rgb": [
+              174,
+              103,
+              46
+            ]
+          },
+          {
+            "frac": 0.45,
+            "worldWidth": 0.358,
+            "rgb": [
+              169,
+              99,
+              44
+            ]
+          },
+          {
+            "frac": 0.4,
+            "worldWidth": 0.413,
+            "rgb": [
+              174,
+              103,
+              46
+            ]
+          },
+          {
+            "frac": 0.35,
+            "worldWidth": 0.433,
+            "rgb": [
+              170,
+              115,
+              62
+            ]
+          },
+          {
+            "frac": 0.3,
+            "worldWidth": 0.438,
+            "rgb": [
+              171,
+              117,
+              63
+            ]
+          },
+          {
+            "frac": 0.25,
+            "worldWidth": 0.433,
+            "rgb": [
+              123,
+              78,
+              39
+            ]
+          },
+          {
+            "frac": 0.2,
+            "worldWidth": 0.438,
+            "rgb": [
+              85,
+              50,
+              24
+            ]
+          },
+          {
+            "frac": 0.15,
+            "worldWidth": 0.408,
+            "rgb": [
+              88,
+              53,
+              26
+            ]
+          },
+          {
+            "frac": 0.1,
+            "worldWidth": 0.363,
+            "rgb": [
+              137,
+              90,
+              47
+            ]
+          },
+          {
+            "frac": 0.05,
+            "worldWidth": 0.443,
+            "rgb": [
+              170,
+              120,
+              65
+            ]
+          },
+          {
+            "frac": 0,
+            "worldWidth": 0.025,
+            "rgb": [
+              53,
+              35,
+              18
+            ]
+          }
+        ]
+      }
+    },
+    "dessert": {
+      "id": "dessert",
+      "total": 1.8589,
+      "minY": 0.006,
+      "maxY": 1.8649,
+      "head": {
+        "bone": 1.6335,
+        "boneScale": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "top": 1.8649,
+        "bottom": 1.5726,
+        "height": 0.2923,
+        "ratio": 0.1573,
+        "crownFromBone": 0.1245
+      },
+      "legs": {
+        "hip": 0.952,
+        "length": 0.946,
+        "ratio": 0.5089
+      },
+      "shoulders": {
+        "y": 1.4735,
+        "joints": 0.2412,
+        "width": 0.4515,
+        "ratio": 0.2429
+      },
+      "chest": {
+        "y": 1.3761,
+        "width": 0.7041,
+        "ratio": 0.3787
+      },
+      "hips": {
+        "y": 0.952,
+        "width": 0.4628,
+        "ratio": 0.249
+      },
+      "skin": {
+        "thighR": 0.1844,
+        "calfR": 0.2095,
+        "armR": 0.1051
+      },
+      "trousers": [
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0683,
+            "mid": 0.0624,
+            "end": 0.054,
+            "samples": [
+              0.0683,
+              0.0677,
+              0.0665,
+              0.0652,
+              0.0645,
+              0.0643,
+              0.0636,
+              0.0624,
+              0.061,
+              0.0594,
+              0.0578,
+              0.0564,
+              0.0552,
+              0.0544,
+              0.054
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.14,
+          "maxY": 0.564,
+          "color": "8e3f5c"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1389,
+          "maxY": 0.2367,
+          "color": "8e3f5c"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0944,
+            "mid": 0.0833,
+            "end": 0.0683,
+            "samples": [
+              0.0944,
+              0.0929,
+              0.0914,
+              0.0898,
+              0.0882,
+              0.0866,
+              0.085,
+              0.0833,
+              0.0815,
+              0.0797,
+              0.0779,
+              0.0759,
+              0.0738,
+              0.0714,
+              0.0683
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4535,
+          "maxY": 1.1393,
+          "color": "8e3f5c"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0683,
+            "mid": 0.0624,
+            "end": 0.054,
+            "samples": [
+              0.0683,
+              0.0677,
+              0.0665,
+              0.0652,
+              0.0645,
+              0.0643,
+              0.0636,
+              0.0624,
+              0.061,
+              0.0594,
+              0.0578,
+              0.0564,
+              0.0552,
+              0.0544,
+              0.054
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1555,
+          "maxY": 0.5741,
+          "color": "8e3f5c"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1524,
+          "maxY": 0.2351,
+          "color": "8e3f5c"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0944,
+            "mid": 0.0833,
+            "end": 0.0683,
+            "samples": [
+              0.0944,
+              0.0929,
+              0.0914,
+              0.0898,
+              0.0882,
+              0.0866,
+              0.085,
+              0.0833,
+              0.0815,
+              0.0797,
+              0.0779,
+              0.0759,
+              0.0738,
+              0.0714,
+              0.0683
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4791,
+          "maxY": 1.1373,
+          "color": "8e3f5c"
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0322,
+          "maxY": 0.1628
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.038,
+          "maxY": 0.1623
+        }
+      ],
+      "hem": {
+        "hemY": 0.14,
+        "shoeTop": 0.1628,
+        "gap": -0.0228
+      },
+      "tools": [],
+      "checks": {
+        "head": false,
+        "legs": true,
+        "shoulders": true
+      },
+      "silhouette": {
+        "bodyPxHeight": 418,
+        "bands": [
+          {
+            "frac": 1,
+            "worldWidth": 0,
+            "rgb": [
+              43,
+              28,
+              28
+            ]
+          },
+          {
+            "frac": 0.95,
+            "worldWidth": 0.277,
+            "rgb": [
+              124,
+              92,
+              98
+            ]
+          },
+          {
+            "frac": 0.9,
+            "worldWidth": 0.272,
+            "rgb": [
+              195,
+              180,
+              163
+            ]
+          },
+          {
+            "frac": 0.85,
+            "worldWidth": 0.282,
+            "rgb": [
+              103,
+              57,
+              35
+            ]
+          },
+          {
+            "frac": 0.8,
+            "worldWidth": 0.222,
+            "rgb": [
+              99,
+              62,
+              49
+            ]
+          },
+          {
+            "frac": 0.75,
+            "worldWidth": 0.327,
+            "rgb": [
+              228,
+              215,
+              206
+            ]
+          },
+          {
+            "frac": 0.7,
+            "worldWidth": 0.529,
+            "rgb": [
+              224,
+              209,
+              199
+            ]
+          },
+          {
+            "frac": 0.65,
+            "worldWidth": 0.705,
+            "rgb": [
+              194,
+              178,
+              171
+            ]
+          },
+          {
+            "frac": 0.6,
+            "worldWidth": 0.594,
+            "rgb": [
+              188,
+              167,
+              153
+            ]
+          },
+          {
+            "frac": 0.55,
+            "worldWidth": 0.383,
+            "rgb": [
+              210,
+              193,
+              182
+            ]
+          },
+          {
+            "frac": 0.5,
+            "worldWidth": 0.332,
+            "rgb": [
+              174,
+              79,
+              88
+            ]
+          },
+          {
+            "frac": 0.45,
+            "worldWidth": 0.312,
+            "rgb": [
+              175,
+              61,
+              76
+            ]
+          },
+          {
+            "frac": 0.4,
+            "worldWidth": 0.358,
+            "rgb": [
+              175,
+              61,
+              76
+            ]
+          },
+          {
+            "frac": 0.35,
+            "worldWidth": 0.398,
+            "rgb": [
+              165,
+              56,
+              71
+            ]
+          },
+          {
+            "frac": 0.3,
+            "worldWidth": 0.438,
+            "rgb": [
+              165,
+              56,
+              71
+            ]
+          },
+          {
+            "frac": 0.25,
+            "worldWidth": 0.478,
+            "rgb": [
+              101,
+              28,
+              42
+            ]
+          },
+          {
+            "frac": 0.2,
+            "worldWidth": 0.448,
+            "rgb": [
+              85,
+              20,
+              33
+            ]
+          },
+          {
+            "frac": 0.15,
+            "worldWidth": 0.403,
+            "rgb": [
+              80,
+              18,
+              31
+            ]
+          },
+          {
+            "frac": 0.1,
+            "worldWidth": 0.312,
+            "rgb": [
+              98,
+              26,
+              40
+            ]
+          },
+          {
+            "frac": 0.05,
+            "worldWidth": 0.423,
+            "rgb": [
+              184,
+              126,
+              128
+            ]
+          },
+          {
+            "frac": 0,
+            "worldWidth": 0.01,
+            "rgb": [
+              38,
+              33,
+              33
+            ]
+          }
+        ]
+      }
+    },
+    "sashimi": {
+      "id": "sashimi",
+      "total": 1.9098,
+      "minY": 0.006,
+      "maxY": 1.9158,
+      "head": {
+        "bone": 1.6454,
+        "boneScale": [
+          1,
+          1,
+          1
+        ],
+        "top": 1.9158,
+        "bottom": 1.5767,
+        "height": 0.3391,
+        "ratio": 0.1776,
+        "crownFromBone": 0.1416
+      },
+      "legs": {
+        "hip": 0.9208,
+        "length": 0.9148,
+        "ratio": 0.479
+      },
+      "shoulders": {
+        "y": 1.4794,
+        "joints": 0.2464,
+        "width": 0.5038,
+        "ratio": 0.2638
+      },
+      "chest": {
+        "y": 1.3876,
+        "width": 0.6367,
+        "ratio": 0.3334
+      },
+      "hips": {
+        "y": 0.9208,
+        "width": 0.3694,
+        "ratio": 0.1934
+      },
+      "skin": {
+        "thighR": 0.1517,
+        "calfR": 0.1253,
+        "armR": 0.1287
+      },
+      "trousers": [
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0632,
+            "mid": 0.0579,
+            "end": 0.0497,
+            "samples": [
+              0.0632,
+              0.0627,
+              0.0617,
+              0.0606,
+              0.06,
+              0.0598,
+              0.0591,
+              0.0579,
+              0.0565,
+              0.055,
+              0.0534,
+              0.052,
+              0.0508,
+              0.05,
+              0.0497
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1464,
+          "maxY": 0.5543,
+          "color": "536c89"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1419,
+          "maxY": 0.2125,
+          "color": "536c89"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0865,
+            "mid": 0.0766,
+            "end": 0.0632,
+            "samples": [
+              0.0865,
+              0.0852,
+              0.0838,
+              0.0824,
+              0.081,
+              0.0796,
+              0.0781,
+              0.0766,
+              0.075,
+              0.0734,
+              0.0717,
+              0.07,
+              0.0681,
+              0.066,
+              0.0632
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4709,
+          "maxY": 1.0303,
+          "color": "536c89"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0632,
+            "mid": 0.0579,
+            "end": 0.0497,
+            "samples": [
+              0.0632,
+              0.0627,
+              0.0617,
+              0.0606,
+              0.06,
+              0.0598,
+              0.0591,
+              0.0579,
+              0.0565,
+              0.055,
+              0.0534,
+              0.052,
+              0.0508,
+              0.05,
+              0.0497
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1539,
+          "maxY": 0.5516,
+          "color": "536c89"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1485,
+          "maxY": 0.2108,
+          "color": "536c89"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0865,
+            "mid": 0.0766,
+            "end": 0.0632,
+            "samples": [
+              0.0865,
+              0.0852,
+              0.0838,
+              0.0824,
+              0.081,
+              0.0796,
+              0.0781,
+              0.0766,
+              0.075,
+              0.0734,
+              0.0717,
+              0.07,
+              0.0681,
+              0.066,
+              0.0632
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4801,
+          "maxY": 1.0283,
+          "color": "536c89"
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0334,
+          "maxY": 0.1552
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0348,
+          "maxY": 0.157
+        }
+      ],
+      "hem": {
+        "hemY": 0.1539,
+        "shoeTop": 0.157,
+        "gap": -0.0031
+      },
+      "tools": [
+        {
+          "name": "Sashimi yanagiba",
+          "size": [
+            0.064,
+            0.172,
+            0.454
+          ]
+        }
+      ],
+      "checks": {
+        "head": true,
+        "legs": true,
+        "shoulders": true
+      },
+      "silhouette": {
+        "bodyPxHeight": 395,
+        "bands": [
+          {
+            "frac": 1,
+            "worldWidth": 0.01,
+            "rgb": [
+              92,
+              86,
+              76
+            ]
+          },
+          {
+            "frac": 0.95,
+            "worldWidth": 0.206,
+            "rgb": [
+              109,
+              93,
+              77
+            ]
+          },
+          {
+            "frac": 0.9,
+            "worldWidth": 0.222,
+            "rgb": [
+              166,
+              111,
+              76
+            ]
+          },
+          {
+            "frac": 0.85,
+            "worldWidth": 0.242,
+            "rgb": [
+              164,
+              136,
+              111
+            ]
+          },
+          {
+            "frac": 0.8,
+            "worldWidth": 0.403,
+            "rgb": [
+              206,
+              201,
+              190
+            ]
+          },
+          {
+            "frac": 0.75,
+            "worldWidth": 0.504,
+            "rgb": [
+              210,
+              204,
+              192
+            ]
+          },
+          {
+            "frac": 0.7,
+            "worldWidth": 0.68,
+            "rgb": [
+              189,
+              177,
+              160
+            ]
+          },
+          {
+            "frac": 0.65,
+            "worldWidth": 0.685,
+            "rgb": [
+              142,
+              138,
+              132
+            ]
+          },
+          {
+            "frac": 0.6,
+            "worldWidth": 0.423,
+            "rgb": [
+              206,
+              197,
+              182
+            ]
+          },
+          {
+            "frac": 0.55,
+            "worldWidth": 0.428,
+            "rgb": [
+              145,
+              136,
+              126
+            ]
+          },
+          {
+            "frac": 0.5,
+            "worldWidth": 0.327,
+            "rgb": [
+              69,
+              81,
+              91
+            ]
+          },
+          {
+            "frac": 0.45,
+            "worldWidth": 0.353,
+            "rgb": [
+              61,
+              72,
+              82
+            ]
+          },
+          {
+            "frac": 0.4,
+            "worldWidth": 0.368,
+            "rgb": [
+              75,
+              86,
+              95
+            ]
+          },
+          {
+            "frac": 0.35,
+            "worldWidth": 0.408,
+            "rgb": [
+              93,
+              107,
+              115
+            ]
+          },
+          {
+            "frac": 0.3,
+            "worldWidth": 0.438,
+            "rgb": [
+              75,
+              89,
+              97
+            ]
+          },
+          {
+            "frac": 0.25,
+            "worldWidth": 0.418,
+            "rgb": [
+              53,
+              65,
+              75
+            ]
+          },
+          {
+            "frac": 0.2,
+            "worldWidth": 0.403,
+            "rgb": [
+              42,
+              52,
+              63
+            ]
+          },
+          {
+            "frac": 0.15,
+            "worldWidth": 0.418,
+            "rgb": [
+              53,
+              64,
+              75
+            ]
+          },
+          {
+            "frac": 0.1,
+            "worldWidth": 0.413,
+            "rgb": [
+              64,
+              76,
+              86
+            ]
+          },
+          {
+            "frac": 0.05,
+            "worldWidth": 0.458,
+            "rgb": [
+              95,
+              104,
+              106
+            ]
+          },
+          {
+            "frac": 0,
+            "worldWidth": 0.091,
+            "rgb": [
+              23,
+              31,
+              43
+            ]
+          }
+        ]
+      }
+    },
+    "smoke": {
+      "id": "smoke",
+      "total": 1.8838,
+      "minY": 0.006,
+      "maxY": 1.8898,
+      "head": {
+        "bone": 1.6461,
+        "boneScale": [
+          1,
+          1,
+          1
+        ],
+        "top": 1.8898,
+        "bottom": 1.5741,
+        "height": 0.3157,
+        "ratio": 0.1676,
+        "crownFromBone": 0.1294
+      },
+      "legs": {
+        "hip": 0.9082,
+        "length": 0.9022,
+        "ratio": 0.4789
+      },
+      "shoulders": {
+        "y": 1.477,
+        "joints": 0.2745,
+        "width": 0.5165,
+        "ratio": 0.2742
+      },
+      "chest": {
+        "y": 1.3835,
+        "width": 0.7513,
+        "ratio": 0.3988
+      },
+      "hips": {
+        "y": 0.9082,
+        "width": 0.4216,
+        "ratio": 0.2238
+      },
+      "skin": {
+        "thighR": 0.2292,
+        "calfR": 0.1117,
+        "armR": 0.121
+      },
+      "trousers": [
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0678,
+            "mid": 0.0606,
+            "end": 0.0529,
+            "samples": [
+              0.0678,
+              0.0671,
+              0.0653,
+              0.0635,
+              0.0625,
+              0.0623,
+              0.0616,
+              0.0606,
+              0.0593,
+              0.0578,
+              0.0564,
+              0.055,
+              0.0539,
+              0.0531,
+              0.0529
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1482,
+          "maxY": 0.5559,
+          "color": "8c674b"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1467,
+          "maxY": 0.2371,
+          "color": "8c674b"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.1016,
+            "mid": 0.0872,
+            "end": 0.0678,
+            "samples": [
+              0.1016,
+              0.0997,
+              0.0977,
+              0.0957,
+              0.0937,
+              0.0916,
+              0.0894,
+              0.0872,
+              0.085,
+              0.0827,
+              0.0802,
+              0.0777,
+              0.0749,
+              0.0719,
+              0.0678
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4443,
+          "maxY": 1.032,
+          "color": "8c674b"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.0678,
+            "mid": 0.0606,
+            "end": 0.0529,
+            "samples": [
+              0.0678,
+              0.0671,
+              0.0653,
+              0.0635,
+              0.0625,
+              0.0623,
+              0.0616,
+              0.0606,
+              0.0593,
+              0.0578,
+              0.0564,
+              0.055,
+              0.0539,
+              0.0531,
+              0.0529
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.1605,
+          "maxY": 0.5596,
+          "color": "8c674b"
+        },
+        {
+          "name": "Trouser hem",
+          "radii": null,
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": 8,
+          "flat": false,
+          "minY": 0.1574,
+          "maxY": 0.2348,
+          "color": "8c674b"
+        },
+        {
+          "name": "Tailored full-length trousers",
+          "radii": {
+            "top": 0.1016,
+            "mid": 0.0872,
+            "end": 0.0678,
+            "samples": [
+              0.1016,
+              0.0997,
+              0.0977,
+              0.0957,
+              0.0937,
+              0.0916,
+              0.0894,
+              0.0872,
+              0.085,
+              0.0827,
+              0.0802,
+              0.0777,
+              0.0749,
+              0.0719,
+              0.0678
+            ]
+          },
+          "top": null,
+          "bottom": null,
+          "height": null,
+          "segments": null,
+          "flat": false,
+          "minY": 0.4637,
+          "maxY": 1.0286,
+          "color": "8c674b"
+        }
+      ],
+      "shoes": [
+        {
+          "name": "Chef shoe upper Left",
+          "minY": 0.0337,
+          "maxY": 0.166
+        },
+        {
+          "name": "Chef shoe upper Right",
+          "minY": 0.0329,
+          "maxY": 0.1628
+        }
+      ],
+      "hem": {
+        "hemY": 0.1482,
+        "shoeTop": 0.166,
+        "gap": -0.0178
+      },
+      "tools": [
+        {
+          "name": "Sam Right meat cleaver",
+          "size": [
+            0.273,
+            0.381,
+            0.352
+          ]
+        },
+        {
+          "name": "Sam Left meat cleaver",
+          "size": [
+            0.221,
+            0.304,
+            0.468
+          ]
+        }
+      ],
+      "checks": {
+        "head": false,
+        "legs": true,
+        "shoulders": true
+      },
+      "silhouette": {
+        "bodyPxHeight": 392,
+        "bands": [
+          {
+            "frac": 1,
+            "worldWidth": 0.086,
+            "rgb": [
+              34,
+              27,
+              21
+            ]
+          },
+          {
+            "frac": 0.95,
+            "worldWidth": 0.292,
+            "rgb": [
+              89,
+              61,
+              42
+            ]
+          },
+          {
+            "frac": 0.9,
+            "worldWidth": 0.247,
+            "rgb": [
+              160,
+              105,
+              70
+            ]
+          },
+          {
+            "frac": 0.85,
+            "worldWidth": 0.272,
+            "rgb": [
+              77,
+              67,
+              54
+            ]
+          },
+          {
+            "frac": 0.8,
+            "worldWidth": 0.544,
+            "rgb": [
+              64,
+              47,
+              36
+            ]
+          },
+          {
+            "frac": 0.75,
+            "worldWidth": 0.71,
+            "rgb": [
+              69,
+              56,
+              45
+            ]
+          },
+          {
+            "frac": 0.7,
+            "worldWidth": 0.816,
+            "rgb": [
+              66,
+              50,
+              39
+            ]
+          },
+          {
+            "frac": 0.65,
+            "worldWidth": 0.695,
+            "rgb": [
+              78,
+              54,
+              40
+            ]
+          },
+          {
+            "frac": 0.6,
+            "worldWidth": 0.569,
+            "rgb": [
+              96,
+              75,
+              60
+            ]
+          },
+          {
+            "frac": 0.55,
+            "worldWidth": 0.483,
+            "rgb": [
+              102,
+              68,
+              47
+            ]
+          },
+          {
+            "frac": 0.5,
+            "worldWidth": 0.413,
+            "rgb": [
+              119,
+              66,
+              34
+            ]
+          },
+          {
+            "frac": 0.45,
+            "worldWidth": 0.423,
+            "rgb": [
+              117,
+              63,
+              32
+            ]
+          },
+          {
+            "frac": 0.4,
+            "worldWidth": 0.438,
+            "rgb": [
+              113,
+              60,
+              30
+            ]
+          },
+          {
+            "frac": 0.35,
+            "worldWidth": 0.478,
+            "rgb": [
+              165,
+              106,
+              60
+            ]
+          },
+          {
+            "frac": 0.3,
+            "worldWidth": 0.488,
+            "rgb": [
+              159,
+              101,
+              56
+            ]
+          },
+          {
+            "frac": 0.25,
+            "worldWidth": 0.448,
+            "rgb": [
+              106,
+              61,
+              33
+            ]
+          },
+          {
+            "frac": 0.2,
+            "worldWidth": 0.418,
+            "rgb": [
+              87,
+              49,
+              26
+            ]
+          },
+          {
+            "frac": 0.15,
+            "worldWidth": 0.383,
+            "rgb": [
+              86,
+              48,
+              25
+            ]
+          },
+          {
+            "frac": 0.1,
+            "worldWidth": 0.347,
+            "rgb": [
+              144,
+              90,
+              50
+            ]
+          },
+          {
+            "frac": 0.05,
+            "worldWidth": 0.438,
+            "rgb": [
+              155,
+              102,
+              57
+            ]
+          },
+          {
+            "frac": 0,
+            "worldWidth": 0.015,
+            "rgb": [
+              35,
+              21,
+              11
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "ranges": {
+    "head": [
+      0.13,
+      0.15
+    ],
+    "legs": [
+      0.47,
+      0.52
+    ],
+    "shoulders": [
+      0.24,
+      0.3
+    ]
+  },
+  "errors": [],
+  "failures": [
+    "dessert: head ratio 0.1245 outside 0.13,0.15",
+    "smoke: head ratio 0.1294 outside 0.13,0.15"
+  ],
+  "fightBefore": {
+    "screen": "fight",
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "spacing": 2.1,
+    "cameraDistance": 6.2,
+    "timerSeconds": 54.48019999999993
+  },
+  "fight": {
+    "screen": "finish",
+    "selection": [
+      "taco",
+      "ramen"
+    ],
+    "spacing": 2.1,
+    "cameraDistance": 5.675175817710658,
+    "timerSeconds": 47.30459999999936
+  }
+}

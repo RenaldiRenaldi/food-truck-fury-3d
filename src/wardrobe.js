@@ -1,10 +1,12 @@
 import * as THREE from 'three';
 // Bone-local chef costume, fitted from the actual rig's head/chest matrices.
-export function dressChef(root, skin, fighter) {
+export function dressChef(root, skin, fighter, headScale = 1) {
  root.updateMatrixWorld(true);
  const bodyBounds=new THREE.Box3();
  root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++)bodyBounds.expandByPoint(o.applyBoneTransform(i,new THREE.Vector3().fromBufferAttribute(a,i)).applyMatrix4(o.matrixWorld));}});
  const bodySize=bodyBounds.getSize(new THREE.Vector3());
+ const pantColors={taco:'#e6bc68',ramen:'#973e43',kebab:'#96734f',dessert:'#8e3f5c',sashimi:'#536c89',smoke:'#8c674b'};
+ const trouserColor=pantColors[fighter.id]||'#6b5a44';
  root.traverse(o=>{
    if(o.isMesh){o.castShadow=false;o.receiveShadow=true;o.frustumCulled=false;
    if(/prop|headset/i.test(o.name))o.visible=false;
@@ -63,7 +65,9 @@ export function dressChef(root, skin, fighter) {
     for(let i=0;i<position.count;i++){
      const world=o.applyBoneTransform(i,new THREE.Vector3().fromBufferAttribute(position,i)).applyMatrix4(o.matrixWorld),v=world.clone().sub(bodyBounds.min).divide(bodySize);coords.push(v.x,v.y,v.z);
      let w=0,handWeight=0,foreWeight=0;for(let j=0;j<4;j++){const b=o.skeleton.bones[indices.getComponent(i,j)],sw=weights.getComponent(i,j);if(b&&/Spine|Arm|Shoulder|Clavicle|Hips/i.test(b.name)&&!/Hand|Finger/i.test(b.name))w+=sw;if(b&&/Hand|Finger|Thumb|Index|Middle|Ring|Pinky/i.test(b.name))handWeight+=sw;else if(b&&/ForeArm/i.test(b.name))foreWeight+=sw;}
-     cloth.push(w>.8?1:0);let legWeight=0;for(let j=0;j<4;j++){const b=o.skeleton.bones[indices.getComponent(i,j)];if(b&&/Leg|Thigh|Calf/i.test(b.name))legWeight+=weights.getComponent(i,j);}legs.push(legWeight);
+     // Smooth rather than binary: a hard 0/1 cloth flag makes the printed
+     // apron edge stair-step along triangle boundaries.
+     cloth.push(THREE.MathUtils.smoothstep(w,.55,.9));let legWeight=0;for(let j=0;j<4;j++){const b=o.skeleton.bones[indices.getComponent(i,j)];if(b&&/Leg|Thigh|Calf/i.test(b.name))legWeight+=weights.getComponent(i,j);}legs.push(legWeight);
      const near=wrists.length?Math.min(...wrists.map(p=>p.distanceTo(world))):1;
      skinMask.push(Math.max(handWeight,foreWeight*(1-THREE.MathUtils.smoothstep(near,.02,.085))));
     }
@@ -75,15 +79,15 @@ export function dressChef(root, skin, fighter) {
      // The print is evaluated in bind coordinates on the existing weighted cloth,
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
-      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f7e4ea',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};shader.uniforms.skinColor={value:new THREE.Color('#c99d79')};
+      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f7e4ea',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};shader.uniforms.trouserColor={value:new THREE.Color(trouserColor)};shader.uniforms.skinColor={value:new THREE.Color('#c99d79')};
       shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;attribute float chefLeg;attribute float chefSkin;varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;legMask=chefLeg;skinMask=chefSkin;');
-      shader.fragmentShader='varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 skinColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      shader.fragmentShader='varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 skinColor;uniform vec3 trouserColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
        vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
        float mask=${/skin/i.test(mat.name)?'step(.35,legMask)*step(c.y,.53)':'max(clothMask*step(.25,c.y)*step(c.y,.85),step(c.y,.53))'};
-       vec3 trousers=${fighter.id==='ramen'?'vec3(.48,.10,.12)':fighter.id==='dessert'?'vec3(.45,.18,.30)':fighter.id==='sashimi'?'vec3(.12,.21,.34)':fighter.id==='kebab'?'vec3(.33,.21,.13)':'vec3(.30,.19,.12)'};
+       vec3 trousers=trouserColor;
        diffuseColor.rgb=mix(diffuseColor.rgb,mix(trousers,chefColor,step(.53,c.y)),mask);
        // Colour lies on the original weighted garment: no floating apron panel.
-       float waist=step(.36,c.y)*step(c.y,.56)*step(centre,.175);
+       float waist=step(${fighter.id==='ramen'?'.545':'.36'},c.y)*step(c.y,.56)*(1.0-smoothstep(.168,.178,centre));
        float bib=step(.55,c.y)*step(c.y,.73)*step(centre,.115);
        float straps=step(.70,c.y)*step(c.y,.82)*step(abs(centre-.105),.018);
        float belt=step(abs(c.y-.555),.014)*step(centre,.24);
@@ -102,9 +106,9 @@ export function dressChef(root, skin, fighter) {
        // Dessert's source gown is a floor-length pink flare that hides both
        // legs and the tailored trousers. Drop the body surface below the hip;
        // the separate trouser legs and shoes then own the lower silhouette.
-       ${fighter.id==='dessert'&&/body/i.test(mat.name)?'if(c.y<0.60)discard;':''}
+       ${fighter.id==='dessert'&&/body/i.test(mat.name)?'if(c.y<0.56)discard;':''}
        ${fighter.id==='taco'?"float stripe=mod(floor(c.y*240.0),4.0);vec3 woven=stripe<1.0?vec3(.8,.13,.08):stripe<2.0?vec3(.08,.38,.25):stripe<3.0?vec3(.95,.65,.12):vec3(.08,.28,.48);diffuseColor.rgb=mix(diffuseColor.rgb,woven,straps*front*mask);":''}
-       ${fighter.id==='sashimi'?"float wrap=step(abs(centre-(.83-c.y)*.42),.018)*step(.55,c.y)*step(c.y,.83);float sash=step(abs(c.y-.55),.018);diffuseColor.rgb=mix(diffuseColor.rgb,apronColor,max(wrap,sash)*front*mask);":''}
+       ${fighter.id==='sashimi'?"float wrap=step(abs(centre-(.83-c.y)*.42),.018)*step(.62,c.y)*step(c.y,.83);float sash=step(abs(c.y-.62),.018);diffuseColor.rgb=mix(diffuseColor.rgb,apronColor,max(wrap,sash)*front*mask);":''}
        float buttons=step(abs(centre-.055),.007)*step(.60,c.y)*step(c.y,.79)*step(.6,cos(c.y*190.0));
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15),buttons*front*mask*(1.0-apron));
        ${fighter.id==='sashimi'?'diffuseColor.rgb=mix(diffuseColor.rgb,skinColor,smoothstep(.30,.70,skinMask));':''}
@@ -124,26 +128,102 @@ export function dressChef(root, skin, fighter) {
  }
  function detailMaterial(color, roughness=.72, metalness=0){return new THREE.MeshStandardMaterial({color,roughness,metalness,flatShading:true});}
  function detail(parent,geo,color,pos,roughness=.72,metalness=0){return piece(parent,geo,detailMaterial(color,roughness,metalness),pos);}
- // Tailored trouser legs follow the thigh and calf independently, preserving knees.
- const pantColors={taco:'#e6bc68',ramen:'#973e43',kebab:'#96734f',dessert:'#8e3f5c',sashimi:'#536c89',smoke:'#8c674b'};
+ // Tailored trouser legs: one smooth garment per leg. Each segment is a
+ // tapered elliptical tube; the thigh and calf meet at the knee with exactly
+ // the same radius, and the joint sphere uses that radius, so a bent knee
+ // reads as one trouser instead of two stacked tubes with a cut between.
+ const bodyForward=new THREE.Vector3(0,0,1).applyQuaternion(root.getWorldQuaternion(new THREE.Quaternion()));bodyForward.y=0;
+ if(bodyForward.lengthSq()<1e-6)bodyForward.set(0,0,1);bodyForward.normalize();
+ const trouserMat=new THREE.MeshStandardMaterial({color:trouserColor,roughness:.9,metalness:0});
+ // Fractions of body height, from the 1.75 m reference: thigh .085-.095
+ // (Sam .10), knee .062-.068, calf .058-.064, hem .048-.054.
+ const trouserTarget={smoke:{top:.0571,knee:.0381,calf:.0351,hem:.0297},taco:{top:.0531,knee:.0373,calf:.0351,hem:.0291},kebab:{top:.0527,knee:.0371,calf:.0349,hem:.0289},ramen:{top:.0498,knee:.0361,calf:.0343,hem:.0283},sashimi:{top:.0486,knee:.0355,calf:.0337,hem:.0279},dessert:{top:.0524,knee:.0379,calf:.0358,hem:.0300}}[fighter.id];
+ const inBone=(parent,geo)=>{const m=new THREE.Mesh(geo,trouserMat);m.castShadow=false;m.receiveShadow=true;parent.updateWorldMatrix(true,false);geo.applyMatrix4(parent.matrixWorld.clone().invert());parent.add(m);return m;};
+ const tube=(parent,start,end,radiusAt,stations=14,radial=20)=>{
+  const axis=end.clone().sub(start),len=axis.length(),dir=axis.clone().normalize();
+  const fwd=bodyForward.clone().addScaledVector(dir,-bodyForward.dot(dir));
+  if(fwd.lengthSq()<1e-5)fwd.set(0,0,1).addScaledVector(dir,-dir.z);fwd.normalize();
+  const side=new THREE.Vector3().crossVectors(dir,fwd).normalize();
+  const pos=[],idx=[],ring=radial+1;
+  for(let i=0;i<=stations;i++){
+   const t=i/stations,c=start.clone().addScaledVector(dir,len*t),r=radiusAt(t);
+   for(let j=0;j<=radial;j++){const a=j/radial*Math.PI*2,cs=Math.cos(a)*r,sn=Math.sin(a)*r*.82;pos.push(c.x+side.x*cs+fwd.x*sn,c.y+side.y*cs+fwd.y*sn,c.z+side.z*cs+fwd.z*sn);}
+  }
+  for(let i=0;i<stations;i++)for(let j=0;j<radial;j++){const a=i*ring+j,b=a+ring;idx.push(a,b,a+1,b,b+1,a+1);}
+  const top=pos.length/3;pos.push(...start.toArray());const bottom=pos.length/3;pos.push(...end.toArray());
+  for(let j=0;j<radial;j++){idx.push(top,j+1,j);idx.push(bottom,stations*ring+j,stations*ring+j+1);}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+  const mesh=inBone(parent,geo);
+  mesh.userData.radii={top:+radiusAt(0).toFixed(4),mid:+radiusAt(.5).toFixed(4),end:+radiusAt(1).toFixed(4),samples:Array.from({length:stations+1},(_,i)=>+radiusAt(i/stations).toFixed(4))};
+  return mesh;
+ };
+ // One measured fit per foot, shared by the trousers (hem height) and the
+ // shoes (upper/sole), so the hem always meets the shoe top it sits on.
+ const footMeshes=[];root.traverse(o=>{if(o.isSkinnedMesh)footMeshes.push(o)});
+ const footFits=new Map();
+ const footFit=side=>{
+  if(footFits.has(side))return footFits.get(side);
+  const ankle=bone(side+'Foot'),toe=bone(side+'ToeBase');let fit=null;
+  if(ankle){
+   const points=[],v=new THREE.Vector3();
+   for(const mesh of footMeshes){
+    mesh.skeleton.update();const g=mesh.geometry;
+    for(let i=0;i<g.attributes.position.count;i++){
+     let weight=0;
+     for(let k=0;k<4;k++){
+      const b=mesh.skeleton.bones[g.attributes.skinIndex.getComponent(i,k)];
+      if(b&&new RegExp(side+'(Foot|ToeBase)$','i').test(b.name))weight+=g.attributes.skinWeight.getComponent(i,k);
+     }
+     if(weight<=.4)continue;
+     v.fromBufferAttribute(g.attributes.position,i);mesh.applyBoneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);points.push(v.clone());
+    }
+   }
+   if(points.length>=8){
+    const minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y));
+    const footAt=ankle.getWorldPosition(new THREE.Vector3());
+    const forward=(toe?toe.getWorldPosition(new THREE.Vector3()):footAt.clone().add(new THREE.Vector3(0,0,1))).sub(footAt).setY(0);
+    if(forward.lengthSq()<1e-6)forward.set(0,0,1);forward.normalize();
+    const right=new THREE.Vector3(0,1,0).cross(forward).normalize(),up=new THREE.Vector3(0,1,0);
+    let uMin=Infinity,uMax=-Infinity,vMin=Infinity,vMax=-Infinity;
+    for(const p of points){const u=p.dot(forward),w=p.dot(right);uMin=Math.min(uMin,u);uMax=Math.max(uMax,u);vMin=Math.min(vMin,w);vMax=Math.max(vMax,w);}
+    fit={ankle,toe,forward,right,up,minY,maxY,uMin,uMax,vMin,vMax,centreV:(vMin+vMax)/2,length:uMax-uMin,width:vMax-vMin};
+   }
+  }
+  footFits.set(side,fit);return fit;
+ };
+ const shoeMetrics=fit=>{
+  if(!fit)return null;
+  const {forward,right,up,minY,maxY,uMin,uMax,centreV,length,width}=fit;
+  // Thin sole tucked under the upper, and a shoe at most 15% of body height,
+  // centred on the foot so the ankle stays inside it.
+  const soleDepth=Math.max(.012,Math.min(.017,(maxY-minY)*.15));
+  const shoeLength=Math.min(length*.97+.006,bodySize.y*.15);
+  const shoeWidth=Math.min(width*.98+.004,shoeLength*.72);
+  const origin=forward.clone().multiplyScalar((uMin+uMax)/2-shoeLength/2).addScaledVector(right,centreV).addScaledVector(up,minY+.004);
+  const soleTop=soleDepth+.004;
+  const height=THREE.MathUtils.clamp((maxY-minY)*.92+.010,.062,.105);
+  return {origin,shoeLength,shoeWidth,soleDepth,soleTop,height,top:origin.y+soleTop+height};
+ };
  for(const side of ['Left','Right']){
   const hip=bone(side+'UpLeg'),knee=bone(side+'Leg'),ankle=bone(side+'Foot');
   if(!hip||!knee||!ankle)continue;
   const hp=hip.getWorldPosition(new THREE.Vector3()),kp=knee.getWorldPosition(new THREE.Vector3()),ap=ankle.getWorldPosition(new THREE.Vector3());
-  const radius=bodySize.y*(fighter.id==='kebab'?.065:fighter.id==='smoke'?.060:fighter.id==='taco'?.055:.044);
-  const joint=detail(knee,new THREE.SphereGeometry(radius*.87,12,8),pantColors[fighter.id],kp,.94);joint.name='Trouser knee seam';
-  // The thigh leg runs a little higher than the hip so no skin gap shows
-  // between the waist and the trouser top; the calf keeps its original fit.
-  // Dessert only: thigh runs higher under the jacket hem (closes the dark
-  // waist gap without a separate waistband piece) and the calf is a touch
-  // fuller so the leg reads as one trouser, not a stick.
-  const seg=fighter.id==='dessert'?[[hip,hp,kp,radius,radius*.82,1.52],[knee,kp,ap,radius*.90,radius*.78,1.12]]:[[hip,hp,kp,radius,radius*.82,1.26],[knee,kp,ap,radius*.84,radius*.69,1.12]];
-  for(const [parent,start,end,top,bottom,stretch] of seg){
-   const length=start.distanceTo(end),mid=start.clone().add(end).multiplyScalar(.5);
-   const garment=detail(parent,new THREE.CylinderGeometry(top,bottom,length*stretch,12),pantColors[fighter.id],mid,.94);
-   const worldQ=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),start.clone().sub(end).normalize());
-   garment.quaternion.copy(parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(worldQ));garment.name='Tailored full-length trousers';
-  }
+  const kneeR=trouserTarget.knee*bodySize.y,topR=trouserTarget.top*bodySize.y,calfR=trouserTarget.calf*bodySize.y,hemR=trouserTarget.hem*bodySize.y;
+  const thighDir=hp.clone().sub(kp).normalize(),calfDir=kp.clone().sub(ap).normalize();
+  // Run the thigh up under the jacket (Dessert needs it past her gown discard)
+  // and the calf into the shoe, without stretching either segment.
+  const thighStart=hp.clone().addScaledVector(thighDir,fighter.id==='dessert'?.125:.055);
+  // Cut the hem at the shoe's top edge: the trouser meets the shoe collar
+  // instead of draping over the whole upper.
+  const shoeTop=shoeMetrics(footFit(side))?.top;
+  const hemMargin=fighter.id==='dessert'?.040:fighter.id==='smoke'?.038:fighter.id==='ramen'?.025:fighter.id==='kebab'?.029:fighter.id==='sashimi'?.024:.030;
+  const calfEnd=shoeTop!=null?ap.clone().addScaledVector(calfDir,(shoeTop+hemMargin-ap.y)/Math.max(.35,calfDir.y)):ap.clone().addScaledVector(calfDir,-.022);
+  tube(hip,thighStart,kp,t=>kneeR+(topR-kneeR)*Math.pow(1-t,.8)).name='Tailored full-length trousers';
+  tube(knee,kp,calfEnd,t=>t<.3?kneeR+(calfR-kneeR)*THREE.MathUtils.smoothstep(t,0,.3):calfR+(hemR-calfR)*THREE.MathUtils.smoothstep(t,.3,1)).name='Tailored full-length trousers';
+  const joint=new THREE.SphereGeometry(kneeR,18,12);joint.scale(1,1,.82);joint.translate(kp.x,kp.y,kp.z);
+  inBone(knee,joint).name='Trouser knee';
+  const cuff=new THREE.TorusGeometry(hemR*.94,.006,8,20);cuff.rotateX(Math.PI/2);cuff.scale(1,1,.82);cuff.translate(calfEnd.x,calfEnd.y,calfEnd.z);
+  inBone(knee,cuff).name='Trouser hem';
  }
  // Closed shoes cover the source feet in every pose. The upper and sole are
  // authored in bind-pose world metres, then pinned to the foot bone so they
@@ -157,7 +237,6 @@ export function dressChef(root, skin, fighter) {
   smoke:{upper:'#2b2320',sole:'#8c674b',lace:'#c9a36a'}
  }[fighter.id];
  root.userData.chefShoes=[];
- const footMeshes=[];root.traverse(o=>{if(o.isSkinnedMesh)footMeshes.push(o)});
  const worldPiece=(parent,geo,mat)=>{
   const m=new THREE.Mesh(geo,mat);m.castShadow=false;m.receiveShadow=true;
   parent.updateWorldMatrix(true,false);
@@ -166,47 +245,35 @@ export function dressChef(root, skin, fighter) {
   parent.matrixWorld.clone().invert().decompose(m.position,m.quaternion,m.scale);parent.add(m);return m;
  };
  for(const side of ['Left','Right']){
-  const ankle=bone(side+'Foot'),toe=bone(side+'ToeBase');
-  if(!ankle)continue;
-  const points=[],v=new THREE.Vector3();
-  for(const mesh of footMeshes){
-   mesh.skeleton.update();const g=mesh.geometry;
-   for(let i=0;i<g.attributes.position.count;i++){
-    let weight=0;
-    for(let k=0;k<4;k++){
-     const b=mesh.skeleton.bones[g.attributes.skinIndex.getComponent(i,k)];
-     if(b&&new RegExp(side+'(Foot|ToeBase)$','i').test(b.name))weight+=g.attributes.skinWeight.getComponent(i,k);
-    }
-    if(weight<=.4)continue;
-    v.fromBufferAttribute(g.attributes.position,i);mesh.applyBoneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);points.push(v.clone());
-   }
-  }
-  if(points.length<8)continue;
-  const minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y));
-  const footAt=ankle.getWorldPosition(new THREE.Vector3());
-  const forward=(toe?toe.getWorldPosition(new THREE.Vector3()):footAt.clone().add(new THREE.Vector3(0,0,1))).sub(footAt).setY(0);
-  if(forward.lengthSq()<1e-6)forward.set(0,0,1);forward.normalize();
-  const right=new THREE.Vector3(0,1,0).cross(forward).normalize(),up=new THREE.Vector3(0,1,0);
-  let uMin=Infinity,uMax=-Infinity,vMin=Infinity,vMax=-Infinity;
-  for(const p of points){const u=p.dot(forward),w=p.dot(right);uMin=Math.min(uMin,u);uMax=Math.max(uMax,u);vMin=Math.min(vMin,w);vMax=Math.max(vMax,w);}
-  const length=uMax-uMin,width=vMax-vMin,centreV=(vMin+vMax)/2;
-  // The sole is seated just under the source foot skin so no dark foot or
-  // z-fighting triangle can show through, while the sole stays on the floor.
-  const origin=forward.clone().multiplyScalar(uMin).addScaledVector(right,centreV).addScaledVector(up,minY-.004);
-  const shoeLength=length*.97+.006,shoeWidth=width*1.06+.006,soleDepth=Math.max(.013,Math.min(.020,(maxY-minY)*.17));
-  // Rounded footprint for the sole.
-  const shape=new THREE.Shape(),radius=Math.min(shoeWidth*.48,shoeLength*.24);
+  const fit=footFit(side);if(!fit)continue;
+  const {ankle,forward,right,up}=fit;
+  const {origin,shoeLength,shoeWidth,soleDepth,soleTop,height}=shoeMetrics(fit);
+  // Rounded footprint tucked just inside the upper: a thin sole under the
+  // shoe, never a wide flat slipper sticking out around it.
+  const soleWidth=shoeWidth*.90,soleLength=shoeLength*.84;
+  const shape=new THREE.Shape(),radius=Math.min(soleWidth*.48,soleLength*.24);
   shape.moveTo(radius,0);
-  shape.lineTo(shoeLength-radius,0);shape.absarc(shoeLength-radius,shoeWidth/2-radius,radius,-Math.PI/2,Math.PI/2,false);
-  shape.lineTo(radius,shoeWidth);shape.absarc(radius,shoeWidth/2-radius,radius,Math.PI/2,Math.PI*3/2,false);
+  shape.lineTo(soleLength-radius,0);shape.absarc(soleLength-radius,soleWidth/2-radius,radius,-Math.PI/2,Math.PI/2,false);
+  shape.lineTo(radius,soleWidth);shape.absarc(radius,soleWidth/2-radius,radius,Math.PI/2,Math.PI*3/2,false);
   const soleGeo=new THREE.ExtrudeGeometry(shape,{depth:soleDepth,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:2,steps:1});
   soleGeo.translate(0,0,.002);
+  // Toe spring and heel bevel: a flat plate digs its corners into the floor
+  // when the ankle pitches or the leg shears; a rocked sole rolls instead.
+  {
+   const sp=soleGeo.attributes.position;
+   for(let i=0;i<sp.count;i++){
+    if(sp.getZ(i)>.004)continue;
+    const t=sp.getX(i)/Math.max(.001,soleLength);
+    sp.setZ(i,sp.getZ(i)+.016*THREE.MathUtils.smoothstep(Math.abs(t-.5),.30,.50));
+   }
+   soleGeo.computeVertexNormals();
+  }
   // Shape x runs heel->toe, shape y across the foot, extrusion becomes up.
-  soleGeo.applyMatrix4(new THREE.Matrix4().makeBasis(forward,right,up).setPosition(origin.clone().addScaledVector(right,-shoeWidth/2)));
+  soleGeo.applyMatrix4(new THREE.Matrix4().makeBasis(forward,right,up).setPosition(origin.clone().addScaledVector(right,-soleWidth/2)));
   const soleMat=detailMaterial(shoePalette.sole,.86);
   const sole=worldPiece(ankle,soleGeo,soleMat);sole.name='Chef shoe sole '+side;
   // Swept upper: rounded last, high over the instep and low over the toe.
-  const stations=16,segments=10,height=THREE.MathUtils.clamp((maxY-minY)*.92+.010,.07,.13),positions=[],indices=[];
+  const stations=16,segments=10,positions=[],indices=[];
   for(let i=0;i<=stations;i++){
    const t=i/stations,w=.5*shoeWidth*Math.pow(Math.max(0,1-Math.pow(2*t-1,6)),1/3)*Math.min(1,t/.05,(1-t)/.05)**.5;
    const h=height*(.30+.70*Math.exp(-(((t-.28)/.34)**2)));
@@ -220,13 +287,13 @@ export function dressChef(root, skin, fighter) {
    indices.push(a,b,a+1,b,b+1,a+1);
   }
   const upperGeo=new THREE.BufferGeometry();upperGeo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));upperGeo.setIndex(indices);upperGeo.computeVertexNormals();
-  upperGeo.applyMatrix4(new THREE.Matrix4().makeBasis(forward,up,right).setPosition(origin.clone().addScaledVector(up,soleDepth*.8)));
+  upperGeo.applyMatrix4(new THREE.Matrix4().makeBasis(forward,up,right).setPosition(origin.clone().addScaledVector(up,soleTop)));
   const upper=worldPiece(ankle,upperGeo,detailMaterial(shoePalette.upper,.64,.05));upper.name='Chef shoe upper '+side;
   // Two cross-straps read as laces at fight distance without a texture.
   for(const t of [.34,.48]){
    const w=.5*shoeWidth*Math.pow(Math.max(0,1-Math.pow(2*t-1,6)),1/3),h=height*(.30+.70*Math.exp(-(((t-.28)/.34)**2)));
    const laceGeo=new THREE.BoxGeometry(.012,.006,w*1.35);
-   laceGeo.applyMatrix4(new THREE.Matrix4().makeBasis(forward,up,right).setPosition(origin.clone().addScaledVector(forward,t*shoeLength).addScaledVector(up,soleDepth*.8+h*.97)));
+   laceGeo.applyMatrix4(new THREE.Matrix4().makeBasis(forward,up,right).setPosition(origin.clone().addScaledVector(forward,t*shoeLength).addScaledVector(up,soleTop+h*.97)));
    const lace=worldPiece(ankle,laceGeo,detailMaterial(shoePalette.lace,.5));lace.name='Chef shoe lace '+side;
   }
   root.userData.chefShoes.push({mesh:sole,side});
@@ -245,7 +312,7 @@ export function dressChef(root, skin, fighter) {
  }
  if(fighter.id==='smoke'){
   const crown=detail(head,new THREE.SphereGeometry(.103,24,14,0,Math.PI*2,0,Math.PI/2),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z));
-  crown.scale.y*=.75;
+  crown.scale.y*=.5;
   detail(head,new THREE.SphereGeometry(.085,20,10),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z+.083)).scale.multiply(new THREE.Vector3(1,.012/.085,.10/.085));
  }
  // Face pieces use the measured head joint and its world-space fit, then
@@ -459,6 +526,14 @@ export function dressChef(root, skin, fighter) {
  }
  root.userData.chefGrips=grips;
  for(const rows of Object.values(grips))for(const {bone,quaternion} of rows)bone.quaternion.copy(quaternion);
+ // A lifted head bone grows the skinned head about the neck joint, but the
+ // hat/face overlays are authored in world metres and would stay behind.
+ // Scale each head-attached overlay about that same joint so the toque and
+ // face follow the head instead of sinking into it.
+ if(headScale!==1){
+  const headBone=bone('Head');
+  if(headBone)for(const child of headBone.children)if(child.isMesh){child.position.multiplyScalar(headScale);child.scale.multiplyScalar(headScale);}
+ }
  // Jackets are fitted skinned surfaces authored in Blender, sharing the body weights.
  root.userData.chef=true;
 }
