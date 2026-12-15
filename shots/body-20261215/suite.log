@@ -119,3 +119,54 @@ cdpSession.send: Target page, context or browser has been closed
     at /home/hatch/workspace/opengame/food-truck-fury-3d/tests/phone-check.cjs:74:9 {
   log: []
 }
+BEGIN 1024 576 2026-12-15T10:48:45.798Z
+CAPTURE slice1-1024-select.png 2026-12-15T10:50:38.391Z
+CAPTURE slice1-1024-fight.png 2026-12-15T10:51:16.577Z
+CAPTURE slice1-1024-local.png 2026-12-15T10:53:01.975Z
+SLICE1 1024 six chefs, CPU complete, P2 movement + hit, two distinct ULTs
+CAPTURE fight-1024-facing-right.png 2026-12-15T10:58:20.898Z
+CAPTURE fight-1024-facing-left.png 2026-12-15T10:58:34.377Z
+SPAM 1024 punch { control: 'punch', completedAfterLast: 1, idleMs: 385.80000000004657 }
+SPAM 1024 kick { control: 'kick', completedAfterLast: 1, idleMs: 1002.1999999999534 }
+BURST TIMING {
+  width: 1024,
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1469,
+  acknowledgedMs: 1573,
+  spanMs: 1487.2999999999302,
+  idleMs: 397.5999999999767
+}
+TEN-TAP 1024 {
+  control: 'punch',
+  taps: 10,
+  starts: 10,
+  spanMs: 1487.2999999999302,
+  idleMs: 397.5999999999767,
+  dispatchedMs: 1469,
+  acknowledgedMs: 1573,
+  input: 'CDP keyboard'
+}
+BURST TIMING {
+  width: 1024,
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  dispatchedMs: 1481,
+  acknowledgedMs: 1484,
+  spanMs: 1481.4000000000233,
+  idleMs: 434.0999999999767
+}
+TEN-TAP 1024 {
+  control: 'cross',
+  taps: 10,
+  starts: 10,
+  spanMs: 1481.4000000000233,
+  idleMs: 434.0999999999767,
+  dispatchedMs: 1481,
+  acknowledgedMs: 1484,
+  input: 'CDP keyboard'
+}
+CAPTURE fight-desktop.png 2026-12-15T11:03:49.378Z
+PASS 1024 576 elapsedSeconds 1041
