@@ -5,7 +5,9 @@ export function dressChef(root, skin, fighter) {
  const bodyBounds=new THREE.Box3();
  root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++)bodyBounds.expandByPoint(o.applyBoneTransform(i,new THREE.Vector3().fromBufferAttribute(a,i)).applyMatrix4(o.matrixWorld));}});
  const bodySize=bodyBounds.getSize(new THREE.Vector3());
- const pantColors={taco:'#e6bc68',ramen:'#973e43',kebab:'#96734f',dessert:'#8e3f5c',sashimi:'#536c89',smoke:'#8c674b'};
+ // Trousers must never read as bare skin (Rey Sam screenshot 15 Dec): no
+ // tan/khaki near skin #c99d79 — Sam dark denim, Taco deep rust, Kebab olive.
+ const pantColors={taco:'#3a3f47',ramen:'#2e4a66',kebab:'#26324a',dessert:'#a893cc',sashimi:'#2c3550',smoke:'#1f2733'}; // ref illustrations 15 Dec
  const trouserColor=pantColors[fighter.id]||'#6b5a44';
  root.traverse(o=>{
    if(o.isMesh){o.castShadow=false;o.receiveShadow=true;o.frustumCulled=false;
@@ -33,7 +35,7 @@ export function dressChef(root, skin, fighter) {
     m.roughness=/skin|face|head/i.test(m.name)?.64:.86;m.metalness=/trim|button/i.test(m.name)?.18:0;
     // Keep each chef's jacket legible in the small phone fight and portrait views.
     if(/Chef woven jacket/i.test(m.name)){
-      const palette={taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f7e4ea',sashimi:'#eef0e8',smoke:'#252327'};
+      const palette={taco:'#f4efdf',ramen:'#33506e',kebab:'#2c3a52',dessert:'#f6d7e0',sashimi:'#eef0e8',smoke:'#2e4a3a'};
       m.color.set(palette[fighter.id]||fighter.color);m.emissive.set(palette[fighter.id]||fighter.color);m.emissiveIntensity=.045;
     }
     return m;
@@ -75,11 +77,11 @@ export function dressChef(root, skin, fighter) {
     const mats=Array.isArray(o.material)?o.material:[o.material];
     for(const mat of mats){
      if(/face|head|hair|eye|opacity|helmet|equipment|knife/i.test(mat.name))continue;
-     const apron={taco:'#a34d1f',ramen:'#e3d3ae',kebab:'#4f3018',dessert:'#fff0e9',sashimi:'#7d94ad',smoke:'#38220f'}[fighter.id];
+     const apron={taco:'#26354d',ramen:'#f2ede2',kebab:'#5a4030',dessert:'#fff6f0',sashimi:'#2c3550',smoke:'#7a2e2e'}[fighter.id];
      // The print is evaluated in bind coordinates on the existing weighted cloth,
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
-      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#2457a3',kebab:'#168b86',dessert:'#f7e4ea',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};shader.uniforms.trouserColor={value:new THREE.Color(trouserColor)};shader.uniforms.skinColor={value:new THREE.Color('#c99d79')};
+      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#33506e',kebab:'#2c3a52',dessert:'#f6d7e0',sashimi:'#eef0e8',smoke:'#2e4a3a'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};shader.uniforms.trouserColor={value:new THREE.Color(trouserColor)};shader.uniforms.skinColor={value:new THREE.Color('#c99d79')};
       shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;attribute float chefLeg;attribute float chefSkin;varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;legMask=chefLeg;skinMask=chefSkin;');
       shader.fragmentShader='varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 skinColor;uniform vec3 trouserColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
        vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
@@ -92,10 +94,10 @@ export function dressChef(root, skin, fighter) {
        float straps=step(.70,c.y)*step(c.y,.82)*step(abs(centre-.105),.018);
        float belt=step(abs(c.y-.555),.014)*step(centre,.24);
        float apron=max(waist,max(belt,${['ramen','dessert'].includes(fighter.id)?'0.0':'max(bib,straps)'}))*front*mask;
-       ${fighter.id==='sashimi' ? 'apron=0.0;' : ''}
+       
        // Fine cloth/leather grain and seam lines, stable in bind coordinates.
        float weave=sin(c.x*900.0)*sin(c.y*1100.0)*.018;
-       diffuseColor.rgb=mix(diffuseColor.rgb,apronColor*(1.0+weave),apron);
+       diffuseColor.rgb=mix(diffuseColor.rgb,apronColor*(1.0+weave),apron);${fighter.id==='smoke'?'float plaid=step(.5,mod(floor(c.x*46.0),2.0))*step(.5,mod(floor(c.y*46.0),2.0));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.08,.07),plaid*apron*.75);':''}
        float seam=step(abs(centre-.162),.004)*waist+step(abs(c.y-.505),.003)*waist;
        vec3 trim=apronColor*.72;
        diffuseColor.rgb=mix(diffuseColor.rgb,trim,min(1.0,seam)*front*mask);
@@ -138,8 +140,8 @@ export function dressChef(root, skin, fighter) {
  // Pre-553 trouser fit (Dec 13 long trousers): the 553 slim tubes let the
  // thigh skin poke through in the Dec 11 stance and read as shorts. Radius
  // fractions of body height: top r, knee .84r, calf .80r, hem .69r.
- const trouserR={kebab:.065,smoke:.060,taco:.055}[fighter.id]||.044;
- const trouserTarget={top:trouserR,knee:trouserR*.84,calf:trouserR*.80,hem:trouserR*.69};
+ const trouserR={kebab:.072,smoke:.068,taco:.062,ramen:.054,dessert:.054,sashimi:.054}[fighter.id]||.052; // sturdy ref legs
+ const trouserTarget={top:trouserR,knee:trouserR*.82,calf:trouserR*.80,hem:trouserR*.69};
  const inBone=(parent,geo)=>{const m=new THREE.Mesh(geo,trouserMat);m.castShadow=false;m.receiveShadow=true;parent.updateWorldMatrix(true,false);geo.applyMatrix4(parent.matrixWorld.clone().invert());parent.add(m);return m;};
  const tube=(parent,start,end,radiusAt,stations=14,radial=20)=>{
   const axis=end.clone().sub(start),len=axis.length(),dir=axis.clone().normalize();
@@ -222,7 +224,7 @@ export function dressChef(root, skin, fighter) {
   const calfEnd=shoeTop!=null?ap.clone().addScaledVector(calfDir,(shoeTop+hemMargin-ap.y)/Math.max(.35,calfDir.y)):ap.clone().addScaledVector(calfDir,-.022);
   tube(hip,thighStart,kp,t=>kneeR+(topR-kneeR)*Math.pow(1-t,.8)).name='Tailored full-length trousers';
   tube(knee,kp,calfEnd,t=>t<.3?kneeR+(calfR-kneeR)*THREE.MathUtils.smoothstep(t,0,.3):calfR+(hemR-calfR)*THREE.MathUtils.smoothstep(t,.3,1)).name='Tailored full-length trousers';
-  const joint=new THREE.SphereGeometry(kneeR*1.04,18,12);joint.scale(1,1,.82);joint.translate(kp.x,kp.y,kp.z);
+  const joint=new THREE.SphereGeometry(kneeR*.98,18,12);joint.scale(1,1,.82);joint.translate(kp.x,kp.y,kp.z);
   inBone(knee,joint).name='Trouser knee';
   const cuff=new THREE.TorusGeometry(hemR*.94,.006,8,20);cuff.rotateX(Math.PI/2);cuff.scale(1,1,.82);cuff.translate(calfEnd.x,calfEnd.y,calfEnd.z);
   inBone(knee,cuff).name='Trouser hem';
@@ -236,7 +238,7 @@ export function dressChef(root, skin, fighter) {
   kebab:{upper:'#6d4628',sole:'#caa06a',lace:'#e6d2a8'},
   dessert:{upper:'#d98aa8',sole:'#f4e3e8',lace:'#fff2f5'},
   sashimi:{upper:'#243444',sole:'#c9c2ae',lace:'#8fa6ba'},
-  smoke:{upper:'#2b2320',sole:'#8c674b',lace:'#c9a36a'}
+  smoke:{upper:'#2b2320',sole:'#d8cfc0',lace:'#c9a36a'}
  }[fighter.id];
  root.userData.chefShoes=[];
  const worldPiece=(parent,geo,mat)=>{
@@ -303,7 +305,7 @@ export function dressChef(root, skin, fighter) {
  const head=bone('Head');
  const p=head.getWorldPosition(new THREE.Vector3());
  // White toques and Sam's cap follow Rey's low-poly canon.
- if(['taco','kebab'].includes(fighter.id)){
+ if(['taco','kebab','smoke'].includes(fighter.id)){
   detail(head,new THREE.CylinderGeometry(.086,.091,.085,8),'#fff1d6',new THREE.Vector3(p.x,p.y+.165,p.z));
   for(let i=0;i<5;i++){const a=i/5*Math.PI*2;detail(head,new THREE.IcosahedronGeometry(.071,0),'#fff5df',new THREE.Vector3(p.x+Math.cos(a)*.055,p.y+.228,p.z+Math.sin(a)*.050));}
  }
@@ -311,11 +313,6 @@ export function dressChef(root, skin, fighter) {
   // Small tilted pillbox, lifted off the brow so the whole face stays open.
   const brim=detail(head,new THREE.CylinderGeometry(.070,.074,.026,24),'#c96f92',new THREE.Vector3(p.x,p.y+.198,p.z));brim.rotation.x=-.12;
   const crownHat=detail(head,new THREE.SphereGeometry(.086,20,12),'#f4cfdb',new THREE.Vector3(p.x,p.y+.246,p.z));crownHat.scale.y*=.55;crownHat.rotation.x=-.12;
- }
- if(fighter.id==='smoke'){
-  const crown=detail(head,new THREE.SphereGeometry(.103,24,14,0,Math.PI*2,0,Math.PI/2),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z));
-  crown.scale.y*=.75;
-  detail(head,new THREE.SphereGeometry(.085,20,10),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z+.083)).scale.multiply(new THREE.Vector3(1,.012/.085,.10/.085));
  }
  // Face pieces use the measured head joint and its world-space fit, then
  // inherit that bone through every captured pose. Faces remain approximations.
@@ -370,8 +367,10 @@ export function dressChef(root, skin, fighter) {
   oval(0,.225,-.035,.012,.022,.013,'#b9b6ac');faceSurface('Sashimi chin goatee','#8d8d80','f.z>.09 && sq(f.x/.016)+sq((f.y+.01)/.025)<1.0');
  }
  if(fighter.id==='smoke'){
-  faceSurface('Sam short gray beard','#4a3a30','f.z>.05 && ((sq(f.x/.075)+sq((f.y-.009)/.044)<1.0 && f.y<.019-.14*x)||(x>.050 && x<.079 && f.y<.055-x*.15 && f.y>-.002)||(sq(f.x/.040)+sq((f.y-.045)/.007)<1.0))');
-  oval(0,-.021,.092,.043,.021,.020,'#4a3a30');
+  // Chin beard only — the old sideburn region printed a black patch on
+  // Sam's cheek (Rey screenshot 15 Dec). Lighter brown, below the mouth.
+  faceSurface('Sam short gray beard','#5a4636','f.z>.06 && sq(f.x/.058)+sq((f.y+.004)/.034)<1.0 && f.y<.012');
+  oval(0,-.028,.090,.038,.017,.018,'#5a4636');
  }
  // Reference outfit signatures sit on the existing bones, preserving hit volumes.
  const chest=bone('Spine2')||bone('Spine'),hip=bone('Hips')||bone('Pelvis');
@@ -488,9 +487,15 @@ export function dressChef(root, skin, fighter) {
   const cleaver=tool(side,'Sam '+side+' meat cleaver');grip(cleaver,.15);seat(cleaver);
   // Round 3b: the butcher blade is 1.4x taller and wider; the rivets and pin
   // move with it so the cleaver keeps a readable scale at fight distance.
-  blade(cleaver,[[-.025,.09],[-.031,.398],[.175,.398],[.185,.132],[.14,.104]],.014);
-  // Dark pin and brass rivets give the broad butcher blade a visible scale.
-  part(cleaver,new THREE.CylinderGeometry(.007,.007,.020,12),dark,.14,.356,.001).rotation.x=Math.PI/2;
+  // Darker brushed steel + narrower blade: bright steel blew out to a
+  // white blank slab in Rey's screenshot. Spine, edge and fuller lines
+  // keep the cleaver readable as metal, not paper.
+  const cleaverSteel=detailMaterial('#6f7d85',.45,.35);
+  blade(cleaver,[[-.025,.09],[-.028,.38],[.135,.38],[.145,.132],[.11,.104]],.014,cleaverSteel);
+  part(cleaver,new THREE.BoxGeometry(.165,.012,.018),dark,.052,.378,0);
+  part(cleaver,new THREE.BoxGeometry(.012,.26,.018),dark,-.024,.24,0);
+  part(cleaver,new THREE.BoxGeometry(.10,.006,.017),dark,.05,.30,0);
+  part(cleaver,new THREE.CylinderGeometry(.007,.007,.020,12),dark,.105,.34,.001).rotation.x=Math.PI/2;
   for(const y of [-.04,.012,.058])part(cleaver,new THREE.SphereGeometry(.0045,8,6),steel,0,y,.016);
  }
  // Curl the real finger bones around each handle once, in hand-local space.

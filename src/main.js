@@ -934,7 +934,9 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  if(fighter.id==='smoke')bake('idle',clips.idle,clips.idle.duration,p=>{
   for(const side of ['left','right']){
    const shoulder=world(joint(side+'arm')),headP=world(head);
-   reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.22:-.22),headP.y-.43,shoulder.z+.40));
+   // Bent elbows, fists in close: the old far-forward target locked Sam's
+   // front arm straight and stiff (Rey screenshot 15 Dec).
+   reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.17:-.17),headP.y-.40,shoulder.z+.31));
   }
  });
  if(fighter.id==='taco')bake('idle',clips.idle,clips.idle.duration,p=>{

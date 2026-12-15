@@ -9,6 +9,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
  try{
   browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
   const page=await browser.newPage({viewport:{width:1024,height:576}});page.setDefaultTimeout(180000);
+  if(process.env.THREE_MIRROR)await page.route('https://cdn.jsdelivr.net/npm/three@0.160.0/**',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(process.env.THREE_MIRROR,new URL(r.request().url()).pathname.split('/three@0.160.0/')[1]))}));
   page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())});
   await page.goto('http://127.0.0.1:8066/tests/chef-weapon-review.html');await page.waitForFunction(()=>window.review?.ready);
   const measure=id=>page.evaluate(id=>{
