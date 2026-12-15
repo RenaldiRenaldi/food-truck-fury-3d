@@ -964,8 +964,15 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   // way Rey's grip illustrations show it: fingers around the handle, tool
   // leading up/forward out of the fist, never across the face.
   bake('idle',clips.idle,clips.idle.duration,p=>{
-   aimTool('Ramen',new THREE.Vector3(-.20,-.10,.97));
-   aimTool('Kebab',new THREE.Vector3(-.08,.16,.98));
+   // Natural fighting stance (Rey 15 Dec): lead elbow bent with fist tucked
+   // at chin height instead of a stiff straight arm, head upright instead
+   // of pushed forward. Pose only — Dec 11 body proportions unchanged.
+   const headP=world(head),lShoulder=world(joint('leftarm'));
+   reach(joint('leftarm'),joint('leftforearm'),joint('lefthand'),new THREE.Vector3(lShoulder.x+.10,headP.y-.16,lShoulder.z+.30));
+   const neck=joint('neck');
+   if(neck)turnBone(neck,new THREE.Vector3(0,0,1).applyQuaternion(neck.getWorldQuaternion(new THREE.Quaternion())),new THREE.Vector3(0,.22,.97).normalize());
+   aimTool('Ramen',new THREE.Vector3(-.20,-.30,.93));
+   aimTool('Kebab',new THREE.Vector3(-.08,.34,.94));
    aimTool('Taco',new THREE.Vector3(-.08,.72,.68));
    aimTool('Sashimi',new THREE.Vector3(-.06,.22,.97));
    aimTool('Sam Right',new THREE.Vector3(-.16,.92,.34));
