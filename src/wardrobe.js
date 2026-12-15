@@ -80,7 +80,7 @@ export function dressChef(root, skin, fighter) {
       shader.fragmentShader='varying float legMask;varying vec3 chefBind;varying float clothMask;varying float skinMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 skinColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
        vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
        float mask=${/skin/i.test(mat.name)?'step(.35,legMask)*step(c.y,.53)':'max(clothMask*step(.25,c.y)*step(c.y,.85),step(c.y,.53))'};
-       vec3 trousers=${fighter.id==='ramen'?'vec3(.48,.10,.12)':fighter.id==='dessert'?'vec3(.557,.247,.361)':fighter.id==='sashimi'?'vec3(.12,.21,.34)':fighter.id==='kebab'?'vec3(.33,.21,.13)':'vec3(.30,.19,.12)'};
+       vec3 trousers=${fighter.id==='ramen'?'vec3(.48,.10,.12)':fighter.id==='dessert'?'vec3(.45,.18,.30)':fighter.id==='sashimi'?'vec3(.12,.21,.34)':fighter.id==='kebab'?'vec3(.33,.21,.13)':'vec3(.30,.19,.12)'};
        diffuseColor.rgb=mix(diffuseColor.rgb,mix(trousers,chefColor,step(.53,c.y)),mask);
        // Colour lies on the original weighted garment: no floating apron panel.
        float waist=step(.36,c.y)*step(c.y,.56)*step(centre,.175);
@@ -126,41 +126,23 @@ export function dressChef(root, skin, fighter) {
  function detail(parent,geo,color,pos,roughness=.72,metalness=0){return piece(parent,geo,detailMaterial(color,roughness,metalness),pos);}
  // Tailored trouser legs follow the thigh and calf independently, preserving knees.
  const pantColors={taco:'#e6bc68',ramen:'#973e43',kebab:'#96734f',dessert:'#8e3f5c',sashimi:'#536c89',smoke:'#8c674b'};
- // A bent calf turns its visible side downward into the dark ground bounce.
- // Fill that side only, so the tube keeps one apparent tone hip to shoe.
- const trouserFill=o=>{
-  if(fighter.id==='dessert'){
-   o.material.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.34,.11,.17)*max(0.0,-normal.y);');};
-   o.material.customProgramCacheKey=()=>'dessert-trouser-fill';
-  }
-  return o;
- };
  for(const side of ['Left','Right']){
   const hip=bone(side+'UpLeg'),knee=bone(side+'Leg'),ankle=bone(side+'Foot');
   if(!hip||!knee||!ankle)continue;
   const hp=hip.getWorldPosition(new THREE.Vector3()),kp=knee.getWorldPosition(new THREE.Vector3()),ap=ankle.getWorldPosition(new THREE.Vector3());
   const radius=bodySize.y*(fighter.id==='kebab'?.065:fighter.id==='smoke'?.060:fighter.id==='taco'?.055:.044);
-  // Dessert wears one uniform trouser tube from hip to shoe: the calf must
-  // match the thigh in width and colour instead of reading as a thin stick.
-  const uniform=fighter.id==='dessert',legRadius=uniform?radius*.96:radius;
-  const joint=trouserFill(detail(knee,new THREE.SphereGeometry(uniform?legRadius:radius*.87,12,8),pantColors[fighter.id],kp,.94));joint.name='Trouser knee seam';
+  const joint=detail(knee,new THREE.SphereGeometry(radius*.87,12,8),pantColors[fighter.id],kp,.94);joint.name='Trouser knee seam';
   // The thigh leg runs a little higher than the hip so no skin gap shows
   // between the waist and the trouser top; the calf keeps its original fit.
-  for(const [parent,start,end,top,bottom,stretch] of uniform?[[hip,hp,kp,legRadius,legRadius,1.26],[knee,kp,ap,legRadius,legRadius,1.12]]:[[hip,hp,kp,radius,radius*.82,1.26],[knee,kp,ap,radius*.84,radius*.69,1.12]]){
+  // Dessert only: thigh runs higher under the jacket hem (closes the dark
+  // waist gap without a separate waistband piece) and the calf is a touch
+  // fuller so the leg reads as one trouser, not a stick.
+  const seg=fighter.id==='dessert'?[[hip,hp,kp,radius,radius*.82,1.52],[knee,kp,ap,radius*.90,radius*.78,1.12]]:[[hip,hp,kp,radius,radius*.82,1.26],[knee,kp,ap,radius*.84,radius*.69,1.12]];
+  for(const [parent,start,end,top,bottom,stretch] of seg){
    const length=start.distanceTo(end),mid=start.clone().add(end).multiplyScalar(.5);
-   const garment=trouserFill(detail(parent,new THREE.CylinderGeometry(top,bottom,length*stretch,12),pantColors[fighter.id],mid,.94));
+   const garment=detail(parent,new THREE.CylinderGeometry(top,bottom,length*stretch,12),pantColors[fighter.id],mid,.94);
    const worldQ=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),start.clone().sub(end).normalize());
    garment.quaternion.copy(parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(worldQ));garment.name='Tailored full-length trousers';
-  }
- }
- if(fighter.id==='dessert'){
-  // The jacket hem and the two trouser tops leave a dark waist gap in front.
-  // A hip-mounted waistband bridges both legs and tucks in under the jacket.
-  const waistHip=bone('Hips')||bone('Pelvis');
-  if(waistHip){
-   const wp=waistHip.getWorldPosition(new THREE.Vector3());
-   const waist=trouserFill(detail(waistHip,new THREE.CylinderGeometry(.104,.112,.24,20),pantColors.dessert,new THREE.Vector3(wp.x,wp.y+.06,wp.z),.94));
-   waist.name='Trouser waistband';
   }
  }
  // Closed shoes cover the source feet in every pose. The upper and sole are

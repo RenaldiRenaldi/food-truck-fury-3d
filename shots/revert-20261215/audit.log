@@ -1,0 +1,7 @@
+CHEF PASS taco {"knees":{"left":130.9,"right":120.1},"elbows":{"left":89.3,"right":100.8},"swayX":0.0605,"tools":[{"name":"Taco spatula","size":[0.478,0.34,0.247],"faceGap":1.644,"upY":-0.481,"axis":55.2,"cubes":1,"largest":0.14,"bowl":null}]}
+CHEF PASS ramen {"knees":{"left":130.9,"right":120.1},"elbows":{"left":89.1,"right":101.1},"swayX":0.0601,"tools":[{"name":"Ramen long ladle","size":[0.541,0.395,0.466],"faceGap":1.506,"upY":-0.281,"axis":75.8,"cubes":0,"largest":0,"bowl":[-0.386,1.188,0.498]}]}
+CHEF PASS kebab {"knees":{"left":131.1,"right":120.1},"elbows":{"left":88.8,"right":101.6},"swayX":0.0593,"tools":[{"name":"Kebab flat skewer","size":[0.092,0.252,0.365],"faceGap":1.874,"upY":0.522,"axis":28.8,"cubes":5,"largest":0.078,"bowl":null}]}
+CHEF PASS dessert {"knees":{"left":130.2,"right":120.5},"elbows":{"left":66.1,"right":117.4},"swayX":0.0556,"tools":[]}
+CHEF PASS sashimi {"knees":{"left":131.1,"right":120.1},"elbows":{"left":88.7,"right":101.9},"swayX":0.059,"tools":[{"name":"Sashimi yanagiba","size":[0.044,0.156,0.425],"faceGap":1.553,"upY":-0.301,"axis":34,"cubes":0,"largest":0,"bowl":null}]}
+CHEF PASS smoke {"knees":{"left":130.9,"right":120.1},"elbows":{"left":95.9,"right":126.5},"swayX":0.0601,"tools":[{"name":"Sam Right meat cleaver","size":[0.239,0.437,0.24],"faceGap":1.879,"upY":0.838,"axis":60.5,"cubes":0,"largest":0,"bowl":null},{"name":"Sam Left meat cleaver","size":[0.179,0.396,0.306],"faceGap":2.654,"upY":0.919,"axis":68.6,"cubes":0,"largest":0,"bowl":null}]}
+AUDIT PASS
