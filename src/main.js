@@ -525,9 +525,7 @@ function skeletonKey(name){
  key=key.replace(/^pelvis$/,'hips').replace(/(left|right)upperarm$/,'$1arm').replace(/(left|right)thigh$/,'$1upleg').replace(/(left|right)calf$/,'$1leg').replace(/(left|right)toe0$/,'$1toebase');
  return key;
 }
-// Per-chef body build: lateral width at the actor root (x/z only, never y)
-// and a head-bone lift where the head reads under 1/7.5 of standing height.
-const chefBuild={taco:{width:1.16,head:1.08},ramen:{width:1.10,head:1.07},kebab:{width:1.10,head:1},dessert:{width:1.22,head:1.14},sashimi:{width:1.08,head:1},smoke:{width:1.20,head:1.03}};
+// Dec 11 body shape is Rey's approved shape: no per-chef width/head scaling.
 function buildRig(gltf,loadedFbx,fighter,riggedSource){
  const actorRoot=gltf.scene;scene.add(actorRoot);actorRoot.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(actorRoot),height=bounds.max.y-bounds.min.y;
@@ -819,10 +817,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   for(let i=0;i<track.values.length;i+=4){const q=new THREE.Quaternion().fromArray(track.values,i);b.quaternion.clone().slerp(q,1.4).toArray(track.values,i);}
  }
  if(Object.keys(clips).length!==16)throw new Error('Missing clips: '+fighter.name);
- const build=chefBuild[fighter.id]||{width:1,head:1};
- const headBone=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)==='head');
- if(headBone&&build.head!==1)headBone.scale.multiplyScalar(build.head);
- actorRoot.updateMatrixWorld(true);dressChef(actorRoot,mainSkin,fighter,build.head);
+ actorRoot.updateMatrixWorld(true);dressChef(actorRoot,mainSkin,fighter);
  // Equipment keeps the fitted hand socket but must not change body scale/floor.
  const chefTools=actorRoot.userData.chefTools.map(object=>({object,parent:object.parent}));
  for(const {object,parent}of chefTools)parent.remove(object);
@@ -830,7 +825,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  mixer.clipAction(clips.idle).play();mixer.update(.25);actorRoot.updateMatrixWorld(true);
  for(const mesh of skins)mesh.computeBoundingBox();
  const posed=new THREE.Box3();for(const mesh of skins)posed.union(mesh.boundingBox.clone().applyMatrix4(mesh.matrixWorld));const posedHeight=posed.max.y-posed.min.y;
- actorRoot.scale.multiplyScalar(1.88/posedHeight);actorRoot.scale.x*=build.width;actorRoot.scale.z*=build.width;actorRoot.updateMatrixWorld(true);
+ actorRoot.scale.multiplyScalar(1.88/posedHeight);actorRoot.updateMatrixWorld(true);
  for(const mesh of skins)mesh.computeBoundingBox();
  const bodyFloor=new THREE.Box3();for(const mesh of skins)bodyFloor.union(mesh.boundingBox.clone().applyMatrix4(mesh.matrixWorld));const floorY=-bodyFloor.min.y;
  actorRoot.position.y+=floorY;actorRoot.userData.floorY=actorRoot.position.y;
@@ -844,10 +839,10 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   const q=b.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(from.normalize(),to.normalize()));
   b.quaternion.copy(b.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));actorRoot.updateMatrixWorld(true);
  };
- const reach=(a,b,c,target,poleHint)=>{
+ const reach=(a,b,c,target)=>{
   const A=world(a),B=world(b),C=world(c),l1=A.distanceTo(B),l2=B.distanceTo(C);
   const dir=target.clone().sub(A),d=THREE.MathUtils.clamp(dir.length(),Math.abs(l1-l2)+.001,(l1+l2)*.995);dir.normalize();
-  let pole=poleHint?poleHint.clone().addScaledVector(dir,-poleHint.dot(dir)):B.clone().sub(A).addScaledVector(dir,-B.clone().sub(A).dot(dir));
+  let pole=B.clone().sub(A).addScaledVector(dir,-B.clone().sub(A).dot(dir));
   if(pole.length()<.001)pole.set(0,0,1).addScaledVector(dir,-dir.z);
   pole.normalize();const along=(l1*l1-l2*l2+d*d)/(2*d);
   const elbow=A.clone().addScaledVector(dir,along).addScaledVector(pole,Math.sqrt(Math.max(0,l1*l1-along*along)));
@@ -948,7 +943,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  });
  if(fighter.id==='ramen')bake('idle',clips.idle,clips.idle.duration,p=>{
   const hand=joint('righthand'),shoulder=world(joint('rightarm'));
-  reach(joint('rightarm'),joint('rightforearm'),hand,shoulder.clone().add(new THREE.Vector3(-.10,.02,.22)));
+  reach(joint('rightarm'),joint('rightforearm'),hand,shoulder.clone().add(new THREE.Vector3(-.14,-.20,.28))); // grip ref: fist at waist height, ladle forward, bowl clear of head
   const tool=actorRoot.userData.chefTools[0];
   const localAxis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion);
   const axis=localAxis.clone().applyQuaternion(hand.getWorldQuaternion(new THREE.Quaternion()));
@@ -956,69 +951,25 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   const q=hand.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired));
   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
  });
-  // Rey round 2: one relaxed idle pass on every chef. The stance opens out of
-  // the deep ready crouch (knees retain a slight bend), the pelvis rocks a few
-  // degrees for weight shift, and both arms settle into natural low positions
-  // instead of the shared stiff guard. The existing idle track is rebaked; no
-  // clip is added and the attack/block/hit clips are untouched.
+  // Grip refs: Kebab and Sashimi carry the weapon fist at waist height,
+  // tool leading forward -- not up at the throat in the bare guard.
+  if(fighter.id==='kebab'||fighter.id==='sashimi')bake('idle',clips.idle,clips.idle.duration,p=>{
+   const shoulder=world(joint('rightarm'));
+   reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),shoulder.clone().add(new THREE.Vector3(-.16,-.24,.30)));
+  });
+  // Dec 11 correction: the idle body/stance is the original captured guard
+  // (plus the pre-Dec-14 per-chef weapon-hand carries above). No pelvis rock,
+  // breathing, hip lift, spine blend, feet IK or arm re-posing here -- this
+  // pass turns ONLY the wrists so each handle sits in the wrapped fist the
+  // way Rey's grip illustrations show it: fingers around the handle, tool
+  // leading up/forward out of the fist, never across the face.
   bake('idle',clips.idle,clips.idle.duration,p=>{
-   const sway=Math.sin(p*Math.PI*2);
-   const feet=['left','right'].map(side=>world(joint(side+'foot')));
-   // Rock the pelvis around the forward axis, countering at the chest so the
-   // head stays level; this is the visible weight shift.
-   const up=new THREE.Vector3(0,1,0);
-   turnBone(hipTarget,up,up.clone().applyAxisAngle(new THREE.Vector3(0,0,1),sway*.018));
-   turnBone(spine,up,up.clone().applyAxisAngle(new THREE.Vector3(0,0,1),-sway*.011));
-   // Soft breathing bob through the chest, cancelled at the neck so the face
-   // stays level. It reads as a slight bounce without moving the planted feet.
-   const breathe=Math.sin(p*Math.PI*4);
-   turnBone(spine,new THREE.Vector3(1,0,0),new THREE.Vector3(1,breathe*.007,0).normalize());
-   turnBone(head,new THREE.Vector3(1,0,0),new THREE.Vector3(1,-breathe*.004,0).normalize());
-   // Stand taller out of the captured crouch before the feet are re-solved:
-   // the knees straighten onto the planted soles instead of staying folded.
-   hipTarget.position.y+=.068/(hipTarget.parent.getWorldScale(new THREE.Vector3()).y||1);
-   // Ease the captured hunch only part-way upright: full verticalisation
-   // throws the head back (parent gate 15 Dec), so blend 35% toward vertical
-   // and leave the neck/head track alone so the face stays level.
-   const neckB=joint('neck')||head,hipP=hipTarget.getWorldPosition(new THREE.Vector3());
-   const neckP=world(neckB),lean=neckP.clone().sub(hipP);
-   turnBone(spine,lean,lean.clone().lerp(new THREE.Vector3(0,Math.max(.05,lean.y),0),.35));
-   // A symmetric fighting stance on the floor: feet shoulder-width apart,
-   // lead foot forward and rear foot back, knees tracking out over the toes.
-   const floorY=Math.min(...feet.map(f=>f.y));
-   ['left','right'].forEach((side,k)=>{
-    const sign=k===0?1:-1,foot=joint(side+'foot');
-    const target=new THREE.Vector3(hipP.x+sign*.115,floorY,hipP.z+(k===0?.115:-.10));
-    reach(joint(side+'upleg'),joint(side+'leg'),foot,target,new THREE.Vector3(sign*.25,0,1));
-    const q=new THREE.Quaternion().fromArray(actorRoot.userData.neutralSoles[k].rotation).premultiply(actorRoot.getWorldQuaternion(new THREE.Quaternion()));
-    foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
-    const toe=joint(side+'toebase');
-    if(toe){
-      const from=world(toe).sub(world(foot));from.y=0;
-      if(from.lengthSq()>1e-6){
-        const yaw=foot.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(from.normalize(),new THREE.Vector3(sign*.10,0,1).normalize()));
-        foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(yaw));
-      }
-    }
-    actorRoot.updateMatrixWorld(true);
-   });
-   const hip=hipTarget.getWorldPosition(new THREE.Vector3());
-   // Round 3b: the weapon hand is carried at chest height, in front of the
-   // body, so the tool silhouette clears the torso in the fight profile. The
-   // empty hand keeps its relaxed waist-height swing.
-   const arms={taco:{right:[-.22,.40,.24],left:[.20,.16,.20]},ramen:{right:[-.22,.40,.24],left:[.20,.16,.20]},kebab:{right:[-.22,.40,.24],left:[.20,.16,.20]},dessert:{right:[-.25,.22,.16],left:[.17,.24,.22]},sashimi:{right:[-.22,.40,.24],left:[.20,.16,.20]},smoke:{right:[-.30,.30,.28],left:[.32,.18,.14]}}[fighter.id];
-   for(const [side,offset] of Object.entries(arms))reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),hip.clone().add(new THREE.Vector3(...offset)));
-   // Casual carrying angles. Ramen's bowl leads forward and slightly down
-   // (never near the head); Kebab holds a stick; Taco's turner rests
-   // diagonally; Sam's cleavers angle up and out.
-   aimTool('Ramen',new THREE.Vector3(-.10,-.28,.95));
-   aimTool('Kebab',new THREE.Vector3(0,.52,.85));
-   aimTool('Taco',new THREE.Vector3(.05,.62,.78));
-   aimTool('Sashimi',new THREE.Vector3(0,-.30,.95));
-   aimTool('Sam Right',new THREE.Vector3(-.48,.60,.60));
-   // Left cleaver sits a little lower and less forward than the right so
-   // both blades separate in profile without a contorted stagger.
-   aimTool('Sam Left',new THREE.Vector3(.36,.52,.72));
+   aimTool('Ramen',new THREE.Vector3(-.20,-.10,.97));
+   aimTool('Kebab',new THREE.Vector3(-.08,.16,.98));
+   aimTool('Taco',new THREE.Vector3(-.08,.72,.68));
+   aimTool('Sashimi',new THREE.Vector3(-.06,.22,.97));
+   aimTool('Sam Right',new THREE.Vector3(-.16,.92,.34));
+   aimTool('Sam Left',new THREE.Vector3(.16,.92,.34));
   });
   // Ramen's ladle also stays out of his face while he strikes: the attacking
   // arm keeps its animation and only the wrist turns the bowl away from the head.
@@ -1073,7 +1024,7 @@ function plantLiveFeet(root,name){
  const measure=()=>{const minima=[Infinity,Infinity],v=new THREE.Vector3();
   for(const {mesh,indices}of data.surfaces){mesh.skeleton.update();for(let k=0;k<2;k++)for(const i of indices[k]){v.fromBufferAttribute(mesh.geometry.attributes.position,i);mesh.applyBoneTransform(i,v).applyMatrix4(mesh.matrixWorld);minima[k]=Math.min(minima[k],v.y);}}return minima;};
  let minima=measure();
- if(standing&&Math.min(...minima)<.05){
+ if(standing){
   const bottom=Math.min(...minima);
   for(let k=0;k<2;k++){
    if(minima[k]-bottom<.002)continue;
@@ -1152,14 +1103,12 @@ function renderStaticPortrait(sourceRoot,fighter){
  const clone=SkeletonUtils.clone(sourceRoot);clone.visible=true;clone.rotation.set(0,0,0);
  // Cloned skins retain stale pose bounds until their bone matrices are updated.
  clone.updateMatrixWorld(true);clone.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox();}});
- const bounds=new THREE.Box3().setFromObject(clone),height=Math.max(.01,bounds.max.y-bounds.min.y);clone.scale.multiplyScalar(1.88/height);const portraitWidth=(chefBuild[fighter.id]||{width:1}).width;clone.scale.x*=portraitWidth;clone.scale.z*=portraitWidth;clone.updateMatrixWorld(true);
+ const bounds=new THREE.Box3().setFromObject(clone),height=Math.max(.01,bounds.max.y-bounds.min.y);clone.scale.multiplyScalar(1.88/height);clone.updateMatrixWorld(true);
  const fitted=new THREE.Box3().setFromObject(clone),center=fitted.getCenter(new THREE.Vector3());
  clone.position.add(new THREE.Vector3(-center.x,-fitted.min.y,-center.z));portraitScene.add(clone);
  const skins=[];clone.traverse(o=>{if(o.isSkinnedMesh)skins.push(o)});
  const skin=skins.reduce((a,b)=>!a||b.geometry.attributes.position.count>a.geometry.attributes.position.count?b:a,null);
- const portraitBuild=chefBuild[fighter.id]||{width:1,head:1};
- if(portraitBuild.head!==1)clone.traverse(o=>{if(o.isBone&&skeletonKey(o.name)==='head')o.scale.multiplyScalar(portraitBuild.head);});
- dressChef(clone,skin,fighter,portraitBuild.head);
+ dressChef(clone,skin,fighter);
  // Present the carried tools beside the torso instead of cropping them below
  // a headshot. These arm turns belong only to the static select portrait.
  const portraitBone=suffix=>{let found;clone.traverse(o=>{if(o.isBone&&o.name.endsWith(suffix))found=o;});return found;};

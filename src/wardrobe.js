@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 // Bone-local chef costume, fitted from the actual rig's head/chest matrices.
-export function dressChef(root, skin, fighter, headScale = 1) {
+export function dressChef(root, skin, fighter) {
  root.updateMatrixWorld(true);
  const bodyBounds=new THREE.Box3();
  root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++)bodyBounds.expandByPoint(o.applyBoneTransform(i,new THREE.Vector3().fromBufferAttribute(a,i)).applyMatrix4(o.matrixWorld));}});
@@ -135,9 +135,11 @@ export function dressChef(root, skin, fighter, headScale = 1) {
  const bodyForward=new THREE.Vector3(0,0,1).applyQuaternion(root.getWorldQuaternion(new THREE.Quaternion()));bodyForward.y=0;
  if(bodyForward.lengthSq()<1e-6)bodyForward.set(0,0,1);bodyForward.normalize();
  const trouserMat=new THREE.MeshStandardMaterial({color:trouserColor,roughness:.9,metalness:0});
- // Fractions of body height, from the 1.75 m reference: thigh .085-.095
- // (Sam .10), knee .062-.068, calf .058-.064, hem .048-.054.
- const trouserTarget={smoke:{top:.0571,knee:.0381,calf:.0351,hem:.0297},taco:{top:.0531,knee:.0373,calf:.0351,hem:.0291},kebab:{top:.0527,knee:.0371,calf:.0349,hem:.0289},ramen:{top:.0498,knee:.0361,calf:.0343,hem:.0283},sashimi:{top:.0486,knee:.0355,calf:.0337,hem:.0279},dessert:{top:.0524,knee:.0379,calf:.0358,hem:.0300}}[fighter.id];
+ // Pre-553 trouser fit (Dec 13 long trousers): the 553 slim tubes let the
+ // thigh skin poke through in the Dec 11 stance and read as shorts. Radius
+ // fractions of body height: top r, knee .84r, calf .80r, hem .69r.
+ const trouserR={kebab:.065,smoke:.060,taco:.055}[fighter.id]||.044;
+ const trouserTarget={top:trouserR,knee:trouserR*.84,calf:trouserR*.80,hem:trouserR*.69};
  const inBone=(parent,geo)=>{const m=new THREE.Mesh(geo,trouserMat);m.castShadow=false;m.receiveShadow=true;parent.updateWorldMatrix(true,false);geo.applyMatrix4(parent.matrixWorld.clone().invert());parent.add(m);return m;};
  const tube=(parent,start,end,radiusAt,stations=14,radial=20)=>{
   const axis=end.clone().sub(start),len=axis.length(),dir=axis.clone().normalize();
@@ -199,7 +201,7 @@ export function dressChef(root, skin, fighter, headScale = 1) {
   const soleDepth=Math.max(.012,Math.min(.017,(maxY-minY)*.15));
   const shoeLength=Math.min(length*.97+.006,bodySize.y*.15);
   const shoeWidth=Math.min(width*.98+.004,shoeLength*.72);
-  const origin=forward.clone().multiplyScalar((uMin+uMax)/2-shoeLength/2).addScaledVector(right,centreV).addScaledVector(up,minY+.004);
+  const origin=forward.clone().multiplyScalar((uMin+uMax)/2-shoeLength/2).addScaledVector(right,centreV).addScaledVector(up,minY-.004); // pre-553 seat: sole under foot skin in Dec 11 stance
   const soleTop=soleDepth+.004;
   const height=THREE.MathUtils.clamp((maxY-minY)*.92+.010,.062,.105);
   return {origin,shoeLength,shoeWidth,soleDepth,soleTop,height,top:origin.y+soleTop+height};
@@ -312,7 +314,7 @@ export function dressChef(root, skin, fighter, headScale = 1) {
  }
  if(fighter.id==='smoke'){
   const crown=detail(head,new THREE.SphereGeometry(.103,24,14,0,Math.PI*2,0,Math.PI/2),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z));
-  crown.scale.y*=.5;
+  crown.scale.y*=.75;
   detail(head,new THREE.SphereGeometry(.085,20,10),'#262629',new THREE.Vector3(p.x,p.y+.18,p.z+.083)).scale.multiply(new THREE.Vector3(1,.012/.085,.10/.085));
  }
  // Face pieces use the measured head joint and its world-space fit, then
@@ -526,14 +528,6 @@ export function dressChef(root, skin, fighter, headScale = 1) {
  }
  root.userData.chefGrips=grips;
  for(const rows of Object.values(grips))for(const {bone,quaternion} of rows)bone.quaternion.copy(quaternion);
- // A lifted head bone grows the skinned head about the neck joint, but the
- // hat/face overlays are authored in world metres and would stay behind.
- // Scale each head-attached overlay about that same joint so the toque and
- // face follow the head instead of sinking into it.
- if(headScale!==1){
-  const headBone=bone('Head');
-  if(headBone)for(const child of headBone.children)if(child.isMesh){child.position.multiplyScalar(headScale);child.scale.multiplyScalar(headScale);}
- }
  // Jackets are fitted skinned surfaces authored in Blender, sharing the body weights.
  root.userData.chef=true;
 }
@@ -551,7 +545,7 @@ export function clearChefTools(root,camera){
    const hand=tool.parent,inverse=hand.matrixWorld.clone().invert(),points=[];
    tool.traverse(m=>{const a=m.geometry?.attributes.position;if(!a)return;for(let i=0;i<a.count;i+=Math.max(1,Math.floor(a.count/100)))points.push(new THREE.Vector3().fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld).applyMatrix4(inverse));});
    const useAxis=/Kebab flat skewer|Sashimi yanagiba|Dessert piping bag/.test(tool.name)?new THREE.Vector3(0,tool.name==='Dessert piping bag'?-1:1,0).applyQuaternion(tool.quaternion).normalize():null;
-   return {hand,points,useAxis,wok:tool.name==='Taco wok',sam:tool.name.startsWith('Sam '),ladle:tool.name.startsWith('Ramen'),spatula:tool.name==='Taco spatula',silhouette:tool.name.startsWith('Taco ')||tool.name.startsWith('Sam ')};
+   return {hand,points,useAxis,axisLocal:new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion).normalize(),wok:tool.name==='Taco wok',sam:tool.name.startsWith('Sam '),ladle:tool.name.startsWith('Ramen'),spatula:tool.name==='Taco spatula',silhouette:tool.name.startsWith('Taco ')||tool.name.startsWith('Sam ')};
   })};clearanceCache.set(root,data);
  }
  const head=data.head?.getWorldPosition(new THREE.Vector3());if(!head)return;head.y+=.07;
@@ -559,7 +553,7 @@ export function clearChefTools(root,camera){
  // Sam's rear blade must clear the projected cheek in either facing, including
  // the camera's downward pitch and perspective (world X/Y alone misses the jaw).
  const view=camera?.matrixWorldInverse,headView=view?head.clone().applyMatrix4(view):null;
- for(const {hand,points,useAxis,wok,ladle,silhouette,sam,spatula}of data.tools){
+ for(const {hand,points,useAxis,axisLocal,wok,ladle,silhouette,sam,spatula}of data.tools){
   const origin=hand.getWorldPosition(new THREE.Vector3()),base=hand.getWorldQuaternion(new THREE.Quaternion()),scale=hand.getWorldScale(new THREE.Vector3());
   const forward=origin.clone().sub(hand.parent.getWorldPosition(new THREE.Vector3())).normalize();
   const tool=hand.children.find(o=>root.userData.chefTools.includes(o));
@@ -571,10 +565,10 @@ export function clearChefTools(root,camera){
   // applies while a cleaver is actually being used.
   const upright= sam&&!resting;
   // At rest, a flat blade or bowl should face the camera rather than edge-on.
-  const faceTool=spatula||ladle;
+  const faceTool=spatula; // ladle bowl is round: baked grip aim owns it, camera-facing flip put it at the head
   const toolLocal=faceTool?base.clone().invert().multiply(tool.getWorldQuaternion(new THREE.Quaternion())):null;
   const viewDir=faceTool&&camera?camera.position.clone().sub(origin).normalize():null;
-  const cost=q=>{let score=(upright?Math.max(0,.95-toolUp.clone().applyQuaternion(q).y)**2*(sam?80:20):0)+(activeAxis?(1-activeAxis.clone().applyQuaternion(q).dot(forward))*(tool.name==='Kebab flat skewer'?.5:.04):0);if(faceTool&&viewDir&&resting){const flat=new THREE.Vector3(0,0,1).applyQuaternion(q.clone().multiply(toolLocal)).dot(viewDir);score+=(1-Math.abs(flat))**2*.18;const gripUp=new THREE.Vector3(0,1,0).applyQuaternion(q.clone().multiply(toolLocal)),limit=Math.cos(85*Math.PI/180);score+=Math.max(0,limit-gripUp.dot(forward))**2*2.0;}
+  const cost=q=>{let score=(resting?Math.max(0,-.15-axisLocal.clone().applyQuaternion(q).y)**2*30:0)+(upright?Math.max(0,.95-toolUp.clone().applyQuaternion(q).y)**2*(sam?80:20):0)+(activeAxis?(1-activeAxis.clone().applyQuaternion(q).dot(forward))*(tool.name==='Kebab flat skewer'?.5:.04):0);if(faceTool&&viewDir&&resting){const flat=new THREE.Vector3(0,0,1).applyQuaternion(q.clone().multiply(toolLocal)).dot(viewDir);score+=(1-Math.abs(flat))**2*.18;const gripUp=new THREE.Vector3(0,1,0).applyQuaternion(q.clone().multiply(toolLocal)),limit=Math.cos(85*Math.PI/180);score+=Math.max(0,limit-gripUp.dot(forward))**2*2.0;}
    for(const v of points){const p=v.clone().multiply(scale).applyQuaternion(q).add(origin),d=p.clone().sub(head);const face=1-Math.sqrt((d.x/.23)**2+(d.y/.29)**2+(d.z/.23)**2);const u=THREE.MathUtils.clamp(p.clone().sub(hips).dot(axis)/axis.lengthSq(),0,1),body=.14-p.distanceTo(hips.clone().addScaledVector(axis,u));const crown=0;const outline=silhouette&&p.distanceTo(origin)>.045?1-Math.sqrt((d.x/.32)**2+(d.y/.36)**2):0;const projected=silhouette&&view?p.clone().applyMatrix4(view):null;if(projected)projected.multiplyScalar(headView.z/projected.z).sub(headView);const cheek=projected&&p.distanceTo(origin)>.045?1-Math.sqrt((projected.x/.32)**2+(projected.y/.36)**2):0;const hanging=wok&&p.distanceTo(origin)>.12?Math.max(0,origin.y-.035-p.y):0;const high=ladle?Math.max(0,p.y-(origin.y+.14)):0;score+=hanging*hanging*8+high*high*40+Math.max(0,cheek)**2*2+Math.max(0,outline)**2*2+Math.max(0,crown)**2*.05+Math.max(0,face)**2*(ladle?8:sam?6:1)+Math.max(0,body)**2*20+Math.max(0,.014-p.y)**2*500;}return score;};
   let best=base,bestCost=cost(base);
   // A carried cleaver that already clears the face keeps the aimed wrist:
