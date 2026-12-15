@@ -9,7 +9,7 @@ export function dressChef(root, skin, fighter) {
  const trouserColor=pantColors[fighter.id]||'#6b5a44';
  root.traverse(o=>{
    if(o.isMesh){o.castShadow=false;o.receiveShadow=true;o.frustumCulled=false;
-   if(/prop|headset/i.test(o.name))o.visible=false;
+   if(/prop|headset|antenna|radio/i.test(o.name))o.visible=false;
    const ms=Array.isArray(o.material)?o.material:[o.material];
    o.material=ms.map(m=>{
     m=m.clone();
@@ -75,7 +75,7 @@ export function dressChef(root, skin, fighter) {
     const mats=Array.isArray(o.material)?o.material:[o.material];
     for(const mat of mats){
      if(/face|head|hair|eye|opacity|helmet|equipment|knife/i.test(mat.name))continue;
-     const apron={taco:'#f5bf32',ramen:'#2457a3',kebab:'#946237',dessert:'#fff0e9',sashimi:'#1c304f',smoke:'#65432d'}[fighter.id];
+     const apron={taco:'#a34d1f',ramen:'#e3d3ae',kebab:'#4f3018',dessert:'#fff0e9',sashimi:'#7d94ad',smoke:'#38220f'}[fighter.id];
      // The print is evaluated in bind coordinates on the existing weighted cloth,
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
@@ -87,7 +87,7 @@ export function dressChef(root, skin, fighter) {
        vec3 trousers=trouserColor;
        diffuseColor.rgb=mix(diffuseColor.rgb,mix(trousers,chefColor,step(.53,c.y)),mask);
        // Colour lies on the original weighted garment: no floating apron panel.
-       float waist=step(${fighter.id==='ramen'?'.545':'.36'},c.y)*step(c.y,.56)*(1.0-smoothstep(.168,.178,centre));
+       float waist=step(.50,c.y)*step(c.y,.56)*(1.0-smoothstep(.168,.178,centre));
        float bib=step(.55,c.y)*step(c.y,.73)*step(centre,.115);
        float straps=step(.70,c.y)*step(c.y,.82)*step(abs(centre-.105),.018);
        float belt=step(abs(c.y-.555),.014)*step(centre,.24);
@@ -96,12 +96,12 @@ export function dressChef(root, skin, fighter) {
        // Fine cloth/leather grain and seam lines, stable in bind coordinates.
        float weave=sin(c.x*900.0)*sin(c.y*1100.0)*.018;
        diffuseColor.rgb=mix(diffuseColor.rgb,apronColor*(1.0+weave),apron);
-       float seam=step(abs(centre-.162),.004)*waist+step(abs(c.y-.375),.003)*waist;
-       vec3 trim=${fighter.id==='kebab'?'vec3(.65,.48,.15)':fighter.id==='taco'?'vec3(.65,.13,.08)':'apronColor*.65'};
+       float seam=step(abs(centre-.162),.004)*waist+step(abs(c.y-.505),.003)*waist;
+       vec3 trim=apronColor*.72;
        diffuseColor.rgb=mix(diffuseColor.rgb,trim,min(1.0,seam)*front*mask);
-       float pocket=step(centre,.09)*step(.40,c.y)*step(c.y,.49)*front*mask;
+       float pocket=step(centre,.09)*step(.505,c.y)*step(c.y,.545)*front*mask;
        diffuseColor.rgb=mix(diffuseColor.rgb,apronColor*.86,pocket);
-       float pocketSeam=step(abs(c.y-.49),.003)*step(centre,.09)*front*mask;
+       float pocketSeam=step(abs(c.y-.545),.003)*step(centre,.09)*front*mask;
        diffuseColor.rgb=mix(diffuseColor.rgb,trim,pocketSeam);
        // Dessert's source gown is a floor-length pink flare that hides both
        // legs and the tailored trousers. Drop the body surface below the hip;
@@ -111,7 +111,7 @@ export function dressChef(root, skin, fighter) {
        ${fighter.id==='sashimi'?"float wrap=step(abs(centre-(.83-c.y)*.42),.018)*step(.62,c.y)*step(c.y,.83);float sash=step(abs(c.y-.62),.018);diffuseColor.rgb=mix(diffuseColor.rgb,apronColor,max(wrap,sash)*front*mask);":''}
        float buttons=step(abs(centre-.055),.007)*step(.60,c.y)*step(c.y,.79)*step(.6,cos(c.y*190.0));
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15),buttons*front*mask*(1.0-apron));
-       ${fighter.id==='sashimi'?'diffuseColor.rgb=mix(diffuseColor.rgb,skinColor,smoothstep(.30,.70,skinMask));':''}
+       diffuseColor.rgb=mix(diffuseColor.rgb,skinColor,smoothstep(.30,.70,skinMask));
 `);
      };mat.customProgramCacheKey=()=>fighter.id+'-chef-full-trousers-v2-'+/skin/i.test(mat.name);
     }
@@ -203,7 +203,7 @@ export function dressChef(root, skin, fighter) {
   const shoeWidth=Math.min(width*.98+.004,shoeLength*.72);
   const origin=forward.clone().multiplyScalar((uMin+uMax)/2-shoeLength/2).addScaledVector(right,centreV).addScaledVector(up,minY-.004); // pre-553 seat: sole under foot skin in Dec 11 stance
   const soleTop=soleDepth+.004;
-  const height=THREE.MathUtils.clamp((maxY-minY)*.92+.010,.062,.105);
+  const height=THREE.MathUtils.clamp((maxY-minY)*.92+.030,.082,.125);
   return {origin,shoeLength,shoeWidth,soleDepth,soleTop,height,top:origin.y+soleTop+height};
  };
  for(const side of ['Left','Right']){
@@ -222,7 +222,7 @@ export function dressChef(root, skin, fighter) {
   const calfEnd=shoeTop!=null?ap.clone().addScaledVector(calfDir,(shoeTop+hemMargin-ap.y)/Math.max(.35,calfDir.y)):ap.clone().addScaledVector(calfDir,-.022);
   tube(hip,thighStart,kp,t=>kneeR+(topR-kneeR)*Math.pow(1-t,.8)).name='Tailored full-length trousers';
   tube(knee,kp,calfEnd,t=>t<.3?kneeR+(calfR-kneeR)*THREE.MathUtils.smoothstep(t,0,.3):calfR+(hemR-calfR)*THREE.MathUtils.smoothstep(t,.3,1)).name='Tailored full-length trousers';
-  const joint=new THREE.SphereGeometry(kneeR,18,12);joint.scale(1,1,.82);joint.translate(kp.x,kp.y,kp.z);
+  const joint=new THREE.SphereGeometry(kneeR*1.04,18,12);joint.scale(1,1,.82);joint.translate(kp.x,kp.y,kp.z);
   inBone(knee,joint).name='Trouser knee';
   const cuff=new THREE.TorusGeometry(hemR*.94,.006,8,20);cuff.rotateX(Math.PI/2);cuff.scale(1,1,.82);cuff.translate(calfEnd.x,calfEnd.y,calfEnd.z);
   inBone(knee,cuff).name='Trouser hem';
@@ -266,7 +266,7 @@ export function dressChef(root, skin, fighter) {
    for(let i=0;i<sp.count;i++){
     if(sp.getZ(i)>.004)continue;
     const t=sp.getX(i)/Math.max(.001,soleLength);
-    sp.setZ(i,sp.getZ(i)+.016*THREE.MathUtils.smoothstep(Math.abs(t-.5),.30,.50));
+    sp.setZ(i,sp.getZ(i)+.004*THREE.MathUtils.smoothstep(Math.abs(t-.5),.30,.50));
    }
    soleGeo.computeVertexNormals();
   }
@@ -304,8 +304,8 @@ export function dressChef(root, skin, fighter) {
  const p=head.getWorldPosition(new THREE.Vector3());
  // White toques and Sam's cap follow Rey's low-poly canon.
  if(['taco','kebab'].includes(fighter.id)){
-  detail(head,new THREE.CylinderGeometry(.093,.098,.09,8),'#fff1d6',new THREE.Vector3(p.x,p.y+.18,p.z));
-  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;detail(head,new THREE.IcosahedronGeometry(.071,0),'#fff5df',new THREE.Vector3(p.x+Math.cos(a)*.06,p.y+.245,p.z+Math.sin(a)*.055));}
+  detail(head,new THREE.CylinderGeometry(.086,.091,.085,8),'#fff1d6',new THREE.Vector3(p.x,p.y+.165,p.z));
+  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;detail(head,new THREE.IcosahedronGeometry(.071,0),'#fff5df',new THREE.Vector3(p.x+Math.cos(a)*.055,p.y+.228,p.z+Math.sin(a)*.050));}
  }
  if(fighter.id==='dessert'){
   // Small tilted pillbox, lifted off the brow so the whole face stays open.
@@ -360,7 +360,7 @@ export function dressChef(root, skin, fighter) {
   ruffle.computeVertexNormals();const ruffleRim=detail(head,ruffle,'#eeb1ca',new THREE.Vector3(p.x,p.y+.281,p.z));ruffleRim.rotation.x=-.10;
   // Her source bangs reach the brow line. Clear the forehead with her own skin
   // tone so the face reads fully, without touching the eyes or mouth below.
-  faceSurface('Dessert clear forehead','#bd8464','f.z>.045 && f.y>.088 && f.y<.165 && x<.115');
+  faceSurface('Dessert clear forehead','#d9a37e','f.z>.045 && f.y>.088 && f.y<.165 && x<.115');
  }
  if(fighter.id==='sashimi'){
   // Close scalp shell covers source hair without changing the source face.
@@ -370,8 +370,8 @@ export function dressChef(root, skin, fighter) {
   oval(0,.225,-.035,.012,.022,.013,'#b9b6ac');faceSurface('Sashimi chin goatee','#8d8d80','f.z>.09 && sq(f.x/.016)+sq((f.y+.01)/.025)<1.0');
  }
  if(fighter.id==='smoke'){
-  faceSurface('Sam short gray beard','#8b8f88','f.z>.05 && ((sq(f.x/.075)+sq((f.y-.009)/.044)<1.0 && f.y<.019-.14*x)||(x>.050 && x<.079 && f.y<.055-x*.15 && f.y>-.002)||(sq(f.x/.040)+sq((f.y-.045)/.007)<1.0))');
-  oval(0,-.021,.092,.043,.021,.020,'#8a8e87');
+  faceSurface('Sam short gray beard','#4a3a30','f.z>.05 && ((sq(f.x/.075)+sq((f.y-.009)/.044)<1.0 && f.y<.019-.14*x)||(x>.050 && x<.079 && f.y<.055-x*.15 && f.y>-.002)||(sq(f.x/.040)+sq((f.y-.045)/.007)<1.0))');
+  oval(0,-.021,.092,.043,.021,.020,'#4a3a30');
  }
  // Reference outfit signatures sit on the existing bones, preserving hit volumes.
  const chest=bone('Spine2')||bone('Spine'),hip=bone('Hips')||bone('Pelvis');
@@ -390,7 +390,7 @@ export function dressChef(root, skin, fighter) {
  // Culinary tools are closed profiled meshes, with the grip at the socket.
  // Socket axes are fitted once in the native rest pose; animation owns the hand.
  const chefTools=[];root.userData.chefTools=chefTools;
- const steel=detailMaterial('#d3dde1',.28,.52),wood=detailMaterial('#60402b',.66),dark=detailMaterial('#41484b',.48,.5);
+ const steel=detailMaterial('#9fb0b8',.34,.55),wood=detailMaterial('#60402b',.66),dark=detailMaterial('#41484b',.48,.5);
  // Bright edge steel keeps the two small tools readable at fight distance.
  const brightSteel=detailMaterial('#f7fbfc',.20,.36);brightSteel.emissive=new THREE.Color('#5c6f78');brightSteel.emissiveIntensity=.45;
  const average=points=>points.reduce((sum,p)=>sum.add(p),new THREE.Vector3()).multiplyScalar(1/Math.max(1,points.length));
@@ -447,17 +447,17 @@ export function dressChef(root, skin, fighter) {
   // One-hand turner: short neck, blade about the length of the forearm.
   // Round 3b: blade enlarged 1.4x so the turner reads in the fight silhouette.
   part(spatula,new THREE.CylinderGeometry(.009,.010,.09,10),steel,0,.20,0);
-  blade(spatula,[[-.031,.22],[-.064,.31],[-.062,.43],[.062,.43],[.064,.31],[.031,.22]],.009,brightSteel);
+  blade(spatula,[[-.026,.22],[-.052,.30],[-.050,.40],[.050,.40],[.052,.30],[.026,.22]],.009,steel);
   // Dark spine gives the bright blade an edge against the dusk sky.
-  part(spatula,new THREE.BoxGeometry(.123,.009,.015),dark,0,.425,0);
+  part(spatula,new THREE.BoxGeometry(.100,.009,.015),dark,0,.395,0);
  }
  if(fighter.id==='ramen'){
   // Serving ladle: the bowl sits just past the fist so it never reads as an
   // aerial. Round 3b: bowl and handle enlarged 1.4x for fight readability.
   const spoon=tool('Right','Ramen long ladle');grip(spoon,.15);seat(spoon);
-  part(spoon,new THREE.CylinderGeometry(.013,.014,.385,8),steel,0,.255,0);bowl(spoon,.143,.084,.44,brightSteel);
+  part(spoon,new THREE.CylinderGeometry(.013,.014,.385,8),steel,0,.255,0);bowl(spoon,.108,.070,.44,steel);
   // Dark rim keeps the bowl's silhouette legible when it faces the camera.
-  part(spoon,new THREE.TorusGeometry(.152,.005,6,24),dark,0,.44,.084);
+  part(spoon,new THREE.TorusGeometry(.116,.005,6,24),dark,0,.44,.070);
  }
  if(fighter.id==='kebab'){
   const skewer=tool('Right','Kebab flat skewer');grip(skewer,.13);seat(skewer);
