@@ -1074,20 +1074,33 @@ function renderStaticPortrait(sourceRoot,fighter){
   joint.quaternion.copy(joint.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
   clone.updateMatrixWorld(true);
  };
+ // Simple distinct select pose per chef (Rey 16 Dec): still normal standing,
+ // hands at waist height, never raised — only arm angles/yaw differ so the
+ // six cards do not all look the same. [arm, forearm] per side, x mirrored
+ // by sign (Right -, Left +). Weapon keeps following the forearm below.
+ const poses={
+  taco:{yaw:-.28,Right:[[.62,-.78,.10],[.10,-.30,.85]],Left:[[.50,-.86,.05],[.22,-.66,.50]]}, // free hand forward at waist
+  ramen:{yaw:-.12,Right:[[.42,-.90,.18],[.05,-.45,.80]],Left:[[.42,-.90,.18],[.05,-.45,.80]]}, // low two-hand guard
+  kebab:{yaw:-.34,Right:[[.55,-.82,.08],[-.55,-.35,.65]],Left:[[.48,-.88,.05],[.20,-.70,.45]]}, // free forearm across waist
+  dessert:{yaw:-.16,Right:[[.68,-.72,.05],[.35,-.55,.45]],Left:[[.45,-.88,.12],[-.30,-.40,.80]]}, // one hand in at waist, other relaxed out
+  sashimi:{yaw:-.08,Right:[[.38,-.92,.15],[-.35,-.50,.72]],Left:[[.38,-.92,.15],[.10,-.52,.78]]}, // both hands front, calm
+  smoke:{yaw:-.24,Right:[[.78,-.62,.05],[.30,-.72,.40]],Left:[[.78,-.62,.05],[.30,-.72,.40]]}, // wide heavy stance, elbows out
+ };
+ const pose=poses[fighter.id]||poses.taco;
  for(const side of ['Right','Left']){
   const arm=portraitBone(side+'Arm'),forearm=portraitBone(side+'ForeArm'),hand=portraitBone(side+'Hand'),sign=side==='Right'?-1:1;
   if(!arm||!forearm||!hand)continue;
-  // Normal standing pose (Rey): arms hang at the sides, forearms relaxed
-  // slightly forward — hands at waist height, never raised.
-  aimBone(arm,forearm,new THREE.Vector3(sign*.55,-.85,.05));
-  aimBone(forearm,hand,new THREE.Vector3(sign*.18,-.62,.55));
+  const [a,f]=pose[side];
+  aimBone(arm,forearm,new THREE.Vector3(sign*a[0],a[1],a[2]));
+  aimBone(forearm,hand,new THREE.Vector3(sign*f[0],f[1],f[2]));
  }
- clone.rotation.y=-.20;clone.updateMatrixWorld(true);
+ clone.rotation.y=pose.yaw;clone.updateMatrixWorld(true);
  // Arms hang down in the select pose, so each tool continues the forearm
  // downward beside the leg (straight wrist) — never forced upright against
  // a downward hand (Rey 16 Dec grip logic).
  alignWeaponGrips(clone);
- const cam=new THREE.PerspectiveCamera(32,1,.1,20);cam.position.set(0,1.45,3.45);cam.lookAt(0,1.36,0);
+ // Half-body portrait (Rey 16 Dec): waist up only.
+ const cam=new THREE.PerspectiveCamera(32,1,.1,20);cam.position.set(0,1.40,2.10);cam.lookAt(0,1.38,0);
  const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(220,220,false);renderer.render(portraitScene,cam);
  const image=canvas.toDataURL('image/png');resize();renderer.shadowMap.enabled=shadows;portraitScene.clear();return image;
 }
