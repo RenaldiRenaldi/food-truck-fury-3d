@@ -122,7 +122,7 @@ const depthRail=document.createElement('div');depthRail.id='depth-rail';
 depthRail.innerHTML='<div id="cpu-read" hidden></div><div id="announcer-context" role="status" aria-live="polite" hidden></div>';
 document.querySelector('#stage').append(depthRail);
 let depth;
-const attackNames={punch:'Weapon slash',cross:'Cross',roundhouse:'Roundhouse',frontKick:'Front kick',launch:'Weapon launch',throw:'Throw'};
+const attackNames={punch:'Diagonal slash',cross:'Weapon thrust',roundhouse:'Roundhouse',frontKick:'Front kick',launch:'Overhead chop',throw:'Throw'};
 function resetDepth(){
  depth={history:[],nextRead:0,response:null,first:false,low:[false,false],behind:[false,false],comeback:[false,false],ult:[false,false],until:{},presented:{},queue:[],log:[]};
  for(const id of ['cpu-read','announcer-context'])document.getElementById(id).hidden=true;
@@ -266,8 +266,10 @@ function toolTip(root,limb){
 }
 function spawnSwing(root,name){
  const spec=attackSpec[name];if(!spec||!/Hand/.test(spec.limb))return;
- const tip=toolTip(root,spec.limb);if(!tip)return; // bare-handed Dessert: no trail
- bursts.push({point:tip,limb:spec.limb,age:0,fresh:true,swing:true,trail:[tip.clone()],owner:root});
+ // Sam thrusts with the right cleaver; everyone else's weapon hand is left.
+ const limb=name==='cross'&&(root.userData.chefTools||[]).some(t=>/Right/.test(t.name))?'RightHand':spec.limb;
+ const tip=toolTip(root,limb);if(!tip)return; // bare-handed Dessert: no trail
+ bursts.push({point:tip,limb,age:0,fresh:true,swing:true,trail:[tip.clone()],owner:root});
  readOnlyState.weaponSwing=name;
 }
 function contactPoint(attacker,defender,limb){
@@ -330,7 +332,7 @@ function playAnimation(name, loop = false, instant = false) {
 // Latest press wins; only the explicitly requested ULT cinematic has automatic stages.
 const attackSpec = {
  punch: {sound:'whoosh', damage:7, gain:12, at:.42, limb:'LeftHand'},
- cross: {sound:'punch', damage:7, gain:14, at:.5, limb:'RightHand'},
+ cross: {sound:'whoosh', damage:8, gain:14, at:.5, limb:'LeftHand'},
  roundhouse: {sound:'kick', damage:12, gain:16, at:.42, limb:'RightFoot', heavy:true},
  frontKick: {sound:'kick', damage:9, gain:14, at:.45, limb:'RightFoot'},
  launch: {sound:'whoosh', damage:7, gain:22, at:.48, limb:'LeftHand', heavy:true},
@@ -381,7 +383,7 @@ function startAction(name,instant=false,seconds,forceSidestep=false) {
  if(name!=='dash')guardHeld=false;
  running=name;impacted=false;dashGuard=name==='dash'&&dashMode!=='forward';
  playAnimation(name,false,instant);
- const cadence={punch:.30,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:lab?.65:.28};
+ const cadence={punch:.48,cross:.5,roundhouse:.9,frontKick:.8,launch:.8,throw:1,jump:1.15,dash:lab?.65:.28};
  const duration=seconds||cadence[name];
  if(duration)activeAction.setEffectiveTimeScale(activeAction.getClip().duration/duration);
  if(name==='dash'&&dashMode==='backdash'&&!lab){activeAction.time=clips.dash.duration-.00001;activeAction.setEffectiveTimeScale(-clips.dash.duration/duration);}
@@ -843,6 +845,115 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  actorRoot.position.y+=floorY;actorRoot.userData.floorY=actorRoot.position.y;
  for(const {object,parent}of chefTools)parent.add(object);
  mixer.stopAllAction();
+ // Weapon fighting, baked per chef (Rey 16 Dec): the captured punch/cross/
+ // uppercut read as boxing, so the striking arm is re-aimed along real weapon
+ // paths — diagonal slash, straight thrust, overhead chop — each with a
+ // windup, a contact point at the impact clock, and a follow-through past the
+ // target before recovering to guard. Hips/chest yaw into the swing and the
+ // weapon tip is oriented along the swing tangent. Bodies/models untouched;
+ // only attack-clip bone rotations change. Dessert is bare-handed: same
+ // paths, palm instead of a blade. Sam alternates cleavers (slash left,
+ // thrust right, chop left).
+ {
+  const style={taco:{amp:1.05,arc:.16},ramen:{amp:.95,arc:.22},kebab:{amp:.9,arc:.08},dessert:{amp:.85,arc:.12},sashimi:{amp:.92,arc:.06},smoke:{amp:1.18,arc:.14}}[fighter.id]||{amp:1,arc:.12};
+  const boneOf=k=>mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===k);
+  const up=new THREE.Vector3(0,1,0);
+  const fwd=new THREE.Vector3(0,0,1).applyQuaternion(actorRoot.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize();
+  const side=new THREE.Vector3().crossVectors(up,fwd).normalize(); // character's left
+  const swings={
+   punch:{hand:fighter.id==='smoke'?'left':'left',keys:[ // diagonal slash, high-left to low-across
+    {p:0,off:[.28,.18,.34],dir:[.2,.9,.3],yaw:.12,pitch:0},
+    {p:.24,off:[.52,.52,-.12],dir:[.45,.95,-.2],yaw:.42,pitch:-.08},
+    {p:.42,off:[-.18,.02,.58],dir:[-.55,-.45,.75],yaw:-.34,pitch:.16},
+    {p:.66,off:[-.55,-.48,.34],dir:[-.7,-.6,.25],yaw:-.52,pitch:.22},
+    {p:1,off:[.28,.18,.34],dir:[.2,.9,.3],yaw:.12,pitch:0}]},
+   cross:{hand:fighter.id==='smoke'?'right':'left',keys:[ // thrust, point first
+    {p:0,off:[.24,.14,.3],dir:[0,.75,.65],yaw:.1,pitch:0},
+    {p:.3,off:[.3,-.08,-.34],dir:[.1,.35,-.4],yaw:.4,pitch:-.05},
+    {p:.5,off:[-.02,.06,.8],dir:[-.05,.02,1],yaw:-.3,pitch:.14},
+    {p:.68,off:[-.08,-.02,.86],dir:[-.08,-.1,1],yaw:-.38,pitch:.18},
+    {p:1,off:[.24,.14,.3],dir:[0,.75,.65],yaw:.1,pitch:0}]},
+   launch:{hand:'left',keys:[ // overhead chop
+    {p:0,off:[.28,.18,.34],dir:[.2,.9,.3],yaw:.12,pitch:0},
+    {p:.28,off:[.18,.78,-.16],dir:[-.1,1,-.35],yaw:.3,pitch:-.14},
+    {p:.48,off:[.02,.12,.66],dir:[0,-.25,.95],yaw:-.18,pitch:.2},
+    {p:.7,off:[-.12,-.58,.42],dir:[-.15,-.85,.4],yaw:-.3,pitch:.3},
+    {p:1,off:[.28,.18,.34],dir:[.2,.9,.3],yaw:.12,pitch:0}]}
+  };
+  const sampleKeys=(keys,phase)=>{
+   let a=keys[0],b=keys[keys.length-1];
+   for(let i=1;i<keys.length;i++)if(phase<=keys[i].p){a=keys[i-1];b=keys[i];break;}
+   const span=Math.max(1e-5,b.p-a.p),raw=THREE.MathUtils.clamp((phase-a.p)/span,0,1);
+   // Ease into the windup, accelerate through contact, settle on recovery.
+   const t=b.p<=.5?raw*raw*(3-2*raw):1-Math.pow(1-raw,2.2);
+   const mix=(x,y)=>x+(y-x)*t;
+   const off=[mix(a.off[0],b.off[0]),mix(a.off[1],b.off[1]),mix(a.off[2],b.off[2])];
+   // Arc bulge so the hand travels a curve, not a straight punch line.
+   off[1]+=Math.sin(raw*Math.PI)*style.arc*(b.p<=.7?1:.4);
+   return{off,dir:[mix(a.dir[0],b.dir[0]),mix(a.dir[1],b.dir[1]),mix(a.dir[2],b.dir[2])],yaw:mix(a.yaw,b.yaw)*style.amp,pitch:mix(a.pitch,b.pitch)*style.amp};
+  };
+  const rotateWorld=(bone,q)=>{const world=bone.getWorldQuaternion(new THREE.Quaternion()).premultiply(q);bone.quaternion.copy(bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));actorRoot.updateMatrixWorld(true);};
+  for(const [name,swing] of Object.entries(swings)){
+   const clip=clips[name],handSide=swing.hand,otherSide=handSide==='left'?'right':'left';
+   const arm=boneOf(handSide+'arm'),elbow=boneOf(handSide+'forearm'),hand=boneOf(handSide+'hand');
+   const otherArm=boneOf(otherSide+'arm');
+   const spine1=boneOf('spine1');
+   const tool=(actorRoot.userData.chefTools||[]).find(t=>skeletonKey(t.parent?.name||'')===handSide+'hand');
+   const tracks={};
+   for(const b of [arm,elbow,hand,otherArm,hipTarget,spine,spine1]){
+    if(!b)continue;const track=clip.tracks.find(t=>t.name===`.bones[${b.name}].quaternion`);
+    if(track)tracks[b.name]={bone:b,track,values:[]};
+   }
+   const times=clip.tracks.find(t=>t.name.endsWith('quaternion'))?.times||[];
+   const poseMixer=new THREE.AnimationMixer(mainSkin),poseAction=poseMixer.clipAction(clip);
+   poseAction.setLoop(THREE.LoopOnce,1);poseAction.clampWhenFinished=true;poseAction.play();
+   for(const time of times){
+    poseMixer.setTime(time);actorRoot.updateMatrixWorld(true);
+    const phase=time/clip.duration,key=sampleKeys(swing.keys,phase);
+    // Torso follows the weapon: coil in the windup, unwind through contact.
+    for(const [b,share] of [[hipTarget,.45],[spine,.4],[spine1,.35]]){
+     if(!b)continue;
+     rotateWorld(b,new THREE.Quaternion().setFromAxisAngle(up,key.yaw*share));
+     if(key.pitch)rotateWorld(b,new THREE.Quaternion().setFromAxisAngle(side,key.pitch*share));
+    }
+    // Counter-balance: free arm pulls back as the weapon goes through.
+    if(otherArm)rotateWorld(otherArm,new THREE.Quaternion().setFromAxisAngle(side,-key.yaw*.35));
+    // Aim the striking arm at the weapon-path hand target (two-bone).
+    const shoulder=arm.getWorldPosition(new THREE.Vector3());
+    const mirror=handSide==='right'?-1:1;
+    const target=shoulder.clone()
+     .addScaledVector(side,key.off[0]*mirror*style.amp)
+     .addScaledVector(up,key.off[1]*style.amp)
+     .addScaledVector(fwd,key.off[2]);
+    const reach=arm.getWorldPosition(new THREE.Vector3()).distanceTo(elbow.getWorldPosition(new THREE.Vector3()))
+     +elbow.getWorldPosition(new THREE.Vector3()).distanceTo(hand.getWorldPosition(new THREE.Vector3()));
+    const toTarget=target.clone().sub(shoulder),dist=THREE.MathUtils.clamp(toTarget.length(),reach*.35,reach*.985);
+    target.copy(shoulder).addScaledVector(toTarget.normalize(),dist);
+    for(let pass=0;pass<3;pass++){
+     const handPos=hand.getWorldPosition(new THREE.Vector3());
+     const aim=new THREE.Quaternion().setFromUnitVectors(handPos.sub(shoulder).normalize(),target.clone().sub(shoulder).normalize());
+     rotateWorld(arm,aim);
+     const elbowPos=elbow.getWorldPosition(new THREE.Vector3()),handPos2=hand.getWorldPosition(new THREE.Vector3());
+     const bend=new THREE.Quaternion().setFromUnitVectors(handPos2.sub(elbowPos).normalize(),target.clone().sub(elbowPos).normalize());
+     bend.slerp(new THREE.Quaternion(),.25);rotateWorld(elbow,bend);
+    }
+    // Orient the weapon along the swing tangent so the blade leads.
+    const wantDir=side.clone().multiplyScalar(key.dir[0]*mirror).addScaledVector(up,key.dir[1]).addScaledVector(fwd,key.dir[2]).normalize();
+    let haveDir;
+    if(tool){actorRoot.updateMatrixWorld(true);haveDir=tool.localToWorld(new THREE.Vector3(0,tool.userData.tipY||.5,0)).sub(hand.getWorldPosition(new THREE.Vector3())).normalize();}
+    else haveDir=new THREE.Vector3(0,1,0).applyQuaternion(hand.getWorldQuaternion(new THREE.Quaternion())).normalize();
+    const orient=new THREE.Quaternion().setFromUnitVectors(haveDir,wantDir);orient.slerp(new THREE.Quaternion(),.12);
+    rotateWorld(hand,orient);
+    for(const entry of Object.values(tracks))entry.values.push(...entry.bone.quaternion.toArray());
+   }
+   poseMixer.stopAllAction();poseMixer.uncacheRoot(mainSkin);
+   // Track times may differ per bone; only write when counts line up.
+   for(const entry of Object.values(tracks))
+    if(entry.values.length===entry.track.values.length)entry.track.values.set(entry.values);
+  }
+  for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}
+  actorRoot.updateMatrixWorld(true);
+ }
  const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:25,fighter,retargetMap:nameMap};
  actorRoot.visible=false;return rig;
 }
@@ -1267,7 +1378,7 @@ class Rival {
    if(name==='dash'){this.dashDirection=direction;this.stepMode=sidestep;this.stepDirection=this.root.position.z>0?-1:1;this.root.userData.stepStartZ=this.root.position.z;if(sidestep)this.play('dash',false,this.duration);this.dashGuard=sidestep||direction===-toward;}
   }
  }
- start(name,seconds){this.stepMode=false;this.dashGuard=false;this.dashDirection=0;this.elapsed=0;this.impacted=false;this.duration=seconds||({punch:.3,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65}[name]||.4);this.play(name,false,this.duration);this.dashReversed=false;this.attacking=true;this.actions++;playSound('whoosh');spawnSwing(this.root,name);}
+ start(name,seconds){this.stepMode=false;this.dashGuard=false;this.dashDirection=0;this.elapsed=0;this.impacted=false;this.duration=seconds||({punch:.48,cross:.5,roundhouse:.9,frontKick:.8,launch:.8,throw:1,jump:1.15,dash:.65}[name]||.4);this.play(name,false,this.duration);this.dashReversed=false;this.attacking=true;this.actions++;playSound('whoosh');spawnSwing(this.root,name);}
  startStage(){const q=sequenceFor(selected[1])[this.stage];this.start(q.name,q.seconds);}
  tick(dt){
   if(this.attacking&&this.name==='dash'&&!this.stepMode&&!this.dashReversed&&this.dashDirection===-Math.sign(actorRoot.position.x-this.root.position.x)){this.active.time=this.clips.dash.duration-.00001;this.active.setEffectiveTimeScale(-this.clips.dash.duration/this.duration);this.dashReversed=true;}
