@@ -951,12 +951,16 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
      const bend=new THREE.Quaternion().setFromUnitVectors(handPos2.sub(elbowPos).normalize(),target.clone().sub(elbowPos).normalize());
      bend.slerp(new THREE.Quaternion(),.25);rotateWorld(elbow,bend);
     }
-    // Orient the weapon along the swing tangent so the blade leads.
-    const wantDir=side.clone().multiplyScalar(key.dir[0]*mirror).addScaledVector(up,key.dir[1]).addScaledVector(fwd,key.dir[2]).normalize();
+    // Grip logic (Rey 16 Dec): a held weapon continues the forearm line
+    // (elbow -> hand) with a straight wrist — never pointing up while the
+    // hand points down. Allow only a slight lead toward the swing tangent.
+    const swingDir=side.clone().multiplyScalar(key.dir[0]*mirror).addScaledVector(up,key.dir[1]).addScaledVector(fwd,key.dir[2]).normalize();
+    const forearmDir=hand.getWorldPosition(new THREE.Vector3()).sub(elbow.getWorldPosition(new THREE.Vector3())).normalize();
+    const wantDir=forearmDir.lerp(swingDir,.18).normalize();
     let haveDir;
     if(tool){actorRoot.updateMatrixWorld(true);haveDir=tool.localToWorld(new THREE.Vector3(0,tool.userData.tipY||.5,0)).sub(hand.getWorldPosition(new THREE.Vector3())).normalize();}
     else haveDir=new THREE.Vector3(0,1,0).applyQuaternion(hand.getWorldQuaternion(new THREE.Quaternion())).normalize();
-    const orient=new THREE.Quaternion().setFromUnitVectors(haveDir,wantDir);orient.slerp(new THREE.Quaternion(),.12);
+    const orient=new THREE.Quaternion().setFromUnitVectors(haveDir,wantDir);
     rotateWorld(hand,orient);
     for(const entry of Object.values(tracks))entry.values.push(...entry.bone.quaternion.toArray());
    }
@@ -1022,6 +1026,32 @@ function updateLoadingGate(){
  if(placeholder)placeholder.textContent=message;
  if(screen==='select'&&readOnlyState.modelsReady>0)makeCards();
 }
+// Straight-wrist grip correction: rotate each weapon hand so the tool's long
+// axis continues the forearm direction (elbow -> hand). Applied to the select
+// portrait (arms hang down, so tools point down-forward beside the leg, not
+// up) and every rendered fight frame (guard, attacks, block, hit, ult), so a
+// weapon can never point opposite to the hand holding it.
+function alignWeaponGrips(root){
+ const tools=root?.userData?.chefTools;if(!tools?.length)return 0;
+ root.updateMatrixWorld(true);let worst=0;
+ for(const tool of tools){
+  const hand=tool.parent,elbow=hand?.parent;if(!hand||!elbow)continue;
+  for(let pass=0;pass<2;pass++){
+   const handPos=hand.getWorldPosition(new THREE.Vector3());
+   const forearmDir=handPos.clone().sub(elbow.getWorldPosition(new THREE.Vector3())).normalize();
+   const toolDir=tool.localToWorld(new THREE.Vector3(0,tool.userData.tipY||.5,0)).sub(handPos).normalize();
+   const q=new THREE.Quaternion().setFromUnitVectors(toolDir,forearmDir);
+   const world=hand.getWorldQuaternion(new THREE.Quaternion()).premultiply(q);
+   hand.quaternion.copy(elbow.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+   root.updateMatrixWorld(true);
+  }
+  const handPos=hand.getWorldPosition(new THREE.Vector3());
+  const forearmDir=handPos.clone().sub(elbow.getWorldPosition(new THREE.Vector3())).normalize();
+  const toolDir=tool.localToWorld(new THREE.Vector3(0,tool.userData.tipY||.5,0)).sub(handPos).normalize();
+  worst=Math.max(worst,THREE.MathUtils.radToDeg(forearmDir.angleTo(toolDir)));
+ }
+ return worst;
+}
 function renderStaticPortrait(sourceRoot,fighter){
  const portraitScene=new THREE.Scene();portraitScene.background=new THREE.Color('#484458');
  portraitScene.add(new THREE.HemisphereLight('#fff1d1','#9692ab',1.8));const light=new THREE.DirectionalLight('#fff3df',2.6);light.position.set(-2,3,4);portraitScene.add(light);
@@ -1053,13 +1083,10 @@ function renderStaticPortrait(sourceRoot,fighter){
   aimBone(forearm,hand,new THREE.Vector3(sign*.18,-.62,.55));
  }
  clone.rotation.y=-.20;clone.updateMatrixWorld(true);
- // Turn each wrist so the tool's long axis is upright and its blade faces
- // the viewer; keep the grip attached to the palm.
- for(const tool of clone.userData.chefTools){
-  const hand=tool.parent,world=new THREE.Quaternion().setFromEuler(new THREE.Euler(.10,0,tool.name.startsWith('Sam Left')?.25:-.18));
-  hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world).multiply(tool.quaternion.clone().invert()));
-  clone.updateMatrixWorld(true);
- }
+ // Arms hang down in the select pose, so each tool continues the forearm
+ // downward beside the leg (straight wrist) — never forced upright against
+ // a downward hand (Rey 16 Dec grip logic).
+ alignWeaponGrips(clone);
  const cam=new THREE.PerspectiveCamera(32,1,.1,20);cam.position.set(0,1.45,3.45);cam.lookAt(0,1.36,0);
  const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(220,220,false);renderer.render(portraitScene,cam);
  const image=canvas.toDataURL('image/png');resize();renderer.shadowMap.enabled=shadows;portraitScene.clear();return image;
@@ -1296,8 +1323,8 @@ function animate() {
   if (lab&&readOnlyState.loaded){stateTimer=stateTimer<=0?60:Math.max(0,stateTimer-delta);timerLabel.textContent=String(Math.ceil(stateTimer)).padStart(2,'0');}
   labRenderAge+=rawDelta;
   readOnlyState.cameraDistance=camera.position.z;
-  if(!lab&&screen==='select')for(const rig of menuLineup){}
-  if(mixer&&screen!=='title'){if(!lab&&opponent){}}
+  if(!lab&&screen==='select')for(const rig of menuLineup)alignWeaponGrips(rig.root);
+  if(mixer&&screen!=='title'){readOnlyState.gripAngleDeg=Math.max(alignWeaponGrips(actorRoot),opponent?alignWeaponGrips(opponent.root):0);}
   if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='select'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='intro'){readOnlyState.introFrames++;readOnlyState.introRenderedCount=readOnlyState.countdown;}if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
   // Keep a short caption on screen for actual game frames, even when a slow
   // renderer spends its wall-clock lifetime before the next visible frame.
