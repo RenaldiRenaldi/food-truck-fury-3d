@@ -122,7 +122,7 @@ const depthRail=document.createElement('div');depthRail.id='depth-rail';
 depthRail.innerHTML='<div id="cpu-read" hidden></div><div id="announcer-context" role="status" aria-live="polite" hidden></div>';
 document.querySelector('#stage').append(depthRail);
 let depth;
-const attackNames={punch:'Jab',cross:'Cross',roundhouse:'Roundhouse',frontKick:'Front kick',launch:'Launch',throw:'Throw'};
+const attackNames={punch:'Weapon slash',cross:'Cross',roundhouse:'Roundhouse',frontKick:'Front kick',launch:'Weapon launch',throw:'Throw'};
 function resetDepth(){
  depth={history:[],nextRead:0,response:null,first:false,low:[false,false],behind:[false,false],comeback:[false,false],ult:[false,false],until:{},presented:{},queue:[],log:[]};
  for(const id of ['cpu-read','announcer-context'])document.getElementById(id).hidden=true;
@@ -259,8 +259,19 @@ function footstep(){
  g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.075);
  o.connect(g).connect(audioContext.destination);o.start(t);o.stop(t+.08);o.onended=()=>{o.disconnect();g.disconnect();};
 }
+function toolTip(root,limb){
+ const tool=(root.userData.chefTools||[]).find(t=>skeletonKey(t.parent?.name||'')===skeletonKey(limb));
+ if(!tool)return null;root.updateMatrixWorld(true);
+ return tool.localToWorld(new THREE.Vector3(0,tool.userData.tipY||.5,0));
+}
+function spawnSwing(root,name){
+ const spec=attackSpec[name];if(!spec||!/Hand/.test(spec.limb))return;
+ const tip=toolTip(root,spec.limb);if(!tip)return; // bare-handed Dessert: no trail
+ bursts.push({point:tip,limb:spec.limb,age:0,fresh:true,swing:true,trail:[tip.clone()],owner:root});
+ readOnlyState.weaponSwing=name;
+}
 function contactPoint(attacker,defender,limb){
- attacker.updateMatrixWorld(true);const p=findBone(attacker,limb)?.getWorldPosition(new THREE.Vector3())||attacker.position.clone().setY(1.3);
+ attacker.updateMatrixWorld(true);const p=toolTip(attacker,limb)||findBone(attacker,limb)?.getWorldPosition(new THREE.Vector3())||attacker.position.clone().setY(1.3);
  p.x=defender.position.x+Math.sign(attacker.position.x-defender.position.x)*.23;p.z=defender.position.z;p.y=THREE.MathUtils.clamp(p.y,.4,1.75);return p;
 }
 // Small surface marks follow the struck skeleton and are cleared each round.
@@ -318,11 +329,11 @@ function playAnimation(name, loop = false, instant = false) {
 }
 // Latest press wins; only the explicitly requested ULT cinematic has automatic stages.
 const attackSpec = {
- punch: {sound:'punch', damage:7, gain:12, at:.42, limb:'LeftHand'},
+ punch: {sound:'whoosh', damage:7, gain:12, at:.42, limb:'LeftHand'},
  cross: {sound:'punch', damage:7, gain:14, at:.5, limb:'RightHand'},
  roundhouse: {sound:'kick', damage:12, gain:16, at:.42, limb:'RightFoot', heavy:true},
  frontKick: {sound:'kick', damage:9, gain:14, at:.45, limb:'RightFoot'},
- launch: {sound:'punch', damage:7, gain:22, at:.48, limb:'LeftHand', heavy:true},
+ launch: {sound:'whoosh', damage:7, gain:22, at:.48, limb:'LeftHand', heavy:true},
  throw: {sound:'fall', damage:0, gain:0, at:.62, limb:'RightHand', heavy:true},
  ult: {sound:'kick', damage:12, gain:0, at:.72, limb:'LeftFoot', heavy:true}
 };
@@ -375,7 +386,7 @@ function startAction(name,instant=false,seconds,forceSidestep=false) {
  if(duration)activeAction.setEffectiveTimeScale(activeAction.getClip().duration/duration);
  if(name==='dash'&&dashMode==='backdash'&&!lab){activeAction.time=clips.dash.duration-.00001;activeAction.setEffectiveTimeScale(-clips.dash.duration/duration);}
  if(!lab&&screen==='fight'&&ultimateStage<0&&attackNames[name]){depth.history.push(name);if(depth.history.length>12)depth.history.shift();readOnlyState.attackHistory=[...depth.history];}
- playSound('whoosh');record('start',name);updateMeter();
+ playSound('whoosh');spawnSwing(actorRoot,name);record('start',name);updateMeter();
  // Apply frame zero in this input event, rather than waiting for an old fade to finish.
  if(instant){mixer.update(0);readOnlyState.instantStart={name,time:activeAction.time,wall:performance.now(),weight:activeAction.getEffectiveWeight(),playingActions:Object.values(clips).filter(c=>mixer.existingAction(c)?.isRunning()).length};}
 }
@@ -911,8 +922,10 @@ function renderStaticPortrait(sourceRoot,fighter){
  for(const side of ['Right','Left']){
   const arm=portraitBone(side+'Arm'),forearm=portraitBone(side+'ForeArm'),hand=portraitBone(side+'Hand'),sign=side==='Right'?-1:1;
   if(!arm||!forearm||!hand)continue;
-  aimBone(arm,forearm,new THREE.Vector3(sign*.8,-.6,0));
-  aimBone(forearm,hand,new THREE.Vector3(sign*.15,.9,.4));
+  // Normal standing pose (Rey): arms hang at the sides, forearms relaxed
+  // slightly forward — hands at waist height, never raised.
+  aimBone(arm,forearm,new THREE.Vector3(sign*.55,-.85,.05));
+  aimBone(forearm,hand,new THREE.Vector3(sign*.18,-.62,.55));
  }
  clone.rotation.y=-.20;clone.updateMatrixWorld(true);
  // Turn each wrist so the tool's long axis is upright and its blade faces
@@ -954,12 +967,23 @@ function updateBursts(dt) {
  }
  for(let i=bursts.length-1;i>=0;i--) {
   const b=bursts[i];if(b.fresh)b.fresh=false;else b.age+=b.contact?Math.min(dt,.08):dt;
-  const life=b.ultimate?1.1:b.contact?.65:.16;if(b.age>life){bursts.splice(i,1);continue;}
+  const life=b.swing?.34:b.ultimate?1.1:b.contact?.65:.16;if(b.age>life){bursts.splice(i,1);continue;}
+  if(b.swing){const tip=toolTip(b.owner,b.limb);if(tip){b.point.copy(tip);b.trail.push(tip);if(b.trail.length>14)b.trail.shift();}}
   if(!b.ultimate&&!b.contact&&b.limb){b.owner.updateMatrixWorld(true);findBone(b.owner,b.limb)?.getWorldPosition(b.point);}
   if(b.ultimate){const source=ultimateEmitter(b.owner,b.fighter);b.point.copy(source.point);b.source=source;b.trail??=[];b.trail.push(source.point.clone());if(b.trail.length>9)b.trail.shift();readOnlyState.ultimateOrigin={chef:b.fighter.id,part:source.name,point:source.point.toArray(),samples:b.trail.length};}
   const p=screenPoint(b.point),q=b.contact?Math.min(1,(life-b.age)/.25):1-b.age/life;
   fx.save();fx.translate(p.x,p.y);
-  if(b.blood){fx.globalAlpha=q;for(let j=0;j<9;j++){const a=j*2.399,travel=unit*(.025+b.age*.25)*(1+j%3*.25);fx.fillStyle=j%2?'#a63143':'#692737';fx.beginPath();fx.ellipse(Math.cos(a)*travel,Math.sin(a)*travel+b.age*b.age*unit*.16,Math.max(1.4,unit*.014*q),Math.max(1,unit*.009*q),a,0,Math.PI*2);fx.fill();}}
+  if(b.swing){
+   // Bright blade arc trailing the weapon tip, so the strike reads as a
+   // slash/spatula/ladle swing rather than a bare-fist punch.
+   fx.lineCap='round';
+   for(let j=1;j<b.trail.length;j++){
+    const a=screenPoint(b.trail[j-1]),c=screenPoint(b.trail[j]),f=j/b.trail.length;
+    fx.strokeStyle=`rgba(235,248,255,${.85*f*q})`;fx.lineWidth=Math.max(1.5,unit*.085*f);
+    fx.beginPath();fx.moveTo(a.x-p.x,a.y-p.y);fx.lineTo(c.x-p.x,c.y-p.y);fx.stroke();
+   }
+  }
+  else if(b.blood){fx.globalAlpha=q;for(let j=0;j<9;j++){const a=j*2.399,travel=unit*(.025+b.age*.25)*(1+j%3*.25);fx.fillStyle=j%2?'#a63143':'#692737';fx.beginPath();fx.ellipse(Math.cos(a)*travel,Math.sin(a)*travel+b.age*b.age*unit*.16,Math.max(1.4,unit*.014*q),Math.max(1,unit*.009*q),a,0,Math.PI*2);fx.fill();}}
   else if(b.block){fx.strokeStyle=`rgba(125,220,255,${q})`;fx.lineWidth=3;fx.beginPath();fx.arc(0,0,unit*.2,0,Math.PI*2);fx.stroke();}
   else if(!b.ultimate&&!b.contact) {
    // Two narrow, low-opacity curves, <=.36 world units wide vs a 1.78m cook.
@@ -1243,7 +1267,7 @@ class Rival {
    if(name==='dash'){this.dashDirection=direction;this.stepMode=sidestep;this.stepDirection=this.root.position.z>0?-1:1;this.root.userData.stepStartZ=this.root.position.z;if(sidestep)this.play('dash',false,this.duration);this.dashGuard=sidestep||direction===-toward;}
   }
  }
- start(name,seconds){this.stepMode=false;this.dashGuard=false;this.dashDirection=0;this.elapsed=0;this.impacted=false;this.duration=seconds||({punch:.3,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65}[name]||.4);this.play(name,false,this.duration);this.dashReversed=false;this.attacking=true;this.actions++;playSound('whoosh');}
+ start(name,seconds){this.stepMode=false;this.dashGuard=false;this.dashDirection=0;this.elapsed=0;this.impacted=false;this.duration=seconds||({punch:.3,cross:.34,roundhouse:.9,frontKick:.8,launch:.85,throw:1,jump:1.15,dash:.65}[name]||.4);this.play(name,false,this.duration);this.dashReversed=false;this.attacking=true;this.actions++;playSound('whoosh');spawnSwing(this.root,name);}
  startStage(){const q=sequenceFor(selected[1])[this.stage];this.start(q.name,q.seconds);}
  tick(dt){
   if(this.attacking&&this.name==='dash'&&!this.stepMode&&!this.dashReversed&&this.dashDirection===-Math.sign(actorRoot.position.x-this.root.position.x)){this.active.time=this.clips.dash.duration-.00001;this.active.setEffectiveTimeScale(-this.clips.dash.duration/this.duration);this.dashReversed=true;}
@@ -1333,7 +1357,7 @@ function updateOpponent(dt){
     opponent.move=0;const roll=Math.random();
     if(roll<.25){opponent.guard=true;opponent.play('block',true);}
     else if(opponent.synergy>=100||opponent.combo>=10)opponent.action('ult');
-    else opponent.action(['punch','cross','roundhouse','launch','throw'][Math.floor(Math.random()*5)]);
+    else opponent.action(['punch','launch','punch','roundhouse','throw'][Math.floor(Math.random()*5)]);
    }
   }
  }
