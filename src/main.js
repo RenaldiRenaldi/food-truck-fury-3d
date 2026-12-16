@@ -446,7 +446,7 @@ function impact() {
  actorRoot.updateMatrixWorld(true);
  readOnlyState.impactFeedback={name:running,stopSeconds:stopRemaining,shake,cinematic};
  const point=bone?bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(actorRoot.position.x+facing*.7,1.2,0);
-  spawnBurst(point,finisher);if(playerConnected){bursts.at(-1).point.copy(contactPoint(actorRoot,opponent.root,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;flashRemaining=.18;document.querySelector('#impact-flash').style.opacity=finisher?'.08':'.45';if(!readOnlyState.lastHit?.blocked&&(finisher||spec.heavy||spec.damage>=10))triggerCrowdReaction(enemyHealth<=0?'ko':'hit');}record('impact',running);updateMeter();
+  spawnBurst(point,finisher);if(playerConnected){bursts.at(-1).point.copy(contactPoint(actorRoot,opponent.root,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;flashRemaining=.18;document.querySelector('#impact-flash').style.opacity=finisher?'.08':'.16';if(!readOnlyState.lastHit?.blocked&&(finisher||spec.heavy||spec.damage>=10))triggerCrowdReaction(enemyHealth<=0?'ko':'hit');}record('impact',running);updateMeter();
  window.dispatchEvent(new CustomEvent('combat-impact',{detail:{name:running}}));
 }
 function doGuard(on) {
@@ -1132,13 +1132,7 @@ function updateBursts(dt) {
  if(fxCanvas.width!==w||fxCanvas.height!==h){fxCanvas.width=w;fxCanvas.height=h;}
  fx.clearRect(0,0,w,h);
  const unit=h/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*Math.max(1,Math.abs(camera.position.z)));
- if(!lab&&screen==='fight')for(const [root,held]of [[actorRoot,guardHeld],[opponent.root,opponent.guard]]){
-  if(!held)continue;
-  const p=screenPoint(new THREE.Vector3(root.position.x,1.35,root.position.z+.12));
-  fx.save();fx.translate(p.x,p.y);fx.strokeStyle='#9beaff';fx.fillStyle='#68cbff28';fx.lineWidth=4;
-  fx.beginPath();fx.moveTo(-unit*.23,-unit*.24);fx.lineTo(unit*.23,-unit*.24);fx.lineTo(unit*.21,unit*.12);fx.lineTo(0,unit*.30);fx.lineTo(-unit*.21,unit*.12);fx.closePath();fx.fill();fx.stroke();
-  fx.font='900 '+Math.max(20,unit*.14)+'px sans-serif';fx.textAlign='center';fx.fillStyle='#d5f7ff';fx.strokeStyle='#101b32';fx.lineWidth=4;fx.strokeText('BLOCK',0,-unit*.32);fx.fillText('BLOCK',0,-unit*.32);fx.restore();
- }
+ // Guard reads from the block pose itself; no shield outline or BLOCK text (Rey 16 Dec: clutter).
  for(let i=bursts.length-1;i>=0;i--) {
   const b=bursts[i];if(b.fresh)b.fresh=false;else b.age+=b.contact?Math.min(dt,.08):dt;
   const life=b.swing?.22:b.ultimate?1.1:b.contact?.65:.16;if(b.age>life){bursts.splice(i,1);continue;}
@@ -1148,29 +1142,39 @@ function updateBursts(dt) {
   const p=screenPoint(b.point),q=b.contact?Math.min(1,(life-b.age)/.25):1-b.age/life;
   fx.save();fx.translate(p.x,p.y);
   if(b.swing){
-   // Bright blade arc trailing the weapon tip, so the strike reads as a
-   // slash/spatula/ladle swing rather than a bare-fist punch.
-   fx.lineCap='round';
-   for(let j=1;j<b.trail.length;j++){
-    const a=screenPoint(b.trail[j-1]),c=screenPoint(b.trail[j]),f=j/b.trail.length;
-    fx.strokeStyle=`rgba(235,248,255,${.85*f*q})`;fx.lineWidth=Math.max(1.2,unit*.045*f);
-    fx.beginPath();fx.moveTo(a.x-p.x,a.y-p.y);fx.lineTo(c.x-p.x,c.y-p.y);fx.stroke();
-   }
+   // No white trail lines (Rey 16 Dec: messy). Only a faint warm glint at
+   // the weapon tip; the readable feedback is the contact spark below.
+   const r=unit*.035*q;fx.fillStyle=`rgba(255,214,140,${.35*q})`;
+   fx.beginPath();fx.arc(0,0,Math.max(1,r),0,Math.PI*2);fx.fill();
   }
-  else if(b.blood){fx.globalAlpha=q;for(let j=0;j<9;j++){const a=j*2.399,travel=unit*(.025+b.age*.25)*(1+j%3*.25);fx.fillStyle=j%2?'#a63143':'#692737';fx.beginPath();fx.ellipse(Math.cos(a)*travel,Math.sin(a)*travel+b.age*b.age*unit*.16,Math.max(1.4,unit*.014*q),Math.max(1,unit*.009*q),a,0,Math.PI*2);fx.fill();}}
-  else if(b.block){fx.strokeStyle=`rgba(125,220,255,${q})`;fx.lineWidth=3;fx.beginPath();fx.arc(0,0,unit*.2,0,Math.PI*2);fx.stroke();}
+  else if(b.blood||b.block){
+   // Subtle Tekken-like contact spark only: a few short rays + core flash
+   // at the exact contact point, gone in ~0.25s. Block spark is cool
+   // blue-white, clean hit spark is warm gold. No ring, shield or text.
+   const sparkQ=Math.max(0,1-b.age/.3);
+   if(sparkQ>0){
+    fx.lineCap='round';
+    for(let j=0;j<6;j++){
+     const a=j*Math.PI/3+.4,len=unit*(.07+.13*(1-sparkQ))*(j%2?.7:1);
+     fx.strokeStyle=b.block?`rgba(170,225,255,${.8*sparkQ})`:`rgba(255,205,110,${.85*sparkQ})`;
+     fx.lineWidth=Math.max(1,unit*.012*sparkQ);
+     fx.beginPath();fx.moveTo(Math.cos(a)*unit*.015,Math.sin(a)*unit*.015);
+     fx.lineTo(Math.cos(a)*len,Math.sin(a)*len);fx.stroke();
+    }
+    fx.fillStyle=b.block?`rgba(230,248,255,${.7*sparkQ})`:`rgba(255,240,200,${.75*sparkQ})`;
+    fx.beginPath();fx.arc(0,0,Math.max(1,unit*.03*sparkQ),0,Math.PI*2);fx.fill();
+   }
+   if(b.blood){fx.globalAlpha=q*.8;for(let j=0;j<6;j++){const a=j*2.399,travel=unit*(.02+b.age*.18)*(1+j%3*.25);fx.fillStyle=j%2?'#a63143':'#692737';fx.beginPath();fx.ellipse(Math.cos(a)*travel,Math.sin(a)*travel+b.age*b.age*unit*.12,Math.max(1.2,unit*.011*q),Math.max(1,unit*.007*q),a,0,Math.PI*2);fx.fill();}fx.globalAlpha=1;}
+  }
   else if(!b.ultimate&&!b.contact) {
-   // Two narrow, low-opacity curves, <=.36 world units wide vs a 1.78m cook.
-   fx.strokeStyle=`rgba(225,235,235,${.32*q})`;fx.lineWidth=1.3;
-
-   for(let j=0;j<2;j++){fx.beginPath();fx.ellipse(0,j*unit*.025,unit*.18,unit*.065,-facing*.5,Math.PI*.15,Math.PI*1.15);fx.stroke();}
+   // Plain whiff: nothing drawn. Motion + whoosh carry it; no wind curves.
   } else if(b.ultimate) {drawUltimateFX(fx,b,unit,q,w,h,p);}
   fx.restore();
  }
  if(ultimateStage>=0||bursts.some(b=>b.ultimate)){fx.fillStyle='#050504';fx.fillRect(0,0,w,h*.065);fx.fillRect(0,h*.935,w,h*.065);}
  const flash=document.querySelector('#impact-flash');flashRemaining=Math.max(0,flashRemaining-dt);if(flashRemaining===0&&!bursts.some(b=>b.ultimate&&b.age===0))flash.style.opacity='0';
  readOnlyState.burstVisible=bursts.length>0;readOnlyState.ultimateBurstVisible=bursts.some(b=>b.ultimate);readOnlyState.fireVisible=false;
- readOnlyState.finisherEffects=readOnlyState.ultimateBurstVisible?['weapon-trail','impact-sparks','banner','crowd','letterbox']:[];
+ readOnlyState.finisherEffects=readOnlyState.ultimateBurstVisible?['impact-sparks','banner','crowd','letterbox']:[];
 }
 // The simulation runs on elapsed wall time independently of expensive software rendering.
 // Input and recovery cannot accrue a renderer-dependent backlog.
@@ -1478,7 +1482,7 @@ class Rival {
   if(final){announce('ULTIMATE · '+selected[1].ult,1400,false);cinematic=1;}
   if(Math.abs(actorRoot.position.z-this.root.position.z)<.42&&Math.abs(actorRoot.position.x-this.root.position.x)<(final?2.5:this.name==='throw'?1.15:1.62)){
    const blocked=((guardHeld&&!attackSpec[running])||dashGuard)&&this.name!=='throw'&&!(this.name==='frontKick'&&running==='dash');rivalConnected=true;rivalBlocked=blocked;const damage=(final?16:this.name==='throw'?12:spec.damage*(this.stage>=0?.5:1))*selected[1].power*(mode==='cpu'?cpuCfg().damage:1)*(blocked?.15:1);
-   currentHealth=Math.max(0,currentHealth-damage);setHealth(playerHealth,playerGhost,100*currentHealth/selected[0].hp);flashRemaining=.18;document.querySelector('#impact-flash').style.opacity=final?'.08':'.45';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
+   currentHealth=Math.max(0,currentHealth-damage);setHealth(playerHealth,playerGhost,100*currentHealth/selected[0].hp);flashRemaining=.18;document.querySelector('#impact-flash').style.opacity=final?'.08':'.16';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
    bursts.at(-1).point.copy(contactPoint(this.root,actorRoot,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;readOnlyState.lastHit={by:2,blocked,damage};contextualHit(2,blocked);stopRemaining=Math.max(stopRemaining,final?.14:blocked?.04:spec.heavy?.09:.055);readOnlyState.stoppedAnimationTime=activeAction.time;
    if(!blocked)landedHit(this.root,actorRoot,spec.limb);
    if(!blocked&&(final||spec.heavy||spec.damage>=10))triggerCrowdReaction(currentHealth<=0?'ko':'hit');
@@ -1703,10 +1707,10 @@ function drawUltimateFX(g,b,u,q,w,h,p){
  const color={feast:'#ffc852',noodles:'#ffad32',skewers:'#ffb448',sugar:'#fff0e6',water:'#91efff',smoke:'#e4efff'}[kind];
  g.globalAlpha=q;g.lineCap='round';g.lineJoin='round';
  // A visible connected stroke starts exactly at the weapon tip or kicking foot.
- g.shadowColor=color;g.shadowBlur=10;g.strokeStyle=color;
+ g.shadowColor=color;g.shadowBlur=4;g.strokeStyle=color;
  for(let j=1;j<trail.length;j++){
   const a=screenPoint(trail[j-1]),z=screenPoint(trail[j]);
-  g.globalAlpha=q*j/trail.length*.65;g.lineWidth=u*.035*j/trail.length;
+  g.globalAlpha=q*j/trail.length*.28;g.lineWidth=u*.016*j/trail.length;
   g.beginPath();g.moveTo(a.x-p.x,a.y-p.y);g.lineTo(z.x-p.x,z.y-p.y);g.stroke();
  }
  g.globalAlpha=q;g.translate(origin.x-p.x,origin.y-p.y);

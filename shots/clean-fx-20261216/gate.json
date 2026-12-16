@@ -1,0 +1,25 @@
+{
+  "errors": [],
+  "hit1": {
+    "by": 1,
+    "damage": 8.4
+  },
+  "hit2": {
+    "by": 1,
+    "blocked": true,
+    "damage": 1.26
+  },
+  "opp": {
+    "name": "Ramen Ronin",
+    "x": 1.6016587000001419,
+    "z": 0,
+    "guard": false,
+    "animation": "idle",
+    "time": 0.10400000000000002,
+    "hp": 76.93999999999998,
+    "synergy": 15,
+    "combo": 0,
+    "ultReady": false
+  },
+  "screen": "fight"
+}
