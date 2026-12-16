@@ -302,7 +302,7 @@ soundButton.addEventListener('click', () => {
 document.addEventListener('pointerdown', () => unlockAudio(), { passive: true });
 
 function playAnimation(name, loop = false, instant = false) {
-  const next = name==='dash'&&dashMode==='sidestep'?actorRoot.userData.stepClips?.[-facing*stepDirection<0?0:1]:name==='dash'&&dashMode==='forward'?actorRoot.userData.forwardClip:clips[name]; if (!next || !mixer) return;
+  const next = name==='dash'&&dashMode==='sidestep'?(actorRoot.userData.stepClips?.[-facing*stepDirection<0?0:1]||clips.dash):name==='dash'&&dashMode==='forward'?(actorRoot.userData.forwardClip||clips.dash):clips[name]; if (!next || !mixer) return;
   const nextAction = mixer.clipAction(next);
   // Keep the lab's frame-zero contract; live combat blends without delaying input.
   const blend = lab ? .16 : ['hit','block'].includes(name) ? .045 : ['walk','idle'].includes(name) ? .12 : .065;
@@ -1226,7 +1226,7 @@ function ultimateTone(f){
 }
 class Rival {
  constructor(rig){Object.assign(this,{root:rig.root,mixer:rig.mixer,clips:rig.clips,move:0,guard:false,synergy:0,combo:0,lastImpact:-99,stage:-1,elapsed:0,duration:0,impacted:false,recovery:0,actions:0});this.root.visible=true;this.root.position.set(1.05,this.root.userData.floorY||0,0);this.root.rotation.x=0;this.root.rotation.z=0;this.root.rotation.y=-Math.PI/2;this.play('idle',true);}
- play(name,loop=false,seconds){const previous=this.active;this.name=name;this.active=this.mixer.clipAction(name==='dash'&&this.stepMode?this.root.userData.stepClips?.[-Math.sign(actorRoot.position.x-this.root.position.x)*this.stepDirection<0?0:1]:this.clips[name]);if(previous===this.active)this.active.stop();this.active.reset().setEffectiveWeight(1).setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);this.active.clampWhenFinished=!loop;this.active.setEffectiveTimeScale(seconds?this.active.getClip().duration/seconds:name==='ko'?this.clips[name].duration/1.25:1);if(previous&&previous!==this.active)this.active.crossFadeFrom(previous,['hit','block'].includes(name)?.045:['idle','walk'].includes(name)?.12:.065,false);this.active.play();this.mixer.update(0);}
+ play(name,loop=false,seconds){const previous=this.active;this.name=name;this.active=this.mixer.clipAction(name==='dash'&&this.stepMode?(this.root.userData.stepClips?.[-Math.sign(actorRoot.position.x-this.root.position.x)*this.stepDirection<0?0:1]||this.clips.dash):this.clips[name]);if(previous===this.active)this.active.stop();this.active.reset().setEffectiveWeight(1).setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);this.active.clampWhenFinished=!loop;this.active.setEffectiveTimeScale(seconds?this.active.getClip().duration/seconds:name==='ko'?this.clips[name].duration/1.25:1);if(previous&&previous!==this.active)this.active.crossFadeFrom(previous,['hit','block'].includes(name)?.045:['idle','walk'].includes(name)?.12:.065,false);this.active.play();this.mixer.update(0);}
  action(name){
   if(screen!=='fight'||roundEnded||this.stage>=0)return;
   const requestedSidestep=name==='sidestep';
