@@ -1,0 +1,47 @@
+{
+  "charge": {
+    "ready": true,
+    "synergy": 100
+  },
+  "ultState": {
+    "ultimateOrigin": {
+      "chef": "taco",
+      "part": "LeftHand",
+      "point": [
+        0.6925490623547949,
+        1.2424261734984225,
+        0.32454032965664703
+      ],
+      "samples": 1
+    },
+    "fireVisible": false,
+    "finisherEffects": [],
+    "burst": {
+      "ult": true,
+      "kind": "weapon-trail",
+      "point": [
+        0.27776984685250605,
+        0.8797210316475789,
+        1.0979595160161724
+      ],
+      "opacity": 1,
+      "width": 1.1,
+      "lifetime": 1.1
+    },
+    "ultimateActive": false
+  },
+  "ultStateB": {
+    "ultimateOrigin": {
+      "chef": "taco",
+      "part": "LeftHand",
+      "point": [
+        0.6925490623547949,
+        1.2424261734984225,
+        0.32454032965664703
+      ],
+      "samples": 1
+    },
+    "fireVisible": false,
+    "finisherEffects": []
+  }
+}

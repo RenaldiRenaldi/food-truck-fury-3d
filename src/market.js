@@ -255,10 +255,10 @@ function marketSky(mood) {
  // ridge stays low enough that the cloud bank reads above it in the fight
  // camera band (the camera only sees roughly 10 degrees above the horizon).
  for(let layer=0;layer<2;layer++){
-  g.fillStyle=rain?(layer?'#34394b':'#54596b'):night?(layer?'#292c46':'#4c4563'):(layer?'#241d1f':'#4a3a3a');
+  g.fillStyle=rain?(layer?'#34394b':'#54596b'):night?(layer?'#292c46':'#4c4563'):(layer?'#2a2130':'#453248');
   g.beginPath();g.moveTo(0,610);
   for(let x=0;x<=2048;x+=16){
-   const y=((rain||night)?500:552)+layer*12-((rain||night)?38:52)*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-((rain||night)?18:22)*Math.pow(.5+.5*Math.sin(x*.037+1),5);
+   const y=((rain||night)?500:548)+layer*14-((rain||night)?38:96)*Math.pow(.5+.5*Math.sin(x*.018+layer*2),3)-((rain||night)?18:34)*Math.pow(.5+.5*Math.sin(x*.037+1),5);
    g.lineTo(x,y);
   }
   g.lineTo(2048,650);g.lineTo(0,650);g.closePath();g.fill();

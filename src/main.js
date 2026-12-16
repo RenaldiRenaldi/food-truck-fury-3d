@@ -877,7 +877,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
     let world=base.premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired.clone().normalize()));
     // Roll flat blades (cleavers/spatula) so the broad face, not the thin
     // edge, faces the camera -- Rey: right cleaver read as a thin stick.
-    if(/Sam|Taco/.test(name)){
+    if(/Sam|Taco|Sashimi/.test(name)){
      const flat=new THREE.Vector3(0,0,1).applyQuaternion(tool.quaternion).applyQuaternion(world);
      const want=new THREE.Vector3(0,0,1).addScaledVector(desired.clone().normalize(),-desired.clone().normalize().z).normalize();
      const flatP=flat.clone().addScaledVector(desired.clone().normalize(),-flat.dot(desired.clone().normalize())).normalize();
@@ -954,6 +954,11 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.06:-.06),headP.y-.40,shoulder.z+.30),new THREE.Vector3(side==='left'?.55:-.55,-1,-.15));
   }
  });
+ if(fighter.id==='dessert')bake('idle',clips.idle,clips.idle.duration,p=>{
+  // Bare fists: rear fist at chest height, never up at her face.
+  const shoulder=world(joint('rightarm')),headP=world(head);
+  reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),new THREE.Vector3(shoulder.x-.06,headP.y-.48,shoulder.z+.34),new THREE.Vector3(-.55,-1,-.15));
+ });
  if(fighter.id==='taco')bake('idle',clips.idle,clips.idle.duration,p=>{
   const shoulder=world(joint('rightarm')),headP=world(head);
   reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),new THREE.Vector3(shoulder.x-.08,headP.y-.46,shoulder.z+.34),new THREE.Vector3(-.55,-1,-.15));
@@ -989,9 +994,9 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    const neck=joint('neck');
    if(neck)turnBone(neck,new THREE.Vector3(0,0,1).applyQuaternion(neck.getWorldQuaternion(new THREE.Quaternion())),new THREE.Vector3(0,.22,.97).normalize());
    aimTool('Ramen',new THREE.Vector3(-.20,-.30,.93));
-   aimTool('Kebab',new THREE.Vector3(-.08,.34,.94));
+   aimTool('Kebab',new THREE.Vector3(-.15,.95,.25));
    aimTool('Taco',new THREE.Vector3(-.08,.72,.68));
-   aimTool('Sashimi',new THREE.Vector3(-.06,.22,.97));
+   aimTool('Sashimi',new THREE.Vector3(-.35,.55,.75));
    aimTool('Sam Right',new THREE.Vector3(-.30,.93,.22));
    aimTool('Sam Left',new THREE.Vector3(.10,.98,.14));
   });

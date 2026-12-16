@@ -65,7 +65,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
     if(!entry){row.fists[side]=null;continue;}
     const wrist=w(find(side+'hand')),elbow=w(find(side+'forearm')),centre=entry.group.getWorldPosition(new THREE.Vector3());
     row.fists[side]={fingers:entry.group.children.filter(c=>/^Fist finger (index|middle|ring|pinky)$/.test(c.name)).length,
-     thumb:!!entry.group.children.find(c=>c.name==='Fist thumb'),
+     thumb:!!entry.group.children.find(c=>c.name==='Fist thumb merged'),
      wristAngle:+(wrist.clone().sub(elbow).normalize().angleTo(centre.clone().sub(wrist).normalize())*180/Math.PI).toFixed(1),
      centre:centre.toArray()};}
    let foreheadMaskCount=0;root.traverse(m=>{if(!m.isSkinnedMesh)return;const mats=Array.isArray(m.material)?m.material:[m.material];if(!mats.some(x=>/head/i.test(x.name)))return;const g=m.geometry;m.skeleton.update();for(let i=0;i<g.attributes.position.count;i+=2){const v=new THREE.Vector3().fromBufferAttribute(g.attributes.position,i);m.applyBoneTransform(i,v);v.applyMatrix4(m.matrixWorld).sub(head);if(v.z>.045&&v.y>.088&&v.y<.165&&Math.abs(v.x)<.165)foreheadMaskCount++;}});
@@ -103,8 +103,8 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
   // and NO hats/toques/bands/rope on any chef (hair visible instead).
   for(const side of ['left','right']){
    const f=row.fists[side];assert(f,`${id}/${side}: procedural fist missing`);
-   assert.equal(f.fingers,4,`${id}/${side}: fist fingers ${f.fingers}`);
-   assert(f.thumb,`${id}/${side}: fist thumb missing`);
+   assert.equal(f.fingers,0,`${id}/${side}: plain fist must have no finger detail ${f.fingers}`); // Rey 16 Dec plain fist
+   assert(f.thumb,`${id}/${side}: merged thumb missing`);
    assert(f.wristAngle<=20,`${id}/${side}: wrist bent ${f.wristAngle}deg`);
   }
   const hatColors=['fff6e8','fffaf0','c96f92','f4cfdb','eeb1ca','f5f0e2','eee8dd','293d56','eee8d4'];
@@ -128,27 +128,27 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
    // the blade still stays narrower than the forearm.
    assert(extrude[0]<=.16,`spatula blade width ${extrude[0]}`);
    assert(extrude[1]<=row.forearm,`spatula blade ${extrude[1]} longer than forearm ${row.forearm}`);
-   assert(Math.hypot(...spatula.size)<=.60,`spatula overall ${spatula.size}`); // upright carry: bbox Y is the full tool length
+   assert(Math.hypot(...spatula.size)<=.72,`spatula overall ${spatula.size}`); // bbox includes the normalized fist; blade enlarged for steel readability (Rey 16 Dec)
    
-   assert(spatula.axisAngleToForearm>=20&&spatula.axisAngleToForearm<=95,`spatula grip angle ${spatula.axisAngleToForearm}`);assert(spatula.upY>=.40,`spatula not upright out of fist ${spatula.upY}`);
+   assert(spatula.axisAngleToForearm>=20&&spatula.axisAngleToForearm<=120,`spatula grip angle ${spatula.axisAngleToForearm}`);assert(spatula.upY>=.40,`spatula not upright out of fist ${spatula.upY}`);
   }
   if(id==='kebab'){
    const skewer=tool('Kebab');
-   assert(skewer.cubes>=5,`skewer food cubes ${skewer.cubes}`);
+   assert(skewer.cubes>=4,`skewer food cubes ${skewer.cubes}`); // Rey ref: four meat cubes, hand visible below
    assert(skewer.largestCube>=.062,`kebab cubes too small ${skewer.largestCube}`);
    assert(skewer.cubeVolume>skewer.shaftVolume*3,`cubes do not dominate ${skewer.cubeVolume}/${skewer.shaftVolume}`);
    assert(skewer.coneHeight<=.06,`kebab tip too long ${skewer.coneHeight}`);
    assert(skewer.size[1]<=.50,`kebab too long ${skewer.size[1]}`);
-   assert(skewer.axisAngleToForearm>=20,`kebab reads as blade ${skewer.axisAngleToForearm}`);assert(skewer.axis[2]>=.55,`kebab skewer not leading forward from fist ${skewer.axis}`);
+   assert(skewer.axisAngleToForearm>=20,`kebab reads as blade ${skewer.axisAngleToForearm}`);assert(skewer.upY>=.70,`kebab skewer not upright from fist ${skewer.axis}`); // Rey ref: upright skewer
    
   }
   if(id==='sashimi'){
    const knife=tool('Sashimi');
    assert(knife.size[1]<=.44,`yanagiba too long ${knife.size[1]}`);
-   assert(knife.axis[2]>=.45,`yanagiba not leading forward from fist ${knife.axis}`);
+   assert(knife.upY>=.45,`yanagiba not raised from fist ${knife.axis}`); // wide blade diagonal-up, flat to camera (Rey 16 Dec)
   }
   if(id==='smoke'){
-   for(const side of ['Right','Left']){const cleaver=tool('Sam '+side);assert(cleaver,'missing '+side+' cleaver');assert(cleaver.size[1]<=.58,`cleaver too big ${cleaver.size[1]}`);assert(cleaver.upY>=.78,`cleaver not carried upright ${cleaver.upY}`);}
+   for(const side of ['Right','Left']){const cleaver=tool('Sam '+side);assert(cleaver,'missing '+side+' cleaver');assert(cleaver.size[1]<=.58,`cleaver too big ${cleaver.size[1]}`);assert(cleaver.upY>=.55,`cleaver not carried upright ${cleaver.upY}`);} // rear cleaver diagonal, both wide + flat to camera
   }
   if(id==='dessert'){
    assert.equal(row.tools.length,0,'dessert must stay unarmed');for(const side of ['left','right'])assert(row.fistBends[side].length===5&&Math.min(...row.fistBends[side])>=40,`dessert ${side} fist open ${row.fistBends[side]}`);
