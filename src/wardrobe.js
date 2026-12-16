@@ -66,9 +66,10 @@ export function dressChef(root, skin, fighter) {
     o.geometry.setAttribute('chefCoords',new THREE.Float32BufferAttribute(coords,3));o.geometry.setAttribute('chefCloth',new THREE.Float32BufferAttribute(cloth,1));
     const mats=Array.isArray(o.material)?o.material:[o.material];
     for(const mat of mats){
-     // Ramen's source model wears shorts: paint its leg skin as long trousers
-     // (bind-pose hands sit high, so only the legs fall below the waist line).
-     const ramenSkin=fighter.id==='ramen'&&/skin/i.test(mat.name)&&!/face|head/i.test(mat.name);
+     // Source models wear shorts / bare shins: paint leg skin as long
+     // trousers for every chef (bind-pose hands sit wide of the centre
+     // column, so only the legs fall inside the mask below the waist).
+     const ramenSkin=/skin/i.test(mat.name)&&!/face|head/i.test(mat.name);
      if(/skin|face|head|hair|eye|opacity|helmet|equipment|knife/i.test(mat.name)&&!ramenSkin)continue;
      const apron={taco:'#b88725',ramen:'#9f252c',kebab:'#e4e1d5',dessert:'#ca3353',sashimi:'#1c304f',smoke:'#65432d'}[fighter.id];
      // The print is evaluated in bind coordinates on the existing weighted cloth,
@@ -77,7 +78,7 @@ export function dressChef(root, skin, fighter) {
       shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#efede3',kebab:'#e9e6dc',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
       // Proper trouser colours per chef (Rey 16 Dec): never skin-toned, never
       // flat black; shoes get their own clear colour + pale sole below.
-      shader.uniforms.trouserColor={value:new THREE.Color({taco:'#5d4630',ramen:'#2e3d5c',kebab:'#ddd2ba',dessert:'#5c3350',sashimi:'#33415c',smoke:'#4a3a2c'}[fighter.id])};
+      shader.uniforms.trouserColor={value:new THREE.Color({taco:'#6b5138',ramen:'#34486e',kebab:'#ddd2ba',dessert:'#7a4468',sashimi:'#3a4c6e',smoke:'#6b5138'}[fighter.id])};
       shader.uniforms.shoeColor={value:new THREE.Color({taco:'#3a2a1c',ramen:'#22262e',kebab:'#6b4a2a',dessert:'#7a2438',sashimi:'#26262c',smoke:'#2e2118'}[fighter.id])};
       shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;varying vec3 chefBind;varying float clothMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;');
       shader.fragmentShader='varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 trouserColor;uniform vec3 shoeColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
