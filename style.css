@@ -263,3 +263,5 @@ body.using-gamepad #controls-hint{display:none}
 .title-actions button{transition:transform .12s ease,filter .12s ease}
 .title-actions button:hover,.title-actions button:focus-visible{transform:translateY(-2px) scale(1.02)}
 dialog{border-radius:14px;box-shadow:0 24px 60px #000c}
+
+#volume-row{display:flex;align-items:center;gap:.6rem;justify-content:center;margin:.6rem 0;font-weight:700;letter-spacing:.08em}#volume{accent-color:#f2b04e;width:150px}

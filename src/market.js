@@ -151,6 +151,26 @@ export function upgradeMarket(scene,box,lanterns=[]) {
   box('stool-foot-brace',[.28,.03,.03],[x,.18,z+.12],color);
  };
  for(const side of [-1,1])for(let i=0;i<3;i++)stool(side*(3.35+(i%2)*.48),-4.25-i*2.7,i%2?'#479888':'#c66554');
+ // Arena dressing: crates, barrels, A-frame menu boards, neon under-canopy
+ // strips and rain-slick puddles give the street depth without new shadows.
+ for(const side of [-1,1])for(let i=0;i<4;i++){
+  const x=side*(3.55+(i%2)*.55),z=-3.4-i*3.1;
+  box('wooden-crate',[.52,.42,.52],[x,.21,z],i%2?'#8a6a4a':'#77563c',{roughness:.85});
+  box('crate-slat',[.54,.07,.54],[x,.34,z],'#5d4630');
+  const barrel=cylinder('oil-barrel',.24,.62,x+side*.62,.31,z-.5,['#31556b','#7a3b34','#3f6b57','#6b5a31'][i%4],14);
+  cylinder('barrel-rim',.25,.04,x+side*.62,.55,z-.5,'#2c2f36',14);
+ }
+ for(const side of [-1,1]){
+  const board=box('a-frame-menu',[.62,.85,.05],[side*2.95,.43,-2.55],'#26313d');board.rotation.x=-.18;board.rotation.y=side*-.35;
+  sign(side<0?'MENU':'SPECIAL',side*2.95,.52,-2.50,'#ffd98a',.55);
+  const strip=box('neon-canopy-strip',[2.5,.035,.035],[side*4.6,2.02,-4.05],side<0?'#ff6e9b':'#69e7d8');strip.material=new THREE.MeshBasicMaterial({color:side<0?'#ff6e9b':'#69e7d8',toneMapped:false});
+ }
+ for(const [x,z,r] of [[-1.8,-1.6,.85],[2.1,-2.4,1.05],[.4,-4.6,1.3],[-2.6,-5.8,.9]]){
+  const puddle=new THREE.Mesh(new THREE.CircleGeometry(r,24),new THREE.MeshBasicMaterial({color:'#5d7d99',transparent:true,opacity:.20,depthWrite:false}));
+  puddle.rotation.x=-Math.PI/2;puddle.position.set(x,-.008,z);puddle.scale.y=.45;puddle.name='rain-puddle';scene.add(puddle);
+ }
+ // Distant skyline silhouettes close the street vista.
+ for(let i=0;i<9;i++){const h=3.4+((i*37)%5)*.85;box('distant-skyline',[2.6,h,1],[-11+i*2.75,h/2,-24],'#232c42');}
  // Utility poles, cross-street festoons and service cables at plausible heights.
  for(const x of [-6.2,6.2]){
   cylinder('street-utility-pole',.065,3.25,x,1.625,-3.6,'#59616c');
