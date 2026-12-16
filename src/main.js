@@ -849,9 +849,10 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  // uppercut read as boxing, so the striking arm is re-aimed along real weapon
  // paths — diagonal slash, straight thrust, overhead chop — each with a
  // windup, a contact point at the impact clock, and a follow-through past the
- // target before recovering to guard. Hips/chest yaw into the swing and the
- // weapon tip is oriented along the swing tangent. Bodies/models untouched;
- // only attack-clip bone rotations change. Dessert is bare-handed: same
+ // target before recovering to guard. Rey 16 Dec: the body stays upright and
+ // fixed — hips/legs/head never turn or lean; only a slight Tekken-style
+ // shoulder turn (spine, ~9 degrees peak) plus the striking arm and weapon
+ // move. Bodies/models untouched. Dessert is bare-handed: same
  // paths, palm instead of a blade. Sam alternates cleavers (slash left,
  // thrust right, chop left).
  {
@@ -862,23 +863,23 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
   const side=new THREE.Vector3().crossVectors(up,fwd).normalize(); // character's left
   const swings={
    punch:{hand:fighter.id==='smoke'?'left':'left',keys:[ // diagonal slash, high-left to low-across
-    {p:0,off:[.28,.18,.34],dir:[.2,.9,.3],yaw:.12,pitch:0},
-    {p:.24,off:[.52,.52,-.12],dir:[.45,.95,-.2],yaw:.42,pitch:-.08},
-    {p:.42,off:[-.18,.02,.58],dir:[-.55,-.45,.75],yaw:-.34,pitch:.16},
-    {p:.66,off:[-.55,-.48,.34],dir:[-.7,-.6,.25],yaw:-.52,pitch:.22},
-    {p:1,off:[.28,.18,.34],dir:[.2,.9,.3],yaw:.12,pitch:0}]},
+    {p:0,off:[.28,.18,.34],dir:[.2,.9,.3],shy:.02},
+    {p:.24,off:[.52,.52,-.12],dir:[.45,.95,-.2],shy:.13},
+    {p:.42,off:[-.18,.02,.58],dir:[-.55,-.45,.75],shy:-.11},
+    {p:.66,off:[-.55,-.48,.34],dir:[-.7,-.6,.25],shy:-.15},
+    {p:1,off:[.28,.18,.34],dir:[.2,.9,.3],shy:.02}]},
    cross:{hand:fighter.id==='smoke'?'right':'left',keys:[ // thrust, point first
-    {p:0,off:[.24,.14,.3],dir:[0,.75,.65],yaw:.1,pitch:0},
-    {p:.3,off:[.3,-.08,-.34],dir:[.1,.35,-.4],yaw:.4,pitch:-.05},
-    {p:.5,off:[-.02,.06,.8],dir:[-.05,.02,1],yaw:-.3,pitch:.14},
-    {p:.68,off:[-.08,-.02,.86],dir:[-.08,-.1,1],yaw:-.38,pitch:.18},
-    {p:1,off:[.24,.14,.3],dir:[0,.75,.65],yaw:.1,pitch:0}]},
+    {p:0,off:[.24,.14,.3],dir:[0,.75,.65],shy:.02},
+    {p:.3,off:[.3,-.08,-.34],dir:[.1,.35,-.4],shy:.12},
+    {p:.5,off:[-.02,.06,.8],dir:[-.05,.02,1],shy:-.09},
+    {p:.68,off:[-.08,-.02,.86],dir:[-.08,-.1,1],shy:-.11},
+    {p:1,off:[.24,.14,.3],dir:[0,.75,.65],shy:.02}]},
    launch:{hand:'left',keys:[ // overhead chop
-    {p:0,off:[.28,.18,.34],dir:[.2,.9,.3],yaw:.12,pitch:0},
-    {p:.28,off:[.18,.78,-.16],dir:[-.1,1,-.35],yaw:.3,pitch:-.14},
-    {p:.48,off:[.02,.12,.66],dir:[0,-.25,.95],yaw:-.18,pitch:.2},
-    {p:.7,off:[-.12,-.58,.42],dir:[-.15,-.85,.4],yaw:-.3,pitch:.3},
-    {p:1,off:[.28,.18,.34],dir:[.2,.9,.3],yaw:.12,pitch:0}]}
+    {p:0,off:[.28,.18,.34],dir:[.2,.9,.3],shy:.02},
+    {p:.28,off:[.18,.78,-.16],dir:[-.1,1,-.35],shy:.1},
+    {p:.48,off:[.02,.12,.66],dir:[0,-.25,.95],shy:-.07},
+    {p:.7,off:[-.12,-.58,.42],dir:[-.15,-.85,.4],shy:-.1},
+    {p:1,off:[.28,.18,.34],dir:[.2,.9,.3],shy:.02}]}
   };
   const sampleKeys=(keys,phase)=>{
    let a=keys[0],b=keys[keys.length-1];
@@ -890,17 +891,30 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    const off=[mix(a.off[0],b.off[0]),mix(a.off[1],b.off[1]),mix(a.off[2],b.off[2])];
    // Arc bulge so the hand travels a curve, not a straight punch line.
    off[1]+=Math.sin(raw*Math.PI)*style.arc*(b.p<=.7?1:.4);
-   return{off,dir:[mix(a.dir[0],b.dir[0]),mix(a.dir[1],b.dir[1]),mix(a.dir[2],b.dir[2])],yaw:mix(a.yaw,b.yaw)*style.amp,pitch:mix(a.pitch,b.pitch)*style.amp};
+   return{off,dir:[mix(a.dir[0],b.dir[0]),mix(a.dir[1],b.dir[1]),mix(a.dir[2],b.dir[2])],shy:mix(a.shy,b.shy)};
   };
   const rotateWorld=(bone,q)=>{const world=bone.getWorldQuaternion(new THREE.Quaternion()).premultiply(q);bone.quaternion.copy(bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));actorRoot.updateMatrixWorld(true);};
   for(const [name,swing] of Object.entries(swings)){
    const clip=clips[name],handSide=swing.hand,otherSide=handSide==='left'?'right':'left';
    const arm=boneOf(handSide+'arm'),elbow=boneOf(handSide+'forearm'),hand=boneOf(handSide+'hand');
-   const otherArm=boneOf(otherSide+'arm');
-   const spine1=boneOf('spine1');
    const tool=(actorRoot.userData.chefTools||[]).find(t=>skeletonKey(t.parent?.name||'')===handSide+'hand');
+   // Freeze the body at the idle guard for this attack: hips, spine, neck,
+   // head and legs keep the guard pose, as does the non-striking arm. Below,
+   // only a slight shoulder turn is added back on spine/spine1 (Tekken-style),
+   // plus the striking arm/forearm/hand aim.
+   const otherCap=otherSide[0].toUpperCase()+otherSide.slice(1);
+   for(const track of clip.tracks){
+    const body=/(Hips|Spine|Neck|Head|UpLeg|Leg|Foot|Toe)/.test(track.name);
+    const freeArm=new RegExp(otherCap+'(Shoulder|Clavicle|Arm|ForeArm|Hand|Finger)').test(track.name);
+    const strikingShoulder=new RegExp((handSide[0].toUpperCase()+handSide.slice(1))+'(Shoulder|Clavicle)').test(track.name);
+    if(!body&&!freeArm&&!strikingShoulder)continue;
+    const guard=clips.idle.tracks.find(t=>t.name===track.name);if(!guard)continue;
+    const value=guard.createInterpolant().evaluate(0),size=track.getValueSize();
+    for(let i=0;i<track.times.length;i++)track.values.set(value,i*size);
+   }
+   const spine1=boneOf('spine1');
    const tracks={};
-   for(const b of [arm,elbow,hand,otherArm,hipTarget,spine,spine1]){
+   for(const b of [arm,elbow,hand,spine,spine1]){
     if(!b)continue;const track=clip.tracks.find(t=>t.name===`.bones[${b.name}].quaternion`);
     if(track)tracks[b.name]={bone:b,track,values:[]};
    }
@@ -910,14 +924,9 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
    for(const time of times){
     poseMixer.setTime(time);actorRoot.updateMatrixWorld(true);
     const phase=time/clip.duration,key=sampleKeys(swing.keys,phase);
-    // Torso follows the weapon: coil in the windup, unwind through contact.
-    for(const [b,share] of [[hipTarget,.45],[spine,.4],[spine1,.35]]){
-     if(!b)continue;
-     rotateWorld(b,new THREE.Quaternion().setFromAxisAngle(up,key.yaw*share));
-     if(key.pitch)rotateWorld(b,new THREE.Quaternion().setFromAxisAngle(side,key.pitch*share));
-    }
-    // Counter-balance: free arm pulls back as the weapon goes through.
-    if(otherArm)rotateWorld(otherArm,new THREE.Quaternion().setFromAxisAngle(side,-key.yaw*.35));
+    // Slight Tekken shoulder turn only: hips/head/legs stay fixed upright.
+    const shy=key.shy*(handSide==='right'?-1:1);
+    for(const [b,share] of [[spine,.55],[spine1,.45]])if(b)rotateWorld(b,new THREE.Quaternion().setFromAxisAngle(up,shy*share));
     // Aim the striking arm at the weapon-path hand target (two-bone).
     const shoulder=arm.getWorldPosition(new THREE.Vector3());
     const mirror=handSide==='right'?-1:1;

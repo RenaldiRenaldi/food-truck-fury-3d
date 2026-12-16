@@ -4,7 +4,7 @@ const server=http.createServer((req,res)=>{const name=new URL(req.url,'http://lo
 const chefs=(process.argv[2]||'taco,ramen,kebab,dessert,sashimi,smoke').split(',');
 const PORT=+(process.env.PORT||8024);
 (async()=>{await new Promise(r=>server.listen(PORT,'127.0.0.1',r));
-fs.mkdirSync('shots/weapon-swing-20261216',{recursive:true});
+const OUT=process.env.OUTDIR||'shots/weapon-swing-20261216';fs.mkdirSync(OUT,{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
 const errors=[];
 for(const chef of chefs){
@@ -14,7 +14,7 @@ for(const chef of chefs){
  await page.goto('http://127.0.0.1:'+PORT+'/',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.__og?.state.loaded,null,{timeout:180000});
  const cdp=await page.context().newCDPSession(page);
- const shot=async n=>{const r=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync('shots/weapon-swing-20261216/'+n,Buffer.from(r.data,'base64'));console.log('shot',n)};
+ const shot=async n=>{const r=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true});fs.writeFileSync(OUT+'/'+n,Buffer.from(r.data,'base64'));console.log('shot',n)};
  await page.locator('#play-menu').click();await page.locator('[data-mode=local]').click();
  await page.waitForTimeout(800);await shot('select-'+chef+'.png');
  const opponent=chef==='taco'?'ramen':'taco';
