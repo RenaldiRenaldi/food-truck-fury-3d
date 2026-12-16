@@ -25,20 +25,20 @@ for(const chef of chefs){
  await cdp.send('Emulation.setVirtualTimePolicy',{policy:'pause'});
  const advance=async ms=>{await cdp.send('Emulation.setVirtualTimePolicy',{policy:'advance',budget:ms});await page.waitForTimeout(60);};
  await page.keyboard.down('d');await advance(650);await page.keyboard.up('d');await advance(120);
- await shot(chef+'-guard.png');
+ if(!process.env.QUICK)await shot(chef+'-guard.png');
  // J diagonal slash: windup / contact / follow-through (cadence .48s)
- await page.keyboard.press('j');await advance(130);await shot(chef+'-slash-windup.png');
+ await page.keyboard.press('j');await advance(130);if(!process.env.QUICK)await shot(chef+'-slash-windup.png');
  await advance(110);await shot(chef+'-slash-contact.png');
- await advance(170);await shot(chef+'-slash-follow.png');
+ await advance(170);if(!process.env.QUICK)await shot(chef+'-slash-follow.png');
  await advance(700);
  // U thrust contact (cadence .5s, impact .5)
- await page.keyboard.press('u');await advance(150);await shot(chef+'-thrust-windup.png');
+ await page.keyboard.press('u');await advance(150);if(!process.env.QUICK)await shot(chef+'-thrust-windup.png');
  await advance(140);await shot(chef+'-thrust.png');
  await advance(800);
  // I overhead chop: windup / contact / follow (cadence .8s, impact .48)
  await page.keyboard.press('i');await advance(240);await shot(chef+'-chop-windup.png');
  await advance(170);await shot(chef+'-chop-contact.png');
- await advance(220);await shot(chef+'-chop-follow.png');
+ await advance(220);if(!process.env.QUICK)await shot(chef+'-chop-follow.png');
  await cdp.send('Emulation.setVirtualTimePolicy',{policy:'pauseAndNotifyApplication'});
  console.log(chef,JSON.stringify(await page.evaluate(()=>({anim:window.__og.state.currentAnimation,swing:window.__og.state.weaponSwing,phase:window.__og.state.phase}))));
  await page.close();
