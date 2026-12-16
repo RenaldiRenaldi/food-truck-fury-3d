@@ -249,3 +249,17 @@ body.using-gamepad #controls-hint{display:none}
 /* Keep both control schemes and the help heading visible on desktop. */
 #help-dialog{font-size:13px;line-height:1.45;padding:18px 24px;max-height:94vh;overflow:auto}
 #help-dialog p{margin:9px 0}#help-dialog h2{margin:0 0 10px}
+
+/* Polish 16 Dec: Tekken-style ghost damage bar + tidier menu/select. Characters untouched. */
+.bar{position:relative;overflow:hidden}
+.bar i{position:absolute;inset:1px auto 1px 1px;max-width:calc(100% - 2px)}
+.fighter-right .bar i{left:auto;right:1px;margin-left:0}
+.bar i.ghost{background:linear-gradient(90deg,#ff5a3c,#ffb03a);opacity:.85;transition:width .7s ease .45s;z-index:0}
+.bar i:not(.ghost){z-index:1;transition:width .12s ease;box-shadow:0 0 10px #ffd16688}
+#combat-readout{letter-spacing:.04em;text-shadow:0 2px 0 #7a2b1d,0 4px 14px #000}
+.fighter-card{border-radius:8px;box-shadow:0 6px 18px #0006}
+.fighter-card:hover,.fighter-card:focus-visible{transform:translateY(-6px) scale(1.02);border-color:#ffd277;box-shadow:0 14px 28px #0009,0 0 0 2px #ffd27766}
+#select-panel{border-radius:12px;box-shadow:0 18px 50px #000a}
+.title-actions button{transition:transform .12s ease,filter .12s ease}
+.title-actions button:hover,.title-actions button:focus-visible{transform:translateY(-2px) scale(1.02)}
+dialog{border-radius:14px;box-shadow:0 24px 60px #000c}
