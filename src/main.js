@@ -65,15 +65,18 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 48), material('#343632'
 floor.name = 'night-market-asphalt'; floor.rotation.x = -Math.PI / 2; floor.position.y = -.025; floor.receiveShadow = true; scene.add(floor);
 const stallLanterns=[];
 const groundGlow = new THREE.Mesh(new THREE.CircleGeometry(2.1, 48), new THREE.MeshBasicMaterial({ color: '#d28a4c', transparent: true, opacity: .095, depthWrite: false }));
-const contactShadow = new THREE.Mesh(new THREE.CircleGeometry(.48, 32), new THREE.MeshBasicMaterial({color:'#101814', transparent:true,opacity:.33,depthWrite:false}));
-contactShadow.rotation.x = -Math.PI/2; contactShadow.scale.y=.55; contactShadow.position.y=.012; scene.add(contactShadow);
-const rivalShadow=contactShadow.clone();scene.add(rivalShadow);
-groundGlow.rotation.x = -Math.PI / 2; groundGlow.position.y = .008; scene.add(groundGlow);
+const contactShadow = new THREE.Mesh(new THREE.CircleGeometry(.52, 32), new THREE.MeshBasicMaterial({color:'#0c120e', transparent:true,opacity:.45,depthWrite:false}));
+contactShadow.rotation.x = -Math.PI/2; contactShadow.scale.y=.55; contactShadow.position.y=.012; contactShadow.name='contact-shadow'; contactShadow.renderOrder=2; scene.add(contactShadow);
+const rivalShadow=contactShadow.clone();rivalShadow.name='rival-shadow';scene.add(rivalShadow);
+groundGlow.rotation.x = -Math.PI / 2; groundGlow.position.y = .008; groundGlow.name='ground-glow'; groundGlow.renderOrder=1; scene.add(groundGlow);
 
 const marketEnvironment=upgradeMarket(scene,box,stallLanterns);
 // Batch static stalls/pavers by material; skinned fighters remain independent.
 const batches=new Map();scene.updateMatrixWorld(true);
-for(const mesh of [...scene.children])if(mesh.isMesh&&mesh!==floor&&!Array.isArray(mesh.material)&&!mesh.material.map){
+// Dynamic ground ellipses must stay live meshes: batching baked the contact
+// shadows at arena centre and removed them, so fighters had no shadow under
+// their feet and looked like they were floating (Rey, 16 Dec).
+for(const mesh of [...scene.children])if(mesh.isMesh&&mesh!==floor&&!['contact-shadow','rival-shadow','ground-glow'].includes(mesh.name)&&!Array.isArray(mesh.material)&&!mesh.material.map){
  const m=mesh.material,key=[m.type,m.color?.getHex(),m.roughness,m.metalness,m.emissive?.getHex(),m.emissiveIntensity,m.opacity,m.transparent].join(':');
  if(!batches.has(key))batches.set(key,{material:m,geometries:[]});const geometry=mesh.geometry.clone();geometry.applyMatrix4(mesh.matrixWorld);batches.get(key).geometries.push(geometry);scene.remove(mesh);
 }
@@ -466,6 +469,8 @@ function beginKo() {
   running=null; clearTimeout(guardTimeout); guardTimeout = null; guardHeld = false; walkDirection = 0;
   readOnlyState.phase = 'ko'; currentHealth = 0; setHealth(playerHealth,playerGhost,0);
   playAnimation('ko'); announce('KNOCKOUT', 1600); koHold = 0;
+  const koAt=new URLSearchParams(location.search).get('koAt');
+  if(inspectRig&&koAt&&activeAction)activeAction.time=Math.min(+koAt,activeAction.getClip().duration-.01);
 }
 function handleKeyDown(event) {
   const key = event.key.toLowerCase();
@@ -851,7 +856,7 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  actorRoot.scale.multiplyScalar(1.88/posedHeight);actorRoot.updateMatrixWorld(true);
  for(const mesh of skins)mesh.computeBoundingBox();
  const floorY=-new THREE.Box3().setFromObject(actorRoot).min.y;
- actorRoot.position.y+=floorY;actorRoot.userData.floorY=actorRoot.position.y;
+ actorRoot.position.y+=floorY-.015;actorRoot.userData.floorY=actorRoot.position.y;
  for(const {object,parent}of chefTools)parent.add(object);
  mixer.stopAllAction();
  // Weapon fighting, baked per chef (Rey 16 Dec): the captured punch/cross/
@@ -1251,7 +1256,14 @@ function updateSimulation(delta) {
        root.updateMatrixWorld(true);const points=[];root.traverse(o=>{if(o.isBone)points.push(o.getWorldPosition(new THREE.Vector3()));});
        const head=findBone(root,'Head'),headP=head?.getWorldPosition(new THREE.Vector3());
        const projected=points.map(p=>p.clone().project(camera).y),top=Math.max(...projected),bottom=Math.min(...projected);
-       measures.push({name:root===actorRoot?selected[0].id:selected[1].id,boneHeightPixels:(top-bottom)*canvas.clientHeight/2,headY:headP?.y,root:root.position.toArray()});
+       // Grounding diagnostics (Rey 16 Dec: fighters looked like floating):
+       // posed-vertex lowest point vs the floor plane (y=-.025), foot/hip
+       // bone heights, and where the contact ellipse actually sits.
+       let lowY=Infinity,lowXZ=null;const vertex=new THREE.Vector3();
+       root.traverse(mesh=>{if(!mesh.isSkinnedMesh)return;mesh.skeleton.update();const count=mesh.geometry.attributes.position.count;for(let v=0;v<count;v+=3){mesh.getVertexPosition(v,vertex);vertex.applyMatrix4(mesh.matrixWorld);if(vertex.y<lowY){lowY=vertex.y;lowXZ=[vertex.x,vertex.z];}}});
+       const boneY=n=>findBone(root,n)?.getWorldPosition(new THREE.Vector3()).y;
+       const shadow=root===actorRoot?contactShadow:rivalShadow;
+       measures.push({name:root===actorRoot?selected[0].id:selected[1].id,boneHeightPixels:(top-bottom)*canvas.clientHeight/2,headY:headP?.y,root:root.position.toArray(),rotationX:root.rotation.x,lowY,lowXZ,hipsY:boneY('Hips'),leftFootY:boneY('LeftFoot'),rightFootY:boneY('RightFoot'),shadow:[shadow.position.x,shadow.position.y,shadow.position.z]});
       }readOnlyState.measurements=measures;
 
     }
@@ -1293,6 +1305,7 @@ function advanceSimulation() {
  const now=performance.now(),dt=Math.min((now-simulationWall)/1000,.1);
  simulationWall=now;
  updateSimulation(dt);
+ followGroundShadows();
 }
 // Keep elapsed time even when a slow render delays a timer. Flush the old action
 // before an input restart so pre-press time is never applied to the new clip.
@@ -1421,6 +1434,36 @@ function updateReactions(dt){
  }
 }
 function findBone(root,name){let found;root.traverse(o=>{if(o.isBone&&skeletonKey(o.name)===skeletonKey(name))found=o;});return found;}
+// KO grounding (Rey 16 Dec): the Dying clip's lowest point rides ~5cm above
+// the floor through the fall, so the loser looked like floating and never
+// settled flat. Sample the posed vertices and shift the root so the body's
+// lowest point rests on the floor plane; the contact ellipse follows the
+// feet every frame and stretches under the fallen body.
+const groundVertex=new THREE.Vector3();
+function groundKoBody(root){
+ root.updateMatrixWorld(true);
+ if(!root.userData.skins){root.userData.skins=[];root.traverse(mesh=>{if(mesh.isSkinnedMesh)root.userData.skins.push(mesh);});}
+ let low=Infinity;
+ for(const mesh of root.userData.skins){mesh.skeleton.update();const count=mesh.geometry.attributes.position.count;for(let v=0;v<count;v+=9){mesh.getVertexPosition(v,groundVertex);groundVertex.applyMatrix4(mesh.matrixWorld);if(groundVertex.y<low)low=groundVertex.y;}}
+ if(!Number.isFinite(low))return;
+ const shift=THREE.MathUtils.clamp(-.015-low,-.12,.05);
+ root.position.y+=shift;
+ readOnlyState.koGround={lowY:Number((low+shift).toFixed(3)),shift:Number(shift.toFixed(3))};
+}
+let lastKoGround=0;
+function followGroundShadows(){
+ if(!actorRoot)return;
+ const playerKo=readOnlyState.currentAnimation==='ko',rivalKo=opponent?.name==='ko';
+ contactShadow.position.x=actorRoot.position.x;contactShadow.position.z=actorRoot.position.z;
+ contactShadow.scale.x=playerKo?1.8:1;
+ if(opponent){rivalShadow.position.x=opponent.root.position.x;rivalShadow.position.z=opponent.root.position.z;rivalShadow.scale.x=rivalKo?1.8:1;}
+ // Vertex sampling at 120Hz sim rate is wasteful; 25Hz grounding is smooth.
+ const now=performance.now();
+ if(now-lastKoGround<40)return;
+ lastKoGround=now;
+ if(playerKo)groundKoBody(actorRoot);
+ if(rivalKo)groundKoBody(opponent.root);
+}
 function sequenceFor(f){return f.sequence.map((name,i)=>({name,seconds:f.seconds[i]}));}
 function ultimateTone(f){
  if(!soundEnabled)return;
@@ -1647,7 +1690,7 @@ function endRound(){
  const winner=p===e?'DRAW':p>e?selected[0].name+' WINS':selected[1].name+' WINS';
  if(p>e)roundWins.p1++;else if(e>p)roundWins.p2++;updateRoundPips();
  readOnlyState.result={winner,reason:currentHealth<=0||enemyHealth<=0?'KO':'TIME',seconds:60-stateTimer};
- const timeDecision=currentHealth>0&&enemyHealth>0;if(p>e){playAnimation('victory');if(enemyHealth<=0)opponent.play('ko');else opponent.play('idle',true);}else if(e>p){if(currentHealth<=0)playAnimation('ko');else playAnimation('idle',true);opponent.play('victory');}
+ const timeDecision=currentHealth>0&&enemyHealth>0;if(p>e){playAnimation('victory');if(enemyHealth<=0){if(opponent.name!=='ko')opponent.play('ko');}else opponent.play('idle',true);}else if(e>p){if(currentHealth<=0){if(readOnlyState.currentAnimation!=='ko')playAnimation('ko');}else playAnimation('idle',true);opponent.play('victory');}
  document.querySelector('#menu').hidden=false;document.querySelector('#title-panel').hidden=true;document.querySelector('#select-panel').hidden=true;document.querySelector('#result-panel').hidden=false;
  winnerRoot=p>=e?actorRoot:opponent.root;
  winnerRoot.rotation.y=0;
