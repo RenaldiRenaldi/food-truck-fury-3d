@@ -203,12 +203,12 @@ export function dressChef(root, skin, fighter) {
   const hand=bone(side+'Hand'),wrist=hand.getWorldPosition(new THREE.Vector3());
   const socket=piece(hand,new THREE.BufferGeometry(),dark,wrist);socket.name=name;chefTools.push(socket);
   // Grip lies across the palm, beyond the wrist rather than through the forearm.
-  socket.position.copy(hand.worldToLocal(wrist.clone().add(new THREE.Vector3(side==='Right'?-.075:.075,-.03,.055))));
+  socket.position.copy(hand.worldToLocal(wrist.clone().add(new THREE.Vector3(side==='Right'?-.036:.036,-.014,.028))));
   if(side==='Right')socket.rotateZ(Math.PI);
   return socket;
  }
  function part(parent,geo,mat,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;}
- function grip(parent,length=.27){part(parent,new THREE.CylinderGeometry(.024,.027,length,14),wood,0,0,0);for(let i=0;i<4;i++)part(parent,new THREE.TorusGeometry(.027,.0035,6,14),dark,0,-length*.32+i*.045,0).rotation.x=Math.PI/2;part(parent,new THREE.SphereGeometry(.034,12,10),dark,0,-length/2-.012,0);part(parent,new THREE.CylinderGeometry(.045,.045,.018,18),steel,0,length/2+.008,0);}
+ function grip(parent,length=.17){part(parent,new THREE.CylinderGeometry(.026,.029,length,14),wood,0,0,0);for(const y of[-length*.42,length*.42])part(parent,new THREE.TorusGeometry(.029,.004,6,14),dark,0,y,0).rotation.x=Math.PI/2;part(parent,new THREE.SphereGeometry(.031,12,10),dark,0,-length/2-.008,0);part(parent,new THREE.CylinderGeometry(.042,.042,.016,18),steel,0,length/2+.006,0);}
  function blade(parent,points,depth=.012,mat=steel){const shape=new THREE.Shape();points.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:1,steps:1});geo.translate(0,0,-depth/2);return part(parent,geo,mat);}
  function bowl(parent,radius,depth,y,mat){
   const profile=[];for(let i=0;i<=16;i++){const a=i/16*Math.PI/2;profile.push(new THREE.Vector2(Math.sin(a)*radius,depth*(1-Math.cos(a))));}
@@ -217,27 +217,27 @@ export function dressChef(root, skin, fighter) {
  }
  if(fighter.id==='taco'){
   // Spatula only, in the striking (left jab/launch) hand — no wok.
-  const spatula=tool('Left','Taco spatula');spatula.userData.tipY=.74;grip(spatula);part(spatula,new THREE.CylinderGeometry(.013,.013,.24,10),steel,0,.26,0);
-  blade(spatula,[[-.04,.37],[-.10,.62],[-.09,.74],[.09,.74],[.10,.62],[.04,.37]],.014);
-  for(const sx of [-.045,0,.045])part(spatula,new THREE.BoxGeometry(.016,.20,.004),dark,sx,.56,.009);
+  const spatula=tool('Left','Taco spatula');spatula.userData.tipY=.685;grip(spatula);part(spatula,new THREE.CylinderGeometry(.013,.013,.20,10),steel,0,.20,0);
+  blade(spatula,[[-.04,.315],[-.10,.565],[-.09,.685],[.09,.685],[.10,.565],[.04,.315]],.014);
+  for(const sx of [-.045,0,.045])part(spatula,new THREE.BoxGeometry(.016,.20,.004),dark,sx,.505,.009);
  }
  if(fighter.id==='ramen'){
-  const spoon=tool('Left','Ramen ladle');spoon.userData.tipY=.68;grip(spoon);part(spoon,new THREE.CylinderGeometry(.014,.017,.34,12),steel,0,.30,0);bowl(spoon,.068,.045,.66,steel).scale.z=1.35;
+  const spoon=tool('Left','Ramen ladle');spoon.userData.tipY=.625;grip(spoon);part(spoon,new THREE.CylinderGeometry(.014,.017,.30,12),steel,0,.245,0);bowl(spoon,.068,.045,.605,steel).scale.z=1.35;
  }
  if(fighter.id==='kebab'){
-  const skewer=tool('Left','Kebab skewer');skewer.userData.tipY=.92;grip(skewer);blade(skewer,[[-.011,.15],[-.011,.82],[0,.92],[.011,.82],[.011,.15]],.008);
-  for(let i=0;i<4;i++){const cube=part(skewer,new THREE.BoxGeometry(.075,.075,.075),detailMaterial(i%2?'#8a4b26':'#a85f30',.75),0,.38+i*.13,0);cube.rotation.y=i*.5;cube.rotation.z=.12;}
+  const skewer=tool('Left','Kebab skewer');skewer.userData.tipY=.865;grip(skewer);blade(skewer,[[-.011,.095],[-.011,.765],[0,.865],[.011,.765],[.011,.095]],.008);
+  for(let i=0;i<4;i++){const cube=part(skewer,new THREE.BoxGeometry(.075,.075,.075),detailMaterial(i%2?'#8a4b26':'#a85f30',.75),0,.325+i*.13,0);cube.rotation.y=i*.5;cube.rotation.z=.12;}
  }
  // Dessert fights bare-handed: no piping bag, no tool socket.
  if(fighter.id==='sashimi'){
-  const knife=tool('Left','Sashimi yanagiba');knife.userData.tipY=.78;grip(knife);blade(knife,[[-.018,.16],[-.017,.66],[-.006,.78],[.026,.68],[.029,.17]],.009);
+  const knife=tool('Left','Sashimi yanagiba');knife.userData.tipY=.725;grip(knife);blade(knife,[[-.018,.105],[-.017,.605],[-.006,.725],[.026,.625],[.029,.115]],.009);
  }
  if(fighter.id==='smoke')for(const side of ['Right','Left']){
-  const cleaver=tool(side,'Sam '+side+' meat cleaver');cleaver.userData.tipY=.50;grip(cleaver);
-  blade(cleaver,[[-.023,.17],[-.028,.48],[.17,.48],[.18,.21],[.13,.18]],.018);
+  const cleaver=tool(side,'Sam '+side+' meat cleaver');cleaver.userData.tipY=.445;grip(cleaver);
+  blade(cleaver,[[-.023,.115],[-.028,.425],[.17,.425],[.18,.155],[.13,.125]],.018);
   // Dark pin and brass rivets give the broad butcher blade a visible scale.
-  part(cleaver,new THREE.CylinderGeometry(.009,.009,.022,12),dark,.13,.43,.001).rotation.x=Math.PI/2;
-  for(const y of [-.045,.015,.065])part(cleaver,new THREE.SphereGeometry(.005,8,6),steel,0,y,.019);
+  part(cleaver,new THREE.CylinderGeometry(.009,.009,.022,12),dark,.13,.375,.001).rotation.x=Math.PI/2;
+  for(const y of [-.07,.07])part(cleaver,new THREE.SphereGeometry(.005,8,6),steel,0,y,.019);
  }
  // Jackets are fitted skinned surfaces authored in Blender, sharing the body weights.
  root.userData.chef=true;
