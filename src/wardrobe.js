@@ -75,12 +75,19 @@ export function dressChef(root, skin, fighter) {
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
       shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#efede3',kebab:'#e9e6dc',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
+      // Proper trouser colours per chef (Rey 16 Dec): never skin-toned, never
+      // flat black; shoes get their own clear colour + pale sole below.
+      shader.uniforms.trouserColor={value:new THREE.Color({taco:'#5d4630',ramen:'#2e3d5c',kebab:'#ddd2ba',dessert:'#5c3350',sashimi:'#33415c',smoke:'#4a3a2c'}[fighter.id])};
+      shader.uniforms.shoeColor={value:new THREE.Color({taco:'#3a2a1c',ramen:'#22262e',kebab:'#6b4a2a',dessert:'#7a2438',sashimi:'#26262c',smoke:'#2e2118'}[fighter.id])};
       shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;varying vec3 chefBind;varying float clothMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;');
-      shader.fragmentShader='varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      shader.fragmentShader='varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 trouserColor;uniform vec3 shoeColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
        vec3 c=chefBind;float centre=abs(c.x-.5);float front=step(.51,c.z);
        float mask=max(clothMask*step(.25,c.y)*step(c.y,.85),step(c.y,.53));${ramenSkin?'mask=step(c.y,.53)*step(centre,.24);':''}
-       vec3 trousers=vec3(.022,.026,.035);
-       diffuseColor.rgb=mix(diffuseColor.rgb,mix(trousers,chefColor,step(.53,c.y)),mask);
+       diffuseColor.rgb=mix(diffuseColor.rgb,mix(trouserColor,chefColor,step(.53,c.y)),mask);
+       // Clear shoes: distinct upper below the trouser hem, pale sole at floor.
+       float shoe=step(c.y,.075)*mask;
+       diffuseColor.rgb=mix(diffuseColor.rgb,shoeColor,shoe);
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.78,.7),step(c.y,.022)*mask);
        // Colour lies on the original weighted garment: no floating apron panel.
        float waist=step(${fighter.id==='ramen'?'.50':'.36'},c.y)*step(c.y,.56)*step(centre,.175);
        float bib=step(.55,c.y)*step(c.y,.73)*step(centre,.115);
@@ -103,7 +110,7 @@ export function dressChef(root, skin, fighter) {
        float buttons=step(abs(centre-.055),.007)*step(.60,c.y)*step(c.y,.79)*step(.6,cos(c.y*190.0));
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15),buttons*front*mask*(1.0-apron));
 `);
-     };mat.customProgramCacheKey=()=>fighter.id+'-chef-print-stage2a-v1';
+     };mat.customProgramCacheKey=()=>fighter.id+'-chef-print-trousers-v2';
     }
    }
   }
