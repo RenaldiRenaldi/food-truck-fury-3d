@@ -6,7 +6,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createGamepadInput } from './gamepad.js';
 import { roster } from './roster.js';
-import { dressChef, clearChefTools } from './wardrobe.js';
+import { dressChef } from './wardrobe.js';
 import { upgradeMarket, frameMarketSign, frameMenuSign, createMarketLife, setMarketVariant, updateMarketAtmosphere, marketMoodState, reactMarketCrowd } from './market.js';
 import { retargetChef } from './retarget.js';
 const lab = new URLSearchParams(location.search).has('lab');
@@ -302,7 +302,7 @@ soundButton.addEventListener('click', () => {
 document.addEventListener('pointerdown', () => unlockAudio(), { passive: true });
 
 function playAnimation(name, loop = false, instant = false) {
-  const next = name==='dash'&&dashMode==='sidestep'?actorRoot.userData.stepClips[-facing*stepDirection<0?0:1]:name==='dash'&&dashMode==='forward'?actorRoot.userData.forwardClip:clips[name]; if (!next || !mixer) return;
+  const next = name==='dash'&&dashMode==='sidestep'?actorRoot.userData.stepClips?.[-facing*stepDirection<0?0:1]:name==='dash'&&dashMode==='forward'?actorRoot.userData.forwardClip:clips[name]; if (!next || !mixer) return;
   const nextAction = mixer.clipAction(next);
   // Keep the lab's frame-zero contract; live combat blends without delaying input.
   const blend = lab ? .16 : ['hit','block'].includes(name) ? .045 : ['walk','idle'].includes(name) ? .12 : .065;
@@ -529,14 +529,11 @@ function skeletonKey(name){
 function buildRig(gltf,loadedFbx,fighter,riggedSource){
  const actorRoot=gltf.scene;scene.add(actorRoot);actorRoot.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(actorRoot),height=bounds.max.y-bounds.min.y;
- // Sturdy illustration proportions (Rey 15 Dec): wide torso/legs/arms/head
- // via lateral+depth root scale, upright height unchanged.
  actorRoot.scale.setScalar(1.78/height);actorRoot.position.y=-bounds.min.y*actorRoot.scale.y;actorRoot.updateMatrixWorld(true);
  const skins=[];actorRoot.traverse(o=>{if(o.isSkinnedMesh)skins.push(o);});
  const mainSkin=skins.reduce((largest,o)=>!largest||o.geometry.attributes.position.count>largest.geometry.attributes.position.count?o:largest,null);
  if(!mainSkin)throw new Error(fighter.name+' has no skin');
  const clips={};
- actorRoot.userData.neutralSoles=['left','right'].map(side=>{const foot=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'foot'),toe=mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===side+'toebase');return {rotation:actorRoot.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(foot.getWorldQuaternion(new THREE.Quaternion())).toArray(),toe:toe?.quaternion.toArray()};});
     const sourceBones = new Map();
     const riggedBones=[];riggedSource?.traverse(o=>{if(o.isBone)riggedBones.push(o);});
     for (const bone of riggedBones) sourceBones.set(skeletonKey(bone.name),bone.name);
@@ -820,272 +817,21 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  }
  if(Object.keys(clips).length!==16)throw new Error('Missing clips: '+fighter.name);
  actorRoot.updateMatrixWorld(true);dressChef(actorRoot,mainSkin,fighter);
- const sturdy={smoke:1,kebab:1,taco:.95,sashimi:.92,dessert:.9,ramen:.76}[fighter.id]||.9;
- actorRoot.scale.x*=1+.42*sturdy;actorRoot.scale.z*=1+.26*sturdy;actorRoot.updateMatrixWorld(true);
  // Equipment keeps the fitted hand socket but must not change body scale/floor.
  const chefTools=actorRoot.userData.chefTools.map(object=>({object,parent:object.parent}));
  for(const {object,parent}of chefTools)parent.remove(object);
  const mixer=new THREE.AnimationMixer(mainSkin);
  mixer.clipAction(clips.idle).play();mixer.update(.25);actorRoot.updateMatrixWorld(true);
  for(const mesh of skins)mesh.computeBoundingBox();
- const posed=new THREE.Box3();for(const mesh of skins)posed.union(mesh.boundingBox.clone().applyMatrix4(mesh.matrixWorld));const posedHeight=posed.max.y-posed.min.y;
+ const posed=new THREE.Box3().setFromObject(actorRoot),posedHeight=posed.max.y-posed.min.y;
  actorRoot.scale.multiplyScalar(1.88/posedHeight);actorRoot.updateMatrixWorld(true);
  for(const mesh of skins)mesh.computeBoundingBox();
- const bodyFloor=new THREE.Box3();for(const mesh of skins)bodyFloor.union(mesh.boundingBox.clone().applyMatrix4(mesh.matrixWorld));const floorY=-bodyFloor.min.y;
+ const floorY=-new THREE.Box3().setFromObject(actorRoot).min.y;
  actorRoot.position.y+=floorY;actorRoot.userData.floorY=actorRoot.position.y;
  for(const {object,parent}of chefTools)parent.add(object);
  mixer.stopAllAction();
- // Ronde A: contact corrections baked on each actual skeleton. The accepted
- // idle and jab remain read-only; live contact later adjusts ankles/root only.
- const joint=key=>mainSkin.skeleton.bones.find(b=>skeletonKey(b.name)===key);
- const world=b=>b.getWorldPosition(new THREE.Vector3());
- const turnBone=(b,from,to)=>{
-  const q=b.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(from.normalize(),to.normalize()));
-  b.quaternion.copy(b.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));actorRoot.updateMatrixWorld(true);
- };
- const reach=(a,b,c,target,poleDir)=>{
-  const A=world(a),B=world(b),C=world(c),l1=A.distanceTo(B),l2=B.distanceTo(C);
-  const dir=target.clone().sub(A),d=THREE.MathUtils.clamp(dir.length(),Math.abs(l1-l2)+.001,(l1+l2)*.995);dir.normalize();
-  // Optional pole: idle arms pass down-and-out so elbows hug the ribs and
-  // forearms rise to the fist (natural guard), never elbow-up/forearm-hanging.
-  let pole=poleDir?poleDir.clone():B.clone().sub(A);pole.addScaledVector(dir,-pole.dot(dir));
-  if(pole.length()<.001)pole.set(0,0,1).addScaledVector(dir,-dir.z);
-  pole.normalize();const along=(l1*l1-l2*l2+d*d)/(2*d);
-  const elbow=A.clone().addScaledVector(dir,along).addScaledVector(pole,Math.sqrt(Math.max(0,l1*l1-along*along)));
-  turnBone(a,B.sub(A),elbow.sub(A));
-  turnBone(b,world(c).sub(world(b)),target.clone().sub(world(b)));
- };
- const bake=(name,base,duration,correct)=>{
-  const source=base.clone(),pm=new THREE.AnimationMixer(mainSkin),pa=pm.clipAction(source);pa.setLoop(THREE.LoopOnce,1);pa.clampWhenFinished=true;pa.play();
-  const times=[],data=source.tracks.map(()=>[]),n=Math.ceil(duration*60);
-  for(let frame=0;frame<=n;frame++){
-   const phase=frame/n;pm.setTime(Math.min(source.duration-.00001,phase*source.duration));actorRoot.updateMatrixWorld(true);correct(phase);
-   times.push(phase*duration);
-   source.tracks.forEach((track,k)=>{const b=mainSkin.skeleton.bones.find(b=>track.name.includes('['+b.name+']'));data[k].push(...(track.name.endsWith('.position')?b.position.toArray():b.quaternion.toArray()));});
-  }
-  pm.stopAllAction();pm.uncacheRoot(mainSkin);
-  clips[name]=new THREE.AnimationClip(name,duration,source.tracks.map((t,k)=>t.name.endsWith('.position')?new THREE.VectorKeyframeTrack(t.name,times,data[k]):new THREE.QuaternionKeyframeTrack(t.name,times,data[k])));
-  for(const {b,q,p}of rest){b.quaternion.copy(q);b.position.copy(p);}actorRoot.updateMatrixWorld(true);
- };
-  // Turn a held tool (or both of Sam's cleavers) in the fist without moving
-  // the socket or the arm.
-  const aimTool=(name,desired)=>{
-   const tools=actorRoot.userData.chefTools.filter(t=>t.name.startsWith(name));if(!tools.length)return;
-   for(const tool of tools){
-    const hand=tool.parent,base=hand.getWorldQuaternion(new THREE.Quaternion());
-    const axis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion).applyQuaternion(base);
-    let world=base.premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired.clone().normalize()));
-    // Roll flat blades (cleavers/spatula) so the broad face, not the thin
-    // edge, faces the camera -- Rey: right cleaver read as a thin stick.
-    if(/Sam|Taco|Sashimi/.test(name)){
-     const flat=new THREE.Vector3(0,0,1).applyQuaternion(tool.quaternion).applyQuaternion(world);
-     const want=new THREE.Vector3(0,0,1).addScaledVector(desired.clone().normalize(),-desired.clone().normalize().z).normalize();
-     const flatP=flat.clone().addScaledVector(desired.clone().normalize(),-flat.dot(desired.clone().normalize())).normalize();
-     if(flatP.lengthSq()>.01&&want.lengthSq()>.01)world=new THREE.Quaternion().setFromUnitVectors(flatP,want).multiply(world);
-    }
-    hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
-    actorRoot.updateMatrixWorld(true);
-   }
-  };
- const footVertices=skins.map(mesh=>({mesh,indices:Array.from({length:mesh.geometry.attributes.position.count},(_,i)=>i).filter(i=>{let weight=0;for(let k=0;k<4;k++){const index=mesh.geometry.attributes.skinIndex.getComponent(i,k);if(/(foot|toe)/i.test(mesh.skeleton.bones[index]?.name||''))weight+=mesh.geometry.attributes.skinWeight.getComponent(i,k);}return weight>.5;})}));
- const footFloor=()=>{let low=Infinity;for(const {mesh,indices} of footVertices){mesh.skeleton.update();for(const index of indices){const v=new THREE.Vector3().fromBufferAttribute(mesh.geometry.attributes.position,index);mesh.applyBoneTransform(index,v);v.applyMatrix4(mesh.matrixWorld);low=Math.min(low,v.y);}}return low;};
- let referenceFloor;
- const ground=()=>{actorRoot.updateMatrixWorld(true);const floor=footFloor();if(Number.isFinite(floor)&&Number.isFinite(referenceFloor)){hipTarget.position.y+=(referenceFloor-floor)/(hipTarget.parent.getWorldScale(new THREE.Vector3()).y||1);actorRoot.updateMatrixWorld(true);}};
- const referenceMixer=new THREE.AnimationMixer(mainSkin);referenceMixer.clipAction(clips.idle).play();referenceMixer.setTime(0);actorRoot.updateMatrixWorld(true);
- referenceFloor=footFloor();
- const soles=['left','right'].map(side=>{
-  const foot=joint(side+'foot'),toe=joint(side+'toebase'),p=world(foot),q=foot.getWorldQuaternion(new THREE.Quaternion());
-  if(toe){const direction=world(toe).sub(p),flat=direction.clone().setY(0);q.premultiply(new THREE.Quaternion().setFromUnitVectors(direction.normalize(),flat.normalize()));}
-  return {p,q};
- });
- const ankleY=Math.min(...soles.map(s=>s.p.y))-.035;
- for(const [k,sole]of soles.entries()){sole.p.y=ankleY;sole.p.z+=k===0?.13:-.13;}
- referenceMixer.stopAllAction();referenceMixer.uncacheRoot(mainSkin);
- const setFeet=(phase,hop=false,stride=.18)=>{
-  ['left','right'].forEach((side,k)=>{
-   const foot=joint(side+'foot'),target=soles[k].p.clone(),u=(phase+k*.5)%1;
-   if(hop){target.z+=Math.sin(Math.PI*phase)*.08;target.y+=Math.sin(Math.PI*phase)*.15;}
-   else {target.z+=u<.5?stride-4*stride*u:-stride+2*stride*THREE.MathUtils.smoothstep(u,.5,1);target.y+=u<.5?0:Math.sin((u-.5)*Math.PI*2)*.12;}
-   reach(joint(side+'upleg'),joint(side+'leg'),foot,target);
-   foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(soles[k].q));actorRoot.updateMatrixWorld(true);
-  });
- };
- bake('walk',clips.idle,.72,p=>{setFeet(p);ground();});
- bake('dash',clips.idle,.72,p=>{setFeet(p,false,.245);ground();});
- bake('forward',clips.idle,.72,p=>{setFeet(p,false,.14);ground();});actorRoot.userData.forwardClip=clips.forward;delete clips.forward;
- const stepClips=[];
- for(const direction of [-1,1]){
-  bake('step',clips.idle,.28,p=>{
-   ['left','right'].forEach((side,k)=>{
-    const u=(p+k*.5)%1,target=soles[k].p.clone(),foot=joint(side+'foot');
-    target.x+=direction*(u<.5?.1375-.55*u:-.1375+.275*THREE.MathUtils.smoothstep(u,.5,1));
-    target.y+=u<.5?0:Math.sin((u-.5)*Math.PI*2)*.09;
-    reach(joint(side+'upleg'),joint(side+'leg'),foot,target);foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(soles[k].q));actorRoot.updateMatrixWorld(true);
-   });ground();
-  });stepClips.push(clips.step);
- }
- delete clips.step;actorRoot.userData.stepClips=stepClips;
- actorRoot.userData.walkSpeed=1;
- // Jump has an explicit take-off / flight / landing arc in the controller;
- // legs tuck in flight instead of playing a tiny retargeted idle-like hop.
- bake('jump',clips.idle,1.15,p=>setFeet(p,true));
- const crest=(p,at,width=.2)=>p<at?THREE.MathUtils.smoothstep(p,at-width,at):1-THREE.MathUtils.smoothstep(p,at+.07,at+width);
- for(const name of ['cross','launch','block','throw'])bake(name,clips[name],clips[name].duration,p=>{
-  const weight=name==='block'?1:name==='throw'?(p<.38?THREE.MathUtils.smoothstep(p,0,.16):1-THREE.MathUtils.smoothstep(p,.38,.55)):crest(p,attackSpec[name].at,.28);
-  if(name==='cross'){
-   // More rear-side hip drive than the lead jab, shared across the chest.
-   for(const [b,angle] of [[hipTarget,.22],[spine,.17]])turnBone(b,new THREE.Vector3(0,0,1).applyQuaternion(b.getWorldQuaternion(new THREE.Quaternion())),new THREE.Vector3(0,0,1).applyQuaternion(b.getWorldQuaternion(new THREE.Quaternion())).applyAxisAngle(new THREE.Vector3(0,1,0),angle*weight));
-  }
-  if(name==='cross'||name==='launch')for(const [k,side] of ['left','right'].entries()){const foot=joint(side+'foot');reach(joint(side+'upleg'),joint(side+'leg'),foot,soles[k].p.clone());foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(soles[k].q));actorRoot.updateMatrixWorld(true);}
-  for(const side of name==='block'||name==='throw'?['left','right']:[name==='cross'?'right':'left']){
-   const arm=joint(side+'arm'),elbow=joint(side+'forearm'),hand=joint(side+'hand'),shoulder=world(arm),fist=world(hand),headP=world(head);
-   const length=shoulder.distanceTo(world(elbow))+world(elbow).distanceTo(fist);
-   const target=name==='throw'?new THREE.Vector3(shoulder.x,headP.y-.28,shoulder.z+length*.94):name==='block'?new THREE.Vector3(headP.x+(side==='left'?.10:-.10),headP.y-(side==='left'?.16:.28),headP.z+.30):name==='cross'?new THREE.Vector3(shoulder.x,headP.y-.1,shoulder.z+length*1.04):new THREE.Vector3(shoulder.x,headP.y+.24,shoulder.z+.27);
-   const wrist=hand.getWorldQuaternion(new THREE.Quaternion());
-   reach(arm,elbow,hand,fist.lerp(target,weight));
-   hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(wrist));actorRoot.updateMatrixWorld(true);
-  }
- });
- if(fighter.id==='smoke')bake('idle',clips.idle,clips.idle.duration,p=>{
-  for(const side of ['left','right']){
-   const shoulder=world(joint(side+'arm')),headP=world(head);
-   // Bent elbows, fists in close: the old far-forward target locked Sam's
-   // front arm straight and stiff (Rey screenshot 15 Dec).
-   reach(joint(side+'arm'),joint(side+'forearm'),joint(side+'hand'),new THREE.Vector3(shoulder.x+(side==='left'?.06:-.06),headP.y-.40,shoulder.z+.30),new THREE.Vector3(side==='left'?.55:-.55,-1,-.15));
-  }
- });
- if(fighter.id==='dessert')bake('idle',clips.idle,clips.idle.duration,p=>{
-  // Bare fists: rear fist at chest height, never up at her face.
-  const shoulder=world(joint('rightarm')),headP=world(head);
-  reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),new THREE.Vector3(shoulder.x-.06,headP.y-.48,shoulder.z+.34),new THREE.Vector3(-.55,-1,-.15));
- });
- if(fighter.id==='taco')bake('idle',clips.idle,clips.idle.duration,p=>{
-  const shoulder=world(joint('rightarm')),headP=world(head);
-  reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),new THREE.Vector3(shoulder.x-.08,headP.y-.46,shoulder.z+.34),new THREE.Vector3(-.55,-1,-.15));
- });
- if(fighter.id==='ramen')bake('idle',clips.idle,clips.idle.duration,p=>{
-  const hand=joint('righthand'),shoulder=world(joint('rightarm'));
-  reach(joint('rightarm'),joint('rightforearm'),hand,shoulder.clone().add(new THREE.Vector3(-.08,-.34,.32)),new THREE.Vector3(-.55,-1,-.15)); // grip ref: fist at waist height, ladle forward, bowl clear of head
-  const tool=actorRoot.userData.chefTools[0];
-  const localAxis=new THREE.Vector3(0,1,0).applyQuaternion(tool.quaternion);
-  const axis=localAxis.clone().applyQuaternion(hand.getWorldQuaternion(new THREE.Quaternion()));
-  const desired=new THREE.Vector3(-.45,.78,.43).normalize();
-  const q=hand.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(axis,desired));
-  hand.quaternion.copy(hand.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
- });
-  // Grip refs: Kebab and Sashimi carry the weapon fist at waist height,
-  // tool leading forward -- not up at the throat in the bare guard.
-  if(fighter.id==='kebab'||fighter.id==='sashimi')bake('idle',clips.idle,clips.idle.duration,p=>{
-   const shoulder=world(joint('rightarm'));
-   reach(joint('rightarm'),joint('rightforearm'),joint('righthand'),shoulder.clone().add(new THREE.Vector3(-.08,-.36,.32)),new THREE.Vector3(-.55,-1,-.15));
-  });
-  // Dec 11 correction: the idle body/stance is the original captured guard
-  // (plus the pre-Dec-14 per-chef weapon-hand carries above). No pelvis rock,
-  // breathing, hip lift, spine blend, feet IK or arm re-posing here -- this
-  // pass turns ONLY the wrists so each handle sits in the wrapped fist the
-  // way Rey's grip illustrations show it: fingers around the handle, tool
-  // leading up/forward out of the fist, never across the face.
-  bake('idle',clips.idle,clips.idle.duration,p=>{
-   // Natural fighting stance (Rey 15 Dec): lead elbow bent with fist tucked
-   // at chin height instead of a stiff straight arm, head upright instead
-   // of pushed forward. Pose only — Dec 11 body proportions unchanged.
-   const headP=world(head),lShoulder=world(joint('leftarm'));
-   reach(joint('leftarm'),joint('leftforearm'),joint('lefthand'),new THREE.Vector3(lShoulder.x-.02,headP.y-.34,lShoulder.z+.32),new THREE.Vector3(.55,-1,-.15));
-   const neck=joint('neck');
-   if(neck)turnBone(neck,new THREE.Vector3(0,0,1).applyQuaternion(neck.getWorldQuaternion(new THREE.Quaternion())),new THREE.Vector3(0,.22,.97).normalize());
-   aimTool('Ramen',new THREE.Vector3(-.20,-.30,.93));
-   aimTool('Kebab',new THREE.Vector3(-.15,.95,.25));
-   aimTool('Taco',new THREE.Vector3(-.08,.72,.68));
-   aimTool('Sashimi',new THREE.Vector3(-.35,.55,.75));
-   aimTool('Sam Right',new THREE.Vector3(-.30,.93,.22));
-   aimTool('Sam Left',new THREE.Vector3(.10,.98,.14));
-  });
-  // Ramen's ladle also stays out of his face while he strikes: the attacking
-  // arm keeps its animation and only the wrist turns the bowl away from the head.
-  if(fighter.id==='ramen')for(const name of ['punch','cross','launch']){
-   bake(name,clips[name],clips[name].duration,p=>{
-    const headP=world(head),hand=joint('righthand'),handP=world(hand);
-    const near=handP.distanceTo(headP)<.60;
-    if(near){const away=handP.clone().sub(headP);away.y=0;away.normalize();reach(joint('rightarm'),joint('rightforearm'),hand,handP.clone().addScaledVector(away,.06).add(new THREE.Vector3(0,-.16,.03)));}
-    const aimed=world(hand);
-    const desired=near?aimed.clone().sub(headP).setY(Math.min(aimed.y-headP.y,-.10)).normalize():new THREE.Vector3(-.18,-.60,.78);
-    aimTool('Ramen',desired);
-   });
-  }
  const rig={root:actorRoot,skin:mainSkin,clips,mixer,bones:25,fighter,retargetMap:nameMap};
  actorRoot.visible=false;return rig;
-}
-// Finish contact on the actual displayed pose, after every controller/mixer update.
-// Keep accepted idle/jab tracks intact; ankles and root only close floor contact.
-const liveContacts=new WeakMap(),liveContactShadows=[];
-function plantLiveFeet(root,name){
- let data=liveContacts.get(root);
- if(!data){
-  root.updateMatrixWorld(true);
-  const feet=['left','right'].map(side=>{let bone;root.traverse(o=>{if(o.isBone&&skeletonKey(o.name)===side+'foot')bone=o;});return bone;});
-  const surfaces=[];root.traverse(mesh=>{if(!mesh.isSkinnedMesh)return;const g=mesh.geometry;
-   const indices=[[],[]];for(let i=0;i<g.attributes.position.count;i++)for(let side=0;side<2;side++){let weight=0;for(let k=0;k<4;k++){const b=mesh.skeleton.bones[g.attributes.skinIndex.getComponent(i,k)];if(b&&new RegExp('^'+['left','right'][side]+'(foot|toebase)$').test(skeletonKey(b.name)))weight+=g.attributes.skinWeight.getComponent(i,k);}if(weight>.5)indices[side].push(i);}
-   // Keep the lowest surface vertex in each small sole cell. This preserves
-   // the sole outline without skinning the entire boot at every render.
-   for(let side=0;side<2;side++){
-    const cells=new Map(),v=new THREE.Vector3();mesh.skeleton.update();
-    for(const i of indices[side]){v.fromBufferAttribute(g.attributes.position,i);mesh.applyBoneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);const key=Math.round(v.x/.025)+','+Math.round(v.z/.025),old=cells.get(key);if(!old||v.y<old.y)cells.set(key,{i,y:v.y});}
-    indices[side]=[...cells.values()].map(v=>v.i);
-   }
-   surfaces.push({mesh,indices});});
-  const shadows=feet.map(()=>{const shadow=new THREE.Mesh(new THREE.CircleGeometry(.22,32),new THREE.MeshBasicMaterial({color:'#111326',transparent:true,opacity:.76,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));shadow.rotation.x=-Math.PI/2;shadow.scale.y=.8;scene.add(shadow);liveContactShadows.push(shadow);return shadow;});
-  data={feet,surfaces,shadows};liveContacts.set(root,data);
- }
- const airborne=name==='jump'||name==='ko'||reactions.some(r=>r.root===root&&['launcher','slam'].includes(r.kind));
- for(const shadow of data.shadows)shadow.visible=false;
- if(!root.visible||!root.userData.neutralSoles)return;
- root.updateMatrixWorld(true);
- const standing=['idle','block','victory'].includes(name);
- const heights=data.feet.map(b=>b.getWorldPosition(new THREE.Vector3()).y),low=Math.min(...heights);
- for(let k=0;k<2;k++)if(!['roundhouse','frontKick','ult'].includes(name)||heights[k]<low+.10){
-  const foot=data.feet[k],q=new THREE.Quaternion().fromArray(root.userData.neutralSoles[k].rotation).premultiply(root.getWorldQuaternion(new THREE.Quaternion()));
-  foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
-  const toe=foot.children.find(b=>b.isBone&&skeletonKey(b.name).endsWith('toebase'));if(toe&&root.userData.neutralSoles[k].toe)toe.quaternion.fromArray(root.userData.neutralSoles[k].toe);
- }
- root.updateMatrixWorld(true);
- // Relax airborne ankles too, without cancelling the body's launch/knockdown arc.
- if(airborne)return;
- const measure=()=>{const minima=[Infinity,Infinity],v=new THREE.Vector3();
-  for(const {mesh,indices}of data.surfaces){mesh.skeleton.update();for(let k=0;k<2;k++)for(const i of indices[k]){v.fromBufferAttribute(mesh.geometry.attributes.position,i);mesh.applyBoneTransform(i,v).applyMatrix4(mesh.matrixWorld);minima[k]=Math.min(minima[k],v.y);}}return minima;};
- let minima=measure();
- if(standing){
-  const bottom=Math.min(...minima);
-  for(let k=0;k<2;k++){
-   if(minima[k]-bottom<.002)continue;
-   const foot=data.feet[k],knee=foot.parent,hip=knee.parent;
-   const A=hip.getWorldPosition(new THREE.Vector3()),B=knee.getWorldPosition(new THREE.Vector3()),C=foot.getWorldPosition(new THREE.Vector3()),target=C.clone();
-   target.y-=minima[k]-bottom;
-   const ankleRotation=foot.getWorldQuaternion(new THREE.Quaternion());
-   const l1=A.distanceTo(B),l2=B.distanceTo(C),dir=target.clone().sub(A),d=THREE.MathUtils.clamp(dir.length(),Math.abs(l1-l2)+.001,l1+l2-.001);dir.normalize();
-   const pole=B.clone().sub(A).addScaledVector(dir,-B.clone().sub(A).dot(dir)).normalize();
-   const along=(l1*l1-l2*l2+d*d)/(2*d),joint=A.clone().addScaledVector(dir,along).addScaledVector(pole,Math.sqrt(Math.max(0,l1*l1-along*along)));
-   const turn=(bone,from,to)=>{const q=bone.getWorldQuaternion(new THREE.Quaternion()).premultiply(new THREE.Quaternion().setFromUnitVectors(from.normalize(),to.normalize()));bone.quaternion.copy(bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));root.updateMatrixWorld(true);};
-   turn(hip,B.clone().sub(A),joint.sub(A));turn(knee,foot.getWorldPosition(new THREE.Vector3()).sub(knee.getWorldPosition(new THREE.Vector3())),target.sub(knee.getWorldPosition(new THREE.Vector3())));
-   foot.quaternion.copy(foot.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(ankleRotation));root.updateMatrixWorld(true);
-  }
-  minima=measure();
- }
- const correction=.006-Math.min(...minima);if(!Number.isFinite(correction))return;
- root.position.y+=correction;root.updateMatrixWorld(true);
- // Sturdy non-uniform root scale can lift one shoe sole: level soles in
- // world space from their stored base positions (no accumulation).
- if(standing&&root.userData.chefShoes?.length===2){
-  const soles=root.userData.chefShoes.map(({mesh})=>{mesh.userData.basePos??=mesh.position.clone();mesh.position.copy(mesh.userData.basePos);return mesh;});
-  root.updateMatrixWorld(true);
-  const mins=soles.map(m=>new THREE.Box3().setFromObject(m).min.y);
-  soles.forEach((m,i)=>{const diff=mins[i]-.001;if(Math.abs(diff)<=.0005)return;
-   const q=m.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
-   const sc=m.parent.getWorldScale(new THREE.Vector3());
-   m.position.add(new THREE.Vector3(0,-diff,0).applyQuaternion(q).divide(sc));});
-  root.updateMatrixWorld(true);
- }
- for(let k=0;k<2;k++){const p=data.feet[k].getWorldPosition(new THREE.Vector3()),gap=minima[k]+correction;const shadow=data.shadows[k];shadow.visible=false;shadow.position.set(p.x,.016,p.z);}
- readOnlyState.liveGrounding??={};readOnlyState.liveGrounding[root===actorRoot?'p1':'p2']={animation:name,soleHeights:minima.map(y=>y+correction),correction};
 }
 async function loadEverything(){
  try{
@@ -1399,9 +1145,8 @@ function animate() {
   if (lab&&readOnlyState.loaded){stateTimer=stateTimer<=0?60:Math.max(0,stateTimer-delta);timerLabel.textContent=String(Math.ceil(stateTimer)).padStart(2,'0');}
   labRenderAge+=rawDelta;
   readOnlyState.cameraDistance=camera.position.z;
-  for(const shadow of liveContactShadows)shadow.visible=false;
-  if(!lab&&screen==='select')for(const rig of menuLineup){rig.root.userData.toolPose='idle';plantLiveFeet(rig.root,'idle');clearChefTools(rig.root,camera);}
-  if(mixer&&screen!=='title'){actorRoot.userData.toolPose=readOnlyState.currentAnimation;plantLiveFeet(actorRoot,readOnlyState.currentAnimation);clearChefTools(actorRoot,camera);if(!lab&&opponent){opponent.root.userData.toolPose=opponent.name;plantLiveFeet(opponent.root,opponent.name);clearChefTools(opponent.root,camera);}}
+  if(!lab&&screen==='select')for(const rig of menuLineup){}
+  if(mixer&&screen!=='title'){if(!lab&&opponent){}}
   if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='select'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='intro'){readOnlyState.introFrames++;readOnlyState.introRenderedCount=readOnlyState.countdown;}if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
   // Keep a short caption on screen for actual game frames, even when a slow
   // renderer spends its wall-clock lifetime before the next visible frame.
@@ -1481,7 +1226,7 @@ function ultimateTone(f){
 }
 class Rival {
  constructor(rig){Object.assign(this,{root:rig.root,mixer:rig.mixer,clips:rig.clips,move:0,guard:false,synergy:0,combo:0,lastImpact:-99,stage:-1,elapsed:0,duration:0,impacted:false,recovery:0,actions:0});this.root.visible=true;this.root.position.set(1.05,this.root.userData.floorY||0,0);this.root.rotation.x=0;this.root.rotation.z=0;this.root.rotation.y=-Math.PI/2;this.play('idle',true);}
- play(name,loop=false,seconds){const previous=this.active;this.name=name;this.active=this.mixer.clipAction(name==='dash'&&this.stepMode?this.root.userData.stepClips[-Math.sign(actorRoot.position.x-this.root.position.x)*this.stepDirection<0?0:1]:this.clips[name]);if(previous===this.active)this.active.stop();this.active.reset().setEffectiveWeight(1).setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);this.active.clampWhenFinished=!loop;this.active.setEffectiveTimeScale(seconds?this.active.getClip().duration/seconds:name==='ko'?this.clips[name].duration/1.25:1);if(previous&&previous!==this.active)this.active.crossFadeFrom(previous,['hit','block'].includes(name)?.045:['idle','walk'].includes(name)?.12:.065,false);this.active.play();this.mixer.update(0);}
+ play(name,loop=false,seconds){const previous=this.active;this.name=name;this.active=this.mixer.clipAction(name==='dash'&&this.stepMode?this.root.userData.stepClips?.[-Math.sign(actorRoot.position.x-this.root.position.x)*this.stepDirection<0?0:1]:this.clips[name]);if(previous===this.active)this.active.stop();this.active.reset().setEffectiveWeight(1).setLoop(loop?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:1);this.active.clampWhenFinished=!loop;this.active.setEffectiveTimeScale(seconds?this.active.getClip().duration/seconds:name==='ko'?this.clips[name].duration/1.25:1);if(previous&&previous!==this.active)this.active.crossFadeFrom(previous,['hit','block'].includes(name)?.045:['idle','walk'].includes(name)?.12:.065,false);this.active.play();this.mixer.update(0);}
  action(name){
   if(screen!=='fight'||roundEnded||this.stage>=0)return;
   const requestedSidestep=name==='sidestep';
