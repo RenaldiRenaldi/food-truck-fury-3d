@@ -1,0 +1,160 @@
+{
+  "whiffTest": {
+    "combo": 0,
+    "synergy": 0,
+    "spacing": 2.1
+  },
+  "results": [
+    {
+      "match": "taco vs ramen",
+      "rounds": [
+        {
+          "reason": "KO",
+          "winner": "Taco Titan WINS",
+          "wins": {
+            "p1": 1,
+            "p2": 0
+          }
+        },
+        {
+          "reason": "KO",
+          "winner": "Taco Titan WINS",
+          "wins": {
+            "p1": 2,
+            "p2": 0
+          }
+        }
+      ],
+      "dealt": 188,
+      "sfx": {
+        "whoosh": 48,
+        "punch": 45,
+        "block": 16,
+        "kick": 10,
+        "fall": 6
+      },
+      "gripAngleDeg": 0.000014713668590566475
+    },
+    {
+      "match": "kebab vs dessert",
+      "rounds": [
+        {
+          "reason": "KO",
+          "winner": "Kebab Knight WINS",
+          "wins": {
+            "p1": 1,
+            "p2": 0
+          }
+        },
+        {
+          "reason": "KO",
+          "winner": "Kebab Knight WINS",
+          "wins": {
+            "p1": 2,
+            "p2": 0
+          }
+        }
+      ],
+      "dealt": 177,
+      "sfx": {
+        "whoosh": 75,
+        "punch": 78,
+        "block": 23,
+        "kick": 17,
+        "fall": 12
+      },
+      "gripAngleDeg": 0.00006318501830013352
+    },
+    {
+      "match": "sashimi vs smoke",
+      "rounds": [
+        {
+          "reason": "KO",
+          "winner": "Sashimi Sensei WINS",
+          "wins": {
+            "p1": 1,
+            "p2": 0
+          }
+        },
+        {
+          "reason": "KO",
+          "winner": "Sashimi Sensei WINS",
+          "wins": {
+            "p1": 2,
+            "p2": 0
+          }
+        }
+      ],
+      "dealt": 235,
+      "sfx": {
+        "whoosh": 128,
+        "punch": 123,
+        "block": 35,
+        "kick": 27,
+        "fall": 18
+      },
+      "gripAngleDeg": 0.00003537756134643786
+    },
+    {
+      "match": "dessert vs taco",
+      "rounds": [
+        {
+          "reason": "KO",
+          "winner": "Dessert Duchess WINS",
+          "wins": {
+            "p1": 1,
+            "p2": 0
+          }
+        },
+        {
+          "reason": "KO",
+          "winner": "Dessert Duchess WINS",
+          "wins": {
+            "p1": 2,
+            "p2": 0
+          }
+        }
+      ],
+      "dealt": 212,
+      "sfx": {
+        "whoosh": 139,
+        "punch": 151,
+        "block": 35,
+        "kick": 38,
+        "fall": 24
+      },
+      "gripAngleDeg": 0.000012164402004367092
+    },
+    {
+      "match": "smoke vs sashimi",
+      "rounds": [
+        {
+          "reason": "KO",
+          "winner": "Smokehouse Sam WINS",
+          "wins": {
+            "p1": 1,
+            "p2": 0
+          }
+        },
+        {
+          "reason": "KO",
+          "winner": "Smokehouse Sam WINS",
+          "wins": {
+            "p1": 2,
+            "p2": 0
+          }
+        }
+      ],
+      "dealt": 190,
+      "sfx": {
+        "whoosh": 190,
+        "punch": 198,
+        "block": 44,
+        "kick": 44,
+        "fall": 30
+      },
+      "gripAngleDeg": 0.00008650964426328921
+    }
+  ],
+  "errors": []
+}

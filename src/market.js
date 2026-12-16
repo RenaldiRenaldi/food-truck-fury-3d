@@ -66,7 +66,7 @@ export function upgradeMarket(scene,box,lanterns=[]) {
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,y,z);scene.add(m);return m;
  };
  marketSign=sign('NIGHT MARKET',0,2.05,-3.4,'#ffbc79',2.1);
- sign('FOOD FESTIVAL',-4.6,2.68,-8.2,'#e5cba0',2.4);
+ sign('FOOD FESTIVAL',-4.2,2.68,-8.2,'#e5cba0',1.9);
  // Fine aggregate is baked once, with no visible paver grid or arena ring.
  const asphalt=document.createElement('canvas');asphalt.width=asphalt.height=512;
  const ctx=asphalt.getContext('2d');ctx.fillStyle='#90959b';ctx.fillRect(0,0,512,512);
@@ -110,7 +110,7 @@ export function upgradeMarket(scene,box,lanterns=[]) {
    box('street-facing-window-mullion',[.05,.94,.045],[x-side*1.81,y,z+dz],'#34414a');
   }
   box('street-facing-floor-band',[.12,.12,3.65],[x-side*1.73,2.5,z],'#a69c87');
-  sign(['STALL','COFFEE SHOP','GROCERY','NIGHT KITCHEN'][i%4],x,2.05,z+1.98,'#e3c28a',2.7);
+  sign(['TEA HOUSE','COFFEE SHOP','GROCERY','NIGHT KITCHEN'][i%4],x,2.05,z+1.98,'#e3c28a',2.2);
  }
  const cart=(x,z,index)=>{
   const red=index%2===0,color=red?'#b9553d':'#287f7c';
@@ -127,7 +127,7 @@ export function upgradeMarket(scene,box,lanterns=[]) {
    box('striped-valance',[2.65,.18,.05],[x,2.19,z+dz*.80],color);
    for(let j=0;j<9;j++)box('canopy-trim',[.14,.18,.057],[x-1.16+j*.29,2.19,z+dz*.80],'#e8dbb5');
   }
-  sign(['CHICKEN SATAY','HOT NOODLES','GRILLED TAKO','FRESH ICE'][index%4],x,1.84,z+.50,'#ffe2a6',1.85);
+  sign(['CHICKEN SATAY','HOT NOODLES','GRILLED TAKO','FRESH ICE'][index%4],x,1.84,z+.50,'#ffe2a6',1.45);
   for(let j=0;j<3;j++){
    cylinder('food-bowl',.105,.09,x-.57+j*.43,1.105,z+.28,'#efe1bf');
    cylinder('bowl-food',.083,.016,x-.57+j*.43,1.16,z+.28,'#c28b45');

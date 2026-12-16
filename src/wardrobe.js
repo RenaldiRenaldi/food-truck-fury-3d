@@ -35,7 +35,7 @@ export function dressChef(root, skin, fighter) {
     m.roughness=/skin|face|head/i.test(m.name)?.64:.86;m.metalness=/trim|button/i.test(m.name)?.18:0;
     // Keep each chef's jacket legible in the small phone fight and portrait views.
     if(/Chef woven jacket/i.test(m.name)){
-      const palette={taco:'#f4efdf',ramen:'#efede3',kebab:'#e9e6dc',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'};
+      const palette={taco:'#f4efdf',ramen:'#efede3',kebab:'#d9cdb2',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'};
       m.color.set(palette[fighter.id]||fighter.color);m.emissive.set(palette[fighter.id]||fighter.color);m.emissiveIntensity=.045;
     }
     return m;
@@ -75,11 +75,11 @@ export function dressChef(root, skin, fighter) {
      // column, so only the legs fall inside the mask below the waist).
      const ramenSkin=/skin/i.test(mat.name)&&!/face|head/i.test(mat.name);
      if(/skin|face|head|hair|eye|opacity|helmet|equipment|knife/i.test(mat.name)&&!ramenSkin)continue;
-     const apron={taco:'#b88725',ramen:'#9f252c',kebab:'#e4e1d5',dessert:'#ca3353',sashimi:'#1c304f',smoke:'#65432d'}[fighter.id];
+     const apron={taco:'#b88725',ramen:'#9f252c',kebab:'#8a6b3a',dessert:'#ca3353',sashimi:'#1c304f',smoke:'#65432d'}[fighter.id];
      // The print is evaluated in bind coordinates on the existing weighted cloth,
      // so apron, collar and buttons move with the body rather than float in front.
      mat.onBeforeCompile=shader=>{
-      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#efede3',kebab:'#e9e6dc',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
+      shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#efede3',kebab:'#d9cdb2',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
       // Proper trouser colours per chef (Rey 16 Dec): never skin-toned, never
       // flat black; shoes get their own clear colour + pale sole below.
       shader.uniforms.trouserColor={value:new THREE.Color({taco:'#31594f',ramen:'#2c4a7c',kebab:'#ddd2ba',dessert:'#7a4468',sashimi:'#3a4c6e',smoke:'#6b5138'}[fighter.id])};
@@ -198,17 +198,17 @@ export function dressChef(root, skin, fighter) {
  // Culinary tools are closed profiled meshes, with the grip at the socket.
  // Socket axes are fitted once in the native rest pose; animation owns the hand.
  const chefTools=[];root.userData.chefTools=chefTools;
- const steel=detailMaterial('#9ca8ae',.32,.78),wood=detailMaterial('#60402b',.66),dark=detailMaterial('#41484b',.48,.5);
+ const steel=detailMaterial('#c7d3da',.24,.85),wood=detailMaterial('#7a4a28',.6),dark=detailMaterial('#41484b',.48,.5);
  function tool(side,name){
   const hand=bone(side+'Hand'),wrist=hand.getWorldPosition(new THREE.Vector3());
   const socket=piece(hand,new THREE.BufferGeometry(),dark,wrist);socket.name=name;chefTools.push(socket);
   // Grip lies across the palm, beyond the wrist rather than through the forearm.
-  socket.position.copy(hand.worldToLocal(wrist.clone().add(new THREE.Vector3(side==='Right'?-.04:.04,-.018,.035))));
+  socket.position.copy(hand.worldToLocal(wrist.clone().add(new THREE.Vector3(side==='Right'?-.075:.075,-.03,.055))));
   if(side==='Right')socket.rotateZ(Math.PI);
   return socket;
  }
  function part(parent,geo,mat,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;}
- function grip(parent,length=.17){part(parent,new THREE.CylinderGeometry(.018,.021,length,12),wood,0,length*.15,0);for(let i=0;i<3;i++)part(parent,new THREE.TorusGeometry(.02,.002,5,12),steel,0,-length*.18+i*.028,0).rotation.x=Math.PI/2;}
+ function grip(parent,length=.27){part(parent,new THREE.CylinderGeometry(.024,.027,length,14),wood,0,0,0);for(let i=0;i<4;i++)part(parent,new THREE.TorusGeometry(.027,.0035,6,14),dark,0,-length*.32+i*.045,0).rotation.x=Math.PI/2;part(parent,new THREE.SphereGeometry(.034,12,10),dark,0,-length/2-.012,0);part(parent,new THREE.CylinderGeometry(.045,.045,.018,18),steel,0,length/2+.008,0);}
  function blade(parent,points,depth=.012,mat=steel){const shape=new THREE.Shape();points.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:1,steps:1});geo.translate(0,0,-depth/2);return part(parent,geo,mat);}
  function bowl(parent,radius,depth,y,mat){
   const profile=[];for(let i=0;i<=16;i++){const a=i/16*Math.PI/2;profile.push(new THREE.Vector2(Math.sin(a)*radius,depth*(1-Math.cos(a))));}
@@ -217,26 +217,26 @@ export function dressChef(root, skin, fighter) {
  }
  if(fighter.id==='taco'){
   // Spatula only, in the striking (left jab/launch) hand — no wok.
-  const spatula=tool('Left','Taco spatula');spatula.userData.tipY=.68;grip(spatula);part(spatula,new THREE.CylinderGeometry(.010,.010,.28,10),steel,0,.21,0);
-  blade(spatula,[[-.036,.34],[-.09,.58],[-.08,.68],[.08,.68],[.09,.58],[.036,.34]],.012);
+  const spatula=tool('Left','Taco spatula');spatula.userData.tipY=.74;grip(spatula);part(spatula,new THREE.CylinderGeometry(.013,.013,.24,10),steel,0,.26,0);
+  blade(spatula,[[-.04,.37],[-.10,.62],[-.09,.74],[.09,.74],[.10,.62],[.04,.37]],.014);
+  for(const sx of [-.045,0,.045])part(spatula,new THREE.BoxGeometry(.016,.20,.004),dark,sx,.56,.009);
  }
  if(fighter.id==='ramen'){
-  const spoon=tool('Left','Ramen oversized spoon');spoon.userData.tipY=.62;grip(spoon,.20);part(spoon,new THREE.CylinderGeometry(.015,.018,.38,12),steel,0,.28,0);bowl(spoon,.088,.05,.60,steel).scale.z=1.55;
+  const spoon=tool('Left','Ramen ladle');spoon.userData.tipY=.68;grip(spoon);part(spoon,new THREE.CylinderGeometry(.014,.017,.34,12),steel,0,.30,0);bowl(spoon,.068,.045,.66,steel).scale.z=1.35;
  }
  if(fighter.id==='kebab'){
-  const skewer=tool('Left','Kebab flat skewer');skewer.userData.tipY=.99;grip(skewer,.19);blade(skewer,[[-.016,.12],[-.016,.87],[0,.99],[.016,.87],[.016,.12]],.009);
-  part(skewer,new THREE.TorusGeometry(.031,.006,8,16),steel,0,-.11,0);
+  const skewer=tool('Left','Kebab skewer');skewer.userData.tipY=.92;grip(skewer);blade(skewer,[[-.011,.15],[-.011,.82],[0,.92],[.011,.82],[.011,.15]],.008);
+  for(let i=0;i<4;i++){const cube=part(skewer,new THREE.BoxGeometry(.075,.075,.075),detailMaterial(i%2?'#8a4b26':'#a85f30',.75),0,.38+i*.13,0);cube.rotation.y=i*.5;cube.rotation.z=.12;}
  }
  // Dessert fights bare-handed: no piping bag, no tool socket.
  if(fighter.id==='sashimi'){
-  const knife=tool('Left','Sashimi yanagiba');knife.userData.tipY=.72;grip(knife,.17);blade(knife,[[-.018,.105],[-.017,.61],[-.006,.72],[.026,.62],[.029,.11]],.009);
-  part(knife,new THREE.CylinderGeometry(.029,.029,.016,16),dark,0,.11,0);
+  const knife=tool('Left','Sashimi yanagiba');knife.userData.tipY=.78;grip(knife);blade(knife,[[-.018,.16],[-.017,.66],[-.006,.78],[.026,.68],[.029,.17]],.009);
  }
  if(fighter.id==='smoke')for(const side of ['Right','Left']){
-  const cleaver=tool(side,'Sam '+side+' meat cleaver');cleaver.userData.tipY=.42;grip(cleaver,.18);
-  blade(cleaver,[[-.023,.10],[-.028,.40],[.17,.40],[.18,.14],[.13,.11]],.018);
+  const cleaver=tool(side,'Sam '+side+' meat cleaver');cleaver.userData.tipY=.50;grip(cleaver);
+  blade(cleaver,[[-.023,.17],[-.028,.48],[.17,.48],[.18,.21],[.13,.18]],.018);
   // Dark pin and brass rivets give the broad butcher blade a visible scale.
-  part(cleaver,new THREE.CylinderGeometry(.009,.009,.022,12),dark,.13,.36,.001).rotation.x=Math.PI/2;
+  part(cleaver,new THREE.CylinderGeometry(.009,.009,.022,12),dark,.13,.43,.001).rotation.x=Math.PI/2;
   for(const y of [-.045,.015,.065])part(cleaver,new THREE.SphereGeometry(.005,8,6),steel,0,y,.019);
  }
  // Jackets are fitted skinned surfaces authored in Blender, sharing the body weights.

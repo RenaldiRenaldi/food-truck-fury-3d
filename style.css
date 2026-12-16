@@ -82,7 +82,7 @@ body.touch #sound,body:not(.touch) #sound{top:auto;bottom:12px;min-height:32px;h
 #combat-hud,#p2-meter{background:#111521e6;padding:4px 6px;border-radius:4px;text-shadow:0 1px 2px #000}
 
 /* Round calls occupy the combat picture, then clear on the wall clock. */
-#status.round-call{top:46%;width:100%;max-width:100%;font-size:clamp(56px,10vw,116px);line-height:1;font-style:italic;letter-spacing:-.055em;color:#fff0bf;-webkit-text-stroke:1px #b25737;text-shadow:0 5px 0 #8b263d,0 0 26px #fd8b3766;pointer-events:none}
+#status.round-call{top:34%;width:100%;max-width:100%;font-size:clamp(40px,7vw,80px);line-height:1;font-style:italic;letter-spacing:-.055em;color:#fff0bf;-webkit-text-stroke:1px #b25737;text-shadow:0 5px 0 #8b263d,0 0 26px #fd8b3766;pointer-events:none}
 #result-panel{position:absolute;right:3%;bottom:8%;padding:16px 24px;background:linear-gradient(100deg,#22152aeb,#22152a99);text-align:right;max-width:90%}
 #result-title{font-size:clamp(40px,7vw,78px);margin:6px 0;color:#ffda83;font-style:italic;letter-spacing:-.05em}
 body:not(.in-menu) #menu:has(#result-panel:not([hidden])){background:transparent;backdrop-filter:none}
@@ -156,7 +156,7 @@ body:not(.in-menu) #combat-hud{top:auto;bottom:36px;left:3%;right:auto;font-size
 body:not(.in-menu) #p2-meter{top:auto;bottom:5px;right:auto;left:3%;font-size:12px;padding:8px 10px}
 body:not(.in-menu) #combat-readout{top:auto;bottom:104px;left:3%;font-size:22px}
 body:not(.in-menu) #back-menu{top:auto;bottom:12px;right:100px;font-size:12px}
-body:not(.in-menu) #controls-hint{display:none}
+body:not(.in-menu) #controls-hint{display:block;bottom:17%;left:36%;right:14%;font-size:clamp(6px,.72vw,9px);opacity:.85}
 body:not(.in-menu) #local-note{display:none}
 body:has(#result-panel:not([hidden])) #menu{align-items:start;padding-top:16px;background:transparent}
 body:has(#result-panel:not([hidden])) #result-panel{position:absolute;top:12px;bottom:auto;right:auto;left:50%;transform:translateX(-50%);width:max-content;padding:10px 20px;max-width:94%;text-align:center;background:#1b142ce8}
