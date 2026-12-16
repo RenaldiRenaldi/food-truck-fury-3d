@@ -12,6 +12,10 @@ export function dressChef(root, skin, fighter) {
    o.material=ms.map(m=>{
     m=m.clone();
     if(/m002_opacity/.test(m.name)){m.visible=false;}
+    // Taco/Ramen trousers read two-tone (dark thighs, pale shins) from the
+    // source models' baked AO multiplying the trouser paint; drop it so the
+    // long trousers are one even colour hip to shoe (Rey 16 Dec).
+    if((fighter.id==='taco'||fighter.id==='ramen')&&/_body/i.test(m.name)){m.aoMap=null;m.lightMap=null;}
 
     // Replace Kebab's stunt-costume camouflage trousers with clean chef whites.
     if(fighter.id==='kebab'&&/trousers/i.test(o.name)){
@@ -78,7 +82,7 @@ export function dressChef(root, skin, fighter) {
       shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#efede3',kebab:'#e9e6dc',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
       // Proper trouser colours per chef (Rey 16 Dec): never skin-toned, never
       // flat black; shoes get their own clear colour + pale sole below.
-      shader.uniforms.trouserColor={value:new THREE.Color({taco:'#6b5138',ramen:'#34486e',kebab:'#ddd2ba',dessert:'#7a4468',sashimi:'#3a4c6e',smoke:'#6b5138'}[fighter.id])};
+      shader.uniforms.trouserColor={value:new THREE.Color({taco:'#31594f',ramen:'#2c4a7c',kebab:'#ddd2ba',dessert:'#7a4468',sashimi:'#3a4c6e',smoke:'#6b5138'}[fighter.id])};
       shader.uniforms.shoeColor={value:new THREE.Color({taco:'#3a2a1c',ramen:'#22262e',kebab:'#6b4a2a',dessert:'#7a2438',sashimi:'#26262c',smoke:'#2e2118'}[fighter.id])};
       shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;varying vec3 chefBind;varying float clothMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;');
       shader.fragmentShader='varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 trouserColor;uniform vec3 shoeColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -90,7 +94,7 @@ export function dressChef(root, skin, fighter) {
        diffuseColor.rgb=mix(diffuseColor.rgb,shoeColor,shoe);
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.78,.7),step(c.y,.022)*mask);
        // Colour lies on the original weighted garment: no floating apron panel.
-       float waist=step(${fighter.id==='ramen'?'.50':'.36'},c.y)*step(c.y,.56)*step(centre,.175);
+       float waist=step(${fighter.id==='ramen'?'.50':fighter.id==='taco'?'.455':'.36'},c.y)*step(c.y,.56)*step(centre,.175);
        float bib=step(.55,c.y)*step(c.y,.73)*step(centre,.115);
        float straps=step(.70,c.y)*step(c.y,.82)*step(abs(centre-.105),.018);
        float belt=step(abs(c.y-.555),.014)*step(centre,.24);
@@ -102,7 +106,7 @@ export function dressChef(root, skin, fighter) {
        float seam=step(abs(centre-.162),.004)*waist+step(abs(c.y-.375),.003)*waist;
        vec3 trim=${fighter.id==='kebab'?'vec3(.65,.48,.15)':fighter.id==='taco'?'vec3(.65,.13,.08)':'apronColor*.65'};
        diffuseColor.rgb=mix(diffuseColor.rgb,trim,min(1.0,seam)*front*mask);
-       float pocket=step(centre,.09)*step(.40,c.y)*step(c.y,.49)*front*mask;
+       float pocket=step(centre,.09)*step(${['taco','ramen'].includes(fighter.id)?'.455':'.40'},c.y)*step(c.y,.49)*front*mask;
        diffuseColor.rgb=mix(diffuseColor.rgb,apronColor*.86,pocket);
        float pocketSeam=step(abs(c.y-.49),.003)*step(centre,.09)*front*mask;
        diffuseColor.rgb=mix(diffuseColor.rgb,trim,pocketSeam);

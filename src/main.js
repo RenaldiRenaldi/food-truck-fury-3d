@@ -876,7 +876,12 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
     {p:1,off:[.24,.14,.3],dir:[0,.75,.65],shy:.02}]},
    launch:{hand:'left',keys:[ // overhead chop
     {p:0,off:[.28,.18,.34],dir:[.2,.9,.3],shy:.02},
-    {p:.28,off:[.18,.78,-.16],dir:[-.1,1,-.35],shy:.1},
+    // Sashimi's long yanagiba hid behind his head on the generic chop
+    // windup (Rey 16 Dec): raise it out to his left and forward instead,
+    // blade up-forward beside the head, never behind it.
+    fighter.id==='sashimi'
+     ?{p:.28,off:[.42,.72,.22],dir:[.38,1,.5],shy:.1}
+     :{p:.28,off:[.18,.78,-.16],dir:[-.1,1,-.35],shy:.1},
     {p:.48,off:[.02,.12,.66],dir:[0,-.25,.95],shy:-.07},
     {p:.7,off:[-.12,-.58,.42],dir:[-.15,-.85,.4],shy:-.1},
     {p:1,off:[.28,.18,.34],dir:[.2,.9,.3],shy:.02}]}
