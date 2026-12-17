@@ -23,7 +23,7 @@ function setHealth(bar,ghost,pct){bar.style.width=pct+'%';if(ghost)ghost.style.w
 const timerLabel = document.querySelector('#timer');
 const soundButton = document.querySelector('#sound');
 const clock = new THREE.Clock();
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, stencil: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1); // adaptive scaler raises it only when FPS proves headroom
 renderer.shadowMap.enabled = false;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -102,7 +102,7 @@ const readOnlyState = {
 };
 window.__og = Object.freeze({ get state() { return Object.freeze({ ...readOnlyState, position: Object.freeze({ ...readOnlyState.position }), loadedAnimations: Object.freeze([...readOnlyState.loadedAnimations]) }); } });
 
-let actorRoot, mixer, clips = {}, activeAction, soundEnabled = false, audioContext, music, musicGainNode, masterGain, masterVolume=.8, sounds = {}, audioUnlocked = false, soundPreference = true, crowdSource, crowdGain;
+let actorRoot, mixer, clips = {}, clipList = [], activeAction, soundEnabled = false, audioContext, music, musicGainNode, masterGain, masterVolume=.8, sounds = {}, audioUnlocked = false, soundPreference = true, crowdSource, crowdGain;
 const DIFFICULTY={EASY:{clock:1.05,guard:.18,react:.15,damage:.45,pool:['punch','punch','launch','roundhouse']},NORMAL:{clock:.40,guard:.47,react:.58,damage:.92,pool:['cross','punch','launch','frontKick','throw','cross','roundhouse']},HARD:{clock:.31,guard:.56,react:.72,damage:1.0,pool:['cross','launch','frontKick','roundhouse','throw','punch','cross']}};
 let cpuDifficulty=localStorage.getItem('ftf-difficulty')||'NORMAL';if(!DIFFICULTY[cpuDifficulty])cpuDifficulty='NORMAL';
 // Ladder: five chefs in rising difficulty, then Boss Smokehouse Sam (mirror
@@ -400,16 +400,19 @@ let gameTime=0, stopRemaining=0, shake=0, cinematic=0, facing=1, turnFrom=Math.P
 let stepDistance=0, lastStepAt=0;
 const events=[];
 let eventSerial=0;
-function record(type,name) { events.push({id:++eventSerial,type,name,time:+gameTime.toFixed(3),wall:performance.now()}); if(events.length>160) events.shift(); }
+function record(type,name) { events.push({id:++eventSerial,type,name,time:+gameTime.toFixed(3),wall:performance.now()}); if(events.length>160) events.shift(); readOnlyState.events=events.map(e=>({...e})); }
 function recordStop(step) { const time=activeAction?.time; readOnlyState.stopSamples=(readOnlyState.stopSamples||0)+1; readOnlyState.stopTimeDrift=Math.max(readOnlyState.stopTimeDrift||0,Math.abs(time-readOnlyState.stoppedAnimationTime)); readOnlyState.stoppedSeconds=(readOnlyState.stoppedSeconds||0)+step; readOnlyState.stoppedAnimationTime=activeAction?.time; }
+const meterEls={synergy:document.querySelector('#synergy'),label:document.querySelector('#combat-hud > span'),combo:document.querySelector('#combo'),ult:document.querySelector('#ult-ready'),p2:document.querySelector('#p2-meter'),readout:document.querySelector('#combat-readout'),flash:document.querySelector('#impact-flash')};
+const meterCache={};
+function setText(el,key,text){if(meterCache[key]!==text){meterCache[key]=text;el.textContent=text;}}
 function updateMeter() {
  if(combo>records.bestCombo){records.bestCombo=combo;saveRecords();}
  ready=ready || synergy>=100 || combo>=10;
- document.querySelector('#synergy').style.width=synergy+'%';
- document.querySelector('#combat-hud > span').textContent='P1 SYNERGY '+Math.round(synergy)+'%';
- document.querySelector('#combo').textContent='COMBO x'+combo;
- document.querySelector('#ult-ready').textContent=ready?'P1 ULT READY':'P1 ULT LOCKED';
- Object.assign(readOnlyState,{synergy,combo,ultReady:ready,queueLength:pendingAttack?1:0,ultimateStage,ultimateActive:ultimateStage>=0,gameTime,events:events.map(e=>({...e})),facing,yaw:actorRoot?.rotation.y,hitStop:stopRemaining,cinematic,shake,cameraDistance:camera.position.z});
+ const syn=Math.round(synergy);
+ if(meterCache.synergy!==syn){meterCache.synergy=syn;meterEls.synergy.style.width=syn+'%';setText(meterEls.label,'label','P1 SYNERGY '+syn+'%');}
+ setText(meterEls.combo,'combo','COMBO x'+combo);
+ setText(meterEls.ult,'ult',ready?'P1 ULT READY':'P1 ULT LOCKED');
+ Object.assign(readOnlyState,{synergy,combo,ultReady:ready,queueLength:pendingAttack?1:0,ultimateStage,ultimateActive:ultimateStage>=0,gameTime,facing,yaw:actorRoot?.rotation.y,hitStop:stopRemaining,cinematic,shake,cameraDistance:camera.position.z});
 }
 function action(name) {
  dismissTutorial();
@@ -1034,8 +1037,10 @@ async function loadEverything(){
     const root=await fbxLoader.loadAsync('assets/models/animations/'+file+'.fbx');root.updateMatrixWorld(true);
     const bones=[];root.traverse(o=>{if(o.isBone)bones.push(o);});root.skeleton=new THREE.Skeleton(bones);return[key,{root,skeleton:root.skeleton}];
   }));
-  const jobs=activeRoster.map(async(f,i)=>{
+  const yieldFrame=()=>new Promise(r=>setTimeout(r,0));
+  for(let i=0;i<activeRoster.length;i++){const f=activeRoster[i];
     const model=await modelJobs[i];
+    await yieldFrame();
     modelPortraits[i]=renderStaticPortrait(model.scene,f);
     readOnlyState.modelsReady+=1;updateLoadingGate();
     if(readOnlyState.modelsReady===1){readOnlyState.firstModelVisibleMs=Math.round(performance.now()-titleShownAt);modeButtons.forEach(button=>{button.disabled=false;});}
@@ -1049,9 +1054,9 @@ async function loadEverything(){
     }
     rig.mixer.addEventListener('finished',({action:done})=>{if(rig.mixer===mixer&&done===activeAction){if(readOnlyState.phase==='ko'){koHold=lab?.9:0;playSound('fall');return;}readOnlyState.clipFinished=true;}});
     if(pendingMatch&&selected.every(fighter=>rigs[roster.indexOf(fighter)])){pendingMatch=false;startMatch();}
-    await new Promise(requestAnimationFrame);
-  });
-  await Promise.all(jobs); // audio keeps decoding in background; never blocks fighters
+    await yieldFrame();
+  }
+  // audio keeps decoding in background; never blocks fighters
 
   readOnlyState.loaded=true;
   readOnlyState.roster=rigs.filter(Boolean).map(r=>({id:r.fighter.id,bones:r.bones,clips:Object.keys(r.clips).length,chef:r.root.userData.chef}));
@@ -1082,20 +1087,19 @@ function updateLoadingGate(){
 const _grip={handPos:new THREE.Vector3(),elbowPos:new THREE.Vector3(),forearm:new THREE.Vector3(),toolDir:new THREE.Vector3(),tip:new THREE.Vector3(),q:new THREE.Quaternion(),world:new THREE.Quaternion(),elbowQ:new THREE.Quaternion()};
 function alignWeaponGrips(root){
  const tools=root?.userData?.chefTools;if(!tools?.length)return 0;
- root.updateMatrixWorld(true);let worst=0;
+ let worst=0;
  for(const tool of tools){
   const hand=tool.parent,elbow=hand?.parent;if(!hand||!elbow)continue;
-  for(let pass=0;pass<2;pass++){
-   hand.getWorldPosition(_grip.handPos);elbow.getWorldPosition(_grip.elbowPos);
-   _grip.forearm.copy(_grip.handPos).sub(_grip.elbowPos).normalize();
-   _grip.tip.set(0,tool.userData.tipY||.5,0);tool.localToWorld(_grip.tip);
-   _grip.toolDir.copy(_grip.tip).sub(_grip.handPos).normalize();
-   _grip.q.setFromUnitVectors(_grip.toolDir,_grip.forearm);
-   hand.getWorldQuaternion(_grip.world);_grip.world.premultiply(_grip.q);
-   elbow.getWorldQuaternion(_grip.elbowQ);
-   hand.quaternion.copy(_grip.elbowQ.invert().multiply(_grip.world));
-   root.updateMatrixWorld(true);
-  }
+  hand.updateWorldMatrix(true,true);
+  hand.getWorldPosition(_grip.handPos);elbow.getWorldPosition(_grip.elbowPos);
+  _grip.forearm.copy(_grip.handPos).sub(_grip.elbowPos).normalize();
+  _grip.tip.set(0,tool.userData.tipY||.5,0);tool.localToWorld(_grip.tip);
+  _grip.toolDir.copy(_grip.tip).sub(_grip.handPos).normalize();
+  _grip.q.setFromUnitVectors(_grip.toolDir,_grip.forearm);
+  hand.getWorldQuaternion(_grip.world);_grip.world.premultiply(_grip.q);
+  elbow.getWorldQuaternion(_grip.elbowQ);
+  hand.quaternion.copy(_grip.elbowQ.invert().multiply(_grip.world));
+  hand.updateWorldMatrix(false,true);
   hand.getWorldPosition(_grip.handPos);elbow.getWorldPosition(_grip.elbowPos);
   _grip.forearm.copy(_grip.handPos).sub(_grip.elbowPos).normalize();
   _grip.tip.set(0,tool.userData.tipY||.5,0);tool.localToWorld(_grip.tip);
@@ -1156,7 +1160,7 @@ function renderStaticPortrait(sourceRoot,fighter){
  const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(176,176,false);renderer.render(portraitScene,cam);
  const image=canvas.toDataURL('image/png');resize();renderer.shadowMap.enabled=shadows;portraitScene.clear();return image;
 }
-function usePlayer(rig){actorRoot=rig.root;mixer=rig.mixer;clips=rig.clips;actorRoot.visible=true;actorRoot.rotation.y=Math.PI/2;activeAction=null;}
+function usePlayer(rig){actorRoot=rig.root;mixer=rig.mixer;clips=rig.clips;clipList=Object.values(clips);actorRoot.visible=true;actorRoot.rotation.y=Math.PI/2;activeAction=null;}
 loadEverything();
 
 const fxCanvas=document.createElement('canvas');fxCanvas.id='combat-fx';
@@ -1170,7 +1174,10 @@ function spawnBurst(point,ultimate) {
 function screenPoint(point) {
  const v=point.clone().project(camera);return {x:(v.x+1)*fxCanvas.width/2,y:(1-v.y)*fxCanvas.height/2};
 }
+let fxDirty=false;
 function updateBursts(dt) {
+ if(!bursts.length&&flashRemaining<=0&&ultimateStage<0){if(fxDirty){fx.clearRect(0,0,fxCanvas.width,fxCanvas.height);fxDirty=false;readOnlyState.burstVisible=false;}return;}
+ fxDirty=true;
  const w=canvas.clientWidth,h=canvas.clientHeight;
  if(fxCanvas.width!==w||fxCanvas.height!==h){fxCanvas.width=w;fxCanvas.height=h;}
  fx.clearRect(0,0,w,h);
@@ -1215,7 +1222,7 @@ function updateBursts(dt) {
   fx.restore();
  }
  if(ultimateStage>=0||bursts.some(b=>b.ultimate)){fx.fillStyle='#050504';fx.fillRect(0,0,w,h*.065);fx.fillRect(0,h*.935,w,h*.065);}
- const flash=document.querySelector('#impact-flash');flashRemaining=Math.max(0,flashRemaining-dt);if(flashRemaining===0&&!bursts.some(b=>b.ultimate&&b.age===0))flash.style.opacity='0';
+ const flash=meterEls.flash;flashRemaining=Math.max(0,flashRemaining-dt);if(flashRemaining===0&&!bursts.some(b=>b.ultimate&&b.age===0))flash.style.opacity='0';
  readOnlyState.burstVisible=bursts.length>0;readOnlyState.ultimateBurstVisible=bursts.some(b=>b.ultimate);readOnlyState.fireVisible=false;
  readOnlyState.finisherEffects=readOnlyState.ultimateBurstVisible?['impact-sparks','banner','crowd','letterbox']:[];
 }
@@ -1241,7 +1248,7 @@ function updateSimulation(delta) {
     let simDelta=0;
     let remaining=delta;
     for(;remaining>0;) {
-      const wallStep=Math.min(1/120,remaining);remaining-=wallStep;
+      const wallStep=Math.min(1/60,remaining);remaining-=wallStep;
       const step=wallStep*(slowRemaining>0?.35:1);
       readOnlyState.simulationScale=slowRemaining>0?.35:1;
       if(stopRemaining>0) {
@@ -1264,15 +1271,15 @@ function updateSimulation(delta) {
       if(running && !impacted && attackSpec[running] && activeAction.time/activeAction.getClip().duration>=attackSpec[running].at) {impacted=true;impact();}
       if(running && readOnlyState.clipFinished) {completeAction();}
     }
-    for (const clip of Object.values(clips)) { const old = mixer.existingAction(clip); if (old && old !== activeAction && old.getEffectiveWeight() < .001) old.stop(); }
+    for (const clip of clipList) { const old = mixer.existingAction(clip); if (old && old !== activeAction && old.getEffectiveWeight() < .001) old.stop(); }
     // A charged ULT stays latched until use, including on slow renderers.
-    if(performance.now()>readoutUntil)document.querySelector('#combat-readout').textContent='';
+    if(performance.now()>readoutUntil&&meterEls.readout.textContent)meterEls.readout.textContent='';
     if(combo && !ready && ultimateStage<0 && gameTime-lastImpact>1.6) combo=0;
     updateMeter();
     readOnlyState.animationTime = Number((activeAction ? activeAction.time : 0).toFixed(3));
     readOnlyState.animationDuration = activeAction ? activeAction.getClip().duration : 0;
     readOnlyState.renderFrames = renderer.info.render.frame;
-    readOnlyState.triangles = renderer.info.render.triangles;
+    readOnlyState.triangles = renderer.info.render.triangles;readOnlyState.drawCalls = renderer.info.render.calls;
     if (walkDirection && readOnlyState.phase === 'play' && !guardHeld && ['walk', 'idle'].includes(readOnlyState.currentAnimation)) {
       actorRoot.position.x = THREE.MathUtils.clamp(actorRoot.position.x + walkDirection * simDelta * (lab?1.38:selected[0].speed*1.45), -arenaLimit, arenaLimit);
       if (readOnlyState.currentAnimation !== 'walk') playAnimation('walk', true);
@@ -1308,10 +1315,10 @@ function updateSimulation(delta) {
     if(!lab){
      const dx=opponent.root.position.x-actorRoot.position.x;if(Math.abs(dx)<contactDistance){const shift=(contactDistance-Math.abs(dx))*.5*(Math.sign(dx)||1);actorRoot.position.x-=shift;opponent.root.position.x+=shift;}
      actorRoot.position.x=THREE.MathUtils.clamp(actorRoot.position.x,-arenaLimit,arenaLimit);opponent.root.position.x=THREE.MathUtils.clamp(opponent.root.position.x,-arenaLimit,arenaLimit);
-     stateTimer=Math.max(0,stateTimer-delta);timerLabel.textContent=String(Math.ceil(stateTimer)).padStart(2,'0');
+     stateTimer=Math.max(0,stateTimer-delta);setText(timerLabel,'timer',String(Math.ceil(stateTimer)).padStart(2,'0'));
      readOnlyState.opponent={name:selected[1].name,x:opponent.root.position.x,z:opponent.root.position.z,guard:opponent.guard,animation:opponent.name,time:opponent.active.time,hp:enemyHealth,synergy:opponent.synergy,combo:opponent.combo,ultReady:opponent.synergy>=100||opponent.combo>=10};
      readOnlyState.mode=mode;readOnlyState.screen=screen;
-     document.querySelector('#p2-meter').textContent=`P2 SYNERGY ${Math.round(opponent.synergy)}% · COMBO x${opponent.combo} · ${opponent.synergy>=100||opponent.combo>=10?'ULT READY':'ULT LOCKED'}`;
+     setText(meterEls.p2,'p2',`P2 SYNERGY ${Math.round(opponent.synergy)}% · COMBO x${opponent.combo} · ${opponent.synergy>=100||opponent.combo>=10?'ULT READY':'ULT LOCKED'}`);
      if((currentHealth<=0||enemyHealth<=0||stateTimer<=0)&&ultimateStage<0&&opponent.stage<0){screen='finish';depthRail.hidden=true;readOnlyState.screen=screen;finishFrames=0;finishRemaining=4.2;releaseControls();const timeUp=stateTimer<=0&&currentHealth>0&&enemyHealth>0;announce(timeUp?'TIME UP':'K.O.',4100);record('round',timeUp?'time':'ko');triggerCrowdReaction('ko');const loser=currentHealth<=0?actorRoot:opponent.root;bursts.length=0;if(!timeUp){const point=new THREE.Vector3(loser.position.x,.3,loser.position.z);bursts.push({point,age:0,fresh:true,contact:true,knockout:true,owner:loser,fighter:loser===actorRoot?selected[0]:selected[1]});playSound('punch');playSound('fall');}if(currentHealth<=0)playAnimation('ko');else if(timeUp)playAnimation('idle',true);if(enemyHealth<=0)opponent.play('ko');else if(timeUp)opponent.play('idle',true);}
     }
     readOnlyState.playerHealth = currentHealth; readOnlyState.rivalHealth = enemyHealth;
@@ -1338,16 +1345,23 @@ for(const event of ['keydown','pointerdown'])document.addEventListener(event,()=
 document.querySelector('#pause-dialog').addEventListener('close',()=>{paused=false;readOnlyState.paused=false;releaseControls();simulationWall=performance.now();});
 document.querySelector('#resume-game').addEventListener('click',()=>document.querySelector('#pause-dialog').close());
 document.querySelector('#pause-menu').addEventListener('click',()=>{document.querySelector('#pause-dialog').close();showTitle();});
-let simulationWall=performance.now();
+let simulationWall=performance.now(),simAccumulator=0;const perfEma={simMs:0,renderMs:0,simSteps:0};
+const SIM_STEP=1/60;
 function advanceSimulation() {
- const now=performance.now(),dt=Math.min((now-simulationWall)/1000,.1);
+ const now=performance.now(),dt=Math.min((now-simulationWall)/1000,.2);
  simulationWall=now;
- updateSimulation(dt);
- followGroundShadows();
+ if(document.hidden||paused){simAccumulator=0;return;}
+ simAccumulator+=dt;
+ let steps=0;
+ const simStart=performance.now();while(simAccumulator>=SIM_STEP&&steps<12){updateSimulation(SIM_STEP);simAccumulator-=SIM_STEP;steps++;}if(steps){perfEma.simMs=perfEma.simMs*.9+(performance.now()-simStart)*.1;perfEma.simSteps=steps;readOnlyState.perf={simMs:+perfEma.simMs.toFixed(2),renderMs:+perfEma.renderMs.toFixed(2),simSteps:steps};}
+ if(steps===12)simAccumulator=0; // drop backlog: slow frames never queue input delay
+ if(steps)followGroundShadows();
 }
-// Keep elapsed time even when a slow render delays a timer. Flush the old action
-// before an input restart so pre-press time is never applied to the new clip.
-setInterval(()=>{advanceSimulation();if(!document.hidden)padInput.poll();},1000/120);
+// Fixed 60Hz simulation on its own timer (was 120Hz): game speed stays
+// wall-clock true even when rendering drops frames, and the accumulator
+// drops backlog instead of queueing input delay. Input handlers flush via
+// advanceSimulation() so pre-press time is never applied to a new clip.
+setInterval(()=>{advanceSimulation();if(!document.hidden)padInput.poll();},1000/60);
 const fpsWindow = [];let labRenderAge=1;
 function animate() {
   requestAnimationFrame(animate);
@@ -1392,10 +1406,10 @@ function animate() {
     }else frameMarketSign(camera);
   }
   fpsFrames++; fpsElapsed += rawDelta;
-  if (fpsElapsed >= .55) {
+  if (fpsElapsed >= .4) {
     fpsWindow.push(fpsFrames / fpsElapsed); if (fpsWindow.length > 8) fpsWindow.shift();
     readOnlyState.renderFps = Number((fpsWindow.reduce((a, b) => a + b, 0) / fpsWindow.length).toFixed(1));
-    const targetRatio=readOnlyState.renderFps<20?.7:readOnlyState.renderFps<35?.85:readOnlyState.renderFps<50?1:Math.min(window.devicePixelRatio||1,1.25);
+    const targetRatio=readOnlyState.renderFps<18?.6:readOnlyState.renderFps<30?.7:readOnlyState.renderFps<45?.85:readOnlyState.renderFps<55?1:Math.min(window.devicePixelRatio||1,1.25);
     if(Math.abs(renderer.getPixelRatio()-targetRatio)>.01){renderer.setPixelRatio(targetRatio);resize();readOnlyState.pixelRatio=targetRatio;}
     if(musicGainNode&&audioContext)musicGainNode.gain.setTargetAtTime(screen==='fight'?.065:.11,audioContext.currentTime,.4);
     fpsFrames = 0; fpsElapsed = 0;
@@ -1405,7 +1419,7 @@ function animate() {
   readOnlyState.cameraDistance=camera.position.z;
   if(!lab&&screen==='select')for(const rig of menuLineup)alignWeaponGrips(rig.root);
   if(mixer&&screen!=='title'){readOnlyState.gripAngleDeg=Math.max(alignWeaponGrips(actorRoot),opponent?alignWeaponGrips(opponent.root):0);}
-  if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='select'||!readOnlyState.menuRendered))){renderer.render(scene,camera);if(screen==='intro'){readOnlyState.introFrames++;readOnlyState.introRenderedCount=readOnlyState.countdown;}if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
+  if((lab&&labRenderAge>=.12)||(!lab&&(screen==='intro'||screen==='fight'||screen==='finish'||screen==='result'||screen==='select'||!readOnlyState.menuRendered))){const renderStart=performance.now();renderer.render(scene,camera);perfEma.renderMs=perfEma.renderMs*.9+(performance.now()-renderStart)*.1;readOnlyState.drawCalls=renderer.info.render.calls;readOnlyState.triangles=renderer.info.render.triangles;if(screen==='intro'){readOnlyState.introFrames++;readOnlyState.introRenderedCount=readOnlyState.countdown;}if(screen==='finish')finishFrames++;labRenderAge=0;if(screen==='title'||screen==='select')readOnlyState.menuRendered=true;}
   // Keep a short caption on screen for actual game frames, even when a slow
   // renderer spends its wall-clock lifetime before the next visible frame.
   if(depth&&!depthRail.hidden)for(const id of Object.keys(depth.until)){

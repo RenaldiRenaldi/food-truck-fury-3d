@@ -1,0 +1,35 @@
+{
+  "domMs": 5015,
+  "firstModelMs": 59711,
+  "loadMs": 84009,
+  "transferBytes": {
+    "/": 6981,
+    "css": 35861,
+    "webp": 506708,
+    "js": 1822333,
+    "ogg": 255092,
+    "glb": 5722688,
+    "fbx": 11204416
+  },
+  "frameMs": {
+    "n": 2,
+    "median": 2399.8,
+    "p95": 2399.8,
+    "max": 2399.8,
+    "mean": 2374.9
+  },
+  "renderFps": 0.4,
+  "pixelRatio": 0.6,
+  "triangles": 86252,
+  "perf": {
+    "simMs": 4.08,
+    "renderMs": 6.97,
+    "simSteps": 12
+  },
+  "drawCalls": 227,
+  "screen": "fight",
+  "playerHealth": 103.2288,
+  "rivalHealth": 83.89999999999999,
+  "gripAngleDeg": 0.00004637963749953948,
+  "errors": []
+}
