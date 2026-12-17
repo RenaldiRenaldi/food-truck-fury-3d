@@ -1,0 +1,33 @@
+{
+  "loadMs": 56970,
+  "screen": "result",
+  "fightersReady": 6,
+  "loadedAnimations": [
+    "idle",
+    "walk",
+    "punch",
+    "roundhouse",
+    "frontKick",
+    "block",
+    "hit",
+    "ko",
+    "victory",
+    "taunt",
+    "cross",
+    "launch",
+    "jump",
+    "dash",
+    "ult",
+    "throw"
+  ],
+  "playerHealth": 0,
+  "rivalHealth": 43.04,
+  "gripAngleDeg": 0.00007713787014711601,
+  "renderFps": 0.9,
+  "fbxRequests": [],
+  "binRequests": [
+    "/assets/animations.bin"
+  ],
+  "binBytes": 585196,
+  "errors": []
+}

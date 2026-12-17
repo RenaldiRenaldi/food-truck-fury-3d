@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -9,6 +8,7 @@ import { roster } from './roster.js';
 import { dressChef } from './wardrobe.js';
 import { upgradeMarket, frameMarketSign, frameMenuSign, createMarketLife, setMarketVariant, updateMarketAtmosphere, marketMoodState, reactMarketCrowd } from './market.js';
 import { retargetChef } from './retarget.js';
+import { loadBakedAnimations } from './animations.js';
 const lab = new URLSearchParams(location.search).has('lab');
 const canvas = document.querySelector('#game');
 const statusLabel = document.querySelector('#status');
@@ -87,7 +87,6 @@ const marketTargets={scene,hemi,keyLight,tealLight,warmLight,floorMaterial:floor
 const arenaQuery=new URLSearchParams(location.search).get('arena');
 const initialMarketVariant=setMarketVariant(['senja','hujan','festival'].includes(arenaQuery)?arenaQuery:'senja',marketTargets);
 const loader = new GLTFLoader();
-const fbxLoader = new FBXLoader();
 const actionFiles = {
   idle: 'Fighting_Idle', walk: 'Walking', punch: 'Punching', roundhouse: 'Roundhouse_Kick',
   frontKick: 'Kicking', block: 'Standing_Block_Idle', hit: 'Hit_Reaction',
@@ -593,7 +592,7 @@ function skeletonKey(name){
  return key;
 }
 // Sturdy illustration bodies (Rey 15 Dec): wardrobe morphs bind geometry wide/upright.
-function buildRig(gltf,loadedFbx,fighter,riggedSource){
+function buildRig(gltf,loadedFbx,fighter){
  const actorRoot=gltf.scene;scene.add(actorRoot);actorRoot.updateMatrixWorld(true);
  const bounds=new THREE.Box3().setFromObject(actorRoot),height=bounds.max.y-bounds.min.y;
  actorRoot.scale.setScalar(1.78/height);actorRoot.position.y=-bounds.min.y*actorRoot.scale.y;actorRoot.updateMatrixWorld(true);
@@ -602,8 +601,6 @@ function buildRig(gltf,loadedFbx,fighter,riggedSource){
  if(!mainSkin)throw new Error(fighter.name+' has no skin');
  const clips={};
     const sourceBones = new Map();
-    const riggedBones=[];riggedSource?.traverse(o=>{if(o.isBone)riggedBones.push(o);});
-    for (const bone of riggedBones) sourceBones.set(skeletonKey(bone.name),bone.name);
     for (const [, loaded] of loadedFbx) loaded.skeleton.bones.forEach(bone => sourceBones.set(skeletonKey(bone.name), bone.name));
     const nameMap = {};
     for (const bone of mainSkin.skeleton.bones) {
@@ -1032,11 +1029,7 @@ async function loadEverything(){
   audioPrepared=prepareAudio().then(()=>{if(soundEnabled&&!music)turnSoundOn();}).catch(error=>{console.warn('Audio preparation deferred',error);return null;});
   const activeRoster=lab?[roster[4]]:roster;
   const modelJobs=activeRoster.map(f=>loader.loadAsync('assets/models/'+f.file+'.glb'));
-  const riggedJobs=activeRoster.map(f=>fbxLoader.loadAsync('assets/models/rigged/'+f.rig+'.fbx'));
-  const actionJobs=Promise.all(Object.entries(actionFiles).map(async([key,file])=>{
-    const root=await fbxLoader.loadAsync('assets/models/animations/'+file+'.fbx');root.updateMatrixWorld(true);
-    const bones=[];root.traverse(o=>{if(o.isBone)bones.push(o);});root.skeleton=new THREE.Skeleton(bones);return[key,{root,skeleton:root.skeleton}];
-  }));
+  const actionJobs=loadBakedAnimations();
   const yieldFrame=()=>new Promise(r=>setTimeout(r,0));
   for(let i=0;i<activeRoster.length;i++){const f=activeRoster[i];
     const model=await modelJobs[i];
@@ -1045,8 +1038,8 @@ async function loadEverything(){
     readOnlyState.modelsReady+=1;updateLoadingGate();
     if(readOnlyState.modelsReady===1){readOnlyState.firstModelVisibleMs=Math.round(performance.now()-titleShownAt);modeButtons.forEach(button=>{button.disabled=false;});}
     if(screen==='select')makeCards();
-    const [loadedFbx,riggedSource]=await Promise.all([actionJobs,riggedJobs[i]]);
-    const rig=buildRig(model,loadedFbx,f,riggedSource);
+    const loadedFbx=await actionJobs;
+    const rig=buildRig(model,loadedFbx,f);
     const slot=lab?0:i;rigs[slot]=rig;console.info('Rig ready',f.name);
     readOnlyState.fightersReady+=1;readOnlyState.loadedAnimations=Object.keys(actionFiles);readOnlyState.boneCount=25;updateLoadingGate();
     if(readOnlyState.fightersReady===1){
