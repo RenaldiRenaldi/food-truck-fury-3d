@@ -24,7 +24,7 @@ const timerLabel = document.querySelector('#timer');
 const soundButton = document.querySelector('#sound');
 const clock = new THREE.Clock();
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+renderer.setPixelRatio(1); // adaptive scaler raises it only when FPS proves headroom
 renderer.shadowMap.enabled = false;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -105,9 +105,42 @@ window.__og = Object.freeze({ get state() { return Object.freeze({ ...readOnlySt
 let actorRoot, mixer, clips = {}, activeAction, soundEnabled = false, audioContext, music, musicGainNode, masterGain, masterVolume=.8, sounds = {}, audioUnlocked = false, soundPreference = true, crowdSource, crowdGain;
 const DIFFICULTY={EASY:{clock:1.05,guard:.18,react:.15,damage:.45,pool:['punch','punch','launch','roundhouse']},NORMAL:{clock:.40,guard:.47,react:.58,damage:.92,pool:['cross','punch','launch','frontKick','throw','cross','roundhouse']},HARD:{clock:.31,guard:.56,react:.72,damage:1.0,pool:['cross','launch','frontKick','roundhouse','throw','punch','cross']}};
 let cpuDifficulty=localStorage.getItem('ftf-difficulty')||'NORMAL';if(!DIFFICULTY[cpuDifficulty])cpuDifficulty='NORMAL';
-const cpuCfg=()=>DIFFICULTY[cpuDifficulty];
+// Ladder: five chefs in rising difficulty, then Boss Smokehouse Sam (mirror
+// match if the player picked Sam). Stage scaling overrides the menu CPU level.
+const LADDER_STAGES=[
+ {clock:.78,guard:.24,react:.28,damage:.58,pool:['punch','punch','launch','roundhouse']},
+ {clock:.64,guard:.32,react:.38,damage:.68,pool:['punch','cross','launch','frontKick']},
+ {clock:.52,guard:.40,react:.48,damage:.78,pool:['cross','punch','launch','frontKick','roundhouse']},
+ {clock:.44,guard:.46,react:.56,damage:.88,pool:['cross','launch','frontKick','throw','roundhouse','punch']},
+ {clock:.37,guard:.52,react:.65,damage:.96,pool:['cross','launch','frontKick','roundhouse','throw','cross']},
+ {clock:.29,guard:.60,react:.76,damage:1.08,pool:['cross','launch','frontKick','roundhouse','throw','cross','launch']}];
+let ladder=null; // {player,opponents:[fighter...],stage,startedAt,stageWins}
+const isBossStage=()=>mode==='ladder'&&ladder&&ladder.stage===ladder.opponents.length-1;
+const cpuCfg=()=>(mode==='ladder'&&ladder)?LADDER_STAGES[Math.min(ladder.stage,LADDER_STAGES.length-1)]:DIFFICULTY[cpuDifficulty];
+const RECORDS_KEY='ftf-records-v1';
+let records={wins:0,losses:0,kos:0,bestCombo:0,ladderBestStage:0,ladderClears:0,fastestClearMs:null};
+try{records={...records,...JSON.parse(localStorage.getItem(RECORDS_KEY)||'{}')};}catch{}
+function saveRecords(){try{localStorage.setItem(RECORDS_KEY,JSON.stringify(records));}catch{}readOnlyState.records={...records};renderRecords();}
+function recordsText(){
+ const bits=[`W ${records.wins} · L ${records.losses} · KO ${records.kos}`,`BEST COMBO x${records.bestCombo}`];
+ bits.push(records.ladderClears?`LADDER CLEARED x${records.ladderClears}`:`LADDER BEST STAGE ${records.ladderBestStage}/6`);
+ if(records.fastestClearMs)bits.push('FASTEST CLEAR '+Math.round(records.fastestClearMs/1000)+'s');
+ return bits.join(' · ');
+}
+function renderRecords(){for(const id of ['records-line','result-records']){const el=document.getElementById(id);if(el)el.textContent=recordsText();}}
+let tutorialTimer=0;
+function showTutorial(){
+ if(lab||localStorage.getItem('ftf-tutorial-seen'))return;
+ const el=document.getElementById('tutorial-prompt');el.hidden=false;readOnlyState.tutorialVisible=true;
+ clearTimeout(tutorialTimer);tutorialTimer=setTimeout(dismissTutorial,12000);
+}
+function dismissTutorial(){
+ const el=document.getElementById('tutorial-prompt');if(!el||el.hidden)return;
+ el.hidden=true;readOnlyState.tutorialVisible=false;clearTimeout(tutorialTimer);
+ try{localStorage.setItem('ftf-tutorial-seen','1');}catch{}
+}
 const titleShownAt = performance.now();
-let walkDirection = 0, guardHeld = false, currentHealth = 100, enemyHealth = 100, audioPrepared, musicBuffer;
+let walkDirection = 0, guardHeld = false, currentHealth = 100, enemyHealth = 100, enemyMaxHp = 100, audioPrepared, musicBuffer;
 let animationTime = 0, stateTimer = 60, statusTimeout, statusDeadline=0, guardTimeout, fpsFrames = 0, fpsElapsed = 0;
 let koHold = 0;
 const tempVector = new THREE.Vector3();
@@ -150,7 +183,7 @@ function depthLine(kind,text,voice=''){
 }
 function contextualHit(by,blocked){
  if(lab||currentHealth<=0||enemyHealth<=0)return;
- const hp=[currentHealth/selected[0].hp,enemyHealth/selected[1].hp],i=by-1;
+ const hp=[currentHealth/selected[0].hp,enemyHealth/enemyMaxHp],i=by-1;
  const lines=[];
  if(!blocked&&!depth.first){depth.first=true;lines.push(['first-blood',`FIRST BLOOD · P${by} lands the opening hit!`,'First blood!']);}
  for(let n=0;n<2;n++){
@@ -370,6 +403,7 @@ let eventSerial=0;
 function record(type,name) { events.push({id:++eventSerial,type,name,time:+gameTime.toFixed(3),wall:performance.now()}); if(events.length>160) events.shift(); }
 function recordStop(step) { const time=activeAction?.time; readOnlyState.stopSamples=(readOnlyState.stopSamples||0)+1; readOnlyState.stopTimeDrift=Math.max(readOnlyState.stopTimeDrift||0,Math.abs(time-readOnlyState.stoppedAnimationTime)); readOnlyState.stoppedSeconds=(readOnlyState.stoppedSeconds||0)+step; readOnlyState.stoppedAnimationTime=activeAction?.time; }
 function updateMeter() {
+ if(combo>records.bestCombo){records.bestCombo=combo;saveRecords();}
  ready=ready || synergy>=100 || combo>=10;
  document.querySelector('#synergy').style.width=synergy+'%';
  document.querySelector('#combat-hud > span').textContent='P1 SYNERGY '+Math.round(synergy)+'%';
@@ -378,6 +412,7 @@ function updateMeter() {
  Object.assign(readOnlyState,{synergy,combo,ultReady:ready,queueLength:pendingAttack?1:0,ultimateStage,ultimateActive:ultimateStage>=0,gameTime,events:events.map(e=>({...e})),facing,yaw:actorRoot?.rotation.y,hitStop:stopRemaining,cinematic,shake,cameraDistance:camera.position.z});
 }
 function action(name) {
+ dismissTutorial();
  advanceSimulation();
  if ((!lab && screen!=='fight') || readOnlyState.fightersReady===0 || readOnlyState.phase==='ko' || ultimateStage>=0 || (name==='ult'&&!ready)) return;
  record('input',name);
@@ -441,7 +476,7 @@ function impact() {
    showCombo(damage,counter,1);
   }
   if(!blocked)landedHit(actorRoot,opponent.root,spec.limb);
-  setHealth(rivalHealth,rivalGhost,100*enemyHealth/selected[1].hp);readOnlyState.lastHit={by:1,blocked,damage};contextualHit(1,blocked);
+  setHealth(rivalHealth,rivalGhost,100*enemyHealth/enemyMaxHp);readOnlyState.lastHit={by:1,blocked,damage};contextualHit(1,blocked);
  }
  if(ultimateStage<0&&playerConnected&&!readOnlyState.lastHit?.blocked) { combo=gameTime-lastImpact<=1.6?combo+1:1; lastImpact=gameTime;synergy=Math.min(100,synergy+spec.gain); }else if(ultimateStage<0&&playerConnected){synergy=Math.min(100,synergy+2);}
  readOnlyState.stoppedAnimationTime=activeAction.time; stopRemaining=lab?(finisher?.14:.08):playerConnected?(finisher?.14:readOnlyState.lastHit?.blocked?.04:spec.heavy?.09:.055):0; shake=playerConnected||lab?(finisher?.16:spec.heavy?.065:.032):0;
@@ -482,8 +517,8 @@ function handleKeyDown(event) {
   unlockAudio(); if (soundEnabled) audioReady();
   if(ultimateStage>=0)return;
   switch (key) {
-    case 'a': case 'arrowleft': walkDirection = -1; break;
-    case 'd': case 'arrowright': walkDirection = 1; break;
+    case 'a': case 'arrowleft': dismissTutorial(); walkDirection = -1; break;
+    case 'd': case 'arrowright': dismissTutorial(); walkDirection = 1; break;
     case 's': if (!event.repeat) doGuard(true); break;
     case 'j': action('punch', 'punch', 7); break;
     case 'k': action('roundhouse', 'kick', 12); break;
@@ -1016,8 +1051,7 @@ async function loadEverything(){
     if(pendingMatch&&selected.every(fighter=>rigs[roster.indexOf(fighter)])){pendingMatch=false;startMatch();}
     await new Promise(requestAnimationFrame);
   });
-  await Promise.all(jobs);
-  await audioPrepared;
+  await Promise.all(jobs); // audio keeps decoding in background; never blocks fighters
 
   readOnlyState.loaded=true;
   readOnlyState.roster=rigs.filter(Boolean).map(r=>({id:r.fighter.id,bones:r.bones,clips:Object.keys(r.clips).length,chef:r.root.userData.chef}));
@@ -1045,24 +1079,28 @@ function updateLoadingGate(){
 // portrait (arms hang down, so tools point down-forward beside the leg, not
 // up) and every rendered fight frame (guard, attacks, block, hit, ult), so a
 // weapon can never point opposite to the hand holding it.
+const _grip={handPos:new THREE.Vector3(),elbowPos:new THREE.Vector3(),forearm:new THREE.Vector3(),toolDir:new THREE.Vector3(),tip:new THREE.Vector3(),q:new THREE.Quaternion(),world:new THREE.Quaternion(),elbowQ:new THREE.Quaternion()};
 function alignWeaponGrips(root){
  const tools=root?.userData?.chefTools;if(!tools?.length)return 0;
  root.updateMatrixWorld(true);let worst=0;
  for(const tool of tools){
   const hand=tool.parent,elbow=hand?.parent;if(!hand||!elbow)continue;
   for(let pass=0;pass<2;pass++){
-   const handPos=hand.getWorldPosition(new THREE.Vector3());
-   const forearmDir=handPos.clone().sub(elbow.getWorldPosition(new THREE.Vector3())).normalize();
-   const toolDir=tool.localToWorld(new THREE.Vector3(0,tool.userData.tipY||.5,0)).sub(handPos).normalize();
-   const q=new THREE.Quaternion().setFromUnitVectors(toolDir,forearmDir);
-   const world=hand.getWorldQuaternion(new THREE.Quaternion()).premultiply(q);
-   hand.quaternion.copy(elbow.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(world));
+   hand.getWorldPosition(_grip.handPos);elbow.getWorldPosition(_grip.elbowPos);
+   _grip.forearm.copy(_grip.handPos).sub(_grip.elbowPos).normalize();
+   _grip.tip.set(0,tool.userData.tipY||.5,0);tool.localToWorld(_grip.tip);
+   _grip.toolDir.copy(_grip.tip).sub(_grip.handPos).normalize();
+   _grip.q.setFromUnitVectors(_grip.toolDir,_grip.forearm);
+   hand.getWorldQuaternion(_grip.world);_grip.world.premultiply(_grip.q);
+   elbow.getWorldQuaternion(_grip.elbowQ);
+   hand.quaternion.copy(_grip.elbowQ.invert().multiply(_grip.world));
    root.updateMatrixWorld(true);
   }
-  const handPos=hand.getWorldPosition(new THREE.Vector3());
-  const forearmDir=handPos.clone().sub(elbow.getWorldPosition(new THREE.Vector3())).normalize();
-  const toolDir=tool.localToWorld(new THREE.Vector3(0,tool.userData.tipY||.5,0)).sub(handPos).normalize();
-  worst=Math.max(worst,THREE.MathUtils.radToDeg(forearmDir.angleTo(toolDir)));
+  hand.getWorldPosition(_grip.handPos);elbow.getWorldPosition(_grip.elbowPos);
+  _grip.forearm.copy(_grip.handPos).sub(_grip.elbowPos).normalize();
+  _grip.tip.set(0,tool.userData.tipY||.5,0);tool.localToWorld(_grip.tip);
+  _grip.toolDir.copy(_grip.tip).sub(_grip.handPos).normalize();
+  worst=Math.max(worst,THREE.MathUtils.radToDeg(_grip.forearm.angleTo(_grip.toolDir)));
  }
  return worst;
 }
@@ -1115,7 +1153,7 @@ function renderStaticPortrait(sourceRoot,fighter){
  alignWeaponGrips(clone);
  // Half-body portrait (Rey 16 Dec): waist up only.
  const cam=new THREE.PerspectiveCamera(34,1,.1,20);cam.position.set(0,1.40,2.22);cam.lookAt(0,1.34,0);
- const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(220,220,false);renderer.render(portraitScene,cam);
+ const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(176,176,false);renderer.render(portraitScene,cam);
  const image=canvas.toDataURL('image/png');resize();renderer.shadowMap.enabled=shadows;portraitScene.clear();return image;
 }
 function usePlayer(rig){actorRoot=rig.root;mixer=rig.mixer;clips=rig.clips;actorRoot.visible=true;actorRoot.rotation.y=Math.PI/2;activeAction=null;}
@@ -1193,7 +1231,7 @@ function updateSimulation(delta) {
   if(readOnlyState.introRenderedCount===readOnlyState.countdown)introRemaining-=delta;
   if(introRemaining<=0){
    if(readOnlyState.countdown>1){readOnlyState.countdown--;introRemaining=1;announce('ROUND '+Math.min(3,roundWins.p1+roundWins.p2+1)+' · '+readOnlyState.countdown,1200,false);}
-   else{screen='fight';readOnlyState.screen=screen;announce('FIGHT!',1000);simulationWall=performance.now();}
+   else{screen='fight';readOnlyState.screen=screen;announce('FIGHT!',1000);showTutorial();simulationWall=performance.now();}
   }return;
  }
  if(!lab&&screen==='finish'){mixer.update(delta);opponent.mixer.update(delta);finishRemaining-=delta;if(finishRemaining<=0&&finishFrames>=3)endRound();return;}
@@ -1357,7 +1395,7 @@ function animate() {
   if (fpsElapsed >= .55) {
     fpsWindow.push(fpsFrames / fpsElapsed); if (fpsWindow.length > 8) fpsWindow.shift();
     readOnlyState.renderFps = Number((fpsWindow.reduce((a, b) => a + b, 0) / fpsWindow.length).toFixed(1));
-    const targetRatio=readOnlyState.renderFps<14?.75:readOnlyState.renderFps<28?1:Math.min(window.devicePixelRatio||1,1.25);
+    const targetRatio=readOnlyState.renderFps<20?.7:readOnlyState.renderFps<35?.85:readOnlyState.renderFps<50?1:Math.min(window.devicePixelRatio||1,1.25);
     if(Math.abs(renderer.getPixelRatio()-targetRatio)>.01){renderer.setPixelRatio(targetRatio);resize();readOnlyState.pixelRatio=targetRatio;}
     if(musicGainNode&&audioContext)musicGainNode.gain.setTargetAtTime(screen==='fight'?.065:.11,audioContext.currentTime,.4);
     fpsFrames = 0; fpsElapsed = 0;
@@ -1524,7 +1562,7 @@ class Rival {
   bursts.push({point,age:0,fresh:true,ultimate:final,contact:false,owner:this.root,fighter:selected[1]});
   if(final){announce('ULTIMATE · '+selected[1].ult,1400,false);cinematic=1;}
   if(Math.abs(actorRoot.position.z-this.root.position.z)<.42&&Math.abs(actorRoot.position.x-this.root.position.x)<(final?2.5:this.name==='throw'?1.15:1.62)){
-   const blocked=((guardHeld&&!attackSpec[running])||dashGuard)&&this.name!=='throw'&&!(this.name==='frontKick'&&running==='dash');rivalConnected=true;rivalBlocked=blocked;const damage=(final?16:this.name==='throw'?12:spec.damage*(this.stage>=0?.5:1))*selected[1].power*(mode==='cpu'?cpuCfg().damage:1)*(blocked?.15:1);
+   const blocked=((guardHeld&&!attackSpec[running])||dashGuard)&&this.name!=='throw'&&!(this.name==='frontKick'&&running==='dash');rivalConnected=true;rivalBlocked=blocked;const damage=(final?16:this.name==='throw'?12:spec.damage*(this.stage>=0?.5:1))*selected[1].power*((mode==='cpu'||mode==='ladder')?cpuCfg().damage:1)*(blocked?.15:1);
    currentHealth=Math.max(0,currentHealth-damage);setHealth(playerHealth,playerGhost,100*currentHealth/selected[0].hp);flashRemaining=.18;document.querySelector('#impact-flash').style.opacity=final?'.08':'.16';shake=Math.max(shake,blocked?.025:spec.heavy?.06:.035);
    bursts.at(-1).point.copy(contactPoint(this.root,actorRoot,spec.limb));bursts.at(-1).contact=true;bursts.at(-1).limb=null;readOnlyState.lastHit={by:2,blocked,damage};contextualHit(2,blocked);stopRemaining=Math.max(stopRemaining,final?.14:blocked?.04:spec.heavy?.09:.055);readOnlyState.stoppedAnimationTime=activeAction.time;
    if(!blocked)landedHit(this.root,actorRoot,spec.limb);
@@ -1554,7 +1592,7 @@ function updateOpponent(dt){
  readOnlyState.spacingRange={min:Math.min(readOnlyState.spacingRange?.min??Infinity,readOnlyState.spacing),max:Math.max(readOnlyState.spacingRange?.max??0,readOnlyState.spacing)};
  readOnlyState.timerSeconds=stateTimer;readOnlyState.audioContextState=audioContext?.state;readOnlyState.guard=guardHeld||dashGuard;
 
- if(mode==='cpu'){
+ if(mode==='cpu'||mode==='ladder'){
   aiClock-=dt;opponent.reactClock=Math.max(0,(opponent.reactClock||0)-dt);
   if(running&&attackSpec[running]&&!impacted&&opponent.reactClock<=0&&Math.abs(actorRoot.position.x-opponent.root.position.x)<1.85&&!opponent.attacking&&opponent.recovery<=0){opponent.reactClock=.85;if(Math.random()<cpuCfg().react){opponent.guard=true;opponent.play('block',true);aiClock=Math.max(aiClock,.22);record('cpu','react-block');}}
   if(!opponent.attacking&&opponent.recovery<=0&&adaptCPU(Math.abs(actorRoot.position.x-opponent.root.position.x),Math.sign(actorRoot.position.x-opponent.root.position.x)||-1))return;
@@ -1608,6 +1646,7 @@ function stageMenuFighters(){
  readOnlyState.menuDiorama=true;
 }
 function showTitle(){
+ ladder=null;document.getElementById('ladder-hud').hidden=true;dismissTutorial();renderRecords();
  clearWounds();
  stageMenuFighters();
  readOnlyState.menuRendered=false;
@@ -1620,7 +1659,7 @@ function showTitle(){
 function showSelect(nextMode){
  hideAnnouncement();stageMenuFighters();readOnlyState.menuRendered=false;mode=nextMode;picking=0;screen='select';readOnlyState.screen=screen;readOnlyState.phase='menu';
  readOnlyState.modeRequestedAt=performance.now();
- document.body.classList.add('in-menu');document.querySelector('#title-panel').hidden=true;document.querySelector('#select-panel').hidden=false;document.querySelector('#result-panel').hidden=true;document.querySelector('#pick-label').textContent='PLAYER 1 · CHOOSE YOUR CHEF';
+ document.body.classList.add('in-menu');document.querySelector('#title-panel').hidden=true;document.querySelector('#select-panel').hidden=false;document.querySelector('#result-panel').hidden=true;document.querySelector('#pick-label').textContent=nextMode==='ladder'?'LADDER · CHOOSE YOUR CHEF':'PLAYER 1 · CHOOSE YOUR CHEF';
  makeCards();
  if(readOnlyState.modelsReady&&readOnlyState.modeRequestedAt&&readOnlyState.vsCpuToFirstPickableCardMs===null)readOnlyState.vsCpuToFirstPickableCardMs=Math.round(performance.now()-readOnlyState.modeRequestedAt);
 }
@@ -1643,6 +1682,7 @@ function makeCards(){
    if(b.disabled)return;
    selected[picking]=f;
     speakAnnouncer(`${f.name}!`);
+   if(mode==='ladder'&&picking===0){startLadder(f);return;}
    if(picking===0){
     picking=1;document.querySelector('#pick-label').textContent=mode==='cpu'?'CPU · CHOOSE YOUR RIVAL':'PLAYER 2 · CHOOSE YOUR CHEF';
     grid.querySelectorAll('.fighter-card:not(.is-loading)').forEach(card=>{card.disabled=card.dataset.fighter===f.id;card.setAttribute('aria-disabled',String(card.disabled));});
@@ -1654,6 +1694,23 @@ function makeCards(){
  }
  resize();renderer.render(scene,camera);
  if(readOnlyState.modelsReady>0&&readOnlyState.modeRequestedAt&&readOnlyState.vsCpuToFirstPickableCardMs===null)readOnlyState.vsCpuToFirstPickableCardMs=Math.round(performance.now()-readOnlyState.modeRequestedAt);
+}
+function startLadder(player){
+ const boss=roster.find(f=>f.id==='smoke');
+ const five=roster.filter(f=>f!==player).sort((a,b)=>a.power-b.power);
+ ladder={player,opponents:[...five,boss],stage:0,startedAt:performance.now(),stageWins:0};readOnlyState.ladderCleared=false;
+ roundWins.p1=0;roundWins.p2=0;roundEnded=true; // force fresh best-of-three
+ selected=[player,ladder.opponents[0]];
+ readOnlyState.ladder={stage:1,stages:ladder.opponents.length,opponent:selected[1].id,boss:false};
+ startMatch();
+}
+function updateLadderHud(){
+ const el=document.getElementById('ladder-hud');
+ if(mode!=='ladder'||!ladder){el.hidden=true;return;}
+ const boss=isBossStage();
+ el.hidden=false;
+ el.textContent=(boss?'BOSS FIGHT':'LADDER STAGE '+(ladder.stage+1)+' / '+ladder.opponents.length)+' · '+selected[1].name.toUpperCase()+' · '+'●'.repeat(ladder.stageWins)+'○'.repeat(Math.max(0,ladder.opponents.length-ladder.stageWins));
+ readOnlyState.ladder={stage:ladder.stage+1,stages:ladder.opponents.length,opponent:selected[1].id,boss,stageWins:ladder.stageWins};
 }
 function startMatch(){
  clearWounds();
@@ -1671,23 +1728,23 @@ function startMatch(){
  if(opponent&&!rigs.some(r=>r?.root===opponent.root))scene.remove(opponent.root);
  usePlayer(rigs[roster.indexOf(selected[0])]);actorRoot.position.set(-1.05,actorRoot.userData.floorY||0,0);actorRoot.rotation.x=0;actorRoot.rotation.z=0;facing=1;turnFrom=Math.PI/2;turnElapsed=.15;
  opponent=new Rival(enemyRig);ultimateSequence=sequenceFor(selected[0]);resetDepth();depthRail.hidden=false;
- delete readOnlyState.result;delete readOnlyState.spacingRange;currentHealth=selected[0].hp;enemyHealth=selected[1].hp;stateTimer=60;roundEnded=false;aiClock=.8;
+ delete readOnlyState.result;delete readOnlyState.spacingRange;currentHealth=selected[0].hp;enemyMaxHp=Math.round(selected[1].hp*(mode==='ladder'&&ladder?(isBossStage()?1.3:1+ladder.stage*.04):1));enemyHealth=enemyMaxHp;stateTimer=60;roundEnded=false;aiClock=.8;
  pendingAttack=null;synergy=0;combo=0;comboDamage=0;readoutUntil=0;document.querySelector('#combat-readout').textContent='';ready=false;ultimateStage=-1;running=null;stopRemaining=0;slowRemaining=0;guardHeld=false;dashGuard=false;walkDirection=0;koHold=0;
  reactions.length=0;bursts.length=0;playAnimation('idle',true,true);winnerRoot=null;introRemaining=1;readOnlyState.countdown=3;readOnlyState.introRenderedCount=null;readOnlyState.introFrames=0;screen='intro';readOnlyState.phase='play';readOnlyState.screen=screen;readOnlyState.selection=selected.map(f=>f.id);
  if(Math.max(roundWins.p1,roundWins.p2)===1)depthLine('round-point',`ROUND POINT · ${roundWins.p1===1&&roundWins.p2===1?'BOTH CHEFS':roundWins.p1===1?'P1':'P2'} needs one more win!`,'Round point!');
  document.querySelector('#menu').hidden=true;document.querySelector('#result-panel').hidden=true;document.body.classList.remove('in-menu');
  document.querySelector('.fighter-left .fighter-name').innerHTML=`<img id="p1-portrait" alt=""><span>${selected[0].name} · PLAYER 1</span>`;
- document.querySelector('.fighter-right .fighter-name').innerHTML=`<span>${selected[1].name} · ${mode==='cpu'?'CPU / P2':'PLAYER 2'}</span><img id="p2-portrait" alt="">`;
+ document.querySelector('.fighter-right .fighter-name').innerHTML=`<span>${selected[1].name} · ${mode==='ladder'?(isBossStage()?'BOSS':'LADDER '+(ladder.stage+1)+'/'+ladder.opponents.length):mode==='cpu'?'CPU / P2':'PLAYER 2'}</span><img id="p2-portrait" alt="">`;
  setHudPortraits();
  setHealth(playerHealth,playerGhost,100);setHealth(rivalHealth,rivalGhost,100);playerHealth.style.background=selected[0].color;rivalHealth.style.background=selected[1].color;
  document.querySelector('.round span').textContent='ROUND '+roundNumber;
 
  document.querySelector('#local-note').hidden=mode!=='local';
- simulationWall=performance.now();readOnlyState.timerSeconds=60;readOnlyState.playerHealth=currentHealth;readOnlyState.rivalHealth=enemyHealth;delete readOnlyState.lastHit;camera.position.set(0,2.15,canvas.clientHeight>canvas.clientWidth?7.5:5);updateMeter();unlockAudio();announce('ROUND '+roundNumber+' · 3',1200,false);
+ updateLadderHud();if(mode==='ladder'&&ladder){records.ladderBestStage=Math.max(records.ladderBestStage,ladder.stage+1);saveRecords();}simulationWall=performance.now();readOnlyState.timerSeconds=60;readOnlyState.playerHealth=currentHealth;readOnlyState.rivalHealth=enemyHealth;delete readOnlyState.lastHit;camera.position.set(0,2.15,canvas.clientHeight>canvas.clientWidth?7.5:5);updateMeter();unlockAudio();announce('ROUND '+roundNumber+' · 3',1200,false);
 }
 function endRound(){
  depthRail.hidden=true;roundEnded=true;screen='result';triggerCrowdReaction('victory');hideAnnouncement();readOnlyState.screen=screen;readOnlyState.phase='result';releaseControls();
- const p=currentHealth/selected[0].hp,e=enemyHealth/selected[1].hp;
+ const p=currentHealth/selected[0].hp,e=enemyHealth/enemyMaxHp;
  const winner=p===e?'DRAW':p>e?selected[0].name+' WINS':selected[1].name+' WINS';
  if(p>e)roundWins.p1++;else if(e>p)roundWins.p2++;updateRoundPips();
  readOnlyState.result={winner,reason:currentHealth<=0||enemyHealth<=0?'KO':'TIME',seconds:60-stateTimer};
@@ -1696,12 +1753,37 @@ function endRound(){
  winnerRoot=p>=e?actorRoot:opponent.root;
  winnerRoot.rotation.y=0;
  document.querySelector('#result-title').textContent=p===e?'DRAW':p>e?'YOU WIN':'YOU LOSE';
- document.querySelector('#rematch').textContent=Math.max(roundWins.p1,roundWins.p2)<2?'NEXT ROUND':'REMATCH';
  readOnlyState.matchComplete=Math.max(roundWins.p1,roundWins.p2)>=2;
- const winningHealth=p>e?currentHealth/selected[0].hp:enemyHealth/selected[1].hp;
+ const rematchButton=document.querySelector('#rematch');
+ rematchButton.textContent=readOnlyState.matchComplete?'REMATCH':'NEXT ROUND';
+ if(readOnlyState.matchComplete&&mode!=='local'){
+  const playerWon=roundWins.p1>=2;
+  if(playerWon){records.wins++;if(readOnlyState.result.reason==='KO')records.kos++;}else records.losses++;
+  if(mode==='ladder'&&ladder){
+   if(playerWon){
+    ladder.stageWins++;
+    if(isBossStage()){
+     records.ladderClears++;const clearMs=performance.now()-ladder.startedAt;
+     if(!records.fastestClearMs||clearMs<records.fastestClearMs)records.fastestClearMs=Math.round(clearMs);
+     document.querySelector('#result-title').textContent='LADDER CHAMPION!';
+     document.querySelector('#result-reason').textContent='BOSS SAM DEFEATED · PRIME STALL SPOT IS YOURS';
+     rematchButton.textContent='PLAY LADDER AGAIN';readOnlyState.ladderCleared=true;
+    }else{
+     rematchButton.textContent=ladder.stage+1===ladder.opponents.length-1?'BOSS FIGHT':'NEXT CHEF';
+     document.querySelector('#result-reason').textContent='STAGE '+(ladder.stage+1)+' CLEAR · NEXT: '+ladder.opponents[ladder.stage+1].name.toUpperCase();
+    }
+   }else{
+    rematchButton.textContent='RETRY STAGE';
+    document.querySelector('#result-reason').textContent='LADDER RUN ENDED AT STAGE '+(ladder.stage+1)+' / '+ladder.opponents.length;
+   }
+  }
+  saveRecords();
+ }
+ renderRecords();updateLadderHud();
+ const winningHealth=p>e?currentHealth/selected[0].hp:enemyHealth/enemyMaxHp;
  const resultCall=p===e?'DRAW':p>e?(winningHealth>=.999?'Perfect!':winningHealth<=.15?'Great!':'YOU WIN'):'YOU LOSE';
  announceVoice(resultCall);
- document.querySelector('#result-panel').dataset.winner=winner;document.querySelector('#result-reason').textContent=readOnlyState.result.reason+' · '+winner;if(readOnlyState.result.reason==='KO')playSound('fall');
+ document.querySelector('#result-panel').dataset.winner=winner;if(!(mode==='ladder'&&readOnlyState.matchComplete))document.querySelector('#result-reason').textContent=readOnlyState.result.reason+' · '+winner;if(readOnlyState.result.reason==='KO')playSound('fall');
 }
 document.querySelectorAll('[data-mode]').forEach(b=>{b.disabled=false;b.addEventListener('click',()=>{document.querySelector('#mode-dialog').close();unlockAudio();showSelect(b.dataset.mode);});});
 for(const item of document.querySelectorAll('[data-arena-variant]'))item.setAttribute('aria-pressed',String(item.dataset.arenaVariant===initialMarketVariant));
@@ -1727,7 +1809,18 @@ syncOptions();
 document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelector('#how-to-play').addEventListener('click',()=>document.querySelector('#help-dialog').showModal());
 document.querySelector('#close-help').addEventListener('click',()=>document.querySelector('#help-dialog').close());
-document.querySelector('#rematch').addEventListener('click',startMatch);
+document.querySelector('#rematch').addEventListener('click',()=>{
+ if(mode==='ladder'&&ladder&&readOnlyState.matchComplete){
+  if(roundWins.p1>=2){
+   if(isBossStage()){startLadder(ladder.player);return;}
+   ladder.stage++;selected=[ladder.player,ladder.opponents[ladder.stage]];
+   roundWins.p1=0;roundWins.p2=0;roundEnded=true;startMatch();return;
+  }
+  roundWins.p1=0;roundWins.p2=0;roundEnded=true;startMatch();return; // retry same stage
+ }
+ startMatch();
+});
+renderRecords();readOnlyState.records={...records};
 // Read actual displayed sockets after foot planting and wrist clearance. Both players
 // use this path, so every burst follows its own performing limb, in either facing.
 function ultimateEmitter(root,fighter){

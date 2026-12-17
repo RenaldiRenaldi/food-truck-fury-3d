@@ -1,0 +1,32 @@
+{
+  "loadMs": 75628,
+  "firstModelVisibleMs": 58530,
+  "firstFighterReadyMs": 58988,
+  "tutorialBefore": true,
+  "tutorialText": "FIRST FIGHT\nA / D MOVE · J SLASH · U THRUST · I CHOP · HOLD S BLOCK\nBuild synergy, then Q = ULTIMATE · P = PAUSE",
+  "controls": "none",
+  "ladder": {
+    "stage": 1,
+    "stages": 6,
+    "opponent": "ramen",
+    "boss": false,
+    "stageWins": 0
+  },
+  "tutorialAfterAttack": {
+    "tutorial": false,
+    "seen": "1"
+  },
+  "recordsAfterReload": {
+    "wins": 6,
+    "losses": 1,
+    "kos": 6,
+    "bestCombo": 8,
+    "ladderBestStage": 6,
+    "ladderClears": 1,
+    "fastestClearMs": 420000
+  },
+  "recordsLine": "W 6 · L 1 · KO 6 · BEST COMBO x8 · LADDER CLEARED x1 · FASTEST CLEAR 420s",
+  "renderFps": 1.2,
+  "pixelRatio": 0.7,
+  "errors": []
+}

@@ -1,6 +1,6 @@
 # Food-Truck Fury 3D — Slice 1
 
-A browser fighting game with six chef fighters, Vs CPU and Local 2P modes, and the Neon Night Market arena. Fighter models use individually retargeted Rocketbox chef rigs. Combat keeps the prototype's weapon slash, thrust and overhead chop, latest-press-wins input, contact-scaled hit-stop, and ULT gate at 100 synergy or a ten-hit combo.
+A browser fighting game with six chef fighters, Ladder (five chefs in rising difficulty, then Boss Smokehouse Sam, with saved records), Vs CPU and Local 2P modes, and the Neon Night Market arena. Fighter models use individually retargeted Rocketbox chef rigs. Combat keeps the prototype's weapon slash, thrust and overhead chop, latest-press-wins input, contact-scaled hit-stop, and ULT gate at 100 synergy or a ten-hit combo.
 
 **Play:** https://renaldirenaldi.github.io/food-truck-fury-3d/
 
@@ -17,7 +17,7 @@ Serve the repository as static files with `python3 -m http.server 8000`. Three.j
 | Sashimi Sensei | Precision master | OMAKASE |
 | Smokehouse Sam | Heavy pitmaster | PITMASTER BEATDOWN |
 
-Each fighter has a distinct ULT movement sequence and effect treatment. Select one fighter for P1, then choose the CPU rival or P2. Rounds end on knockout or when the 60-second timer expires.
+Each fighter has a distinct ULT movement sequence and effect treatment. In Ladder, select one fighter and advance through best-of-three matches; in Vs CPU / Local 2P, choose the rival or P2 next. Rounds end on knockout or when the 60-second timer expires.
 
 ## Controls
 

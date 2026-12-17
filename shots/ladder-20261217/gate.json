@@ -1,0 +1,19 @@
+{
+  "fullLadderRun": {
+    "player": "taco",
+    "stages": [
+      {"stage":1,"opponent":"ramen","result":"WIN 2-0 KO"},
+      {"stage":2,"opponent":"dessert","result":"WIN 2-0 KO"},
+      {"stage":3,"opponent":"kebab","result":"WIN 2-0 KO"},
+      {"stage":4,"opponent":"sashimi","result":"WIN 2-0 KO"},
+      {"stage":5,"opponent":"smoke","result":"WIN 2-0 KO (1 draw round)"},
+      {"stage":6,"opponent":"smoke","boss":true,"result":"LOSE 1-2, retry WIN 2-0 KO"}
+    ],
+    "ladderCleared": true,
+    "records": {"wins":6,"losses":1,"kos":6,"bestCombo":8,"ladderBestStage":6,"ladderClears":1},
+    "gripAngleDegMax": 0.00007,
+    "errors": []
+  },
+  "quickCheck": "quick-check.json",
+  "notes": "SwiftShader VM only; real-GPU load/FPS unproven. Full ladder run predates tutorial-timing fix; tutorial verified in quick check."
+}

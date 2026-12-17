@@ -7,6 +7,7 @@ let crowdUntil = 0;
 let crowdReaction = 'idle';
 let crowdSerial = 0;
 let lastAtmosphereUpdate = 0;
+const _atmoDummy=new THREE.Object3D(),_atmoUp=new THREE.Vector3(0,1,0),_atmoDir=new THREE.Vector3();
 const stringBulbs = [];
 const marketMood = {
  senja: {
@@ -392,7 +393,7 @@ export function updateMarketAtmosphere(timeSeconds, celebrating=false) {
  const now=performance.now();if(now-lastAtmosphereUpdate<33)return;lastAtmosphereUpdate=now;
  const time=timeSeconds||0,p=marketMood[activeMarketVariant];
  const remaining=Math.max(0,crowdUntil-now);crowd.strength=celebrating?1:THREE.MathUtils.clamp(remaining/(crowdReaction==='hit'?800:1200),0,1);
- const dummy=new THREE.Object3D(),up=new THREE.Vector3(0,1,0),direction=new THREE.Vector3();
+ const dummy=_atmoDummy,up=_atmoUp,direction=_atmoDir;dummy.quaternion.identity();dummy.rotation.set(0,0,0);
  for(let i=0;i<crowd.places.length;i++){
   const person=crowd.places[i],phase=person.phase;
   // Each visitor has a different spontaneous cheer window and idle verb.
