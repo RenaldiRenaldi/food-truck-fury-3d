@@ -265,3 +265,9 @@ body.using-gamepad #controls-hint{display:none}
 dialog{border-radius:14px;box-shadow:0 24px 60px #000c}
 
 #volume-row{display:flex;align-items:center;gap:.6rem;justify-content:center;margin:.6rem 0;font-weight:700;letter-spacing:.08em}#volume{accent-color:#f2b04e;width:150px}
+
+/* A-fix 17 Dec: controls in reserved bottom strip, never under combo/banners */
+body:not(.in-menu) #controls-hint{bottom:6px;left:44%;right:19%;font-size:7px;line-height:1.55;background:#0b1118b8;padding:4px 8px;border-radius:6px}
+#depth-rail{bottom:25%;width:auto;max-width:72%}
+#depth-rail>div{padding:5px 12px;font-size:clamp(10px,1.3vw,14px)}
+body:not(.in-menu) #combat-readout{bottom:112px}

@@ -103,7 +103,7 @@ const readOnlyState = {
 window.__og = Object.freeze({ get state() { return Object.freeze({ ...readOnlyState, position: Object.freeze({ ...readOnlyState.position }), loadedAnimations: Object.freeze([...readOnlyState.loadedAnimations]) }); } });
 
 let actorRoot, mixer, clips = {}, activeAction, soundEnabled = false, audioContext, music, musicGainNode, masterGain, masterVolume=.8, sounds = {}, audioUnlocked = false, soundPreference = true, crowdSource, crowdGain;
-const DIFFICULTY={EASY:{clock:1.05,guard:.18,damage:.45,pool:['punch','punch','launch','roundhouse']},NORMAL:{clock:.62,guard:.34,damage:.68,pool:['punch','cross','launch','frontKick','roundhouse','throw']},HARD:{clock:.38,guard:.48,damage:.88,pool:['cross','launch','frontKick','roundhouse','throw','punch','cross']}};
+const DIFFICULTY={EASY:{clock:1.05,guard:.18,react:.15,damage:.45,pool:['punch','punch','launch','roundhouse']},NORMAL:{clock:.40,guard:.47,react:.58,damage:.92,pool:['cross','punch','launch','frontKick','throw','cross','roundhouse']},HARD:{clock:.31,guard:.56,react:.72,damage:1.0,pool:['cross','launch','frontKick','roundhouse','throw','punch','cross']}};
 let cpuDifficulty=localStorage.getItem('ftf-difficulty')||'NORMAL';if(!DIFFICULTY[cpuDifficulty])cpuDifficulty='NORMAL';
 const cpuCfg=()=>DIFFICULTY[cpuDifficulty];
 const titleShownAt = performance.now();
@@ -1093,12 +1093,12 @@ function renderStaticPortrait(sourceRoot,fighter){
  // six cards do not all look the same. [arm, forearm] per side, x mirrored
  // by sign (Right -, Left +). Weapon keeps following the forearm below.
  const poses={
-  taco:{yaw:-.28,Right:[[.62,-.78,.10],[.10,-.30,.85]],Left:[[.50,-.86,.05],[.22,-.66,.50]]}, // free hand forward at waist
-  ramen:{yaw:-.12,Right:[[.42,-.90,.18],[.05,-.45,.80]],Left:[[.42,-.90,.18],[.05,-.45,.80]]}, // low two-hand guard
-  kebab:{yaw:-.34,Right:[[.55,-.82,.08],[-.55,-.35,.65]],Left:[[.48,-.88,.05],[.20,-.70,.45]]}, // free forearm across waist
-  dessert:{yaw:-.16,Right:[[.68,-.72,.05],[.35,-.55,.45]],Left:[[.45,-.88,.12],[-.30,-.40,.80]]}, // one hand in at waist, other relaxed out
-  sashimi:{yaw:-.08,Right:[[.38,-.92,.15],[-.35,-.50,.72]],Left:[[.38,-.92,.15],[.10,-.52,.78]]}, // both hands front, calm
-  smoke:{yaw:-.24,Right:[[.78,-.62,.05],[.30,-.72,.40]],Left:[[.78,-.62,.05],[.30,-.72,.40]]}, // wide heavy stance, elbows out
+  taco:{yaw:-.30,Right:[[.52,-.80,.15],[.15,-.20,.95]],Left:[[.45,-.88,.05],[.25,-.62,.55]]},
+  ramen:{yaw:-.10,Right:[[.30,-.92,.25],[-.45,-.35,.85]],Left:[[.30,-.92,.25],[.45,-.35,.85]]},
+  kebab:{yaw:-.38,Right:[[.70,-.70,.10],[-.95,-.15,.45]],Left:[[.42,-.90,.05],[.20,-.68,.48]]},
+  dessert:{yaw:-.18,Right:[[.85,-.65,.05],[.55,-.45,.55]],Left:[[.55,-.82,.15],[-.55,-.30,.85]]},
+  sashimi:{yaw:-.06,Right:[[.28,-.94,.18],[-.25,-.55,.80]],Left:[[.28,-.94,.18],[.05,-.60,.80]]},
+  smoke:{yaw:-.20,Right:[[.30,-.92,.05],[.02,-.85,.35]],Left:[[.30,-.92,.05],[.02,-.85,.35]]},
  };
  const pose=poses[fighter.id]||poses.taco;
  for(const side of ['Right','Left']){
@@ -1114,7 +1114,7 @@ function renderStaticPortrait(sourceRoot,fighter){
  // a downward hand (Rey 16 Dec grip logic).
  alignWeaponGrips(clone);
  // Half-body portrait (Rey 16 Dec): waist up only.
- const cam=new THREE.PerspectiveCamera(34,1,.1,20);cam.position.set(0,1.32,2.95);cam.lookAt(0,1.24,0);
+ const cam=new THREE.PerspectiveCamera(34,1,.1,20);cam.position.set(0,1.40,2.22);cam.lookAt(0,1.34,0);
  const shadows=renderer.shadowMap.enabled;renderer.shadowMap.enabled=false;renderer.setSize(220,220,false);renderer.render(portraitScene,cam);
  const image=canvas.toDataURL('image/png');resize();renderer.shadowMap.enabled=shadows;portraitScene.clear();return image;
 }
@@ -1555,7 +1555,8 @@ function updateOpponent(dt){
  readOnlyState.timerSeconds=stateTimer;readOnlyState.audioContextState=audioContext?.state;readOnlyState.guard=guardHeld||dashGuard;
 
  if(mode==='cpu'){
-  aiClock-=dt;
+  aiClock-=dt;opponent.reactClock=Math.max(0,(opponent.reactClock||0)-dt);
+  if(running&&attackSpec[running]&&!impacted&&opponent.reactClock<=0&&Math.abs(actorRoot.position.x-opponent.root.position.x)<1.85&&!opponent.attacking&&opponent.recovery<=0){opponent.reactClock=.85;if(Math.random()<cpuCfg().react){opponent.guard=true;opponent.play('block',true);aiClock=Math.max(aiClock,.22);record('cpu','react-block');}}
   if(!opponent.attacking&&opponent.recovery<=0&&adaptCPU(Math.abs(actorRoot.position.x-opponent.root.position.x),Math.sign(actorRoot.position.x-opponent.root.position.x)||-1))return;
   const dx=actorRoot.position.x-opponent.root.position.x, gap=Math.abs(dx);
   // Stop approach at striking distance; never walk through an opponent's body.

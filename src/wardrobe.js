@@ -82,7 +82,7 @@ export function dressChef(root, skin, fighter) {
       shader.uniforms.chefColor={value:new THREE.Color({taco:'#f4efdf',ramen:'#efede3',kebab:'#d9cdb2',dessert:'#f2b6cc',sashimi:'#eef0e8',smoke:'#252327'}[fighter.id])};shader.uniforms.apronColor={value:new THREE.Color(apron)};
       // Proper trouser colours per chef (Rey 16 Dec): never skin-toned, never
       // flat black; shoes get their own clear colour + pale sole below.
-      shader.uniforms.trouserColor={value:new THREE.Color({taco:'#31594f',ramen:'#2c4a7c',kebab:'#ddd2ba',dessert:'#7a4468',sashimi:'#3a4c6e',smoke:'#6b5138'}[fighter.id])};
+      shader.uniforms.trouserColor={value:new THREE.Color({taco:'#31594f',ramen:'#2c4a7c',kebab:'#5c4a33',dessert:'#46365e',sashimi:'#3a4c6e',smoke:'#6b5138'}[fighter.id])};
       shader.uniforms.shoeColor={value:new THREE.Color({taco:'#3a2a1c',ramen:'#22262e',kebab:'#6b4a2a',dessert:'#7a2438',sashimi:'#26262c',smoke:'#2e2118'}[fighter.id])};
       shader.vertexShader='attribute vec3 chefCoords;attribute float chefCloth;varying vec3 chefBind;varying float clothMask;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nchefBind=chefCoords;clothMask=chefCloth;');
       shader.fragmentShader='varying vec3 chefBind;varying float clothMask;uniform vec3 chefColor;uniform vec3 apronColor;uniform vec3 trouserColor;uniform vec3 shoeColor;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
@@ -94,10 +94,10 @@ export function dressChef(root, skin, fighter) {
        diffuseColor.rgb=mix(diffuseColor.rgb,shoeColor,shoe);
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.78,.7),step(c.y,.022)*mask);
        // Colour lies on the original weighted garment: no floating apron panel.
-       float waist=step(${fighter.id==='ramen'?'.50':fighter.id==='taco'?'.455':'.36'},c.y)*step(c.y,.56)*step(centre,.175);
+       float waist=step(${['ramen','dessert'].includes(fighter.id)?'.57':fighter.id==='kebab'?'.515':fighter.id==='taco'?'.455':'.36'},c.y)*step(c.y,.56)*step(centre,.175);
        float bib=step(.55,c.y)*step(c.y,.73)*step(centre,.115);
        float straps=step(.70,c.y)*step(c.y,.82)*step(abs(centre-.105),.018);
-       float belt=step(abs(c.y-.555),.014)*step(centre,.24);
+       float belt=${['ramen','dessert'].includes(fighter.id)?'0.0':'step(abs(c.y-.555),.014)*step(centre,.24)'};
        float apron=max(waist,max(belt,${['ramen','dessert'].includes(fighter.id)?'0.0':'max(bib,straps)'}))*front*mask;
        ${fighter.id==='sashimi' ? 'apron=0.0;' : ''}
        // Fine cloth/leather grain and seam lines, stable in bind coordinates.
@@ -106,16 +106,17 @@ export function dressChef(root, skin, fighter) {
        float seam=step(abs(centre-.162),.004)*waist+step(abs(c.y-.375),.003)*waist;
        vec3 trim=${fighter.id==='kebab'?'vec3(.65,.48,.15)':fighter.id==='taco'?'vec3(.65,.13,.08)':'apronColor*.65'};
        diffuseColor.rgb=mix(diffuseColor.rgb,trim,min(1.0,seam)*front*mask);
-       float pocket=step(centre,.09)*step(${['taco','ramen'].includes(fighter.id)?'.455':'.40'},c.y)*step(c.y,.49)*front*mask;
+       float pocket=${['ramen','dessert','kebab'].includes(fighter.id)?'0.0':`step(centre,.09)*step(${fighter.id==='taco'?'.455':'.40'},c.y)*step(c.y,.49)*front*mask`};
        diffuseColor.rgb=mix(diffuseColor.rgb,apronColor*.86,pocket);
-       float pocketSeam=step(abs(c.y-.49),.003)*step(centre,.09)*front*mask;
+       float pocketSeam=${['ramen','dessert','kebab'].includes(fighter.id)?'0.0':'step(abs(c.y-.49),.003)*step(centre,.09)*front*mask'};
        diffuseColor.rgb=mix(diffuseColor.rgb,trim,pocketSeam);
+       ${fighter.id==='dessert'?"float legsplit=step(centre,.035)*step(c.y,.53);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.12,.09,.18),legsplit*front*mask);":''}
        ${fighter.id==='taco'?"float stripe=mod(floor(c.y*240.0),4.0);vec3 woven=stripe<1.0?vec3(.8,.13,.08):stripe<2.0?vec3(.08,.38,.25):stripe<3.0?vec3(.95,.65,.12):vec3(.08,.28,.48);diffuseColor.rgb=mix(diffuseColor.rgb,woven,straps*front*mask);":''}
        ${fighter.id==='sashimi'?"float wrap=step(abs(centre-(.83-c.y)*.42),.018)*step(.55,c.y)*step(c.y,.83);float sash=step(abs(c.y-.55),.018);diffuseColor.rgb=mix(diffuseColor.rgb,apronColor,max(wrap,sash)*front*mask);":''}
        float buttons=step(abs(centre-.055),.007)*step(.60,c.y)*step(c.y,.79)*step(.6,cos(c.y*190.0));
        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15),buttons*front*mask*(1.0-apron));
 `);
-     };mat.customProgramCacheKey=()=>fighter.id+'-chef-print-trousers-v2';
+     };mat.customProgramCacheKey=()=>fighter.id+'-chef-print-trousers-v5';
     }
    }
   }
